@@ -16,8 +16,8 @@ corepack pnpm build
 
 echo "Building native Swift macOS host (release)..."
 swift build -c release
-
-BIN_PATH="$(swift build -c release --show-bin-path)/${APP_NAME}"
+BIN_DIR="$(swift build -c release --show-bin-path)"
+BIN_PATH="${BIN_DIR}/${APP_NAME}"
 
 rm -rf "${APP_BUNDLE}"
 mkdir -p "${MACOS_DIR}" "${RESOURCES_DIR}/web"
@@ -29,7 +29,7 @@ cp -R "${ROOT_DIR}/apps/web/dist/"* "${RESOURCES_DIR}/web/"
 
 ICON_WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/helle-icon.XXXXXX")"
 trap 'rm -rf "${ICON_WORK_DIR}"' EXIT
-ICONSET_DIR="${ICON_WORK_DIR}/AppIcon.iconset"
+ICONSET_DIR="${ICONSET_DIR_OVERRIDE:-${ICON_WORK_DIR}/AppIcon.iconset}"
 mkdir -p "${ICONSET_DIR}"
 swift "${ROOT_DIR}/scripts/generate-icon.swift" "${ICONSET_DIR}"
 iconutil -c icns "${ICONSET_DIR}" -o "${RESOURCES_DIR}/AppIcon.icns"

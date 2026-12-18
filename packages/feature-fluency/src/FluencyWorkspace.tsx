@@ -1,191 +1,305 @@
-import React, { useEffect, useRef, useState } from "react";
-import { BERLIN_DIALOGUES, FUNCTIONAL_COLLOCATIONS } from "@helle/corpus";
-import { translate, type UiLocale } from "@helle/i18n";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import type { CefrLevel } from "@helle/corpus";
+import { SPEECH_RECOGNITION_CODES, translate, type UiLocale } from "@helle/i18n";
+import {
+  buildFluencyShadowingPool,
+  evaluateSpokenShadowing,
+  type DynamicShadowingDrill,
+  type FsrsCardRecord,
+  type SpokenShadowingEvaluation,
+} from "@helle/learning-engine";
 import {
   detectGermanVoiceStatus,
   openMacVoiceSettings,
   speakGermanWithSyllables,
+  startGermanSpeechRecognition,
+  type SpeechRecognitionSession,
 } from "@helle/platform";
-
-export interface FluencyWorkspaceProps {
-  locale: UiLocale;
-  audioSpeed: 0.8 | 1.0;
-}
-
-const SHADOW_DRILLS = [
-  {
-    id: "shd_01",
-    syllables: ["Ich", "kom·me", "mor·gen", "am", "Ost·kreuz", "an."],
-    plain: "Ich komme morgen am Ostkreuz an.",
-    fr: "J'arrive demain à Ostkreuz.",
-    en: "I arrive at Ostkreuz tomorrow.",
-  },
-  {
-    id: "shd_02",
-    syllables: ["Gib", "mir", "bit·te", "kurz", "Be·scheid."],
-    plain: "Gib mir bitte kurz Bescheid.",
-    fr: "Fais-moi vite signe, s'il te plaît.",
-    en: "Please let me know briefly.",
-  },
-  {
-    id: "shd_03",
-    syllables: ["Oh·ne", "die", "Mel·de·be·schei·ni·gung", "geht", "es", "nicht."],
-    plain: "Ohne die Meldebescheinigung geht es nicht.",
-    fr: "Sans le certificat de domicile, ça ne passe pas.",
-    en: "Without the registration certificate, it will not work.",
-  },
-  {
-    id: "shd_04",
-    syllables: ["Für", "Rück·fra·gen", "ste·he", "ich", "zur", "Ver·fü·gung."],
-    plain: "Für Rückfragen stehe ich zur Verfügung.",
-    fr: "Je reste à disposition pour toute question.",
-    en: "I remain available for follow-up questions.",
-  },
-];
+import { SfIcon } from "@helle/ui";
 
 export function FluencyWorkspace({
   locale,
   audioSpeed,
-}: FluencyWorkspaceProps): React.ReactElement {
-  const [activeDrillIdx, setActiveDrillIdx] = useState(0);
-  const [highlightedIdx, setHighlightedIdx] = useState(-1);
-  const cancelRef = useRef<(() => void) | null>(null);
+  activeCefr,
+  cards,
+}: {
+  locale: UiLocale;
+  audioSpeed: 0.8 | 1.0;
+  activeCefr: CefrLevel | "ALL";
+  cards: Record<string, FsrsCardRecord>;
+}): React.ReactElement {
+  const [drillIdx, setDrillIdx] = useState(0);
+  const [activeSyllableIdx, setActiveSyllableIdx] = useState(-1);
+  const [isRecording, setIsRecording] = useState(false);
+  const [spokenResult, setSpokenResult] = useState<SpokenShadowingEvaluation | null>(null);
+  const [sttUnavailable, setSttUnavailable] = useState(false);
 
-  const voiceStatus = detectGermanVoiceStatus();
-  const drill = SHADOW_DRILLS[activeDrillIdx]!;
+  const stopPlaybackRef = useRef<(() => void) | null>(null);
+  const sttSessionRef = useRef<SpeechRecognitionSession | null>(null);
+  const recordStartedAtRef = useRef<number>(Date.now());
+  const latestTranscriptRef = useRef<string>("");
+
+  const voiceStatus = useMemo(() => detectGermanVoiceStatus(), []);
+  const { drills, slowPriorityCount } = useMemo(
+    () => buildFluencyShadowingPool(cards, activeCefr),
+    [cards, activeCefr],
+  );
 
   useEffect(() => {
     return () => {
-      cancelRef.current?.();
+      stopPlaybackRef.current?.();
+      sttSessionRef.current?.stop();
     };
   }, []);
 
-  function startKaraoke(rate: number): void {
-    cancelRef.current?.();
-    cancelRef.current = speakGermanWithSyllables(drill.plain, drill.syllables, rate, (idx) =>
-      setHighlightedIdx(idx),
+  const safeIdx = drills.length > 0 ? drillIdx % drills.length : 0;
+  const activeDrill: DynamicShadowingDrill | undefined = drills[safeIdx];
+
+  function selectDrill(nextIdx: number): void {
+    stopPlaybackRef.current?.();
+    sttSessionRef.current?.stop();
+    setIsRecording(false);
+    setActiveSyllableIdx(-1);
+    setSpokenResult(null);
+    setSttUnavailable(false);
+    setDrillIdx(nextIdx);
+  }
+
+  function playKaraoke(drill: DynamicShadowingDrill, rate: number): void {
+    stopPlaybackRef.current?.();
+    const syllableSegments = drill.flattenedSyllables.map((s) => s.text);
+    stopPlaybackRef.current = speakGermanWithSyllables(drill.plain, syllableSegments, rate, (idx) =>
+      setActiveSyllableIdx(idx),
     );
   }
 
+  function togglePronunciationCheck(drill: DynamicShadowingDrill): void {
+    if (isRecording) {
+      sttSessionRef.current?.stop();
+      sttSessionRef.current = null;
+      setIsRecording(false);
+      if (latestTranscriptRef.current.trim()) {
+        const evalRes = evaluateSpokenShadowing(
+          latestTranscriptRef.current,
+          drill.syllableWords,
+          Date.now() - recordStartedAtRef.current,
+        );
+        setSpokenResult(evalRes);
+      }
+      return;
+    }
+
+    setSpokenResult(null);
+    setSttUnavailable(false);
+    latestTranscriptRef.current = "";
+    recordStartedAtRef.current = Date.now();
+
+    const session = startGermanSpeechRecognition({
+      onTranscript: (transcript, isFinal) => {
+        latestTranscriptRef.current = transcript;
+        const evalRes = evaluateSpokenShadowing(
+          transcript,
+          drill.syllableWords,
+          Date.now() - recordStartedAtRef.current,
+        );
+        setSpokenResult(evalRes);
+        if (isFinal) {
+          setIsRecording(false);
+        }
+      },
+      onError: () => {
+        setIsRecording(false);
+      },
+    });
+
+    if (session.statusCode === SPEECH_RECOGNITION_CODES.UNAVAILABLE) {
+      setSttUnavailable(true);
+      setIsRecording(false);
+      return;
+    }
+
+    sttSessionRef.current = session;
+    setIsRecording(true);
+  }
+
+  const missedSet = useMemo(() => new Set(spokenResult?.missedWordIndices ?? []), [spokenResult]);
+
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      <div>
-        <h1 style={{ margin: "0 0 6px", fontSize: 22, lineHeight: "26px", fontWeight: 700 }}>
-          {translate(locale, "fluency.title")}
-        </h1>
-        <p style={{ margin: 0, fontSize: 13, color: "var(--ink-secondary)" }}>
-          {translate(locale, "fluency.subtitle")}
-        </p>
+    <div className="helle-practice-stage">
+      <div className="helle-row-between-wrap">
+        <div>
+          <h1 className="helle-page-title">{translate(locale, "fluency.title")}</h1>
+          <p className="helle-subtitle">{translate(locale, "fluency.subtitle")}</p>
+        </div>
+        <span className="helle-tag-chip">
+          {translate(locale, "fluency.poolBadge", {
+            count: drills.length,
+            slowCount: slowPriorityCount,
+          })}
+        </span>
       </div>
 
-      {/* Native macOS German Voice Quality Banner */}
+      {/* macOS Neural German Voice Status Banner */}
       <div
-        className="helle-card"
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: 12,
-          background:
-            voiceStatus.statusCode === "VOICE_STATUS_PREMIUM_READY"
-              ? "var(--status-ok-bg)"
-              : "var(--status-warn-bg)",
-        }}
+        className={
+          voiceStatus.statusCode === "VOICE_STATUS_PREMIUM_READY"
+            ? "helle-banner-ok helle-row-between-wrap"
+            : "helle-card helle-row-between-wrap"
+        }
       >
-        <span style={{ fontSize: 12, fontWeight: 600 }}>
-          {translate(locale, voiceStatus.statusCode, { voice: voiceStatus.voiceName })}
-        </span>
-        {voiceStatus.statusCode === "VOICE_STATUS_COMPACT_ONLY" ? (
-          <button type="button" className="helle-pill-btn" onClick={openMacVoiceSettings}>
+        <div className="helle-row-wrap">
+          <SfIcon name="waveform" size={16} />
+          <span className="helle-secondary-text">
+            {translate(locale, voiceStatus.statusCode, { voice: voiceStatus.voiceName })}
+          </span>
+        </div>
+        {voiceStatus.statusCode !== "VOICE_STATUS_PREMIUM_READY" ? (
+          <button type="button" className="helle-pill-btn" onClick={() => openMacVoiceSettings()}>
             {translate(locale, "settings.openVoicePrefs")}
           </button>
         ) : null}
       </div>
 
-      {/* Syllable-Synchronized Karaoke Shadowing Stage */}
-      <section className="helle-card" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          {SHADOW_DRILLS.map((d, idx) => (
+      {activeDrill ? (
+        <section className="helle-card helle-stack-md">
+          <div className="helle-row-wrap">
+            {drills.map((d, idx) => (
+              <button
+                key={d.id}
+                type="button"
+                className="helle-pill-btn"
+                data-primary={idx === safeIdx || undefined}
+                onClick={() => selectDrill(idx)}
+              >
+                <span>
+                  {d.cefr} · {translate(locale, "fluency.sequenceItem", { index: idx + 1 })}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {/* True Syllable-by-Syllable Karaoke Stage */}
+          <div className="helle-karaoke-stage" lang="de">
+            {activeDrill.syllableWords.map((_, wordIdx) => {
+              const wordSyllables = activeDrill.flattenedSyllables.filter(
+                (s) => s.wordIndex === wordIdx,
+              );
+              return (
+                <span
+                  key={`${activeDrill.id}-w-${wordIdx}`}
+                  className="helle-karaoke-word"
+                  data-missed={missedSet.has(wordIdx)}
+                >
+                  {wordSyllables.map((syl, pos) => (
+                    <React.Fragment key={syl.globalIndex}>
+                      {pos > 0 ? <span aria-hidden="true">·</span> : null}
+                      <span
+                        className="helle-karaoke-syl"
+                        data-active={activeSyllableIdx === syl.globalIndex}
+                      >
+                        {syl.text}
+                      </span>
+                    </React.Fragment>
+                  ))}
+                </span>
+              );
+            })}
+          </div>
+
+          <div className="helle-primary-meaning">{activeDrill.translation[locale]}</div>
+
+          <div className="helle-row-wrap">
             <button
-              key={d.id}
               type="button"
               className="helle-pill-btn"
-              data-primary={idx === activeDrillIdx}
+              data-primary="true"
+              onClick={() => playKaraoke(activeDrill, audioSpeed)}
+            >
+              <SfIcon name="play.fill" size={13} />
+              <span>{translate(locale, "fluency.shadow.start", { rate: audioSpeed })}</span>
+            </button>
+            <button
+              type="button"
+              className="helle-pill-btn"
+              onClick={() => playKaraoke(activeDrill, 0.75)}
+            >
+              {translate(locale, "fluency.shadow.slow")}
+            </button>
+            <button
+              type="button"
+              className="helle-pill-btn"
+              onClick={() => playKaraoke(activeDrill, 1.15)}
+            >
+              {translate(locale, "fluency.shadow.fast")}
+            </button>
+            <button
+              type="button"
+              className="helle-pill-btn"
               onClick={() => {
-                setActiveDrillIdx(idx);
-                setHighlightedIdx(-1);
+                stopPlaybackRef.current?.();
+                setActiveSyllableIdx(-1);
               }}
             >
-              Séq. {idx + 1}
+              <SfIcon name="stop.fill" size={12} />
+              <span>{translate(locale, "fluency.shadow.stop")}</span>
             </button>
-          ))}
-        </div>
-
-        <div
-          lang="de"
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 10,
-            padding: "18px 14px",
-            borderRadius: 10,
-            background: "var(--canvas-bg)",
-          }}
-        >
-          {drill.syllables.map((wordSyllables, idx) => {
-            const active = idx === highlightedIdx;
-            return (
-              <span
-                key={`${wordSyllables}-${idx}`}
-                style={{
-                  fontSize: 22,
-                  fontWeight: active ? 700 : 600,
-                  padding: "6px 12px",
-                  borderRadius: 8,
-                  background: active ? "var(--accent-macos)" : "var(--surface-card)",
-                  color: active ? "#ffffff" : "var(--ink-primary)",
-                  border: "1px solid var(--border-card)",
-                }}
-              >
-                {wordSyllables}
+            <button
+              type="button"
+              className="helle-pill-btn"
+              data-primary={isRecording || undefined}
+              onClick={() => togglePronunciationCheck(activeDrill)}
+            >
+              <SfIcon name={isRecording ? "stop.fill" : "mic"} size={14} />
+              <span>
+                {isRecording
+                  ? translate(locale, "fluency.shadow.stopRecord")
+                  : translate(locale, "fluency.shadow.record")}
               </span>
-            );
-          })}
-        </div>
+            </button>
+          </div>
 
-        <div style={{ fontSize: 14, color: "var(--ink-secondary)", fontWeight: 600 }}>
-          {locale === "fr" ? drill.fr : drill.en}
-        </div>
+          {isRecording ? (
+            <div className="helle-banner-accent">
+              <span>{translate(locale, SPEECH_RECOGNITION_CODES.LISTENING)}</span>
+            </div>
+          ) : null}
 
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <button
-            type="button"
-            className="helle-pill-btn"
-            data-primary="true"
-            onClick={() => startKaraoke(audioSpeed)}
-          >
-            🔊 {translate(locale, "fluency.shadow.start")} ({audioSpeed}x)
-          </button>
-          <button type="button" className="helle-pill-btn" onClick={() => startKaraoke(0.75)}>
-            0,75x Articulation lente
-          </button>
-          <button type="button" className="helle-pill-btn" onClick={() => startKaraoke(1.12)}>
-            1,12x Cadence Berlin
-          </button>
-        </div>
-      </section>
+          {sttUnavailable ? (
+            <div className="helle-banner-warn">
+              {translate(locale, SPEECH_RECOGNITION_CODES.UNAVAILABLE)}
+            </div>
+          ) : null}
 
-      <section className="helle-card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <strong style={{ fontSize: 14 }}>
-          Séquences automatisées disponibles ({BERLIN_DIALOGUES.length} dialogues +{" "}
-          {FUNCTIONAL_COLLOCATIONS.length} blocs B2-C1)
+          {spokenResult ? (
+            <div
+              className={
+                spokenResult.statusCode === SPEECH_RECOGNITION_CODES.MATCHED
+                  ? "helle-banner-ok helle-row-between-wrap"
+                  : "helle-banner-warn helle-row-between-wrap"
+              }
+            >
+              <span>
+                {translate(locale, spokenResult.statusCode, {
+                  accuracy: spokenResult.accuracyPercent,
+                  transcript: spokenResult.transcript,
+                })}
+              </span>
+              <span className="helle-meta-caption">
+                {translate(locale, "fluency.metrics.rate", {
+                  sps: spokenResult.syllablesPerSecond,
+                })}
+              </span>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+
+      <div className="helle-card helle-stack-xs">
+        <strong className="helle-section-title">
+          {translate(locale, "fluency.scienceNote.title")}
         </strong>
-        <div style={{ fontSize: 12, color: "var(--ink-secondary)" }}>
-          Pratique de vitesse inspirée des travaux de Yo Hamada et Johannes Wimmer : zéro
-          vocabulaire inconnu pendant le shadowing pour consacrer 100 % de la mémoire de travail à
-          l'automatisation phonologique.
-        </div>
-      </section>
+        <p className="helle-secondary-text">{translate(locale, "fluency.scienceNote.body")}</p>
+      </div>
     </div>
   );
 }

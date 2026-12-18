@@ -1,6 +1,6 @@
 {
   "name": "helle",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Apple-native macOS German learning environment grounded in SLA cognitive science and dyslexia ergonomics.",
   "packageManager": "pnpm@12.29.0",
@@ -10,8 +10,8 @@
   "scripts": {
     "dev": "pnpm --filter @helle/web dev",
     "build": "turbo run build",
-    "typecheck": "turbo run typecheck",
-    "lint": "turbo run lint && tsx scripts/verify-hygiene.ts",
+    "typecheck": "turbo run typecheck && tsc --noEmit",
+    "lint": "turbo run lint && eslint scripts e2e playwright.config.ts vitest.config.ts && tsx scripts/verify-hygiene.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,css,md,yml}\"",
@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
+    "@helle/eslint-config": "workspace:*",
     "@playwright/test": "^1.51.0",
     "@types/node": "^22.13.5",
     "@vitejs/plugin-react": "^4.3.4",

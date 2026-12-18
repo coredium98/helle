@@ -103,6 +103,7 @@ export const VERB_CATEGORIES: VerbCategory[] = [
       "root_v_nehmen",
       "root_v_kaufen",
       "root_v_tragen",
+      "root_v_holen",
       "root_v_bieten",
       "root_v_fordern",
     ],

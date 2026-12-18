@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --font-sans:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui,
     sans-serif;
@@ -11,35 +12,43 @@
   /* Warm Matte Paper Light Theme (Zero #FFFFFF glare, zero Liquid Glass in content layer) */
   --canvas-bg: #faf8f5;
   --canvas-elevated: #f3efe8;
-  --surface-card: #ffffff;
-  --surface-card-hover: #f7f4ee;
-  --surface-subtle: #ede8df;
+  --surface-card: #fdfbf7;
+  --surface-card-hover: #f6f2ea;
+  --surface-subtle: #ece7dd;
 
   --ink-primary: #1c1d20;
-  --ink-secondary: #4a4e57;
-  --ink-tertiary: #6e737f;
+  --ink-secondary: #484c56;
+  --ink-tertiary: #5d626e;
+  --ink-on-accent: #ffffff;
 
   --divider-hairline: rgba(28, 29, 32, 0.11);
   --border-card: rgba(28, 29, 32, 0.13);
 
   /* Liquid Glass Navigation Layer (Sidebar & Floating Toolbar Capsules only) */
   --glass-bg: rgba(247, 245, 240, var(--helle-glass-alpha));
-  --glass-capsule-bg: rgba(255, 255, 255, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-capsule-bg: rgba(253, 251, 247, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.76);
   --glass-rim-shadow: 0 1px 2px rgba(15, 18, 24, 0.07), 0 6px 18px rgba(15, 18, 24, 0.05);
+  --overlay-scrim: rgba(15, 18, 24, 0.36);
+  --modal-shadow: 0 22px 54px rgba(15, 18, 24, 0.24), 0 0 0 1px rgba(28, 29, 32, 0.1);
 
-  /* macOS System Accent & Functional Morphology Semantics (WCAG AA >= 4.5:1) */
+  /* macOS System Accent & Button Fill (WCAG AA >= 4.5:1) */
   --accent-macos: #0066cc;
+  --accent-fill: #0066cc;
   --accent-macos-soft: rgba(0, 102, 204, 0.11);
 
   --morph-root: #1e3a5f;
   --morph-root-bg: #e8eef6;
+  --morph-root-border: rgba(30, 58, 95, 0.26);
   --morph-sep-prefix: #0b5cab;
   --morph-sep-prefix-bg: #e3f0fc;
+  --morph-sep-border: rgba(11, 92, 171, 0.28);
   --morph-dual: #8a4b08;
   --morph-dual-bg: #fdf1e1;
+  --morph-dual-border: rgba(138, 75, 8, 0.32);
   --morph-insep: #245c43;
   --morph-insep-bg: #e4f3ec;
+  --morph-insep-border: rgba(36, 92, 67, 0.3);
   --morph-ge-wedge: #7c2d12;
   --morph-ge-wedge-bg: #ffedd5;
 
@@ -53,53 +62,63 @@
 
   --status-ok: #157347;
   --status-ok-bg: #e6f5ed;
-  --status-warn: #9a5b00;
-  --status-warn-bg: #fef4e2;
+  --status-warn: #8f5300;
+  --status-warn-bg: #fef3df;
 }
 
 [data-theme="slate-dark"] {
-  --canvas-bg: #1c1e22;
-  --canvas-elevated: #23262c;
-  --surface-card: #272a31;
-  --surface-card-hover: #2e323b;
-  --surface-subtle: #323640;
+  color-scheme: dark;
+  --canvas-bg: #1e1e22;
+  --canvas-elevated: #24262c;
+  --surface-card: #282b32;
+  --surface-card-hover: #2f333c;
+  --surface-subtle: #343842;
 
   --ink-primary: #eceae4;
-  --ink-secondary: #b9b7b0;
-  --ink-tertiary: #8c8b85;
+  --ink-secondary: #bdbbb4;
+  --ink-tertiary: #a09f99;
+  --ink-on-accent: #ffffff;
 
   --divider-hairline: rgba(255, 255, 255, 0.1);
-  --border-card: rgba(255, 255, 255, 0.12);
+  --border-card: rgba(255, 255, 255, 0.13);
 
   --glass-bg: rgba(30, 32, 38, var(--helle-glass-alpha));
-  --glass-capsule-bg: rgba(44, 48, 57, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.14);
-  --glass-rim-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.24);
+  --glass-capsule-bg: rgba(44, 48, 57, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-rim-shadow: 0 1px 3px rgba(0, 0, 0, 0.36), 0 8px 20px rgba(0, 0, 0, 0.25);
+  --overlay-scrim: rgba(6, 8, 12, 0.56);
+  --modal-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.14);
 
-  --accent-macos: #4da3ff;
-  --accent-macos-soft: rgba(77, 163, 255, 0.16);
+  /* Split bright text/icon tint (#5eb0ff, 8.1:1) vs filled button background (#006be6, 4.68:1 on white) */
+  --accent-macos: #5eb0ff;
+  --accent-fill: #006be6;
+  --accent-macos-soft: rgba(94, 176, 255, 0.16);
 
-  --morph-root: #d8e6f8;
+  --morph-root: #dbe8fa;
   --morph-root-bg: #253549;
-  --morph-sep-prefix: #82c4ff;
+  --morph-root-border: rgba(130, 196, 255, 0.32);
+  --morph-sep-prefix: #86c5ff;
   --morph-sep-prefix-bg: #1c3652;
-  --morph-dual: #f7be76;
+  --morph-sep-border: rgba(134, 197, 255, 0.34);
+  --morph-dual: #f8c27d;
   --morph-dual-bg: #3d2d1a;
-  --morph-insep: #85dfb1;
+  --morph-dual-border: rgba(248, 194, 125, 0.34);
+  --morph-insep: #88e2b4;
   --morph-insep-bg: #1c3b2e;
+  --morph-insep-border: rgba(136, 226, 180, 0.32);
   --morph-ge-wedge: #fdba74;
   --morph-ge-wedge-bg: #432818;
 
-  --gender-der: #8ab4f8;
+  --gender-der: #8eb7fa;
   --gender-der-bg: #1f304d;
-  --gender-die: #f98b85;
+  --gender-die: #fa908a;
   --gender-die-bg: #472425;
-  --gender-das: #81d9a6;
+  --gender-das: #85dca9;
   --gender-das-bg: #1e3b2d;
 
-  --status-ok: #81d9a6;
+  --status-ok: #85dca9;
   --status-ok-bg: #1e3b2d;
-  --status-warn: #f6c177;
+  --status-warn: #f7c47e;
   --status-warn-bg: #3e301d;
 }
 
@@ -122,6 +141,11 @@ body {
   line-height: 16px;
   font-style: normal;
   -webkit-font-smoothing: antialiased;
+}
+
+html[data-window-active="false"] .helle-sidebar,
+html[data-window-active="false"] .helle-toolbar {
+  opacity: 0.9;
 }
 
 /* Global Dyslexia Purity Rule: ZERO italics anywhere in Helle */
@@ -159,7 +183,7 @@ select:focus-visible {
 /* macOS 27 3-Column Split View Anatomy (1pt hairline dividers) */
 .helle-window {
   display: grid;
-  grid-template-columns: var(--sidebar-w, 240px) minmax(0, 1fr) var(--inspector-w, 370px);
+  grid-template-columns: var(--sidebar-w, 244px) minmax(0, 1fr) var(--inspector-w, 372px);
   height: 100vh;
   width: 100vw;
   background: var(--canvas-bg);
@@ -181,9 +205,10 @@ select:focus-visible {
   border-right: 1px solid var(--divider-hairline);
   display: flex;
   flex-direction: column;
-  padding: 14px 10px 14px;
+  padding: 12px 10px 16px;
   overflow-y: auto;
   overflow-x: hidden;
+  user-select: none;
 }
 
 .helle-window[data-sidebar="collapsed"] .helle-sidebar {
@@ -191,11 +216,45 @@ select:focus-visible {
   border-right: none;
 }
 
-/* Native macOS traffic-light safe zone when running inside Helle.app */
 .helle-sidebar-traffic-spacer {
-  height: 22px;
+  height: 24px;
   flex-shrink: 0;
-  -webkit-app-region: drag;
+}
+
+.helle-sidebar-brand {
+  padding: 4px 10px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.helle-sidebar-brand-name {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.helle-sidebar-brand-cov {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-tertiary);
+}
+
+.helle-sidebar-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  color: var(--ink-tertiary);
+  padding: 12px 10px 5px;
+  text-transform: none;
+  cursor: pointer;
 }
 
 .helle-sidebar-group-title {
@@ -203,8 +262,7 @@ select:focus-visible {
   line-height: 14px;
   font-weight: 600;
   color: var(--ink-tertiary);
-  padding: 12px 10px 5px;
-  /* Apple HIG Adopting Liquid Glass: Title Case headers, NEVER all-caps */
+  padding: 10px 10px 5px;
   text-transform: none;
 }
 
@@ -213,10 +271,10 @@ select:focus-visible {
   align-items: center;
   gap: 9px;
   width: 100%;
-  min-height: 32px;
-  padding: 6px 10px;
+  min-height: 30px;
+  padding: 5px 10px;
   border: none;
-  border-radius: 8px;
+  border-radius: 7px;
   background: transparent;
   color: var(--ink-primary);
   text-align: left;
@@ -236,9 +294,51 @@ select:focus-visible {
 }
 
 .helle-nav-icon {
-  color: var(--accent-macos);
+  color: var(--ink-secondary);
   flex-shrink: 0;
   display: inline-flex;
+}
+
+.helle-nav-item[data-active="true"] .helle-nav-icon,
+.helle-nav-item[data-primary-strand="true"] .helle-nav-icon {
+  color: var(--accent-macos);
+}
+
+.helle-nav-label {
+  flex: 1;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helle-nav-label-stack {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.helle-nav-label-main {
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helle-nav-label-sub {
+  font-size: 10.5px;
+  color: var(--ink-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helle-nav-count {
+  font-size: 11px;
+  color: var(--ink-tertiary);
+  flex-shrink: 0;
 }
 
 /* Central Column: Unified Floating Liquid Glass Toolbar + Clean Matte Canvas */
@@ -263,22 +363,23 @@ select:focus-visible {
   backdrop-filter: blur(20px) saturate(150%);
   -webkit-backdrop-filter: blur(20px) saturate(150%);
   z-index: 10;
-  -webkit-app-region: drag;
+  user-select: none;
 }
 
-.helle-toolbar button,
-.helle-toolbar input {
-  -webkit-app-region: no-drag;
+/* Reserve macOS Red/Yellow/Green traffic-light width when native window sidebar is collapsed */
+.helle-window[data-native="true"][data-sidebar="collapsed"] .helle-toolbar {
+  padding-left: 82px;
 }
 
 .helle-toolbar-leading,
 .helle-toolbar-trailing {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
-/* Liquid Glass Capsule Grouping (Never mix text buttons and icon-only buttons inside one capsule) */
+/* Liquid Glass Capsule Grouping */
 .helle-glass-capsule {
   display: inline-flex;
   align-items: center;
@@ -288,8 +389,14 @@ select:focus-visible {
   background: var(--glass-capsule-bg);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-rim-shadow);
+  min-width: 0;
   max-width: 100%;
   overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.helle-glass-capsule::-webkit-scrollbar {
+  display: none;
 }
 
 .helle-icon-btn {
@@ -303,6 +410,7 @@ select:focus-visible {
   background: transparent;
   color: var(--ink-primary);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .helle-icon-btn:hover {
@@ -336,7 +444,7 @@ select:focus-visible {
   background: var(--surface-card);
   color: var(--ink-primary);
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
 .helle-inline-title {
@@ -363,23 +471,622 @@ select:focus-visible {
   flex: 1;
   overflow-y: auto;
   overflow-x: clip;
-  padding: 22px 24px 36px;
+  padding: 20px 24px 36px;
   background: var(--canvas-bg);
 }
 
-/* Trailing 1pt Inspector Split Pane */
+/* Trailing 1pt Inspector Split Pane (Apple Pages / Dictionary anatomy) */
 .helle-inspector {
   border-left: 1px solid var(--divider-hairline);
   background: var(--canvas-elevated);
   height: 100vh;
-  overflow-y: auto;
-  overflow-x: clip;
-  padding: 18px 18px 32px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .helle-window[data-inspector="collapsed"] .helle-inspector {
-  padding: 0;
   border-left: none;
+}
+
+.helle-inspector-topbar {
+  min-height: 52px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--divider-hairline);
+  flex-shrink: 0;
+}
+
+.helle-inspector-topbar-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.helle-inspector-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: clip;
+  padding: 14px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.helle-inspector-section {
+  padding-top: 12px;
+  border-top: 1px solid var(--divider-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.helle-inspector-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-tertiary);
+}
+
+.helle-inspector-empty {
+  color: var(--ink-tertiary);
+  padding: 24px 4px;
+  font-size: 13px;
+}
+
+/* Layout & Typography Primitives */
+.helle-stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.helle-stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.helle-stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.helle-stack-xs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.helle-row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.helle-row-between-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.helle-row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.helle-page-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.helle-section-title {
+  margin: 0;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.helle-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-secondary);
+}
+
+.helle-german-hero {
+  font-size: 25px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.helle-german-root-hero {
+  font-size: 26px;
+  line-height: 1.28;
+  font-weight: 700;
+  color: var(--morph-root);
+}
+
+.helle-german-title {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.helle-meta-caption {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-tertiary);
+}
+
+.helle-secondary-text {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--ink-secondary);
+}
+
+.helle-primary-meaning {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* Cards, Inset Groups & Badges */
+.helle-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-card);
+  border-radius: 11px;
+  padding: 15px;
+}
+
+.helle-card-interactive {
+  background: var(--surface-card);
+  border: 1px solid var(--border-card);
+  border-radius: 11px;
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease;
+}
+
+.helle-card-interactive:hover {
+  background: var(--surface-card-hover);
+}
+
+.helle-card-interactive[data-selected="true"] {
+  border-color: var(--accent-macos);
+  box-shadow: 0 0 0 2px var(--accent-macos-soft);
+}
+
+.helle-card-accent {
+  border-color: var(--accent-macos);
+}
+
+.helle-inset-well {
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: var(--canvas-bg);
+  border: 1px solid var(--divider-hairline);
+}
+
+.helle-banner-accent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  background: var(--accent-macos-soft);
+  color: var(--accent-macos);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.helle-banner-ok {
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: var(--status-ok-bg);
+  color: var(--ink-primary);
+  border: 1px solid var(--divider-hairline);
+}
+
+.helle-banner-warn {
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--status-warn-bg);
+  color: var(--status-warn);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.helle-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-card);
+  color: var(--ink-secondary);
+}
+
+.helle-tag-warn {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--status-warn-bg);
+  color: var(--status-warn);
+}
+
+.helle-tag-ok {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--status-ok);
+}
+
+/* Buttons & Native macOS Controls */
+.helle-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border-card);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.helle-pill-btn:hover {
+  background: var(--surface-card-hover);
+}
+
+.helle-pill-btn[data-primary="true"] {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--ink-on-accent);
+  font-weight: 600;
+}
+
+.helle-audio-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-card);
+  background: var(--surface-card);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.helle-audio-icon-btn:hover {
+  background: var(--accent-macos-soft);
+  color: var(--accent-macos);
+  border-color: var(--accent-macos-soft);
+}
+
+.helle-audio-icon-btn[data-primary="true"] {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--ink-on-accent);
+}
+
+/* macOS System Settings Segmented Control (Inset Container) */
+.helle-mac-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--divider-hairline);
+}
+
+.helle-mac-segmented-full {
+  display: flex;
+  width: 100%;
+}
+
+.helle-mac-segmented-full .helle-mac-seg-item {
+  flex: 1;
+}
+
+.helle-mac-seg-item {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.helle-mac-seg-item[aria-pressed="true"] {
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* macOS Switch (role="switch") */
+.helle-mac-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: var(--surface-subtle);
+  padding: 1px;
+  cursor: pointer;
+  transition: background 140ms ease;
+  flex-shrink: 0;
+}
+
+.helle-mac-switch[aria-checked="true"] {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+}
+
+.helle-mac-switch-thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transform: translateX(0);
+  transition: transform 140ms ease;
+}
+
+.helle-mac-switch[aria-checked="true"] .helle-mac-switch-thumb {
+  transform: translateX(16px);
+}
+
+/* macOS Pop-Up Select & Text Inputs */
+.helle-mac-select {
+  height: 30px;
+  padding: 0 26px 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border-card);
+  background-color: var(--surface-card);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.helle-mac-input {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-card);
+  background: var(--canvas-bg);
+  color: var(--ink-primary);
+  font-size: 14px;
+  flex: 1;
+}
+
+.helle-mac-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-card);
+  background: var(--canvas-bg);
+  color: var(--ink-primary);
+  resize: vertical;
+}
+
+.helle-mac-slider {
+  width: 100%;
+  accent-color: var(--accent-fill);
+  cursor: pointer;
+}
+
+/* Root Chip Bar */
+.helle-root-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 6px;
+  padding-bottom: 4px;
+  padding-right: 28px;
+  -webkit-mask-image: linear-gradient(to right, black 94%, transparent 100%);
+  mask-image: linear-gradient(to right, black 94%, transparent 100%);
+}
+
+.helle-root-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.helle-root-pill {
+  font-size: 14px;
+}
+
+.helle-root-pill-count {
+  opacity: 0.78;
+  font-size: 11px;
+}
+
+/* Reinvented 3-Rail Magnetic Stem Tree + SVG Branching Spine */
+.helle-tree-zoom-90 {
+  zoom: 0.92;
+}
+
+.helle-tree-zoom-100 {
+  zoom: 1;
+}
+
+.helle-tree-zoom-115 {
+  zoom: 1.1;
+}
+
+.helle-tree-grid {
+  display: grid;
+  grid-template-columns: 234px 44px minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+}
+
+.helle-root-anchor-card {
+  position: sticky;
+  top: 8px;
+  background: var(--morph-root-bg);
+  border: 1.5px solid var(--morph-root-border);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.helle-root-stem-box {
+  font-size: 12.5px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: var(--surface-card);
+  border: 1px solid var(--divider-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.helle-stem-spine-col {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding-top: 28px;
+}
+
+.helle-stem-spine-svg {
+  width: 44px;
+  height: 360px;
+  overflow: visible;
+}
+
+.helle-rails-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.helle-rail-group {
+  background: var(--surface-card);
+  border: 1px solid var(--border-card);
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.helle-rail-header {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--divider-hairline);
+  background: var(--canvas-elevated);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.helle-rail-header-sep {
+  color: var(--morph-sep-prefix);
+}
+
+.helle-rail-header-dual {
+  color: var(--morph-dual);
+}
+
+.helle-rail-header-insep {
+  color: var(--morph-insep);
+}
+
+.helle-rail-empty {
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--ink-tertiary);
+}
+
+.helle-rail-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.helle-rail-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 14px;
+  border: none;
+  border-bottom: 1px solid var(--divider-hairline);
+  background: transparent;
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background 110ms ease;
+}
+
+.helle-rail-row:last-child {
+  border-bottom: none;
+}
+
+.helle-rail-row:hover {
+  background: var(--surface-card-hover);
+}
+
+.helle-rail-row[data-selected="true"] {
+  background: var(--accent-macos-soft);
+}
+
+.helle-rail-row-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.helle-rail-row-gloss {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 /* Morphological Magnetic Bricks */
@@ -391,14 +1098,20 @@ select:focus-visible {
   padding: 0;
   cursor: pointer;
   text-align: left;
-  border-radius: 10px;
+  border-radius: 9px;
+}
+
+.helle-brick-static {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 9px;
 }
 
 .helle-brick-part {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 12px;
+  padding: 6px 11px;
   font-weight: 600;
   border: 1.5px solid var(--border-card);
 }
@@ -406,8 +1119,15 @@ select:focus-visible {
 .helle-brick-prefix-sep {
   background: var(--morph-sep-prefix-bg);
   color: var(--morph-sep-prefix);
-  border-color: rgba(11, 92, 171, 0.28);
-  border-radius: 10px 4px 4px 10px;
+  border-color: var(--morph-sep-border);
+  border-radius: 9px 4px 4px 9px;
+}
+
+.helle-brick-prefix-dual-sep {
+  background: var(--morph-dual-bg);
+  color: var(--morph-dual);
+  border-color: var(--morph-dual-border);
+  border-radius: 9px 4px 4px 9px;
 }
 
 .helle-brick-notch {
@@ -416,31 +1136,31 @@ select:focus-visible {
   justify-content: center;
   width: 14px;
   color: var(--ink-tertiary);
-  font-size: 12px;
   user-select: none;
 }
 
 .helle-brick-stem-sep {
   background: var(--surface-card);
   color: var(--ink-primary);
-  border-radius: 4px 10px 10px 4px;
+  border-radius: 4px 9px 9px 4px;
 }
 
 .helle-brick-welded {
   background: var(--morph-insep-bg);
   color: var(--morph-insep);
-  border-color: rgba(36, 92, 67, 0.3);
-  border-radius: 10px;
+  border-color: var(--morph-insep-border);
+  border-radius: 9px;
 }
 
 .helle-brick-dual {
   background: var(--morph-dual-bg);
   color: var(--morph-dual);
-  border-color: rgba(138, 75, 8, 0.32);
-  border-radius: 10px;
+  border-color: var(--morph-dual-border);
+  border-radius: 9px;
 }
 
-.helle-brick-btn[data-selected="true"] .helle-brick-part {
+.helle-brick-btn[data-selected="true"] .helle-brick-part,
+.helle-brick-static[data-selected="true"] .helle-brick-part {
   box-shadow: 0 0 0 2px var(--accent-macos);
 }
 
@@ -450,12 +1170,133 @@ select:focus-visible {
   text-underline-offset: 4px;
 }
 
+/* Satzklammer 3-Slot Structural Tension Bar */
+.helle-satzklammer-box {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.helle-tension-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--canvas-bg);
+  border: 1px solid var(--divider-hairline);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.helle-tension-slot-v2 {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--accent-macos-soft);
+  color: var(--accent-macos);
+  white-space: nowrap;
+}
+
+.helle-tension-slot-ge {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--morph-ge-wedge-bg);
+  color: var(--morph-ge-wedge);
+  white-space: nowrap;
+}
+
+.helle-tension-slot-end {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--morph-sep-prefix-bg);
+  color: var(--morph-sep-prefix);
+  white-space: nowrap;
+}
+
+.helle-tension-track {
+  flex: 1;
+  height: 2px;
+  background: var(--accent-macos);
+  opacity: 0.45;
+  border-radius: 2px;
+}
+
+.helle-tension-track-dashed {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--accent-macos);
+  opacity: 0.5;
+}
+
+.helle-clause-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.helle-clause-token {
+  padding: 2px 0;
+  font-weight: 500;
+}
+
+.helle-clause-token-v2 {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-weight: 700;
+  background: var(--accent-macos-soft);
+  color: var(--accent-macos);
+}
+
+.helle-clause-token-end {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-weight: 700;
+  background: var(--morph-sep-prefix-bg);
+  color: var(--morph-sep-prefix);
+}
+
+.helle-clause-glosses {
+  border-top: 1px solid var(--divider-hairline);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+
+/* Conjugation Table */
+.helle-conj-grid-head,
+.helle-conj-grid-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 1fr;
+  gap: 6px;
+  align-items: baseline;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--divider-hairline);
+}
+
+.helle-conj-grid-head {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-tertiary);
+}
+
+.helle-conj-mutated {
+  font-weight: 700;
+  color: var(--accent-macos);
+}
+
 /* Gender Shape + Article Badges */
 .helle-gender-badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px;
+  padding: 3px 8px;
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
@@ -476,46 +1317,561 @@ select:focus-visible {
   color: var(--gender-das);
 }
 
-.helle-card {
-  background: var(--surface-card);
-  border: 1px solid var(--border-card);
-  border-radius: 12px;
-  padding: 16px;
+/* Responsive Grids for Compass, Matrix, Nouns, Cases, Berlin, Practice, Fluency */
+.helle-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
 }
 
-.helle-pill-btn {
+.helle-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.helle-grid-auto-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.helle-grid-auto-wide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.helle-compass-center {
+  background: var(--morph-root-bg);
+  border: 1.5px solid var(--accent-macos);
+  border-radius: 11px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  min-height: 165px;
+}
+
+.helle-compass-cell {
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.helle-compass-cell[data-empty="true"] {
+  opacity: 0.68;
+}
+
+.helle-matrix-wrap {
+  overflow-x: auto;
+  padding: 10px;
+}
+
+.helle-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.helle-matrix-th {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--divider-hairline);
+  white-space: nowrap;
+}
+
+.helle-matrix-td {
+  padding: 5px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--divider-hairline);
+}
+
+.helle-matrix-cell-btn {
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-card);
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.helle-matrix-cell-btn[data-sep="SEPARABLE"] {
+  background: var(--morph-sep-prefix-bg);
+}
+
+.helle-matrix-cell-btn[data-sep="DUAL_STRESS"] {
+  background: var(--morph-dual-bg);
+}
+
+.helle-matrix-cell-btn[data-sep="INSEPARABLE"] {
+  background: var(--morph-insep-bg);
+}
+
+.helle-komposita-brick {
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-card);
+  background: var(--canvas-bg);
+  font-weight: 500;
+}
+
+.helle-komposita-brick[data-head="DER"] {
+  background: var(--gender-der-bg);
+  color: var(--gender-der);
+  font-weight: 700;
+}
+
+.helle-komposita-brick[data-head="DIE"] {
+  background: var(--gender-die-bg);
+  color: var(--gender-die);
+  font-weight: 700;
+}
+
+.helle-komposita-brick[data-head="DAS"] {
+  background: var(--gender-das-bg);
+  color: var(--gender-das);
+  font-weight: 700;
+}
+
+.helle-case-box-wohin {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--morph-sep-prefix-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.helle-case-box-wo {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--morph-insep-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.helle-formula-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--canvas-bg);
+}
+
+/* X-Ray Tokens, Practice Bricks, & Karaoke Syllables */
+.helle-xray-token {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-card);
+  background: var(--canvas-bg);
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.helle-xray-token[data-bracket="true"] {
+  border: 1.5px solid var(--accent-macos);
+  background: var(--accent-macos-soft);
+}
+
+.helle-diff-brick {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 30px;
-  padding: 5px 13px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border-card);
+  background: var(--surface-card);
+  font-weight: 600;
+}
+
+.helle-diff-brick[data-divergent="true"] {
+  background: var(--status-warn-bg);
+  border-color: var(--status-warn);
+  color: var(--status-warn);
+  font-weight: 700;
+}
+
+.helle-vp-option {
+  text-align: left;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-card);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+}
+
+.helle-vp-option[data-state="correct"] {
+  border-color: var(--status-ok);
+  background: var(--status-ok-bg);
+}
+
+.helle-vp-option[data-state="wrong"] {
+  border-color: var(--status-warn);
+  background: var(--status-warn-bg);
+}
+
+.helle-karaoke-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 16px;
+  border-radius: 10px;
+  background: var(--canvas-bg);
+  border: 1px solid var(--divider-hairline);
+}
+
+.helle-karaoke-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-card);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.helle-karaoke-word[data-missed="true"] {
+  border-color: var(--status-warn);
+  background: var(--status-warn-bg);
+}
+
+.helle-karaoke-syl {
+  padding: 1px 3px;
+  border-radius: 5px;
+  transition: background 80ms ease;
+}
+
+.helle-karaoke-syl[data-active="true"] {
+  background: var(--accent-fill);
+  color: var(--ink-on-accent);
+  font-weight: 700;
+}
+
+/* Berlin Dialogues, 5-Band Calibration, & 3-Tier Graduated Practice */
+.helle-dialogue-line {
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--canvas-bg);
+  border: 1px solid var(--divider-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.helle-street-note {
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--morph-dual);
+  font-weight: 600;
+}
+
+.helle-cal-band {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--canvas-bg);
+  border: 1px solid var(--divider-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.helle-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(254px, 1fr));
+  gap: 8px;
+}
+
+.helle-cal-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px;
   border-radius: 8px;
   border: 1px solid var(--border-card);
   background: var(--surface-card);
+  cursor: pointer;
+}
+
+.helle-cal-check > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.helle-file-input {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.helle-file-input::file-selector-button {
+  margin-right: 10px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border-card);
+  background: var(--surface-subtle);
   color: var(--ink-primary);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
 }
 
-.helle-pill-btn:hover {
-  background: var(--surface-card-hover);
+.helle-cal-check[data-checked="true"] {
+  border-color: var(--accent-macos);
+  background: var(--accent-macos-soft);
 }
 
-.helle-pill-btn[data-primary="true"] {
-  background: var(--accent-macos);
-  border-color: var(--accent-macos);
-  color: #ffffff;
+.helle-brick-tray {
+  min-height: 50px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px dashed var(--border-card);
+  background: var(--canvas-bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.helle-brick-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-card);
+  background: var(--surface-card);
+  color: var(--ink-primary);
   font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 110ms ease,
+    opacity 110ms ease;
+}
+
+.helle-brick-chip:hover:not(:disabled) {
+  border-color: var(--accent-macos);
+  background: var(--accent-macos-soft);
+}
+
+.helle-brick-chip[data-assembled="true"] {
+  border-color: var(--accent-macos);
+  background: var(--accent-macos-soft);
+}
+
+.helle-brick-chip:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.helle-cloze-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--canvas-bg);
+  border: 1px solid var(--divider-hairline);
+}
+
+.helle-cloze-input {
+  width: 150px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1.5px solid var(--accent-macos);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-weight: 700;
+  text-align: center;
+}
+
+.helle-practice-stage {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* macOS Spotlight Sheet (⌘K) & System Settings Sheet (⌘,) */
+.helle-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-scrim);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 76px;
+  z-index: 60;
+}
+
+.helle-modal-backdrop-center {
+  align-items: center;
+  padding-top: 0;
+}
+
+.helle-spotlight-sheet {
+  width: min(580px, 92vw);
+  background: var(--surface-card);
+  border-radius: 14px;
+  box-shadow: var(--modal-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.helle-spotlight-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--divider-hairline);
+  color: var(--ink-tertiary);
+}
+
+.helle-spotlight-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 16px;
+  outline: none;
+}
+
+.helle-spotlight-list {
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.helle-spotlight-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.helle-spotlight-item:hover,
+.helle-spotlight-item[data-highlighted="true"] {
+  background: var(--accent-fill);
+  color: var(--ink-on-accent);
+}
+
+.helle-spotlight-item[data-highlighted="true"] .helle-secondary-text,
+.helle-spotlight-item[data-highlighted="true"] .helle-meta-caption,
+.helle-spotlight-item:hover .helle-secondary-text,
+.helle-spotlight-item:hover .helle-meta-caption {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.helle-spotlight-footer {
+  padding: 7px 14px;
+  border-top: 1px solid var(--divider-hairline);
+  background: var(--canvas-elevated);
+  font-size: 11px;
+  color: var(--ink-tertiary);
+}
+
+.helle-settings-sheet {
+  width: min(540px, 94vw);
+  max-height: 86vh;
+  background: var(--canvas-elevated);
+  border-radius: 14px;
+  box-shadow: var(--modal-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.helle-settings-header {
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--divider-hairline);
+  background: var(--surface-card);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.helle-settings-body {
+  padding: 16px 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.helle-settings-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-tertiary);
+  padding: 0 4px 5px;
+}
+
+.helle-settings-group {
+  background: var(--surface-card);
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.helle-settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--divider-hairline);
+}
+
+.helle-settings-row:last-child {
+  border-bottom: none;
+}
+
+.helle-settings-row-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--divider-hairline);
+}
+
+.helle-settings-row-stack:last-child {
+  border-bottom: none;
 }
 
 @media (max-width: 1180px) {
   .helle-window {
-    --sidebar-w: 204px;
-    --inspector-w: 310px;
+    --sidebar-w: 206px;
+    --inspector-w: 312px;
   }
   .helle-toolbar {
     flex-wrap: wrap;
+  }
+  .helle-tree-grid {
+    grid-template-columns: 210px 28px minmax(0, 1fr);
   }
 }
 
@@ -541,6 +1897,14 @@ select:focus-visible {
   .helle-inspector {
     border-left: none;
     border-top: 1px solid var(--divider-hairline);
+  }
+  .helle-tree-grid,
+  .helle-grid-3,
+  .helle-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .helle-stem-spine-col {
+    display: none;
   }
 }
 

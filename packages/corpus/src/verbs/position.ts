@@ -6,6 +6,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     categoryId: "cat_position",
     root: "stehen",
     syllables: "ste·hen",
+    syllablesWithLength: "stē·hen",
     vowelLengthHint: "LONG",
     cefr: "A1",
     frequencyRank: 18,
@@ -28,7 +29,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe gestanden).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gestanden).",
       en: "Standing in place is spoken in Präsens (Present Tense): 'Er steht dort' ('He is standing there').",
     },
     derivatives: [
@@ -39,14 +40,15 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "auf-",
         verb: "aufstehen",
         syllables: "auf·ste·hen",
+        syllablesWithLength: "auf·stē·hen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "ist",
-        valency: "-",
+        valency: "intransitiv",
         praeteritumRoot: "stand",
         partizipII: "aufgestanden",
         cefr: "A1",
-        frequencyRank: 218,
+        frequencyRank: 58,
         cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "OFF-chté-ène",
@@ -57,11 +59,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To get up (from bed)",
         },
         literal: {
-          fr: "auf- (se lever) + être debout",
+          fr: "auf- (vers le haut / ouvert) + tenir verticalement",
           en: "To stand up",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire ist, participe aufgestanden).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe aufgestanden).",
           en: "Getting up out of bed in daily talk is Perfekt (Present Perfect): 'Ich bin um 6 Uhr aufgestanden' ('I got up at 6 o'clock').",
         },
         clauses: {
@@ -70,11 +72,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "stehe",
             closingToken: "auf",
             natural: {
-              fr: "I get up every morning at 6 o'clock.",
+              fr: "Je me lève tous les matins à 6 h.",
               en: "I get up every morning at 6 o'clock.",
             },
             literal: {
-              fr: "I stand every morning at 6 o'clock up.",
+              fr: "Je me tiens chaque matin à 6 h debout-vers-le-haut [auf].",
               en: "I stand every morning at 6 o'clock up.",
             },
           },
@@ -83,11 +85,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "ist",
             closingToken: "aufgestanden",
             natural: {
-              fr: "He got up early this morning.",
+              fr: "Ce matin, il s'est levé tôt.",
               en: "He got up early this morning.",
             },
             literal: {
-              fr: "Today morning is he early up-stood.",
+              fr: "Ce matin est-il tôt debout-levé [auf-ge-standen].",
               en: "Today morning is he early up-stood.",
             },
           },
@@ -96,11 +98,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "aufsteht",
             closingToken: "",
             natural: {
-              fr: "It is hard when one gets up early.",
+              fr: "C'est difficile quand on se lève tôt.",
               en: "It is hard when one gets up early.",
             },
             literal: {
-              fr: "It is hard when one early up-stands.",
+              fr: "C'est dur quand on tôt debout-se-lève [aufsteht].",
               en: "It is hard when one early up-stands.",
             },
           },
@@ -113,15 +115,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "ver-",
         verb: "verstehen",
         syllables: "ver·ste·hen",
+        syllablesWithLength: "ver·stē·hen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "stand",
         partizipII: "verstanden",
-        cefr: "B1",
-        frequencyRank: 225,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A1",
+        frequencyRank: 25,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "fair-CHTÉ-ène",
           en: "fehr-SHTAY-en",
@@ -131,11 +134,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To understand",
         },
         literal: {
-          fr: "ver- (comprendre) + être debout",
+          fr: "ver- (mutation / écart / épuisement) + tenir verticalement",
           en: "To for-stand / comprehend fully",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe verstanden).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe verstanden).",
           en: "Understanding right now is Präsens (Present Tense) ('Ich verstehe' : 'I understand'); past comprehension is Perfekt (Present Perfect) ('Ich habe verstanden' : 'I understood').",
         },
         clauses: {
@@ -144,24 +147,24 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "verstehe",
             closingToken: "",
             natural: {
-              fr: "I understand this grammar rule now.",
+              fr: "Je comprends cette règle de grammaire maintenant.",
               en: "I understand this grammar rule now.",
             },
             literal: {
-              fr: "I for-stand this grammar-rule now.",
+              fr: "Je saisis [verstehe] cette règle-de-grammaire maintenant.",
               en: "I for-stand this grammar-rule now.",
             },
           },
           perfekt: {
             germanPlain: "Hast du den Vortrag verstanden?",
-            v2Token: "hat",
+            v2Token: "Hast",
             closingToken: "verstanden",
             natural: {
-              fr: "Did you understand the lecture?",
+              fr: "As-tu compris l'exposé ?",
               en: "Did you understand the lecture?",
             },
             literal: {
-              fr: "Have you the lecture for-stood?",
+              fr: "As-tu la conférence compris [verstanden, sans ge-] ?",
               en: "Have you the lecture for-stood?",
             },
           },
@@ -170,11 +173,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "verstehen",
             closingToken: "",
             natural: {
-              fr: "He explains until everyone understands it.",
+              fr: "Il explique jusqu'à ce que tout le monde comprenne.",
               en: "He explains until everyone understands it.",
             },
             literal: {
-              fr: "He explains until all it for-stand.",
+              fr: "Il explique jusqu'à ce que tous le comprennent [verstehen].",
               en: "He explains until all it for-stand.",
             },
           },
@@ -187,6 +190,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "ent-",
         verb: "entstehen",
         syllables: "ent·ste·hen",
+        syllablesWithLength: "ent·stē·hen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "ist",
@@ -194,7 +198,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         praeteritumRoot: "stand",
         partizipII: "entstanden",
         cefr: "B1",
-        frequencyRank: 232,
+        frequencyRank: 148,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "enn-CHTÉ-ène",
@@ -205,11 +209,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To originate / emerge / arise from",
         },
         literal: {
-          fr: "ent- (naître) + être debout",
+          fr: "ent- (émergence / extraction) + tenir verticalement",
           en: "To off-stand / emerge",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire ist, participe entstanden).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe entstanden).",
           en: "Emergence of ideas/projects in past uses Perfekt (Present Perfect): 'Aus der Idee ist ein Projekt entstanden' ('A project emerged from the idea').",
         },
         clauses: {
@@ -218,11 +222,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "entsteht",
             closingToken: "",
             natural: {
-              fr: "A modern new building is arising here.",
+              fr: "Un immeuble moderne voit le jour ici.",
               en: "A modern new building is arising here.",
             },
             literal: {
-              fr: "Here off-stands a modern new-building.",
+              fr: "Ici émerge [entsteht] un bâtiment-neuf moderne.",
               en: "Here off-stands a modern new-building.",
             },
           },
@@ -231,11 +235,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "ist",
             closingToken: "entstanden",
             natural: {
-              fr: "A project emerged from the idea.",
+              fr: "Un projet est né de cette idée.",
               en: "A project emerged from the idea.",
             },
             literal: {
-              fr: "Out of the idea is a project off-stood.",
+              fr: "Hors de l'idée est un projet émergé [entstanden, sans ge-].",
               en: "Out of the idea is a project off-stood.",
             },
           },
@@ -244,11 +248,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "entstand",
             closingToken: "",
             natural: {
-              fr: "Nobody knows how the rumor originated.",
+              fr: "On ne sait pas comment la rumeur est née.",
               en: "Nobody knows how the rumor originated.",
             },
             literal: {
-              fr: "One knows not how the rumor off-stood.",
+              fr: "On sait pas comment la rumeur émergea [entstand].",
               en: "One knows not how the rumor off-stood.",
             },
           },
@@ -261,6 +265,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     categoryId: "cat_position",
     root: "stellen",
     syllables: "stel·len",
+    syllablesWithLength: "stel·len",
     vowelLengthHint: "SHORT",
     cefr: "A2",
     frequencyRank: 37,
@@ -283,7 +288,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Perfekt (Present Perfect) (auxiliaire hat, participe gestellt).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gestellt).",
       en: "Placing an object in the past uses Perfekt (Present Perfect): 'Ich habe die Tasse auf den Tisch gestellt' ('I put the cup on the table').",
     },
     derivatives: [
@@ -294,15 +299,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "vor-",
         verb: "vorstellen",
         syllables: "vor·stel·len",
+        syllablesWithLength: "vōr·stel·len",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk / sich Dat",
         praeteritumRoot: "stellte",
         partizipII: "vorgestellt",
-        cefr: "B1",
-        frequencyRank: 155,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 71,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "FOR-chtel-lène",
           en: "FOHR-shtel-len",
@@ -312,12 +318,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To introduce / imagine",
         },
         literal: {
-          fr: "vor- (présenter) + placer debout",
+          fr: "vor- (devant / à l'avance) + mettre en position verticale",
           en: "To place before",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe vorgestellt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe vorgestellt).",
           en: "Introducing someone or imagining something in past uses Perfekt (Present Perfect): 'Sie hat sich das vorgestellt' ('She imagined that / introduced herself').",
+        },
+        falseFriendAlert: {
+          fr: "Attention au pronom : jdn. vorstellen (Acc.) = présenter qqn ; sich (Dat.) etw. vorstellen = s'imaginer qqch.",
+          en: "Watch the case: vorstellen + Acc = introduce; sich (Dat) vorstellen = imagine.",
         },
         clauses: {
           hauptsatz: {
@@ -325,11 +335,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "stellt",
             closingToken: "vor",
             natural: {
-              fr: "He introduces the strategy to the team.",
+              fr: "Il présente la stratégie à l'équipe.",
               en: "He introduces the strategy to the team.",
             },
             literal: {
-              fr: "He places to-the team the strategy before.",
+              fr: "Il place à l'équipe la stratégie devant [vor].",
               en: "He places to-the team the strategy before.",
             },
           },
@@ -338,11 +348,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "vorgestellt",
             natural: {
-              fr: "She imagined that differently.",
+              fr: "Elle s'était imaginé cela autrement.",
               en: "She imagined that differently.",
             },
             literal: {
-              fr: "She has to-herself that differently before-placed.",
+              fr: "Elle a pour-soi cela autrement devant-placé [vor-ge-stellt].",
               en: "She has to-herself that differently before-placed.",
             },
           },
@@ -351,11 +361,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "vorstellst",
             closingToken: "",
             natural: {
-              fr: "May I ask you to introduce yourself?",
+              fr: "Puis-je te demander de te présenter ?",
               en: "May I ask you to introduce yourself?",
             },
             literal: {
-              fr: "May I ask that you yourself before-place?",
+              fr: "Puis-je prier que tu toi devant-places [vorstellst] ?",
               en: "May I ask that you yourself before-place?",
             },
           },
@@ -368,6 +378,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "ein-",
         verb: "einstellen",
         syllables: "ein·stel·len",
+        syllablesWithLength: "ein·stel·len",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
@@ -375,8 +386,8 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         praeteritumRoot: "stellte",
         partizipII: "eingestellt",
         cefr: "B1",
-        frequencyRank: 162,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        frequencyRank: 164,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "AÏNE-chtel-lène",
           en: "EYEN-shtel-len",
@@ -386,12 +397,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To hire / adjust / discontinue",
         },
         literal: {
-          fr: "ein- (embaucher) + placer debout",
+          fr: "ein- (à l'intérieur) + mettre en position verticale",
           en: "To place in",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe eingestellt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe eingestellt).",
           en: "Hiring staff or adjusting settings in past uses Perfekt (Present Perfect): 'Die Firma hat zwei Entwickler eingestellt' ('The company hired two developers').",
+        },
+        falseFriendAlert: {
+          fr: "Polysémie administrative : embaucher du personnel, régler un appareil, OU suspendre une procédure.",
+          en: "Watch context: einstellen can mean 'hire staff', 'configure settings', OR 'discontinue proceedings'.",
         },
         clauses: {
           hauptsatz: {
@@ -399,11 +414,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "stellt",
             closingToken: "ein",
             natural: {
-              fr: "The company hires three developers.",
+              fr: "L'entreprise embauche trois développeurs.",
               en: "The company hires three developers.",
             },
             literal: {
-              fr: "The company places three developers in.",
+              fr: "La firme place trois développeurs dedans [ein].",
               en: "The company places three developers in.",
             },
           },
@@ -412,11 +427,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "eingestellt",
             natural: {
-              fr: "We discontinued the work.",
+              fr: "Nous avons cessé les travaux.",
               en: "We discontinued the work.",
             },
             literal: {
-              fr: "We have the work in-placed.",
+              fr: "Nous avons le travail dedans-rangé [ein-ge-stellt].",
               en: "We have the work in-placed.",
             },
           },
@@ -425,11 +440,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "einstellt",
             closingToken: "",
             natural: {
-              fr: "It is great that she is hiring new people.",
+              fr: "C'est super qu'elle recrute de nouvelles personnes.",
               en: "It is great that she is hiring new people.",
             },
             literal: {
-              fr: "It is great that she new people in-places.",
+              fr: "C'est super qu'elle de nouveaux gens dedans-place [einstellt].",
               en: "It is great that she new people in-places.",
             },
           },
@@ -442,15 +457,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "be-",
         verb: "bestellen",
         syllables: "be·stel·len",
+        syllablesWithLength: "be·stel·len",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "stellte",
         partizipII: "bestellt",
-        cefr: "B1",
-        frequencyRank: 169,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A1",
+        frequencyRank: 89,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "bEU-chtel-lène",
           en: "be-SHTEL-len",
@@ -460,11 +476,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To order / reserve",
         },
         literal: {
-          fr: "be- (commander) + placer debout",
+          fr: "be- (cible directe (Acc.)) + mettre en position verticale",
           en: "To be-place / order directly",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe bestellt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe bestellt).",
           en: "Ordering food or products in past uses Perfekt (Present Perfect): 'Hast du Pizza bestellt?' ('Did you order pizza?').",
         },
         clauses: {
@@ -473,24 +489,24 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "bestellen",
             closingToken: "",
             natural: {
-              fr: "We are ordering pizza for the team.",
+              fr: "Nous commandons une pizza pour l'équipe.",
               en: "We are ordering pizza for the team.",
             },
             literal: {
-              fr: "We order pizza for the team.",
+              fr: "Nous commandons [be-] pizza pour l'équipe.",
               en: "We order pizza for the team.",
             },
           },
           perfekt: {
             germanPlain: "Hast du die Bücher schon bestellt?",
-            v2Token: "hat",
+            v2Token: "Hast",
             closingToken: "bestellt",
             natural: {
-              fr: "Did you already order the books?",
+              fr: "As-tu déjà commandé les livres ?",
               en: "Did you already order the books?",
             },
             literal: {
-              fr: "Have you the books already ordered?",
+              fr: "As-tu les livres déjà commandé [bestellt, sans ge-] ?",
               en: "Have you the books already ordered?",
             },
           },
@@ -499,11 +515,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "bestellt",
             closingToken: "",
             natural: {
-              fr: "I wonder what he is ordering.",
+              fr: "Je me demande ce qu'il commande.",
               en: "I wonder what he is ordering.",
             },
             literal: {
-              fr: "I ask myself what he orders.",
+              fr: "Je me demande ce qu'il commande [bestellt].",
               en: "I ask myself what he orders.",
             },
           },
@@ -516,6 +532,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     categoryId: "cat_position",
     root: "halten",
     syllables: "hal·ten",
+    syllablesWithLength: "hal·ten",
     vowelLengthHint: "SHORT",
     cefr: "A2",
     frequencyRank: 41,
@@ -538,7 +555,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Perfekt (Present Perfect) (auxiliaire hat, participe gehalten).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gehalten).",
       en: "Holding/stopping in past uses Perfekt (Present Perfect): 'Der Bus hat angehalten' ('The bus stopped').",
     },
     derivatives: [
@@ -549,15 +566,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "an-",
         verb: "anhalten",
         syllables: "an·hal·ten",
+        syllablesWithLength: "an·hal·ten",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat/ist",
         valency: "vor + Dat",
         praeteritumRoot: "hielt",
         partizipII: "angehalten",
-        cefr: "B1",
-        frequencyRank: 281,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 192,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "ANE-ral-tène",
           en: "AHN-hahl-ten",
@@ -567,11 +585,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To stop (vehicle)",
         },
         literal: {
-          fr: "an- (s'arrêter) + tenir",
+          fr: "an- (contact / mise en marche) + maintenir fermement",
           en: "To hold on / stop motion",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat/ist, participe angehalten).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat/ist, participe angehalten).",
           en: "Vehicles stopping in past uses Perfekt (Present Perfect): 'Der Bus hat angehalten' ('The bus stopped').",
         },
         clauses: {
@@ -580,11 +598,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "hält",
             closingToken: "an",
             natural: {
-              fr: "The bus stops at the traffic light.",
+              fr: "Le bus s'arrête au feu rouge.",
               en: "The bus stops at the traffic light.",
             },
             literal: {
-              fr: "The bus holds at the traffic-light on.",
+              fr: "Le bus tient au feu sur-place [an].",
               en: "The bus holds at the traffic-light on.",
             },
           },
@@ -593,11 +611,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "angehalten",
             natural: {
-              fr: "The police pulled over the car.",
+              fr: "La police a arrêté la voiture.",
               en: "The police pulled over the car.",
             },
             literal: {
-              fr: "The police has the car on-held.",
+              fr: "La police a la voiture sur-place-tenue [an-ge-halten].",
               en: "The police has the car on-held.",
             },
           },
@@ -606,11 +624,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "anhält",
             closingToken: "",
             natural: {
-              fr: "Check if the bus stops there.",
+              fr: "Regarde si le bus s'arrête là-bas.",
               en: "Check if the bus stops there.",
             },
             literal: {
-              fr: "Look once if the bus there on-holds.",
+              fr: "Regarde un peu si le bus là-bas sur-place-tient [anhält].",
               en: "Look once if the bus there on-holds.",
             },
           },
@@ -623,15 +641,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "be-",
         verb: "behalten",
         syllables: "be·hal·ten",
+        syllablesWithLength: "be·hal·ten",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "hielt",
         partizipII: "behalten",
-        cefr: "B1",
-        frequencyRank: 288,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 168,
+        cornelsenTopicId: "corn_a1b1_praesens_vokal",
         phonetics: {
           fr: "bEU-ral-tène",
           en: "be-HAHL-ten",
@@ -641,11 +660,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To keep / retain",
         },
         literal: {
-          fr: "be- (garder) + tenir",
+          fr: "be- (cible directe (Acc.)) + maintenir fermement",
           en: "To be-hold / retain",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe behalten).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe behalten).",
           en: "Keeping an item is Präsens (Present Tense) ('Du kannst es behalten' : 'You can keep it') or Perfekt (Present Perfect) ('Er hat es behalten' : 'He kept it').",
         },
         clauses: {
@@ -654,11 +673,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "behalten",
             closingToken: "",
             natural: {
-              fr: "You can keep the book as a gift.",
+              fr: "Tu peux garder le livre en cadeau.",
               en: "You can keep the book as a gift.",
             },
             literal: {
-              fr: "You can the book as gift be-hold.",
+              fr: "Tu peux le livre comme cadeau conserver [behalten].",
               en: "You can the book as gift be-hold.",
             },
           },
@@ -667,11 +686,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "behalten",
             natural: {
-              fr: "He kept the change.",
+              fr: "Il a gardé la monnaie.",
               en: "He kept the change.",
             },
             literal: {
-              fr: "He has the remaining-money be-held.",
+              fr: "Il a la monnaie-restante conservé [behalten, sans ge-].",
               en: "He has the remaining-money be-held.",
             },
           },
@@ -680,11 +699,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "behältst",
             closingToken: "",
             natural: {
-              fr: "I am glad that you are keeping the idea.",
+              fr: "Je suis ravi que tu retiennes l'idée.",
               en: "I am glad that you are keeping the idea.",
             },
             literal: {
-              fr: "I am glad that you the idea be-holdest.",
+              fr: "Je suis content que tu l'idée conserves [behältst].",
               en: "I am glad that you the idea be-holdest.",
             },
           },
@@ -696,16 +715,17 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefixId: "pfx_unter_dual",
         prefix: "unter-",
         verb: "unterhalten",
-        syllables: "unter·hal·ten",
-        stressedSyllableIndex: 1,
+        syllables: "un·ter·hal·ten",
+        syllablesWithLength: "un·ter·hal·ten",
+        stressedSyllableIndex: 2,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "über + Akk (sich)",
         praeteritumRoot: "hielt",
         partizipII: "unterhalten",
-        cefr: "B1",
-        frequencyRank: 295,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 174,
+        cornelsenTopicId: "corn_a1b1_praesens_vokal",
         phonetics: {
           fr: "ounn-tair-RAL-tène",
           en: "oon-ter-HAHL-ten",
@@ -715,12 +735,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To converse / chat / entertain",
         },
         literal: {
-          fr: "unter- (discuter) + tenir",
+          fr: "unter- (dessous (accent préfixe) vs abstrait (accent radical)) + maintenir fermement",
           en: "To under-hold / converse",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe unterhalten).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe unterhalten).",
           en: "Conversing in past uses Perfekt (Present Perfect): 'Wir haben uns gut unterhalten' ('We had a good conversation').",
+        },
+        falseFriendAlert: {
+          fr: "sich unterhalten = converser / discuter (et non 'subvenir' seul sans complément).",
+          en: "sich unterhalten means 'to chat / converse', whereas transitive unterhalten means 'entertain / maintain'.",
         },
         clauses: {
           hauptsatz: {
@@ -728,11 +752,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "unterhalten",
             closingToken: "",
             natural: {
-              fr: "We enjoy chatting about languages.",
+              fr: "Nous discutons volontiers des langues.",
               en: "We enjoy chatting about languages.",
             },
             literal: {
-              fr: "We under-hold ourselves about languages.",
+              fr: "Nous entretenons [unterhalten] nous sur les langues.",
               en: "We under-hold ourselves about languages.",
             },
           },
@@ -741,11 +765,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "unterhalten",
             natural: {
-              fr: "They had a good conversation.",
+              fr: "Ils ont eu une bonne conversation.",
               en: "They had a good conversation.",
             },
             literal: {
-              fr: "They have themselves well under-held.",
+              fr: "Ils ont eux-mêmes bien entretenu [unterhalten, sans ge-].",
               en: "They have themselves well under-held.",
             },
           },
@@ -754,11 +778,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "unterhält",
             closingToken: "",
             natural: {
-              fr: "It is nice when people have a good chat.",
+              fr: "C'est agréable quand on discute bien ensemble.",
               en: "It is nice when people have a good chat.",
             },
             literal: {
-              fr: "It is nice when one self well under-holds.",
+              fr: "C'est beau quand on soi bien entretient [unterhält].",
               en: "It is nice when one self well under-holds.",
             },
           },
@@ -771,6 +795,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     categoryId: "cat_position",
     root: "setzen",
     syllables: "set·zen",
+    syllablesWithLength: "set·zen",
     vowelLengthHint: "SHORT",
     cefr: "A2",
     frequencyRank: 52,
@@ -793,7 +818,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Perfekt (Present Perfect) (auxiliaire hat, participe gesetzt).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gesetzt).",
       en: "Sitting down uses Perfekt (Present Perfect): 'Er hat sich auf den Stuhl gesetzt' ('He sat down on the chair').",
     },
     derivatives: [
@@ -804,15 +829,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "um-",
         verb: "umsetzen",
         syllables: "um·set·zen",
+        syllablesWithLength: "um·set·zen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "setzte",
         partizipII: "umgesetzt",
-        cefr: "B1",
-        frequencyRank: 596,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "B2",
+        frequencyRank: 188,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "OUME-zet-tsène",
           en: "OOM-zet-zen",
@@ -822,11 +848,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To implement / execute",
         },
         literal: {
-          fr: "um- (mettre en œuvre) + asseoir",
+          fr: "um- (bascule (accent préfixe) vs contour (accent radical)) + mettre en place",
           en: "To set around into action",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe umgesetzt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe umgesetzt).",
           en: "Implementing plans uses Perfekt (Present Perfect): 'Wir haben die Idee umgesetzt' ('We implemented the idea').",
         },
         clauses: {
@@ -835,11 +861,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "setzt",
             closingToken: "um",
             natural: {
-              fr: "He implements the plan.",
+              fr: "Il met le plan en œuvre.",
               en: "He implements the plan.",
             },
             literal: {
-              fr: "He sets the plan around.",
+              fr: "Il transpose le plan en-action [um].",
               en: "He sets the plan around.",
             },
           },
@@ -848,11 +874,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "umgesetzt",
             natural: {
-              fr: "They executed the project.",
+              fr: "Ils ont concrétisé le projet.",
               en: "They executed the project.",
             },
             literal: {
-              fr: "They have the project around-set.",
+              fr: "Ils ont le projet mis-en-œuvre [um-ge-setzt].",
               en: "They have the project around-set.",
             },
           },
@@ -861,11 +887,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "umsetzt",
             closingToken: "",
             natural: {
-              fr: "It is important how one implements the idea.",
+              fr: "L'essentiel est la façon dont on applique l'idée.",
               en: "It is important how one implements the idea.",
             },
             literal: {
-              fr: "Important is how one the idea around-sets.",
+              fr: "Important est comment on l'idée transpose [umsetzt].",
               en: "Important is how one the idea around-sets.",
             },
           },
@@ -878,15 +904,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "durch-",
         verb: "durchsetzen",
         syllables: "durch·set·zen",
+        syllablesWithLength: "durch·set·zen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "setzte",
         partizipII: "durchgesetzt",
-        cefr: "B1",
-        frequencyRank: 603,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "B2",
+        frequencyRank: 234,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "DORCHE-zet-tsène",
           en: "DOORCH-zet-zen",
@@ -896,11 +923,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To enforce / assert oneself",
         },
         literal: {
-          fr: "durch- (faire appliquer) + asseoir",
+          fr: "durch- (de bout en bout vs percer à jour) + mettre en place",
           en: "To set through obstacle",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe durchgesetzt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe durchgesetzt).",
           en: "Enforcing rules uses Perfekt (Present Perfect): 'Er hat seine Meinung durchgesetzt' ('He enforced his opinion').",
         },
         clauses: {
@@ -909,11 +936,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "setzt",
             closingToken: "durch",
             natural: {
-              fr: "He asserts his will.",
+              fr: "Il impose sa volonté.",
               en: "He asserts his will.",
             },
             literal: {
-              fr: "He sets his will through.",
+              fr: "Il pousse sa volonté de-bout-en-bout [durch].",
               en: "He sets his will through.",
             },
           },
@@ -922,11 +949,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "durchgesetzt",
             natural: {
-              fr: "She enforced the law.",
+              fr: "Elle a fait appliquer la loi.",
               en: "She enforced the law.",
             },
             literal: {
-              fr: "She has the law through-set.",
+              fr: "Elle a la loi imposée [durch-ge-setzt].",
               en: "She has the law through-set.",
             },
           },
@@ -935,11 +962,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "durchsetzt",
             closingToken: "",
             natural: {
-              fr: "He knows how to assert oneself.",
+              fr: "Il sait comment s'imposer.",
               en: "He knows how to assert oneself.",
             },
             literal: {
-              fr: "He knows how one oneself through-sets.",
+              fr: "Il sait comment on soi-même impose [durchsetzt].",
               en: "He knows how one oneself through-sets.",
             },
           },
@@ -951,13 +978,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefixId: "pfx_ueber_dual",
         prefix: "über-",
         verb: "übersetzen",
-        syllables: "Ü·BER·set·zen",
+        syllables: "ü·ber·set·zen",
+        syllablesWithLength: "ǖ·ber·set·zen",
         stressedSyllableIndex: 0,
         separability: "DUAL_STRESS",
         pairLexemeId: "lex_v_uebersetzen_insep_01",
         stressVariantNote: {
-          fr: "Accent sur ÜBER- (séparable) : faire passer d'une rive à l'autre (ferry).",
-          en: "Stress on ÜBER- (separable): ferry physically across water.",
+          fr: "Accent sur über- (séparable, übergesetzt) : faire passer sur l'autre rive (ferry).",
+          en: "Stress on über- (separable, übergesetzt): ferry physically across water.",
         },
         auxiliary: "ist",
         valency: "ans andere Ufer",
@@ -971,11 +999,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "OO-ber-zet-sen",
         },
         natural: {
-          fr: "traverser en bac / bateau",
+          fr: "traverser en bac ou bateau",
           en: "To ferry across",
         },
         literal: {
-          fr: "poser sur l'autre rive",
+          fr: "über- (par-dessus) + poser sur l'autre rive",
           en: "Set across to the other bank",
         },
         spokenRegisterNote: {
@@ -984,29 +1012,29 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         },
         clauses: {
           hauptsatz: {
-            germanPlain: "Die Fähre setzt jede Stunde über den Wannsee über.",
+            germanPlain: "Die Fähre setzt jede Stunde nach Kladow über.",
             v2Token: "setzt",
             closingToken: "über",
             natural: {
-              fr: "Le ferry traverse le Wannsee toutes les heures.",
-              en: "The ferry crosses Lake Wannsee every hour.",
+              fr: "Le ferry traverse vers Kladow toutes les heures.",
+              en: "The ferry crosses to Kladow every hour.",
             },
             literal: {
-              fr: "Le ferry pose chaque heure par-dessus.",
-              en: "The ferry sets across hourly.",
+              fr: "Le ferry pose chaque heure vers Kladow par-dessus [über].",
+              en: "The ferry sets hourly to Kladow across.",
             },
           },
           perfekt: {
-            germanPlain: "Wir sind mit der Fähre nach Kladow übergesetzt.",
+            germanPlain: "Wir sind mit der Fähre über den Wannsee übergesetzt.",
             v2Token: "sind",
             closingToken: "übergesetzt",
             natural: {
-              fr: "Nous avons traversé en ferry jusqu'à Kladow.",
-              en: "We ferried across to Kladow.",
+              fr: "Nous avons traversé le Wannsee en ferry.",
+              en: "We ferried across Lake Wannsee.",
             },
             literal: {
-              fr: "Sommes vers Kladow traversés (über-ge-setzt).",
-              en: "Are ferried-across to Kladow.",
+              fr: "Nous sommes en ferry traversés [über-ge-setzt].",
+              en: "We are by ferry across-set.",
             },
           },
           nebensatz: {
@@ -1018,8 +1046,8 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
               en: "We wait at the pier until the ferry crosses.",
             },
             literal: {
-              fr: "...jusqu'à ce que le ferry par-dessus-pose.",
-              en: "...until the ferry across-sets.",
+              fr: "Jusqu'à ce que le ferry par-dessus-pose [übersetzt].",
+              en: "Until the ferry across-sets.",
             },
           },
         },
@@ -1030,13 +1058,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefixId: "pfx_ueber_dual",
         prefix: "über-",
         verb: "übersetzen",
-        syllables: "ü·ber·SÉT·zen",
+        syllables: "ü·ber·set·zen",
+        syllablesWithLength: "ǖ·ber·set·zen",
         stressedSyllableIndex: 2,
         separability: "DUAL_STRESS",
         pairLexemeId: "lex_v_uebersetzen_sep_01",
         stressVariantNote: {
-          fr: "Accent sur -SÉT- (inséparable, sans -ge-) : traduire d'une langue à l'autre.",
-          en: "Stress on -SÉT- (inseparable, no -ge-): translate between languages.",
+          fr: "Accent sur -set- (inséparable, sans -ge-) : traduire d'une langue à l'autre.",
+          en: "Stress on -set- (inseparable, no -ge-): translate between languages.",
         },
         auxiliary: "hat",
         valency: "in + Akk",
@@ -1054,7 +1083,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To translate",
         },
         literal: {
-          fr: "transposer dans un autre code",
+          fr: "über- (transfert) + transposer dans une autre langue",
           en: "Transpose into another language",
         },
         spokenRegisterNote: {
@@ -1071,7 +1100,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
               en: "She officially translates the diploma into German.",
             },
             literal: {
-              fr: "Elle traduit (soudé en V2) le diplôme.",
+              fr: "Elle traduit [übersetzt, soudé en Pos. 2] le diplôme.",
               en: "She translates (welded in V2) the diploma.",
             },
           },
@@ -1084,7 +1113,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
               en: "He translated the entire audit report into German.",
             },
             literal: {
-              fr: "Il a le rapport traduit (sans -ge-).",
+              fr: "Il a le rapport traduit [übersetzt, sans ge-].",
               en: "He has translated the report (no -ge-).",
             },
           },
@@ -1097,8 +1126,8 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
               en: "The office requires that a certified pro translate the certificate.",
             },
             literal: {
-              fr: "...qu'un pro l'acte traduise.",
-              en: "...that a pro translate the document.",
+              fr: "Qu'un professionnel l'acte traduise [übersetzt].",
+              en: "That a pro translate the certificate.",
             },
           },
         },
@@ -1110,6 +1139,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     categoryId: "cat_position",
     root: "sitzen",
     syllables: "sit·zen",
+    syllablesWithLength: "sit·zen",
     vowelLengthHint: "SHORT",
     cefr: "A1",
     frequencyRank: 59,
@@ -1132,7 +1162,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens & Perfekt (auxiliaire hat, participe gesessen).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gesessen).",
       en: 'Sitting is spoken in Präsens ("Er sitzt am Tisch" : "He is sitting at the table"); possessing uses Präsens/Perfekt.',
     },
     derivatives: [
@@ -1143,6 +1173,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "be-",
         verb: "besitzen",
         syllables: "be·sit·zen",
+        syllablesWithLength: "be·sit·zen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
@@ -1150,8 +1181,8 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         praeteritumRoot: "saß",
         partizipII: "besessen",
         cefr: "B1",
-        frequencyRank: 848,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        frequencyRank: 163,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "bEU-zit-tsène",
           en: "be-ZIT-zen",
@@ -1161,11 +1192,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To possess / own",
         },
         literal: {
-          fr: "be- (posséder) + être assis",
+          fr: "be- (cible directe (Acc.)) + occuper une place assise",
           en: "To sit upon property / own",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (auxiliaire hat, participe besessen).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat, participe besessen).",
           en: 'Ownership is predominantly spoken in Präsens: "Er besitzt zwei Häuser" ("He owns two houses").',
         },
         clauses: {
@@ -1174,11 +1205,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "besitzt",
             closingToken: "",
             natural: {
-              fr: "He owns a beautiful house by the lake.",
+              fr: "Il possède une belle maison au bord du lac.",
               en: "He owns a beautiful house by the lake.",
             },
             literal: {
-              fr: "He possesses a beautiful house at-the lake.",
+              fr: "Il détient [besitzt] une belle maison au lac.",
               en: "He possesses a beautiful house at-the lake.",
             },
           },
@@ -1187,11 +1218,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "besessen",
             natural: {
-              fr: "She owned a lot of land.",
+              fr: "Elle a possédé beaucoup de terres.",
               en: "She owned a lot of land.",
             },
             literal: {
-              fr: "She has much land possessed.",
+              fr: "Elle a beaucoup de terrain détenu [besessen, sans ge-].",
               en: "She has much land possessed.",
             },
           },
@@ -1200,11 +1231,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "besitzt",
             closingToken: "",
             natural: {
-              fr: "I know that he owns a car.",
+              fr: "Je sais qu'il possède une voiture.",
               en: "I know that he owns a car.",
             },
             literal: {
-              fr: "I know that he a car possesses.",
+              fr: "Je sais qu'il une voiture détient [besitzt].",
               en: "I know that he a car possesses.",
             },
           },
@@ -1217,6 +1248,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     categoryId: "cat_position",
     root: "legen",
     syllables: "le·gen",
+    syllablesWithLength: "lē·gen",
     vowelLengthHint: "LONG",
     cefr: "A2",
     frequencyRank: 74,
@@ -1239,7 +1271,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Perfekt (Present Perfect) (auxiliaire hat, participe gelegt).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gelegt).",
       en: "Placing objects in past uses Perfekt (Present Perfect): 'Ich habe das Buch auf den Tisch gelegt' ('I laid the book on the table').",
     },
     derivatives: [
@@ -1250,6 +1282,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "ab-",
         verb: "ablegen",
         syllables: "ab·le·gen",
+        syllablesWithLength: "ab·lē·gen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
@@ -1257,8 +1290,8 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         praeteritumRoot: "legte",
         partizipII: "abgelegt",
         cefr: "B1",
-        frequencyRank: 533,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        frequencyRank: 312,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "ABE-lé-gène",
           en: "AHP-lay-gen",
@@ -1268,12 +1301,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To take off coat / pass exam",
         },
         literal: {
-          fr: "ab- (ôter un manteau) + poser à plat",
+          fr: "ab- (détachement / retrait) + mettre à l'horizontale",
           en: "To lay off / deposit",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe abgelegt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe abgelegt).",
           en: "Taking off coats or taking exams uses Perfekt (Present Perfect): 'Er hat die Prüfung erfolgreich abgelegt' ('He passed/took the exam successfully').",
+        },
+        falseFriendAlert: {
+          fr: "Sens administratif : eine Prüfung ablegen = passer un examen ; Rechenschaft ablegen = rendre des comptes.",
+          en: "Idiomatic formal usage: 'eine Prüfung ablegen' = sit an exam; 'Rechenschaft ablegen' = render account.",
         },
         clauses: {
           hauptsatz: {
@@ -1281,11 +1318,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "legt",
             closingToken: "ab",
             natural: {
-              fr: "He takes off his coat.",
+              fr: "Il retire son manteau.",
               en: "He takes off his coat.",
             },
             literal: {
-              fr: "He lays his coat off.",
+              fr: "Il dépose son manteau de-côté [ab].",
               en: "He lays his coat off.",
             },
           },
@@ -1294,11 +1331,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "abgelegt",
             natural: {
-              fr: "She took/passed the exam.",
+              fr: "Elle a passé l'examen.",
               en: "She took/passed the exam.",
             },
             literal: {
-              fr: "She has the exam off-laid.",
+              fr: "Elle a l'examen déposé-officiellement [ab-ge-legt].",
               en: "She has the exam off-laid.",
             },
           },
@@ -1307,11 +1344,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "ablegt",
             closingToken: "",
             natural: {
-              fr: "He is glad to take the exam.",
+              fr: "Il est content de passer l'examen.",
               en: "He is glad to take the exam.",
             },
             literal: {
-              fr: "He is happy that he the exam off-lays.",
+              fr: "Il se réjouit qu'il l'examen passe [ablegt].",
               en: "He is happy that he the exam off-lays.",
             },
           },
@@ -1323,16 +1360,17 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefixId: "pfx_ueber_dual",
         prefix: "über-",
         verb: "überlegen",
-        syllables: "über·le·gen",
-        stressedSyllableIndex: 1,
+        syllables: "ü·ber·le·gen",
+        syllablesWithLength: "ǖ·ber·lē·gen",
+        stressedSyllableIndex: 2,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "legte",
         partizipII: "überlegt",
-        cefr: "B1",
-        frequencyRank: 540,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 126,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "u-bair-LÉ-gène",
           en: "ue-ber-LAY-gen",
@@ -1342,11 +1380,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To consider / ponder",
         },
         literal: {
-          fr: "über- (réfléchir) + poser à plat",
+          fr: "über- (par-dessus (accent préfixe) vs transfert (accent radical)) + mettre à l'horizontale",
           en: "To lay over in mind",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe überlegt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe überlegt).",
           en: "Pondering options uses Perfekt (Present Perfect): 'Ich habe mir das gut überlegt' ('I thought it through carefully').",
         },
         clauses: {
@@ -1355,11 +1393,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "überlegt",
             closingToken: "",
             natural: {
-              fr: "He considers his answer carefully.",
+              fr: "Il pèse soigneusement sa réponse.",
               en: "He considers his answer carefully.",
             },
             literal: {
-              fr: "He considers his answer exactly.",
+              fr: "Il soupèse [überlegt] sa réponse exactement.",
               en: "He considers his answer exactly.",
             },
           },
@@ -1368,11 +1406,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "habe",
             closingToken: "überlegt",
             natural: {
-              fr: "I thought it over carefully.",
+              fr: "J'y ai bien réfléchi.",
               en: "I thought it over carefully.",
             },
             literal: {
-              fr: "I have to-me that well considered.",
+              fr: "J'ai pour-moi cela bien réfléchi [überlegt, sans ge-].",
               en: "I have to-me that well considered.",
             },
           },
@@ -1381,12 +1419,91 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "überlege",
             closingToken: "",
             natural: {
-              fr: "Give me time while I think it over.",
+              fr: "Donne-moi un instant pendant que j'y réfléchis.",
               en: "Give me time while I think it over.",
             },
             literal: {
-              fr: "Give me time while I it to-me consider.",
+              fr: "Donne-moi du temps pendant que je cela pour-moi soupèse [überlege].",
               en: "Give me time while I it to-me consider.",
+            },
+          },
+        },
+      },
+      {
+        id: "lex_v_widerlegen_01",
+        rootId: "root_v_legen",
+        prefixId: "pfx_wider_insep",
+        prefix: "wider-",
+        verb: "widerlegen",
+        syllables: "wi·der·le·gen",
+        syllablesWithLength: "wī·der·lē·gen",
+        stressedSyllableIndex: 2,
+        separability: "INSEPARABLE",
+        auxiliary: "hat",
+        valency: "+ Akk",
+        praeteritumRoot: "legte",
+        partizipII: "widerlegt",
+        cefr: "C1",
+        frequencyRank: 495,
+        cornelsenTopicId: "corn_a1b1_perfekt",
+        phonetics: {
+          fr: "vi-deur-LÉ-gueun",
+          en: "vee-der-LAY-gen",
+        },
+        natural: {
+          fr: "réfuter, infirmer par des preuves",
+          en: "To refute / disprove",
+        },
+        literal: {
+          fr: "wider- (contre, sans e !) + poser une preuve contraire",
+          en: "Lay evidence against",
+        },
+        falseFriendAlert: {
+          fr: "Orthographe dyslexie critique : wider- (sans 'e') = contre / réfuter ; wieder- (avec 'ie') = de nouveau.",
+          en: "Critical spelling distinction: wider- (no 'e') = against/refute; wieder- (with 'ie') = again.",
+        },
+        spokenRegisterNote: {
+          fr: "Toujours inséparable sans -ge- : Der Bericht hat den Verdacht klar widerlegt.",
+          en: "Always inseparable without -ge-: Der Bericht hat den Verdacht klar widerlegt.",
+        },
+        clauses: {
+          hauptsatz: {
+            germanPlain: "Der Beleg widerlegt diese Behauptung eindeutig.",
+            v2Token: "widerlegt",
+            closingToken: "",
+            natural: {
+              fr: "La pièce justificative réfute clairement cette affirmation.",
+              en: "The voucher unequivocally refutes this claim.",
+            },
+            literal: {
+              fr: "La pièce réfute [widerlegt, soudé] cette affirmation.",
+              en: "The voucher disproves (welded) this claim.",
+            },
+          },
+          perfekt: {
+            germanPlain: "Die Prüfung hat den ersten Verdacht vollständig widerlegt.",
+            v2Token: "hat",
+            closingToken: "widerlegt",
+            natural: {
+              fr: "L'audit a totalement infirmé le premier soupçon.",
+              en: "The audit completely disproved the initial suspicion.",
+            },
+            literal: {
+              fr: "L'audit a le soupçon réfuté [widerlegt, sans ge-].",
+              en: "The audit has refuted the suspicion.",
+            },
+          },
+          nebensatz: {
+            germanPlain: "Es ist gut, dass die Studie das Vorurteil widerlegt.",
+            v2Token: "dass",
+            closingToken: "widerlegt",
+            natural: {
+              fr: "C'est une bonne chose que l'étude réfute ce préjugé.",
+              en: "It is good that the study refutes the prejudice.",
+            },
+            literal: {
+              fr: "Que l'étude le préjugé réfute [widerlegt].",
+              en: "That the study disproves the prejudice.",
             },
           },
         },
@@ -1398,6 +1515,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     categoryId: "cat_position",
     root: "hängen",
     syllables: "hän·gen",
+    syllablesWithLength: "hän·gen",
     vowelLengthHint: "SHORT",
     cefr: "A2",
     frequencyRank: 105,
@@ -1420,7 +1538,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens & Perfekt (auxiliaire hat, participe gehangen).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gehangen).",
       en: 'Dependency is spoken in Präsens: "Es hängt vom Wetter ab" ("It depends on the weather").',
     },
     derivatives: [
@@ -1431,6 +1549,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "ab-",
         verb: "abhängen",
         syllables: "ab·hän·gen",
+        syllablesWithLength: "ab·hän·gen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
@@ -1438,7 +1557,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         praeteritumRoot: "hing",
         partizipII: "abgehangen",
         cefr: "B1",
-        frequencyRank: 827,
+        frequencyRank: 165,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "ABE-reng-gène",
@@ -1449,11 +1568,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To depend on / hang out",
         },
         literal: {
-          fr: "ab- (dépendre de) + pendre",
+          fr: "ab- (détachement / retrait) + être suspendu",
           en: "To hang down from condition",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (auxiliaire hat, participe abgehangen).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat, participe abgehangen).",
           en: 'The idiom is spoken 90%+ in Präsens: "Das hängt davon ab" ("That depends on it").',
         },
         clauses: {
@@ -1462,11 +1581,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "hängt",
             closingToken: "ab",
             natural: {
-              fr: "That depends on the weather.",
+              fr: "Cela dépend de la météo.",
               en: "That depends on the weather.",
             },
             literal: {
-              fr: "That hangs from-the weather off.",
+              fr: "Cela pend de la météo en-dépendance [ab].",
               en: "That hangs from-the weather off.",
             },
           },
@@ -1475,11 +1594,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "abgehangen",
             natural: {
-              fr: "We hung out over the weekend.",
+              fr: "Nous avons traîné tranquillement la fin de semaine.",
               en: "We hung out over the weekend.",
             },
             literal: {
-              fr: "We have on-the weekend off-hung.",
+              fr: "Nous avons le week-end décompressé [ab-ge-hangen].",
               en: "We have on-the weekend off-hung.",
             },
           },
@@ -1488,11 +1607,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "abhängt",
             closingToken: "",
             natural: {
-              fr: "We will decide as soon as it depends on that.",
+              fr: "Nous trancherons dès que cela en dépendra.",
               en: "We will decide as soon as it depends on that.",
             },
             literal: {
-              fr: "We decide as-soon-as it from-it off-hangs.",
+              fr: "Nous décidons dès que cela de-là dépend [abhängt].",
               en: "We decide as-soon-as it from-it off-hangs.",
             },
           },
@@ -1505,14 +1624,15 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         prefix: "an-",
         verb: "anhängen",
         syllables: "an·hän·gen",
+        syllablesWithLength: "an·hän·gen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "an + Akk",
-        praeteritumRoot: "hing",
+        praeteritumRoot: "hängte",
         partizipII: "angehängt",
-        cefr: "B1",
-        frequencyRank: 834,
+        cefr: "A2",
+        frequencyRank: 232,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "ANE-reng-gène",
@@ -1523,11 +1643,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To attach (file) / append",
         },
         literal: {
-          fr: "an- (joindre un fichier) + pendre",
+          fr: "an- (contact / mise en marche) + être suspendu",
           en: "To hang onto object",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (auxiliaire hat, participe angehängt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angehängt).",
           en: 'Attaching email files uses Perfekt: "Ich habe die Datei angehängt" ("I attached the file").',
         },
         clauses: {
@@ -1536,11 +1656,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "hängt",
             closingToken: "an",
             natural: {
-              fr: "He attaches the file to the email.",
+              fr: "Il joint le fichier au courriel.",
               en: "He attaches the file to the email.",
             },
             literal: {
-              fr: "He hangs the file on the email onto.",
+              fr: "Il accroche le fichier au courriel au-contact [an].",
               en: "He hangs the file on the email onto.",
             },
           },
@@ -1549,11 +1669,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "habe",
             closingToken: "angehängt",
             natural: {
-              fr: "I attached the document.",
+              fr: "J'ai joint le document.",
               en: "I attached the document.",
             },
             literal: {
-              fr: "I have the document onto-hung.",
+              fr: "J'ai le document accroché [an-ge-hängt].",
               en: "I have the document onto-hung.",
             },
           },
@@ -1562,11 +1682,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "anhängst",
             closingToken: "",
             natural: {
-              fr: "Check if you attach the file.",
+              fr: "Vérifie bien si tu joins le fichier.",
               en: "Check if you attach the file.",
             },
             literal: {
-              fr: "Check if you the file onto-hang.",
+              fr: "Vérifie si tu le fichier accroches [anhängst].",
               en: "Check if you the file onto-hang.",
             },
           },
