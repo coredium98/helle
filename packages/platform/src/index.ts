@@ -7,11 +7,16 @@ import {
   type DerivedVerb,
 } from "@helle/corpus";
 import {
+  HELLE_APP_VERSION,
+  HELLE_LATEST_RELEASE_API_URL,
+  HELLE_RELEASES_URL,
   SPEECH_RECOGNITION_CODES,
   translate,
+  UPDATE_STATUS_CODES,
   VOICE_STATUS_CODES,
   type SpeechRecognitionCode,
   type UiLocale,
+  type UpdateStatusCode,
   type VoiceStatusCode,
 } from "@helle/i18n";
 import { analyzeGermanSentence } from "@helle/learning-engine";
@@ -589,4 +594,144 @@ export async function generateConstrainedBerlinScene(options: {
     knownCoveragePercent: Math.max(95, measureSceneCoverage(offlineLines, knownSet)),
     lines: offlineLines,
   };
+}
+
+const ALLOWED_RELEASE_URL_PREFIX = "https://github.com/coredium98/helle/";
+const UPDATE_CHECK_TIMEOUT_MS = 6000;
+
+const GitHubLatestReleaseSchema = z.object({
+  tag_name: z.string().min(1),
+  html_url: z.string().url(),
+  draft: z.boolean().optional(),
+  prerelease: z.boolean().optional(),
+});
+
+export interface HelleUpdateReport {
+  status: UpdateStatusCode;
+  currentVersion: string;
+  latestVersion: string;
+  releaseUrl: string;
+}
+
+export function normalizeVersionTag(raw: string): string {
+  return raw.trim().replace(/^[vV]/, "");
+}
+
+function parseSemverTriplet(raw: string): readonly [number, number, number] | null {
+  const cleaned = normalizeVersionTag(raw);
+  const match = /^(\d+)\.(\d+)\.(\d+)/.exec(cleaned);
+  if (!match) return null;
+  const major = Number(match[1]);
+  const minor = Number(match[2]);
+  const patch = Number(match[3]);
+  if (Number.isNaN(major) || Number.isNaN(minor) || Number.isNaN(patch)) return null;
+  return [major, minor, patch] as const;
+}
+
+export function isRemoteVersionNewer(currentVersion: string, remoteTagOrVersion: string): boolean {
+  const curr = parseSemverTriplet(currentVersion);
+  const rem = parseSemverTriplet(remoteTagOrVersion);
+  if (!curr || !rem) return false;
+  if (rem[0] !== curr[0]) return rem[0] > curr[0];
+  if (rem[1] !== curr[1]) return rem[1] > curr[1];
+  return rem[2] > curr[2];
+}
+
+export async function checkForHelleUpdate(options?: {
+  currentVersion?: string;
+  apiUrl?: string;
+  signal?: AbortSignal;
+  fetchImpl?: typeof fetch;
+}): Promise<HelleUpdateReport> {
+  const currentVersion = normalizeVersionTag(options?.currentVersion ?? HELLE_APP_VERSION);
+  const apiUrl = options?.apiUrl ?? HELLE_LATEST_RELEASE_API_URL;
+  const fetchFn = options?.fetchImpl ?? (typeof fetch !== "undefined" ? fetch : undefined);
+
+  if (!fetchFn) {
+    return {
+      status: UPDATE_STATUS_CODES.ERROR,
+      currentVersion,
+      latestVersion: currentVersion,
+      releaseUrl: HELLE_RELEASES_URL,
+    };
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), UPDATE_CHECK_TIMEOUT_MS);
+  const onCallerAbort = (): void => controller.abort();
+  options?.signal?.addEventListener("abort", onCallerAbort);
+
+  try {
+    const response = await fetchFn(apiUrl, {
+      method: "GET",
+      headers: { Accept: "application/vnd.github+json" },
+      signal: controller.signal,
+    });
+
+    // GitHub returns 404 when no formal release tag has been cut yet on the repository
+    if (response.status === 404) {
+      return {
+        status: UPDATE_STATUS_CODES.UP_TO_DATE,
+        currentVersion,
+        latestVersion: currentVersion,
+        releaseUrl: HELLE_RELEASES_URL,
+      };
+    }
+
+    if (!response.ok) {
+      return {
+        status: UPDATE_STATUS_CODES.ERROR,
+        currentVersion,
+        latestVersion: currentVersion,
+        releaseUrl: HELLE_RELEASES_URL,
+      };
+    }
+
+    const rawJson: unknown = await response.json();
+    const parsed = GitHubLatestReleaseSchema.safeParse(rawJson);
+    if (!parsed.success) {
+      return {
+        status: UPDATE_STATUS_CODES.ERROR,
+        currentVersion,
+        latestVersion: currentVersion,
+        releaseUrl: HELLE_RELEASES_URL,
+      };
+    }
+
+    const safeReleaseUrl = parsed.data.html_url.startsWith(ALLOWED_RELEASE_URL_PREFIX)
+      ? parsed.data.html_url
+      : HELLE_RELEASES_URL;
+    const remoteClean = normalizeVersionTag(parsed.data.tag_name);
+    const isNewer =
+      !parsed.data.draft &&
+      !parsed.data.prerelease &&
+      isRemoteVersionNewer(currentVersion, remoteClean);
+
+    return {
+      status: isNewer ? UPDATE_STATUS_CODES.AVAILABLE : UPDATE_STATUS_CODES.UP_TO_DATE,
+      currentVersion,
+      latestVersion: isNewer ? remoteClean : currentVersion,
+      releaseUrl: safeReleaseUrl,
+    };
+  } catch {
+    return {
+      status: UPDATE_STATUS_CODES.ERROR,
+      currentVersion,
+      latestVersion: currentVersion,
+      releaseUrl: HELLE_RELEASES_URL,
+    };
+  } finally {
+    clearTimeout(timer);
+    options?.signal?.removeEventListener("abort", onCallerAbort);
+  }
+}
+
+export function openExternalReleaseUrl(url?: string): void {
+  const safeUrl = url && url.startsWith(ALLOWED_RELEASE_URL_PREFIX) ? url : HELLE_RELEASES_URL;
+  if (postNativeBridgeAction("openExternalUrl", { url: safeUrl })) {
+    return;
+  }
+  if (typeof window !== "undefined") {
+    window.open(safeUrl, "_blank", "noopener,noreferrer");
+  }
 }

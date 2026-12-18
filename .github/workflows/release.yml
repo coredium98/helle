@@ -2,6 +2,8 @@ name: Release (macOS)
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*"
   workflow_dispatch:
@@ -15,6 +17,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -25,19 +29,51 @@ jobs:
           node-version: "24"
           cache: "pnpm"
 
+      - name: Resolve SemVer release tag
+        id: meta
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          TAG="v${VERSION}"
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            echo "already_released=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "already_released=false" >> "${GITHUB_OUTPUT}"
+          fi
+
       - name: Install dependencies
+        if: ${{ steps.meta.outputs.already_released == 'false' || github.event_name == 'workflow_dispatch' }}
         run: pnpm install --frozen-lockfile
 
       - name: Build Helle.app bundle
+        if: ${{ steps.meta.outputs.already_released == 'false' || github.event_name == 'workflow_dispatch' }}
         run: ./scripts/build/bundle-app.sh dist.noindex
 
       - name: Package zip archive
+        if: ${{ steps.meta.outputs.already_released == 'false' || github.event_name == 'workflow_dispatch' }}
         run: |
           cd dist.noindex
-          ditto -c -k --sequesterRsrc --keepParent Helle.app Helle-macOS.zip
+          ditto -c -k --sequesterRsrc --keepParent Helle.app "Helle-macOS-${{ steps.meta.outputs.tag }}.zip"
+          cp "Helle-macOS-${{ steps.meta.outputs.tag }}.zip" Helle-macOS.zip
 
       - name: Upload macOS artifact
+        if: ${{ steps.meta.outputs.already_released == 'false' || github.event_name == 'workflow_dispatch' }}
         uses: actions/upload-artifact@v4
         with:
-          name: Helle-macOS
-          path: dist.noindex/Helle-macOS.zip
+          name: Helle-macOS-${{ steps.meta.outputs.tag }}
+          path: dist.noindex/Helle-macOS-${{ steps.meta.outputs.tag }}.zip
+
+      - name: Publish GitHub Release for in-app update notifications
+        if: ${{ steps.meta.outputs.already_released == 'false' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ steps.meta.outputs.tag }}" \
+            "dist.noindex/Helle-macOS-${{ steps.meta.outputs.tag }}.zip" \
+            "dist.noindex/Helle-macOS.zip" \
+            --target "${GITHUB_SHA}" \
+            --title "Helle ${{ steps.meta.outputs.tag }}" \
+            --generate-notes

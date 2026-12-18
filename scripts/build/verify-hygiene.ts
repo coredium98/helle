@@ -127,6 +127,45 @@ if (webShellLoc >= MAX_THIN_SHELL_LOC) {
   );
 }
 
+// Verify single-source SemVer & Apple macOS monotonic CFBundleVersion lockstep
+const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")) as {
+  version?: string;
+};
+const pkgVersion = rootPkg.version ?? "";
+const semverMatch = /^(\d+)\.(\d+)\.(\d+)$/.exec(pkgVersion);
+if (!semverMatch) {
+  violations.push(`package.json: version "${pkgVersion}" must be strict MAJOR.MINOR.PATCH`);
+} else {
+  const expectedBuild = String(
+    Number(semverMatch[1]) * 10000 + Number(semverMatch[2]) * 100 + Number(semverMatch[3]),
+  );
+  const codesText = fs.readFileSync(path.join(ROOT, "packages", "i18n", "src", "codes.ts"), "utf8");
+  const codesMatch = /HELLE_APP_VERSION\s*=\s*"([^"]+)"/.exec(codesText);
+  if (!codesMatch || codesMatch[1] !== pkgVersion) {
+    violations.push(
+      `packages/i18n/src/codes.ts: HELLE_APP_VERSION ("${codesMatch?.[1] ?? "missing"}") does not match package.json ("${pkgVersion}")`,
+    );
+  }
+  const plistText = fs.readFileSync(
+    path.join(ROOT, "apps", "desktop", "Resources", "Info.plist"),
+    "utf8",
+  );
+  const shortVerMatch = /<key>CFBundleShortVersionString<\/key>\s*<string>([^<]+)<\/string>/.exec(
+    plistText,
+  );
+  const buildVerMatch = /<key>CFBundleVersion<\/key>\s*<string>([^<]+)<\/string>/.exec(plistText);
+  if (!shortVerMatch || shortVerMatch[1] !== pkgVersion) {
+    violations.push(
+      `apps/desktop/Resources/Info.plist: CFBundleShortVersionString ("${shortVerMatch?.[1] ?? "missing"}") does not match package.json ("${pkgVersion}")`,
+    );
+  }
+  if (!buildVerMatch || buildVerMatch[1] !== expectedBuild) {
+    violations.push(
+      `apps/desktop/Resources/Info.plist: CFBundleVersion ("${buildVerMatch?.[1] ?? "missing"}") must equal monotonic build ${expectedBuild} for v${pkgVersion}`,
+    );
+  }
+}
+
 if (violations.length > 0) {
   console.error("Repository hygiene and architectural boundary check failed:");
   for (const v of violations) {

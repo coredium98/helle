@@ -24,11 +24,14 @@ import {
   type LearnerSettings,
 } from "@helle/db";
 import {
+  HELLE_APP_VERSION,
+  HELLE_RELEASES_URL,
   LOCALE_BCP47,
   MORPHOLOGY_VIEWS,
   NATIVE_MENU_COMMANDS,
   STRAND_IDS,
   translate,
+  UPDATE_STATUS_CODES,
   type MorphologyViewId,
   type NativeMenuCommand,
   type StrandId,
@@ -42,15 +45,18 @@ import {
   seedCalibrationPriors,
 } from "@helle/learning-engine";
 import {
+  checkForHelleUpdate,
   clearKeychainApiKey,
   detectGermanVoiceStatus,
   downloadTextFile,
   isNativeMacHost,
+  openExternalReleaseUrl,
   openMacVoiceSettings,
   saveKeychainApiKey,
   speakGermanWithSyllables,
   syncNativeWindowChrome,
   triggerNativeWindowDrag,
+  type HelleUpdateReport,
 } from "./index";
 
 export type TreeCanvasZoomStep = 90 | 100 | 115;
@@ -79,10 +85,18 @@ export function useHelleWorkspaceController() {
     () => detectGermanVoiceStatus().hasKeychainApiKey,
   );
   const [apkgSummaryText, setApkgSummaryText] = useState<string | null>(null);
+  const [updateReport, setUpdateReport] = useState<HelleUpdateReport>({
+    status: UPDATE_STATUS_CODES.IDLE,
+    currentVersion: HELLE_APP_VERSION,
+    latestVersion: HELLE_APP_VERSION,
+    releaseUrl: HELLE_RELEASES_URL,
+  });
 
   const lastLearningStrandRef = useRef<StrandId>(STRAND_IDS.COURSE);
   const canvasRef = useRef<HTMLElement | null>(null);
   const stopAudioRef = useRef<(() => void) | null>(null);
+  const updateAbortRef = useRef<AbortController | null>(null);
+  const hasAutoCheckedRef = useRef(false);
 
   const { settings } = snapshot;
   const locale = settings.uiLocale;
@@ -103,8 +117,26 @@ export function useHelleWorkspaceController() {
       window.removeEventListener("pagehide", flushNow);
       document.removeEventListener("visibilitychange", onVisibility);
       stopAudioRef.current?.();
+      updateAbortRef.current?.abort();
     };
   }, [driver]);
+
+  const triggerUpdateCheck = useCallback(async (): Promise<void> => {
+    updateAbortRef.current?.abort();
+    const controller = new AbortController();
+    updateAbortRef.current = controller;
+    setUpdateReport((prev) => ({ ...prev, status: UPDATE_STATUS_CODES.CHECKING }));
+    const result = await checkForHelleUpdate({ signal: controller.signal });
+    if (!controller.signal.aborted) {
+      setUpdateReport(result);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!settings.autoCheckUpdates || hasAutoCheckedRef.current) return;
+    hasAutoCheckedRef.current = true;
+    void triggerUpdateCheck();
+  }, [settings.autoCheckUpdates, triggerUpdateCheck]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -545,7 +577,10 @@ export function useHelleWorkspaceController() {
       if (cmd === NATIVE_MENU_COMMANDS.TOGGLE_SIDEBAR) setSidebarOpen((v) => !v);
       else if (cmd === NATIVE_MENU_COMMANDS.TOGGLE_INSPECTOR) setInspectorOpen((v) => !v);
       else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SETTINGS) selectStrand(STRAND_IDS.SETTINGS);
-      else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SEARCH) setSpotlightOpen(true);
+      else if (cmd === NATIVE_MENU_COMMANDS.CHECK_UPDATES) {
+        selectStrand(STRAND_IDS.SETTINGS);
+        void triggerUpdateCheck();
+      } else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SEARCH) setSpotlightOpen(true);
       else if (cmd === NATIVE_MENU_COMMANDS.EXPORT_CSV) exportCsv();
       else if (cmd === NATIVE_MENU_COMMANDS.EXPORT_ANKI) exportAnki();
       else if (cmd === NATIVE_MENU_COMMANDS.STRAND_1) selectStrand(STRAND_IDS.COURSE);
@@ -578,6 +613,7 @@ export function useHelleWorkspaceController() {
     selectStrand,
     stepZoom,
     toggleSettingsStrand,
+    triggerUpdateCheck,
     updateSettings,
   ]);
 
@@ -624,6 +660,15 @@ export function useHelleWorkspaceController() {
       updateSettings({ audioSpeed: settings.audioSpeed === 1.0 ? 0.8 : 1.0 }),
     onOpenSearch: () => setSpotlightOpen(true),
     onOpenSettings: toggleSettingsStrand,
+    appVersion: HELLE_APP_VERSION,
+    updateStatus: updateReport.status,
+    latestVersion: updateReport.latestVersion,
+    showUpdateBanner:
+      updateReport.status === UPDATE_STATUS_CODES.AVAILABLE &&
+      updateReport.latestVersion !== settings.dismissedUpdateVersion,
+    onOpenReleaseDownload: () => openExternalReleaseUrl(updateReport.releaseUrl),
+    onDismissUpdateBanner: () =>
+      updateSettings({ dismissedUpdateVersion: updateReport.latestVersion }),
     onNativeWindowDrag: triggerNativeWindowDrag,
     canvasRef,
   };
@@ -653,9 +698,14 @@ export function useHelleWorkspaceController() {
   const settingsProps = {
     settings,
     limits: SETTINGS_LIMITS,
+    appVersion: HELLE_APP_VERSION,
+    updateStatus: updateReport.status,
+    latestVersion: updateReport.latestVersion,
     hasKeychainKey,
     apkgSummaryText,
     onUpdate: updateSettings,
+    onCheckUpdates: () => void triggerUpdateCheck(),
+    onOpenReleaseDownload: () => openExternalReleaseUrl(updateReport.releaseUrl),
     onSaveKeychainKey: handleSaveKeychainKey,
     onClearKeychainKey: handleClearKeychainKey,
     onImportApkgBytes: importApkgBytes,

@@ -98,10 +98,26 @@ export const PRODUCTION_TIER_CODES = {
 
 export type ProductionTierCode = (typeof PRODUCTION_TIER_CODES)[keyof typeof PRODUCTION_TIER_CODES];
 
+export const HELLE_APP_VERSION = "1.2.0" as const;
+export const HELLE_RELEASES_URL = "https://github.com/coredium98/helle/releases" as const;
+export const HELLE_LATEST_RELEASE_API_URL =
+  "https://api.github.com/repos/coredium98/helle/releases/latest" as const;
+
+export const UPDATE_STATUS_CODES = {
+  IDLE: "UPDATE_STATUS_IDLE",
+  CHECKING: "UPDATE_STATUS_CHECKING",
+  UP_TO_DATE: "UPDATE_STATUS_UP_TO_DATE",
+  AVAILABLE: "UPDATE_STATUS_AVAILABLE",
+  ERROR: "UPDATE_STATUS_ERROR",
+} as const;
+
+export type UpdateStatusCode = (typeof UPDATE_STATUS_CODES)[keyof typeof UPDATE_STATUS_CODES];
+
 export const NATIVE_MENU_COMMANDS = {
   TOGGLE_SIDEBAR: "toggleSidebar",
   TOGGLE_INSPECTOR: "toggleInspector",
   OPEN_SETTINGS: "openSettings",
+  CHECK_UPDATES: "checkUpdates",
   OPEN_SEARCH: "openSearch",
   EXPORT_CSV: "exportCsv",
   EXPORT_ANKI: "exportAnki",
