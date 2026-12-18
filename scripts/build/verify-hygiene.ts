@@ -65,7 +65,7 @@ for (const file of files) {
 
   const ext = path.extname(file);
   if (!TEXT_EXTS.has(ext) || base === "pnpm-lock.yaml") continue;
-  if (rel === "scripts/verify-hygiene.ts") continue;
+  if (rel === "scripts/build/verify-hygiene.ts") continue;
 
   const content = fs.readFileSync(file, "utf8");
   const lines = content.split("\n");

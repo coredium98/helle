@@ -27,7 +27,7 @@ format:
 	corepack pnpm format
 
 app:
-	./scripts/bundle-app.sh
+	./scripts/build/bundle-app.sh
 
 clean:
 	swift package clean
