@@ -539,7 +539,9 @@ export function useHelleWorkspaceController() {
     };
 
     const onMenuCommand = (ev: Event): void => {
-      const cmd = (ev as CustomEvent<{ command?: NativeMenuCommand }>).detail?.command;
+      const detail = (ev as CustomEvent<{ command?: NativeMenuCommand } | NativeMenuCommand>)
+        .detail;
+      const cmd = typeof detail === "string" ? detail : detail?.command;
       if (cmd === NATIVE_MENU_COMMANDS.TOGGLE_SIDEBAR) setSidebarOpen((v) => !v);
       else if (cmd === NATIVE_MENU_COMMANDS.TOGGLE_INSPECTOR) setInspectorOpen((v) => !v);
       else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SETTINGS) selectStrand(STRAND_IDS.SETTINGS);
@@ -548,10 +550,10 @@ export function useHelleWorkspaceController() {
       else if (cmd === NATIVE_MENU_COMMANDS.EXPORT_ANKI) exportAnki();
       else if (cmd === NATIVE_MENU_COMMANDS.STRAND_1) selectStrand(STRAND_IDS.COURSE);
       else if (cmd === NATIVE_MENU_COMMANDS.STRAND_2) selectStrand(STRAND_IDS.GRAMMAR);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_3) selectStrand(STRAND_IDS.MORPHOLOGY);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_3) selectStrand(STRAND_IDS.PRACTICE);
       else if (cmd === NATIVE_MENU_COMMANDS.STRAND_4) selectStrand(STRAND_IDS.BERLIN);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_5) selectStrand(STRAND_IDS.PRACTICE);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_6) selectStrand(STRAND_IDS.FLUENCY);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_5) selectStrand(STRAND_IDS.FLUENCY);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_6) selectStrand(STRAND_IDS.MORPHOLOGY);
       else if (cmd === NATIVE_MENU_COMMANDS.RUN_CALIBRATION) {
         updateSettings({ calibrationCompleted: false });
         selectStrand(STRAND_IDS.PRACTICE);
@@ -563,9 +565,11 @@ export function useHelleWorkspaceController() {
 
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("helle:menuCommand", onMenuCommand);
+    window.addEventListener("helle:command", onMenuCommand);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("helle:menuCommand", onMenuCommand);
+      window.removeEventListener("helle:command", onMenuCommand);
     };
   }, [
     exportAnki,
@@ -624,11 +628,50 @@ export function useHelleWorkspaceController() {
     canvasRef,
   };
 
+  const morphologyProps = {
+    activeView: morphView,
+    activeCategoryId,
+    activeCefr: settings.activeCefrFilter,
+    activeCornelsenTopicId: settings.activeCornelsenTopicId,
+    selectedRootId,
+    selectedVerbId,
+    selectedNounId,
+    selectedAdjectiveId,
+    locale,
+    showDots: settings.showSyllableDots,
+    showVowelLength: settings.showVowelLength,
+    zoomStep,
+    coverage,
+    onChangeZoom: setZoomStep,
+    onSelectRoot: selectRoot,
+    onSelectVerb: selectVerb,
+    onSelectNoun: selectNoun,
+    onSelectAdjective: selectAdjective,
+    onPlayAudio: playGerman,
+  };
+
+  const settingsProps = {
+    settings,
+    limits: SETTINGS_LIMITS,
+    hasKeychainKey,
+    apkgSummaryText,
+    onUpdate: updateSettings,
+    onSaveKeychainKey: handleSaveKeychainKey,
+    onClearKeychainKey: handleClearKeychainKey,
+    onImportApkgBytes: importApkgBytes,
+    onExportCsv: exportCsv,
+    onExportAnki: exportAnki,
+    onOpenVoicePrefs: openMacVoiceSettings,
+    onClose: closeSettingsStrand,
+  };
+
   return {
     snapshot,
     settings,
     locale,
     shellProps,
+    morphologyProps,
+    settingsProps,
     nativeHost,
     activeStrand,
     morphView,
@@ -663,6 +706,8 @@ export function useHelleWorkspaceController() {
     setInspectorOpen,
     setSpotlightOpen,
     updateSettings,
+    toggleZeroTranslation: () =>
+      updateSettings({ zeroTranslationMode: !settings.zeroTranslationMode }),
     playGerman,
     selectRoot,
     selectVerb,

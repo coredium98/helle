@@ -2223,6 +2223,15 @@ select:focus-visible {
   }
 }
 
+.helle-clickable-row {
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.helle-clickable-row:hover {
+  background-color: var(--canvas-elevated);
+}
+
 @media (max-width: 920px) {
   .helle-window {
     grid-template-columns: minmax(0, 1fr);

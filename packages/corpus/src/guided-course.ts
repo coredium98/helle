@@ -2,7 +2,7 @@ import type { CourseUnit } from "./schemas";
 
 export const COURSE_UNITS: CourseUnit[] = [
   // =========================================================================
-  // TRACK 1: FOUNDATION A1-A2 (UNITS 1 TO 8 - COMPLETE BERLIN SURVIVAL)
+  // TRACK 1: FOUNDATION A1-A2 (UNITS 1 TO 8 - ZERO-TRANSLATION BERLIN SURVIVAL)
   // =========================================================================
   {
     id: "unit_01_sounds_greetings",
@@ -15,13 +15,13 @@ export const COURSE_UNITS: CourseUnit[] = [
       en: "Reading German, Greetings & Introducing Yourself",
     },
     goal: {
-      fr: "Prononcer les sons clés sans hésiter, tutoyer/vouvoyer au bon endroit et te présenter à un voisin à Berlin.",
-      en: "Decode core German sounds cleanly, choose 'du' vs 'Sie', and introduce yourself to a Berlin neighbor.",
+      fr: "Associer directement les lettres allemandes à leur vrai son et réagir en allemand face à un voisin à Berlin (sans traduire).",
+      en: "Link German spelling directly to authentic sound and respond straight in German to a Berlin neighbor.",
     },
     grammarModuleId: "mod_msl_sounds",
     unitCoachTip: {
-      fr: "Commence toujours par écouter chaque brique à voix haute : ton oreille fixe l'orthographe régulière allemande 2x plus vite que la lecture silencieuse.",
-      en: "Tap the speaker on every card first: pairing clean audio with German's regular spelling locks decoding twice as fast as silent reading.",
+      fr: "Écoute la question du voisin en allemand, regarde les étiquettes de situation [Kanada -> Berlin] et assemble directement ta réponse allemande sans formuler de phrase française dans ta tête.",
+      en: "Listen to the neighbor's German question, scan the visual situation chips [Kanada -> Berlin], and assemble your German response directly without translating.",
     },
     essentialLexemeIds: [
       "fnd_surv_greetings",
@@ -36,6 +36,12 @@ export const COURSE_UNITS: CourseUnit[] = [
     practiceExercises: [
       {
         id: "uex_01_a",
+        germanContextPrompt: "Nachbar Jonas fragt: Hallo! Woher kommst du und wo wohnst du jetzt?",
+        visualSceneCues: [
+          "[Person : Ich]",
+          "[Herkunft : aus Kanada]",
+          "[Wohnort jetzt : in Berlin]",
+        ],
         promptTranslation: {
           fr: "Je suis du Canada et j'habite maintenant à Berlin.",
           en: "I am from Canada and live in Berlin now.",
@@ -43,12 +49,18 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Ich bin aus Kanada und wohne jetzt in Berlin.",
         scrambledBricks: ["Ich", "bin", "aus Kanada", "und", "wohne", "jetzt", "in Berlin."],
         coachingHint: {
-          fr: "Ordre simple : Ich + bin + origine, puis und + wohne + jetzt + lieu.",
-          en: "Simple canonical order: Ich + bin + origin, then und + wohne + jetzt + place.",
+          fr: "Ich + bin + origine, puis und + wohne + jetzt + lieu.",
+          en: "Ich + bin + origin, then und + wohne + jetzt + place.",
         },
       },
       {
         id: "uex_01_b",
+        germanContextPrompt: "Am Schalter im Amt: Du verstehst ein Wort nicht (formell: Sie).",
+        visualSceneCues: [
+          "[Höflich : Entschuldigung]",
+          "[Frage Ja/Nein : sprechen Sie]",
+          "[Sprache : Englisch?]",
+        ],
         promptTranslation: {
           fr: "Excusez-moi, parlez-vous anglais ? (vouvoiement poli)",
           en: "Excuse me, do you speak English? (polite formal)",
@@ -56,12 +68,14 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Entschuldigung, sprechen Sie Englisch?",
         scrambledBricks: ["Entschuldigung,", "sprechen", "Sie", "Englisch?"],
         coachingHint: {
-          fr: "Pour une question Oui/Non, le verbe « sprechen » passe directement devant « Sie ».",
-          en: "For a Yes/No question, put conjugated 'sprechen' right in front of 'Sie'.",
+          fr: "Question Oui/Non : le verbe « sprechen » ouvre la question devant « Sie ».",
+          en: "Yes/No question: conjugated 'sprechen' sits directly ahead of 'Sie'.",
         },
       },
       {
         id: "uex_01_c",
+        germanContextPrompt: "Jemand spricht sehr schnell auf der Straße.",
+        visualSceneCues: ["[Ich]", "[Aktion : lerne]", "[Status : noch Deutsch]"],
         promptTranslation: {
           fr: "J'apprends encore l'allemand.",
           en: "I am still learning German.",
@@ -69,8 +83,8 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Ich lerne noch Deutsch.",
         scrambledBricks: ["Ich", "lerne", "noch", "Deutsch."],
         coachingHint: {
-          fr: "« noch » (encore) se glisse juste après le verbe conjugué « lerne ».",
-          en: "'noch' (still) sits right after the conjugated verb 'lerne'.",
+          fr: "« noch » suit le verbe conjugué « lerne ».",
+          en: "'noch' sits right after conjugated 'lerne'.",
         },
       },
     ],
@@ -82,17 +96,17 @@ export const COURSE_UNITS: CourseUnit[] = [
     cefr: "A1",
     estimatedMinutes: 14,
     title: {
-      fr: "Commander au café, les 3 genres et dire non",
-      en: "Ordering at a Cafe, the 3 Genders & Saying No",
+      fr: "Commander au café, relais du genre et dire non (kein/nicht)",
+      en: "Ordering at a Cafe, Gender Signal Relay & kein/nicht",
     },
     goal: {
-      fr: "Commander café, eau plate et petits pains, décoder der/die/das par la fin du mot et distinguer kein vs nicht.",
-      en: "Order coffee, still water, and rolls, spot der/die/das via suffixes, and separate 'kein' from 'nicht'.",
+      fr: "Commander directement en allemand au comptoir, voir le relais -s sur « ein stilles Wasser » et manier kein vs nicht.",
+      en: "Order directly at a Berlin counter, spot the '-s' signal relay on 'ein stilles Wasser', and choose kein vs nicht.",
     },
-    grammarModuleId: "mod_pt2_svo_gender",
+    grammarModuleId: "mod_concept_monoflexion",
     unitCoachTip: {
-      fr: "À Berlin, retiens « stilles Wasser » (eau plate) et « mit Karte » (par carte) : tu vas les utiliser dès ta première heure sur place.",
-      en: "Lock in 'stilles Wasser' (still water) and 'mit Karte' (by card): you will use both within an hour of landing in Berlin.",
+      fr: "Visualise directement l'objet au comptoir : bouteille d'eau plate à emporter -> « Ein stilles Wasser zum Mitnehmen, bitte ».",
+      en: "Picture the object at the counter directly: still water bottle to go -> 'Ein stilles Wasser zum Mitnehmen, bitte'.",
     },
     essentialLexemeIds: [
       "fnd_verb_haben",
@@ -107,6 +121,12 @@ export const COURSE_UNITS: CourseUnit[] = [
     practiceExercises: [
       {
         id: "uex_02_a",
+        germanContextPrompt: "Barista im Café fragt: Hallo! Was bekommen Sie?",
+        visualSceneCues: [
+          "[1x das Wasser (ohne Sprudel -> stilles)]",
+          "[unterwegs -> zum Mitnehmen]",
+          "[bitte]",
+        ],
         promptTranslation: {
           fr: "Une eau plate pour emporter, s'il vous plaît.",
           en: "One still water to go, please.",
@@ -114,12 +134,14 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Ein stilles Wasser zum Mitnehmen, bitte.",
         scrambledBricks: ["Ein", "stilles Wasser", "zum Mitnehmen,", "bitte."],
         coachingHint: {
-          fr: "« das Wasser » est neutre -> « Ein stilles Wasser », suivi de « zum Mitnehmen ».",
-          en: "'das Wasser' is neuter -> 'Ein stilles Wasser', followed by 'zum Mitnehmen'.",
+          fr: "das Wasser -> « Ein » est muet, donc « stilles » porte le -s du neutre !",
+          en: "das Wasser -> 'Ein' lacks -s, so 'stilles' relays the neuter '-s'!",
         },
       },
       {
         id: "uex_02_b",
+        germanContextPrompt: "Bäcker sagt: Nur Barzahlung heute!",
+        visualSceneCues: ["[Ich habe]", "[leider]", "[0 EUR Münzen/Scheine -> kein Bargeld]"],
         promptTranslation: {
           fr: "Je n'ai malheureusement pas d'argent comptant.",
           en: "Unfortunately I have no cash.",
@@ -127,21 +149,27 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Ich habe leider kein Bargeld.",
         scrambledBricks: ["Ich", "habe", "leider", "kein", "Bargeld."],
         coachingHint: {
-          fr: "On nie le nom « Bargeld » (pas DE comptant) -> utilise « kein » plutôt que « nicht » !",
-          en: "You are negating the noun 'Bargeld' ('no cash') -> choose 'kein'!",
+          fr: "Négation d'un nom indéfini (Bargeld) -> « kein » !",
+          en: "Negating the noun 'Bargeld' -> 'kein'!",
         },
       },
       {
         id: "uex_02_c",
+        germanContextPrompt: "Nachbar fragt: Wo kaufst du morgens Brötchen?",
+        visualSceneCues: [
+          "[Fokus Ort : Hier]",
+          "[Existenz : gibt es]",
+          "[der Bäcker -> Akkusativ : einen guten Bäcker]",
+        ],
         promptTranslation: {
-          fr: "Ici au coin de la rue, il y a une bonne boulangerie.",
-          en: "Around the corner here, there is a good bakery.",
+          fr: "Ici, il y a une bonne boulangerie.",
+          en: "Right here, there is a good bakery.",
         },
         targetGerman: "Hier gibt es einen guten Bäcker.",
         scrambledBricks: ["Hier", "gibt es", "einen guten", "Bäcker."],
         coachingHint: {
-          fr: "Après « Hier » en Position 1, le verbe « gibt » vient immédiatement en Position 2.",
-          en: "After 'Hier' in Position 1, the verb 'gibt' strikes right away in Position 2.",
+          fr: "Hier en Col. 1 -> verbe « gibt » en Col. 2 + Accusatif masculin « einen guten Bäcker ».",
+          en: "Hier in Col. 1 -> verb 'gibt' in Col. 2 + masculine Accusative 'einen guten Bäcker'.",
         },
       },
     ],
@@ -153,17 +181,17 @@ export const COURSE_UNITS: CourseUnit[] = [
     cefr: "A1",
     estimatedMinutes: 14,
     title: {
-      fr: "Questions (W-Fragen), chiffres, prix et « halb drei »",
-      en: "Questions (W-Words), Numbers, Prices & 'halb drei'",
+      fr: "Questions (W-Fragen), chiffres, prix et l'horloge « halb drei »",
+      en: "Questions (W-Words), Numbers, Prices & 'halb drei' Clock",
     },
     goal: {
-      fr: "Demander un prix, une heure ou un lieu, comprendre les nombres inversés (21 = 1-et-20) et répondre avec « doch! ».",
-      en: "Ask prices, times, and locations, decode reversed two-digit numbers (21 = 1-and-20), and counter negatives with 'doch!'.",
+      fr: "Lire l'horloge allemande directement (14:30 = halb drei) et poser des questions sur le prix ou l'horaire.",
+      en: "Read the German clock directly (14:30 = halb drei) and ask prices or departure times.",
     },
-    grammarModuleId: "mod_pt5_v2_questions",
+    grammarModuleId: "mod_concept_felder",
     unitCoachTip: {
-      fr: "Ancrage anti-piège : « halb drei » = 2 h 30 (la moitié vers 3 h). Visualise l'aiguille qui monte VERS le chiffre annoncé !",
-      en: "Trap-proof visual: 'halb drei' = 2:30 (halfway TOWARD 3). Picture the clock hand climbing toward the named hour!",
+      fr: "Regarde le cadran « 14:30 » et pense directement « halb drei » (la moitié du chemin vers 3) sans jamais convertir par le français.",
+      en: "See '14:30' on the clock and think 'halb drei' (halfway toward 3) directly without converting through English.",
     },
     essentialLexemeIds: [
       "fnd_q_wer_was",
@@ -178,6 +206,8 @@ export const COURSE_UNITS: CourseUnit[] = [
     practiceExercises: [
       {
         id: "uex_03_a",
+        germanContextPrompt: "Am Fahrkartenautomaten: Du siehst keinen Preis für das Ticket.",
+        visualSceneCues: ["[Entschuldigung]", "[Frage Preis : wie viel + kostet]", "[das Ticket?]"],
         promptTranslation: {
           fr: "Excusez-moi, combien coûte le billet ?",
           en: "Excuse me, how much does the ticket cost?",
@@ -185,12 +215,14 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Entschuldigung, wie viel kostet das Ticket?",
         scrambledBricks: ["Entschuldigung,", "wie viel", "kostet", "das Ticket?"],
         coachingHint: {
-          fr: "Mot interrogatif « wie viel » + verbe « kostet » immédiatement derrière.",
-          en: "Question chunk 'wie viel' + conjugated verb 'kostet' immediately after.",
+          fr: "wie viel (Col. 1) + kostet (Col. 2) + das Ticket.",
+          en: "wie viel (Col. 1) + kostet (Col. 2) + das Ticket.",
         },
       },
       {
         id: "uex_03_b",
+        germanContextPrompt: "Freundin fragt: Wann treffen wir uns heute? [Uhr zeigt: 14:30]",
+        visualSceneCues: ["[Wir + treffen uns]", "[Zeit : heute]", "[14:30 -> um halb drei]"],
         promptTranslation: {
           fr: "On se rejoint aujourd'hui à quatorze heures trente (2 h 30).",
           en: "We are meeting today at two-thirty.",
@@ -198,12 +230,19 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Wir treffen uns heute um halb drei.",
         scrambledBricks: ["Wir", "treffen uns", "heute", "um halb drei."],
         coachingHint: {
-          fr: "2 h 30 = « halb drei » (la moitié vers 3 h) précédé de « um » pour l'heure précise.",
-          en: "2:30 = 'halb drei' (halfway to 3), introduced by 'um' for exact clock times.",
+          fr: "14:30 = mi-chemin vers 3 -> « um halb drei ».",
+          en: "14:30 = halfway toward 3 -> 'um halb drei'.",
         },
       },
       {
         id: "uex_03_c",
+        germanContextPrompt: "Am Bahnsteig: Du suchst die Abfahrtszeit für den nächsten Zug.",
+        visualSceneCues: [
+          "[Frage Zeit : Wann]",
+          "[Pos. 2 : fährt]",
+          "[der nächste Zug]",
+          "[Satzende : ab?]",
+        ],
         promptTranslation: {
           fr: "Quand part le prochain train ?",
           en: "When does the next train depart?",
@@ -211,8 +250,8 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Wann fährt der nächste Zug ab?",
         scrambledBricks: ["Wann", "fährt", "der nächste Zug", "ab?"],
         coachingHint: {
-          fr: "« Wann » en Siège 1, « fährt » en Siège 2, et le préfixe « ab » ferme la question !",
-          en: "'Wann' in Seat 1, 'fährt' in Seat 2, and detachable 'ab' closes the bracket!",
+          fr: "Wann (Col. 1) + fährt (Col. 2) ... + ab (Col. 4).",
+          en: "Wann (Col. 1) + fährt (Col. 2) ... + ab (Col. 4).",
         },
       },
     ],
@@ -224,17 +263,17 @@ export const COURSE_UNITS: CourseUnit[] = [
     cefr: "A1",
     estimatedMinutes: 15,
     title: {
-      fr: "Pouvoir, vouloir, devoir : les 6 verbes modaux à l'épicerie",
-      en: "Can, Would Like, Must: The 6 Modal Verbs & Groceries",
+      fr: "La Tenaille des 6 Modaux (möchten, können, müssen) au quotidien",
+      en: "The 6-Modal Bracket (möchten, können, müssen) in Daily Life",
     },
     goal: {
-      fr: "Former 30 % de tes phrases parlées sans effort grâce à la tenaille [Modal en Pos. 2 ... Verbe à l'infinitif à la fin].",
-      en: "Build 30% of everyday spoken German effortlessly with the [Modal in Pos. 2 ... Raw Infinitive at End] bracket.",
+      fr: "Activer automatiquement la tenaille [Modal Pos. 2 ... Infinitif Fin] pour commander, demander de l'aide ou une permission.",
+      en: "Fire the [Modal Pos. 2 ... Raw Infinitive End] bracket automatically for requests, ability, and permission.",
     },
-    grammarModuleId: "mod_pt4_satzklammer",
+    grammarModuleId: "mod_concept_felder",
     unitCoachTip: {
-      fr: "Les modaux sont un cadeau : tu conjugues seulement le petit modal (ich möchte / ich kann / ich muss), et l'action va tout au bout en -en sans jamais changer !",
-      en: "Modals are a cheat code: conjugate only the short modal (ich möchte / ich kann / ich muss), and drop the action verb at the very end untouched!",
+      fr: "Pense en 2 piliers : pose ton intention en Col. 2 (ich möchte / können Sie / darf ich), mets les détails au milieu, et ferme avec l'action brute en -en.",
+      en: "Think in 2 posts: plant your modal intent in Col. 2, drop details in the middle, and close with the raw -en action.",
     },
     essentialLexemeIds: [
       "fnd_mod_moechten",
@@ -250,6 +289,12 @@ export const COURSE_UNITS: CourseUnit[] = [
     practiceExercises: [
       {
         id: "uex_04_a",
+        germanContextPrompt: "Im Café am Morgen: Was möchten Sie?",
+        visualSceneCues: [
+          "[Wunsch : Ich möchte]",
+          "[Objekt : einen Kaffee zum Mitnehmen]",
+          "[Klammer Ende : bestellen]",
+        ],
         promptTranslation: {
           fr: "Je voudrais commander un café pour emporter.",
           en: "I would like to order a coffee to go.",
@@ -257,12 +302,18 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Ich möchte einen Kaffee zum Mitnehmen bestellen.",
         scrambledBricks: ["Ich", "möchte", "einen Kaffee", "zum Mitnehmen", "bestellen."],
         coachingHint: {
-          fr: "Tenaille modale : « möchte » tient la Position 2 et « bestellen » ferme la phrase tout au bout.",
-          en: "Modal bracket: 'möchte' holds Position 2 and raw 'bestellen' closes the end.",
+          fr: "möchte (Col. 2) ... bestellen (Col. 4).",
+          en: "möchte (Col. 2) ... bestellen (Col. 4).",
         },
       },
       {
         id: "uex_04_b",
+        germanContextPrompt: "Am Telefon: Die Person spricht viel zu schnell.",
+        visualSceneCues: [
+          "[Bitte Ja/Nein : Können Sie]",
+          "[das · bitte langsamer]",
+          "[Klammer Ende : sagen?]",
+        ],
         promptTranslation: {
           fr: "Pouvez-vous dire ça plus lentement, s'il vous plaît ?",
           en: "Can you say that more slowly, please?",
@@ -270,12 +321,18 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Können Sie das bitte langsamer sagen?",
         scrambledBricks: ["Können", "Sie", "das", "bitte langsamer", "sagen?"],
         coachingHint: {
-          fr: "Question Oui/Non avec modal : « Können » en tête, et l'infinitif « sagen » tout à la fin.",
-          en: "Yes/No modal question: 'Können' up front, raw infinitive 'sagen' at the very end.",
+          fr: "Können ouvre la question, sagen ferme la Colonne 4.",
+          en: "Können opens the question, raw sagen closes Column 4.",
         },
       },
       {
         id: "uex_04_c",
+        germanContextPrompt: "An der Kasse im Späti: Du hast nur deine Bankkarte.",
+        visualSceneCues: [
+          "[Erlaubnis : Darf ich]",
+          "[Ort + Mittel : hier mit Karte]",
+          "[Klammer Ende : zahlen?]",
+        ],
         promptTranslation: {
           fr: "Est-ce que j'ai le droit de payer par carte ici ?",
           en: "May I pay by card here?",
@@ -283,8 +340,8 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Darf ich hier mit Karte zahlen?",
         scrambledBricks: ["Darf", "ich", "hier", "mit Karte", "zahlen?"],
         coachingHint: {
-          fr: "Permission = « Darf ich ... », et le verbe d'action « zahlen » tout au bout.",
-          en: "Permission = 'Darf ich ...', with 'zahlen' closing the sentence.",
+          fr: "Darf (permission) en tête + zahlen à l'infinitif tout au bout.",
+          en: "Darf up front + raw zahlen closing the end.",
         },
       },
     ],
@@ -296,17 +353,17 @@ export const COURSE_UNITS: CourseUnit[] = [
     cefr: "A1",
     estimatedMinutes: 15,
     title: {
-      fr: "Bouger en U-Bahn et multiplier ses mots par les préfixes",
-      en: "Navigating the U-Bahn & Multiplying Words with Prefixes",
+      fr: "Propulsion (gehen/fahren) et vecteurs spatiaux en U-Bahn",
+      en: "Propulsion (gehen/fahren) & Spatial Vectors on the U-Bahn",
     },
     goal: {
-      fr: "Te déplacer dans tout Berlin (einsteigen, umsteigen, aussteigen, ankommen, abfahren) et utiliser le Vrai Arbre 1-à-1.",
-      en: "Ride any Berlin U-Bahn/S-Bahn line (einsteigen, umsteigen, aussteigen, ankommen, abfahren) and unlock the 1-to-1 Prefix Tree.",
+      fr: "Penser les trajets berlinois directement en [Mouvement physique + Flèche spatiale à la fin] (ein, um, aus, ab, an).",
+      en: "Think Berlin transit directly as [Physical Motion + Spatial Vector at End] (ein, um, aus, ab, an).",
     },
-    grammarModuleId: "mod_pt4_satzklammer",
+    grammarModuleId: "mod_concept_wortbildung",
     unitCoachTip: {
-      fr: "C'est ici que ton idée d'arbre prend toute sa puissance : maintenant que tu connais la tenaille, 1 racine + 5 préfixes te donne 5 verbes de transport d'un seul coup.",
-      en: "Here is where your verb-tree superpower kicks in: now that you know the Sentence Bracket, 1 root + 5 spatial prefixes unlocks 5 transit verbs at once.",
+      fr: "Ne pense jamais « embarquer / correspondance / débarquer » : vois la marche [steigen] + la flèche [ein = dedans / um = changement / aus = dehors].",
+      en: "Do not think 'board / transfer / exit': see the step [steigen] + the spatial arrow [ein = in / um = switch / aus = out].",
     },
     essentialLexemeIds: [
       "fnd_surv_transit_steigen",
@@ -322,6 +379,13 @@ export const COURSE_UNITS: CourseUnit[] = [
     practiceExercises: [
       {
         id: "uex_05_a",
+        germanContextPrompt: "Anzeigetafel am Hauptbahnhof: [ICE Berlin · 08:00 · Abfahrt]",
+        visualSceneCues: [
+          "[Der Zug]",
+          "[Schienen-Bewegung : fährt]",
+          "[08:00 : um acht Uhr]",
+          "[Vektor Start/Weg : ab]",
+        ],
         promptTranslation: {
           fr: "Le train part à huit heures.",
           en: "The train departs at eight o'clock.",
@@ -329,12 +393,15 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Der Zug fährt um acht Uhr ab.",
         scrambledBricks: ["Der Zug", "fährt", "um acht Uhr", "ab."],
         coachingHint: {
-          fr: "« ab·fahren » est séparable : « fährt » reste en Position 2 et « ab » ferme la tenaille.",
-          en: "'ab·fahren' splits: 'fährt' holds Position 2 while 'ab' snaps to the end.",
+          fr: "fährt en Col. 2 + vecteur détaché « ab » en Col. 4.",
+          en: "fährt in Col. 2 + detached vector 'ab' in Col. 4.",
         },
       },
       {
         id: "uex_05_b",
+        germanContextPrompt:
+          "U-Bahn-Plan: [Start hier -> ein] + [Alexanderplatz -> Linie wechseln: um]",
+        visualSceneCues: ["[Wir steigen ... hier ... ein]", "[und steigen ... am Alex ... um]"],
         promptTranslation: {
           fr: "On embarque ici et on change de ligne à Alexanderplatz.",
           en: "We board here and transfer at Alexanderplatz.",
@@ -342,12 +409,15 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Wir steigen hier ein und steigen am Alex um.",
         scrambledBricks: ["Wir", "steigen", "hier", "ein", "und steigen", "am Alex", "um."],
         coachingHint: {
-          fr: "Deux petites tenailles reliées par « und » : steigen ... ein, puis steigen ... um !",
-          en: "Two crisp brackets linked by 'und': steigen ... ein, then steigen ... um!",
+          fr: "Deux vecteurs sur steigen : steigen ... ein, puis steigen ... um.",
+          en: "Two vectors on steigen: steigen ... ein, then steigen ... um.",
         },
       },
       {
         id: "uex_05_c",
+        germanContextPrompt:
+          "Tourist fragt auf der Straße: Wo ist die U-Bahn-Station? [Pfeil: ↑ dann ←]",
+        visualSceneCues: ["[Zu Fuß höflich : Gehen Sie]", "[↑ hier geradeaus]", "[dann ← links]"],
         promptTranslation: {
           fr: "Allez tout droit ici, puis à gauche.",
           en: "Go straight ahead here and then left.",
@@ -355,8 +425,8 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Gehen Sie hier geradeaus und dann links.",
         scrambledBricks: ["Gehen Sie", "hier", "geradeaus", "und dann", "links."],
         coachingHint: {
-          fr: "Impératif poli : verbe « Gehen » + « Sie » tout au début.",
-          en: "Polite imperative: verb 'Gehen' + 'Sie' right up front.",
+          fr: "À pied = Gehen Sie + trajectoire ↑ geradeaus -> ← links.",
+          en: "On foot = Gehen Sie + ↑ geradeaus -> ← links.",
         },
       },
     ],
@@ -368,17 +438,17 @@ export const COURSE_UNITS: CourseUnit[] = [
     cefr: "A2",
     estimatedMinutes: 16,
     title: {
-      fr: "Quartier, vélo et boussole spatiale (Wohin vs Wo)",
-      en: "Neighborhood Life, Bikes & Spatial Cases (Wohin vs Wo)",
+      fr: "Posture (stehen/liegen) et franchissement spatial (Wohin vs Wo)",
+      en: "Object Posture (stehen/liegen) & Spatial Thresholds (Wohin vs Wo)",
     },
     goal: {
-      fr: "Situer tout objet ou lieu sans hésiter entre mouvement (Wohin -> Accusatif den) et position immobile (Wo -> Datif dem).",
-      en: "Place and locate anything effortlessly by contrasting boundary-crossing motion (Wohin -> den) vs static location (Wo -> dem).",
+      fr: "Voir un objet dans l'espace comme un natif : à plat vs debout, et franchissement (auf den Tisch) vs ancrage (auf dem Tisch).",
+      en: "See objects in space like a native: flat vs upright, and boundary crossing (auf den Tisch) vs static rest (auf dem Tisch).",
     },
-    grammarModuleId: "mod_cl_cases_space",
+    grammarModuleId: "mod_concept_kasus",
     unitCoachTip: {
-      fr: "Pose-toi une seule question visuelle : est-ce que je franchis une limite (A -> B = den) ou est-ce que je suis déjà posé sur place (immobile = dem/der) ?",
-      en: "Ask one visual question: am I crossing into a space (A -> B = den), or already resting inside that zone (static = dem/der)?",
+      fr: "Regarde la scène : 1) La clé est plate -> legen/liegen ; 2) Est-ce que ta main la dépose (A->B = den) ou est-elle déjà posée sans bouger (dem) ?",
+      en: "Scan two visuals: 1) Key lies flat -> legen/liegen; 2) Moving onto surface (A->B = den) or resting still (dem)?",
     },
     essentialLexemeIds: [
       "fnd_surv_home_warmmiete",
@@ -393,6 +463,13 @@ export const COURSE_UNITS: CourseUnit[] = [
     practiceExercises: [
       {
         id: "uex_06_a",
+        germanContextPrompt:
+          "Szene: Deine Hand bewegt den flachen Schlüssel -> auf die Tischfläche (Wohin?).",
+        visualSceneCues: [
+          "[Ich + lege (flach bewegen)]",
+          "[Objekt : den Schlüssel]",
+          "[Ziel A->B : auf den Tisch]",
+        ],
         promptTranslation: {
           fr: "Je pose la clé sur la table (mouvement vers la table).",
           en: "I put the key onto the table (movement onto surface).",
@@ -400,12 +477,18 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Ich lege den Schlüssel auf den Tisch.",
         scrambledBricks: ["Ich", "lege", "den Schlüssel", "auf den Tisch."],
         coachingHint: {
-          fr: "Mouvement Wohin ? -> Accusatif masculin « auf den Tisch » (et objet direct « den Schlüssel »).",
-          en: "Wohin? boundary crossing -> masculine Accusative 'auf den Tisch'.",
+          fr: "Mouvement à plat = lege + franchissement Wohin -> auf DEN Tisch.",
+          en: "Flat placement = lege + Wohin crossing -> auf DEN Tisch.",
         },
       },
       {
         id: "uex_06_b",
+        germanContextPrompt: "Szene: Der Schlüssel ruht schon still auf der Tischfläche (Wo?).",
+        visualSceneCues: [
+          "[Subjekt : Der Schlüssel]",
+          "[flach ruhend : liegt]",
+          "[Ort statisch : auf dem Tisch]",
+        ],
         promptTranslation: {
           fr: "La clé est posée sur la table (immobile).",
           en: "The key is lying on the table (static).",
@@ -413,21 +496,28 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Der Schlüssel liegt auf dem Tisch.",
         scrambledBricks: ["Der Schlüssel", "liegt", "auf dem Tisch."],
         coachingHint: {
-          fr: "Position immobile Wo ? -> Datif masculin « auf dem Tisch » !",
-          en: "Static Wo? location -> masculine Dative 'auf dem Tisch'!",
+          fr: "Immobile à plat = liegt + ancrage Wo -> auf DEM Tisch.",
+          en: "Static flat = liegt + Wo anchor -> auf DEM Tisch.",
         },
       },
       {
         id: "uex_06_c",
+        germanContextPrompt: "Fahrrad-Werkstatt: Die Lampe vorne bleibt dunkel.",
+        visualSceneCues: [
+          "[Das Licht]",
+          "[geht]",
+          "[Negation : nicht mehr]",
+          "[Kontakt/Strom : an]",
+        ],
         promptTranslation: {
-          fr: "La lumière avant ne s'allume plus.",
-          en: "The front light no longer turns on.",
+          fr: "La lumière ne s'allume plus.",
+          en: "The light no longer turns on.",
         },
         targetGerman: "Das Licht geht nicht mehr an.",
         scrambledBricks: ["Das Licht", "geht", "nicht mehr", "an."],
         coachingHint: {
-          fr: "« an·gehen » (s'allumer) sépare « geht » en Pos. 2 et « an » à la toute fin.",
-          en: "'an·gehen' (turn on) keeps 'geht' in Pos. 2 and sends 'an' to the end.",
+          fr: "an·gehen (s'allumer) : geht en Col. 2, nicht mehr juste avant « an » en Col. 4.",
+          en: "an·gehen (come on): geht in Col. 2, nicht mehr right before 'an' in Col. 4.",
         },
       },
     ],
@@ -439,17 +529,17 @@ export const COURSE_UNITS: CourseUnit[] = [
     cefr: "A2",
     estimatedMinutes: 16,
     title: {
-      fr: "Raconter sa journée et son emménagement (Passé parlé Perfekt)",
-      en: "Talking About Your Day & Moving In (Spoken Perfekt)",
+      fr: "Raconter sa journée en allemand parlé (Perfekt & war/hatte)",
+      en: "Telling Your Day in Spoken German (Perfekt & war/hatte)",
     },
     goal: {
-      fr: "Parler au passé comme un vrai Berlinois avec « habe / bin + Partizip II » et placer « -ge- » au bon endroit.",
-      en: "Speak in the past tense like a Berliner using 'habe / bin + Partizip II' and wedge '-ge-' cleanly.",
+      fr: "Parler du passé avec le réflexe natif berlinois : « bin » si déplacement A->B, « habe » sinon, et zéro ge- sur les soudés.",
+      en: "Narrate past events with the Berlin reflex: 'bin' for A->B motion, 'habe' otherwise, and zero ge- on welded prefixes.",
     },
-    grammarModuleId: "mod_pt4_satzklammer",
+    grammarModuleId: "mod_concept_tempus_ton",
     unitCoachTip: {
-      fr: "À l'oral à Berlin, oublie les longs tableaux de passé littéraire : « ich war » (j'étais) + « ich hatte » (j'avais) + le Perfekt (« ich habe gemacht / ich bin gefahren ») couvrent 98 % des conversations !",
-      en: "In spoken Berlin German, skip literary past tables: 'ich war' (was) + 'ich hatte' (had) + Perfekt ('ich habe gemacht / ich bin gefahren') cover 98% of real life!",
+      fr: "Demande-toi uniquement : est-ce que mon corps a changé de lieu (A->B = ich bin ... angekommen) ou fait une action sur place (ich habe ... eingekauft) ?",
+      en: "Ask one physical question: did my body move A->B ('ich bin ... angekommen') or act on something ('ich habe ... eingekauft')?",
     },
     essentialLexemeIds: [
       "fnd_time_heute_morgen_gestern",
@@ -464,6 +554,12 @@ export const COURSE_UNITS: CourseUnit[] = [
     practiceExercises: [
       {
         id: "uex_07_a",
+        germanContextPrompt: "Kollege fragt: Seit wann bist du in Berlin? [Reise A->B war gestern]",
+        visualSceneCues: [
+          "[A->B Bewegung : Ich bin]",
+          "[Zeit : gestern · Ort : in Berlin]",
+          "[an + ge + kommen]",
+        ],
         promptTranslation: {
           fr: "Je suis arrivé à Berlin hier.",
           en: "I arrived in Berlin yesterday.",
@@ -471,25 +567,38 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Ich bin gestern in Berlin angekommen.",
         scrambledBricks: ["Ich", "bin", "gestern", "in Berlin", "angekommen."],
         coachingHint: {
-          fr: "Déplacement A -> B = auxiliaire « bin », et -ge- se glisse dans « an·ge·kommen » tout au bout.",
-          en: "A-to-B motion takes 'bin', and '-ge-' tucks inside 'an·ge·kommen' at the end.",
+          fr: "Trajet A->B -> bin (Col. 2) ... an·ge·kommen (Col. 4).",
+          en: "A->B travel -> bin (Col. 2) ... an·ge·kommen (Col. 4).",
         },
       },
       {
         id: "uex_07_b",
+        germanContextPrompt: "Im Büro: Hast du meine Nachricht gesehen?",
+        visualSceneCues: [
+          "[Ich habe]",
+          "[Objekt : Ihre Nachricht · heute]",
+          "[be- fest verbunden : bekommen]",
+        ],
         promptTranslation: {
-          fr: "J'ai reçu votre courriel aujourd'hui.",
-          en: "I received your email today.",
+          fr: "J'ai reçu votre message aujourd'hui.",
+          en: "I received your message today.",
         },
         targetGerman: "Ich habe Ihre Nachricht heute bekommen.",
         scrambledBricks: ["Ich", "habe", "Ihre Nachricht", "heute", "bekommen."],
         coachingHint: {
-          fr: "« be- » est inséparable : jamais de « ge- » (bekommen, pas gebekommen !).",
-          en: "'be-' is inseparable: never add 'ge-' ('bekommen', never 'gebekommen'!).",
+          fr: "be- est non accentué et soudé -> jamais de ge- (bekommen).",
+          en: "be- is unstressed and welded -> never add ge- (bekommen).",
         },
       },
       {
         id: "uex_07_c",
+        germanContextPrompt:
+          "Was habt ihr am Samstagvormittag gemacht? [Wochenmarkt · Lebensmittel]",
+        visualSceneCues: [
+          "[Wir haben]",
+          "[Zeit : am Samstag · Ort Wo : auf dem Markt]",
+          "[ein + ge + kauft]",
+        ],
         promptTranslation: {
           fr: "Nous avons fait l'épicerie au marché samedi.",
           en: "We did our grocery shopping at the market on Saturday.",
@@ -497,8 +606,8 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Wir haben am Samstag auf dem Markt eingekauft.",
         scrambledBricks: ["Wir", "haben", "am Samstag", "auf dem Markt", "eingekauft."],
         coachingHint: {
-          fr: "« ein·kaufen » est séparable -> « haben » en Pos. 2 et « ein·ge·kauft » tout au bout.",
-          en: "'ein·kaufen' is separable -> 'haben' in Pos. 2 and 'ein·ge·kauft' at the end.",
+          fr: "Temps (am Samstag) avant Lieu (auf dem Markt) + ein·ge·kauft en Col. 4.",
+          en: "Time (am Samstag) before Place (auf dem Markt) + ein·ge·kauft in Col. 4.",
         },
       },
     ],
@@ -510,17 +619,17 @@ export const COURSE_UNITS: CourseUnit[] = [
     cefr: "A2",
     estimatedMinutes: 16,
     title: {
-      fr: "Sortir avec des amis, santé et fluidité V2 naturelle",
-      en: "Social Plans, Pharmacy/Health & Natural V2 Flow",
+      fr: "Valence directe (anrufen/helfen), vie sociale et fluidité V2",
+      en: "Direct Valency (anrufen/helfen), Social Plans & V2 Flow",
     },
     goal: {
-      fr: "Proposer une sortie (« Hast du Lust? »), gérer pharmacie/rendez-vous et commencer tes phrases par le temps ou le lieu avec l'inversion V2 automatique.",
-      en: "Make social plans ('Hast du Lust?'), handle pharmacy/appointments, and start sentences naturally with time or place using automatic V2 inversion.",
+      fr: "Enchaîner naturellement focus en Colonne 1, contrats de valence (dich anrufen, dir helfen) et invitations berlinoises.",
+      en: "Flow effortlessly across fronted Column-1 topics, verb valency contracts (dich anrufen, dir helfen), and Berlin social plans.",
     },
-    grammarModuleId: "mod_pt5_v2_questions",
+    grammarModuleId: "mod_concept_valenz",
     unitCoachTip: {
-      fr: "Une fois l'Unité 8 bouclée, tu possèdes tout le squelette A1-A2 de survie parlée à Berlin : tu peux engager, questionner, commander, te déplacer, raconter ta journée et socialiser.",
-      en: "Finishing Unit 8 completes your entire A1-A2 spoken survival skeleton for Berlin: greetings, ordering, transit, spatial cases, spoken past, and social plans.",
+      fr: "Avec l'Unité 8, tu boucles tout le socle A1-A2 en pensant directement avec la grille à 5 champs et les contrats de verbes allemands.",
+      en: "Completing Unit 8 locks in your entire A1-A2 Berlin survival system through direct 5-field framing and German verb contracts.",
     },
     essentialLexemeIds: [
       "fnd_surv_social_treffen",
@@ -537,9 +646,14 @@ export const COURSE_UNITS: CourseUnit[] = [
     practiceExercises: [
       {
         id: "uex_08_a",
+        germanContextPrompt: "Freund fragt: Bist du heute im Büro und was machst du abends?",
+        visualSceneCues: [
+          "[Fokus 1 : Heute -> arbeite ich zu Hause]",
+          "[aber Fokus 2 : heute Abend -> gehen wir aus]",
+        ],
         promptTranslation: {
-          fr: "Aujourd'hui je travaille de la maison, mais ce soir nous sortons.",
-          en: "Today I am working from home, but tonight we are going out.",
+          fr: "Aujourd'hui je travaille à la maison, mais ce soir on sort.",
+          en: "Today I work at home, but tonight we are going out.",
         },
         targetGerman: "Heute arbeite ich zu Hause, aber heute Abend gehen wir aus.",
         scrambledBricks: [
@@ -551,41 +665,54 @@ export const COURSE_UNITS: CourseUnit[] = [
           "aus.",
         ],
         coachingHint: {
-          fr: "Double inversion V2 : « Heute -> arbeite ich » et après aber, « heute Abend -> gehen wir ... aus » !",
-          en: "Double V2 anchor: 'Heute -> arbeite ich', and after 'aber', 'heute Abend -> gehen wir ... aus'!",
+          fr: "Heute en Col. 1 -> arbeite ich ; après aber (Pos. 0), heute Abend en Col. 1 -> gehen wir ... aus.",
+          en: "Heute in Col. 1 -> arbeite ich; after aber (Pos. 0), heute Abend in Col. 1 -> gehen wir ... aus.",
         },
       },
       {
         id: "uex_08_b",
+        germanContextPrompt:
+          "Telefonat versprechen: [Valenz: jemanden (Akk.) an·rufen · Zeit: morgen früh]",
+        visualSceneCues: [
+          "[Ich + rufe]",
+          "[Valenz Akkusativ : dich]",
+          "[morgen früh + Klammer : an]",
+        ],
         promptTranslation: {
-          fr: "Je t'appelle demain matin (sans préposition « à » !).",
+          fr: "Je t'appelle demain matin.",
           en: "I will call you tomorrow morning.",
         },
         targetGerman: "Ich rufe dich morgen früh an.",
         scrambledBricks: ["Ich", "rufe", "dich", "morgen früh", "an."],
         coachingHint: {
-          fr: "Piège québécois : « an·rufen » prend directement « dich » (accusatif), jamais « à toi / dir » !",
-          en: "'an·rufen' splits into 'rufe' (Pos. 2) + direct object 'dich' + 'an' at the end.",
+          fr: "Contrat de valence de an·rufen = Accusatif direct « dich » (jamais dir).",
+          en: "Valency contract of an·rufen = direct Accusative 'dich' + closing 'an'.",
         },
       },
       {
         id: "uex_08_c",
+        germanContextPrompt: "Pause um 15 Uhr: Du lädst eine Kollegin spontan ins Café ein.",
+        visualSceneCues: [
+          "[Frage : Hast du]",
+          "[Zeit : gleich]",
+          "[Ausdruck : Lust auf + Akkusativ (einen Kaffee)?]",
+        ],
         promptTranslation: {
-          fr: "Ça te tente-tu de prendre un café tantôt ?",
-          en: "Do you feel like grabbing a coffee shortly?",
+          fr: "Ça te tente-tu de prendre un café tout de suite ?",
+          en: "Do you feel like grabbing a coffee right now?",
         },
         targetGerman: "Hast du gleich Lust auf einen Kaffee?",
         scrambledBricks: ["Hast", "du", "gleich", "Lust", "auf einen Kaffee?"],
         coachingHint: {
-          fr: "Expression idiomatique berlinoise : « Lust haben auf + Accusatif (einen Kaffee) ».",
-          en: "Natural idiom: 'Lust haben auf + Accusative (einen Kaffee)'.",
+          fr: "Lust haben auf + Accusatif masculin (einen Kaffee).",
+          en: "Lust haben auf + masculine Accusative (einen Kaffee).",
         },
       },
     ],
   },
 
   // =========================================================================
-  // TRACK 2: EXTENSION B1-B2 (UNITS 9 TO 12 - ADVANCED NUANCE & PRO BERLIN)
+  // TRACK 2: EXTENSION B1-B2 (UNITS 9 TO 12 - ADVANCED SYSTEM & PRO BERLIN)
   // =========================================================================
   {
     id: "unit_09_connectors_nebensatz",
@@ -594,17 +721,17 @@ export const COURSE_UNITS: CourseUnit[] = [
     cefr: "B1",
     estimatedMinutes: 16,
     title: {
-      fr: "Expliquer pourquoi et nuancer (weil, dass, ob : verbe à la fin)",
-      en: "Explaining Why & Nuance (weil, dass, ob: Verb-Final Clauses)",
+      fr: "Aimants de subordonnée (weil, dass, ob) vs inversion (deshalb)",
+      en: "Subordinating End-Magnets (weil, dass, ob) vs V2 Inverter (deshalb)",
     },
     goal: {
-      fr: "Justifier tes choix et poser des questions indirectes polies (« Wissen Sie, ob... ») sans te tromper sur la place du verbe.",
-      en: "Explain reasons and ask polite indirect questions ('Wissen Sie, ob...') with rock-solid verb-final placement.",
+      fr: "Piloter la position du verbe entre Colonne 2 (deshalb) et Colonne 4 (weil, ob, dass) sans effort conscient.",
+      en: "Steer the finite verb smoothly between Column 2 (deshalb) and Column 4 (weil, ob, dass).",
     },
-    grammarModuleId: "mod_pt6_nebensatz_b1c1",
+    grammarModuleId: "mod_concept_tempus_ton",
     unitCoachTip: {
-      fr: "Extension B1 : dès que tu prononces « weil, dass, wenn, ob, obwohl », visualise un aimant au point final qui attire ton verbe conjugué tout au bout.",
-      en: "B1 Extension: the moment you say 'weil, dass, wenn, ob, obwohl', picture a magnet on the period pulling your conjugated verb to the end.",
+      fr: "Visualise la Colonne 2 : « ob / weil / dass » s'assoit dedans et pousse le verbe conjugué rejoindre la Colonne 4 (en ressoudant le préfixe : abfährt).",
+      en: "Picture Column 2: 'ob / weil / dass' fills the Left Post, sliding the finite verb to Column 4 (welding separables: abfährt).",
     },
     essentialLexemeIds: [
       "lex_v_nachdenken_01",
@@ -618,32 +745,53 @@ export const COURSE_UNITS: CourseUnit[] = [
     practiceExercises: [
       {
         id: "uex_09_a",
+        germanContextPrompt: "Am Gleis Ostkreuz: Indirekte Frage mit [ob -> Verb ans Ende!]",
+        visualSceneCues: [
+          "[Wissen Sie,]",
+          "[Magnet : ob]",
+          "[die S42 · hier]",
+          "[wieder verschmolzen am Ende : abfährt?]",
+        ],
         promptTranslation: {
           fr: "Savez-vous si le train S42 part ici ?",
-          en: "Do you know whether the S42 train departs here?",
+          en: "Do you know whether the S42 departs here?",
         },
         targetGerman: "Wissen Sie, ob die S42 hier abfährt?",
         scrambledBricks: ["Wissen Sie,", "ob", "die S42", "hier", "abfährt?"],
         coachingHint: {
-          fr: "« ob » attire « fährt » à la fin, où il se recolle à « ab » -> « abfährt » !",
-          en: "'ob' pulls 'fährt' to the end, welding it back onto 'ab' -> 'abfährt'!",
+          fr: "ob repousse fährt en fin de phrase, où il se recolle à ab -> abfährt.",
+          en: "ob pushes fährt to the end, snapping it back onto ab -> abfährt.",
         },
       },
       {
         id: "uex_09_b",
+        germanContextPrompt: "Grund angeben mit [weil -> Verb ans Ende]: Starkregen in Berlin.",
+        visualSceneCues: [
+          "[Ich nehme die U-Bahn,]",
+          "[Magnet : weil]",
+          "[es heute stark]",
+          "[Ende : regnet]",
+        ],
         promptTranslation: {
           fr: "Je prends le métro parce qu'il pleut fort aujourd'hui.",
-          en: "I am taking the subway because it is raining hard today.",
+          en: "I am taking the U-Bahn because it is raining hard today.",
         },
         targetGerman: "Ich nehme die U-Bahn, weil es heute stark regnet.",
         scrambledBricks: ["Ich nehme", "die U-Bahn,", "weil", "es heute", "stark", "regnet."],
         coachingHint: {
-          fr: "Après « weil », le verbe conjugué « regnet » tombe en toute dernière position.",
-          en: "After 'weil', the conjugated verb 'regnet' lands in the final slot.",
+          fr: "weil envoie le verbe conjugué « regnet » tout au bout.",
+          en: "weil sends finite 'regnet' to the final slot.",
         },
       },
       {
         id: "uex_09_c",
+        germanContextPrompt: "Folge ausdrücken mit [deshalb = Sitz 1 -> Verb sofort auf Sitz 2!]",
+        visualSceneCues: [
+          "[Es regnet stark,]",
+          "[Sitz 1 : deshalb]",
+          "[Sitz 2 : bleibe ich]",
+          "[zu Hause]",
+        ],
         promptTranslation: {
           fr: "Il pleut fort ; c'est pourquoi je reste à la maison.",
           en: "It is raining hard; therefore I am staying home.",
@@ -651,8 +799,8 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Es regnet stark, deshalb bleibe ich zu Hause.",
         scrambledBricks: ["Es regnet stark,", "deshalb", "bleibe ich", "zu Hause."],
         coachingHint: {
-          fr: "Contrairement à « weil », « deshalb » occupe le Siège 1 -> verbe « bleibe » dès la Position 2 !",
-          en: "Unlike 'weil', 'deshalb' sits in Seat 1 -> verb 'bleibe' strikes immediately in Position 2!",
+          fr: "deshalb occupe la Col. 1 -> bleibe frappe dès la Col. 2.",
+          en: "deshalb takes Col. 1 -> bleibe strikes right away in Col. 2.",
         },
       },
     ],
@@ -664,17 +812,17 @@ export const COURSE_UNITS: CourseUnit[] = [
     cefr: "B1",
     estimatedMinutes: 16,
     title: {
-      fr: "Clinique médicale, RAMQ/Krankenkasse et verbes à préposition",
-      en: "Medical Clinic, Insurance & Fixed-Preposition Verbs",
+      fr: "Clinique médicale et contrats à préposition fixe (warten auf, abhängen von)",
+      en: "Medical Clinic & Fixed-Preposition Valency (warten auf, abhängen von)",
     },
     goal: {
-      fr: "Maîtriser les couples verbe + préposition fixe (warten auf, abhängen von, denken an) lors d'un rendez-vous médical.",
-      en: "Master high-frequency verb + preposition pairs (warten auf, abhängen von, denken an) at a Berlin clinic.",
+      fr: "Activer d'un bloc les verbes à connecteur fixe (warten auf + Akk, abhängen von + Dat) en contexte médical berlinois.",
+      en: "Fire verb + fixed-preposition contracts (warten auf + Akk, abhängen von + Dat) as one automatic unit.",
     },
-    grammarModuleId: "mod_cl_cases_space",
+    grammarModuleId: "mod_concept_valenz",
     unitCoachTip: {
-      fr: "Mémorise toujours ces verbes comme un seul bloc sonore : « warten auf + Akk » (attendre qqch), « abhängen von + Dat » (dépendre de).",
-      en: "Store prepositional verbs as one fused audio chunk: 'warten auf + Akk' (wait for), 'abhängen von + Dat' (depend on).",
+      fr: "Stocke toujours le verbe avec son aimant de cas : [warten -> auf + den], [abhängen -> von + dem = vom].",
+      en: "Always store the verb fused to its case connector: [warten -> auf + den], [abhängen -> von + dem = vom].",
     },
     essentialLexemeIds: [
       "lex_n_krankenversicherungskarte_01",
@@ -688,6 +836,13 @@ export const COURSE_UNITS: CourseUnit[] = [
     practiceExercises: [
       {
         id: "uex_10_a",
+        germanContextPrompt:
+          "Arztpraxis Empfang: [Dauer bis jetzt: Präsens + seit · Valenz: warten auf + Akk.]",
+        visualSceneCues: [
+          "[Ich warte]",
+          "[Dauer : seit zwei Wochen]",
+          "[Valenz : auf diesen Termin]",
+        ],
         promptTranslation: {
           fr: "J'attends ce rendez-vous depuis deux semaines.",
           en: "I have been waiting two weeks for this appointment.",
@@ -695,12 +850,19 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Ich warte seit zwei Wochen auf diesen Termin.",
         scrambledBricks: ["Ich", "warte", "seit zwei Wochen", "auf diesen Termin."],
         coachingHint: {
-          fr: "En allemand on utilise le présent avec « seit » pour une action toujours en cours + « warten auf + Accusatif ».",
-          en: "Ongoing action uses German Present + 'seit' + 'warten auf + Accusative (diesen Termin)'.",
+          fr: "Action toujours en cours = Présent + seit (Dat.) + warten auf + Acc. (diesen Termin).",
+          en: "Ongoing state = Present + seit (Dat.) + warten auf + Acc. (diesen Termin).",
         },
       },
       {
         id: "uex_10_b",
+        germanContextPrompt:
+          "Empfang fragt nach der Karte der Krankenkasse (Perfekt: mit·bringen).",
+        visualSceneCues: [
+          "[Frage : Haben Sie]",
+          "[Ihre Krankenversicherungskarte]",
+          "[Klammer Ende : mitgebracht?]",
+        ],
         promptTranslation: {
           fr: "Avez-vous apporté votre carte d'assurance maladie ?",
           en: "Did you bring your health insurance card along?",
@@ -708,12 +870,20 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Haben Sie Ihre Krankenversicherungskarte mitgebracht?",
         scrambledBricks: ["Haben Sie", "Ihre", "Krankenversicherungskarte", "mitgebracht?"],
         coachingHint: {
-          fr: "« mit·bringen » -> participe irrégulier « mit·ge·bracht » en fermeture de tenaille.",
-          en: "'mit·bringen' -> mixed participle 'mit·ge·bracht' closing the bracket.",
+          fr: "Haben Sie ouvre la tenaille, mit·ge·bracht la ferme.",
+          en: "Haben Sie opens the bracket, mit·ge·bracht closes it.",
         },
       },
       {
         id: "uex_10_c",
+        germanContextPrompt:
+          "Wartezimmer: Dein Name kommt gleich dran (auf·rufen = Namen im Raum rufen).",
+        visualSceneCues: [
+          "[Die Ärztin]",
+          "[Pos. 2 : ruft]",
+          "[Sie · gleich]",
+          "[Klammer Ende : auf]",
+        ],
         promptTranslation: {
           fr: "La médecin vous appelle tout de suite.",
           en: "The doctor will call your name right away.",
@@ -721,8 +891,8 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Die Ärztin ruft Sie gleich auf.",
         scrambledBricks: ["Die Ärztin", "ruft", "Sie", "gleich", "auf."],
         coachingHint: {
-          fr: "« auf·rufen » (appeler son tour en salle d'attente) vs « an·rufen » (téléphoner).",
-          en: "'auf·rufen' = call out your turn in a waiting room (vs 'an·rufen' = phone someone).",
+          fr: "auf·rufen (appeler un patient en salle d'attente) vs an·rufen (téléphoner).",
+          en: "auf·rufen (call out your turn) vs an·rufen (phone call).",
         },
       },
     ],
@@ -734,17 +904,17 @@ export const COURSE_UNITS: CourseUnit[] = [
     cefr: "B2",
     estimatedMinutes: 17,
     title: {
-      fr: "Signer un bail (Mietvertrag, Kaution) et préfixes à double sens",
-      en: "Signing a Lease (Mietvertrag, Kaution) & Dual-Stress Prefixes",
+      fr: "Bail berlinois (Mietvertrag, Kaution) et préfixes à double accent",
+      en: "Berlin Leases (Mietvertrag, Kaution) & Stress-Shift Prefixes",
     },
     goal: {
-      fr: "Négocier un bail et un dépôt de garantie à Berlin, et distinguer les préfixes qui changent de sens selon la syllabe accentuée (um-, über-, unter-).",
-      en: "Navigate Berlin leases and security deposits while mastering stress-shifting prefixes (um-, über-, unter-).",
+      fr: "Sentir physiquement la bascule d'accent entre préfixe détachable concret (úm·fahren) et radical soudé abstrait (um·fáh·ren, unter·schréi·ben).",
+      en: "Feel the stress law between detachable physical prefixes (úm·fahren) and welded abstract stems (um·fáh·ren, unter·schréi·ben).",
     },
-    grammarModuleId: "mod_pt4_satzklammer",
+    grammarModuleId: "mod_concept_wortbildung",
     unitCoachTip: {
-      fr: "Règle physique : sens concret/physique = accent sur le préfixe -> il se détache (úm·fahren = renverser) ; sens abstrait = accent sur le radical -> il reste soudé (um·fáh·ren = contourner).",
-      en: "Physical law: literal disruption = stress on prefix -> splits (úm·fahren = knock over); abstract trajectory = stress on stem -> stays welded (um·fáh·ren = bypass).",
+      fr: "Écoute où tombe le coup de voix : sur le radical (unter·SCHREI·ben, um·FAH·ren) = 100 % soudé en Colonne 2 !",
+      en: "Listen for where the drumbeat falls: stem stress (unter·SCHREI·ben, um·FAH·ren) = 100% welded in Column 2!",
     },
     essentialLexemeIds: [
       "lex_n_mietvertrag_01",
@@ -759,6 +929,14 @@ export const COURSE_UNITS: CourseUnit[] = [
     practiceExercises: [
       {
         id: "uex_11_a",
+        germanContextPrompt:
+          "Wohnungsübergabe: [unter·SCHREI·ben (Stammbetonung = fest verbunden!) · der Mietvertrag]",
+        visualSceneCues: [
+          "[Wir]",
+          "[Pos. 2 fest : unterschreiben]",
+          "[Zeit : morgen]",
+          "[Akkusativ : den Mietvertrag]",
+        ],
         promptTranslation: {
           fr: "Nous signons le bail demain.",
           en: "We are signing the lease tomorrow.",
@@ -766,25 +944,35 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Wir unterschreiben morgen den Mietvertrag.",
         scrambledBricks: ["Wir", "unterschreiben", "morgen", "den Mietvertrag."],
         coachingHint: {
-          fr: "« unter·schréi·ben » (signer) a l'accent sur le radical : il reste 100 % soudé en Position 2 !",
-          en: "'unter·schréi·ben' (to sign) stresses the stem, so it stays welded in Position 2!",
+          fr: "unter·schréi·ben est accentué sur le radical -> reste soudé en Colonne 2.",
+          en: "unter·schréi·ben stresses the stem -> stays welded in Column 2.",
         },
       },
       {
         id: "uex_11_b",
+        germanContextPrompt:
+          "Verkehrsmeldung auf der A100: [um·FAH·ren = um den Stau herumfahren (fest!)]",
+        visualSceneCues: ["[Wir]", "[Pos. 2 fest : umfahren]", "[heute]", "[den Stau]"],
         promptTranslation: {
-          fr: "Nous contournons le bouchon aujourd'hui (umfahren soudé).",
-          en: "We are bypassing the traffic jam today (inseparable umfahren).",
+          fr: "Nous contournons le bouchon aujourd'hui.",
+          en: "We are bypassing the traffic jam today.",
         },
         targetGerman: "Wir umfahren heute den Stau.",
         scrambledBricks: ["Wir", "umfahren", "heute", "den Stau."],
         coachingHint: {
-          fr: "Contourner = accent sur « fáh » -> inséparable (« Wir umfahren den Stau »).",
-          en: "Bypassing = stem stress -> inseparable ('Wir umfahren den Stau').",
+          fr: "Trajectoire autour (um·fáh·ren) = soudé en Col. 2.",
+          en: "Bypassing around (um·fáh·ren) = welded in Col. 2.",
         },
       },
       {
         id: "uex_11_c",
+        germanContextPrompt: "Nebenkosten im Mietvertrag: [ÁN·passen = trennbar!]",
+        visualSceneCues: [
+          "[Wir]",
+          "[Pos. 2 : passen]",
+          "[die Vorauszahlung · jedes Jahr]",
+          "[Ende : an]",
+        ],
         promptTranslation: {
           fr: "Nous ajustons les versements anticipés chaque année.",
           en: "We adjust the advance payments every year.",
@@ -792,8 +980,8 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Wir passen die Vorauszahlung jedes Jahr an.",
         scrambledBricks: ["Wir", "passen", "die Vorauszahlung", "jedes Jahr", "an."],
         coachingHint: {
-          fr: "« an·passen » (ajuster) est séparable : « passen » en Pos. 2 et « an » à la fin.",
-          en: "'an·passen' (adjust) splits into 'passen' (Pos. 2) and 'an' at the end.",
+          fr: "án·passen a l'accent sur le préfixe -> passen ... an.",
+          en: "án·passen stresses the prefix -> passen ... an.",
         },
       },
     ],
@@ -805,17 +993,17 @@ export const COURSE_UNITS: CourseUnit[] = [
     cefr: "B2",
     estimatedMinutes: 18,
     title: {
-      fr: "Allemand professionnel, CPA/finance et blocs Nom-Verbe",
-      en: "Professional German, CPA/Finance & Noun-Verb Collocations",
+      fr: "Allemand professionnel, audit/CPA et blocs Nom-Verbe",
+      en: "Professional German, CPA/Audit & Noun-Verb Collocations",
     },
     goal: {
-      fr: "Intervenir avec précision en réunion professionnelle ou d'audit à Berlin (wesentlich, Kontoauszug, Jahresabschluss, Bescheid geben).",
-      en: "Communicate crisply in Berlin business and financial audit meetings (wesentlich, Kontoauszug, Jahresabschluss, Bescheid geben).",
+      fr: "Exprimer l'importance relative (wesentlich), les délais et les blocs professionnels (Bescheid geben) directement dans le cadre allemand.",
+      en: "Express materiality (wesentlich), statutory deadlines, and pro collocations (Bescheid geben) directly in German.",
     },
-    grammarModuleId: "mod_pt6_nebensatz_b1c1",
+    grammarModuleId: "mod_concept_tempus_ton",
     unitCoachTip: {
-      fr: "En contexte CPA à Berlin : « wesentlich » = significatif (importance relative / materiality), « der Beleg » = la pièce justificative, et « abweichen von » = présenter un écart par rapport à.",
-      en: "In Berlin CPA/audit contexts: 'wesentlich' = material, 'der Beleg' = supporting voucher, and 'abweichen von' = deviate/present a variance from.",
+      fr: "Un bloc Nom-Verbe (Bescheid geben, infrage kommen) fonctionne exactement comme un préfixe séparable : le verbe tient la Col. 2 et le nom ferme la Col. 4 !",
+      en: "A Noun-Verb chunk (Bescheid geben, infrage kommen) works just like a separable prefix: the verb holds Col. 2 while the partner noun closes Col. 4!",
     },
     essentialLexemeIds: [
       "lex_n_pruefungsbericht_01",
@@ -830,6 +1018,14 @@ export const COURSE_UNITS: CourseUnit[] = [
     practiceExercises: [
       {
         id: "uex_12_a",
+        germanContextPrompt:
+          "Prüfungsmeeting Berlin-Mitte: [Abweichung < Wesentlichkeitsgrenze -> Adjektiv nach 'ist' unverändert!]",
+        visualSceneCues: [
+          "[Die Abweichung]",
+          "[Wo : im Jahresabschluss]",
+          "[ist]",
+          "[nicht wesentlich]",
+        ],
         promptTranslation: {
           fr: "L'écart dans les états financiers n'est pas significatif.",
           en: "The variance in the financial statements is not material.",
@@ -837,34 +1033,50 @@ export const COURSE_UNITS: CourseUnit[] = [
         targetGerman: "Die Abweichung im Jahresabschluss ist nicht wesentlich.",
         scrambledBricks: ["Die Abweichung", "im Jahresabschluss", "ist", "nicht wesentlich."],
         coachingHint: {
-          fr: "On nie l'adjectif « wesentlich » -> utilise « nicht wesentlich ».",
-          en: "Negating the predicate adjective 'wesentlich' requires 'nicht'.",
+          fr: "Après « ist », l'adjectif « wesentlich » reste invariable, précédé de « nicht ».",
+          en: "After 'ist', predicate adjective 'wesentlich' stays uninflected, negated by 'nicht'.",
         },
       },
       {
         id: "uex_12_b",
+        germanContextPrompt:
+          "Rückmeldung zusagen: [Funktionsverbgefüge: jemandem (Dat.) Bescheid geben]",
+        visualSceneCues: [
+          "[Ich + gebe]",
+          "[Dativ höflich : Ihnen]",
+          "[morgen telefonisch]",
+          "[Klammer Ende : Bescheid]",
+        ],
         promptTranslation: {
-          fr: "Je vous confirme le tout demain par téléphone (Bescheid geben).",
-          en: "I will let you know tomorrow by phone (Bescheid geben).",
+          fr: "Je vous confirme le tout demain par téléphone.",
+          en: "I will let you know tomorrow by phone.",
         },
         targetGerman: "Ich gebe Ihnen morgen telefonisch Bescheid.",
         scrambledBricks: ["Ich", "gebe", "Ihnen", "morgen telefonisch", "Bescheid."],
         coachingHint: {
-          fr: "Bloc Nom-Verbe : « gebe » en Position 2 et le nom partenaire « Bescheid » ferme la tenaille !",
-          en: "Noun-Verb chunk: 'gebe' anchors Position 2 while 'Bescheid' closes the right bracket!",
+          fr: "gebe (Col. 2) + Ihnen (Datif) ... + Bescheid (Col. 4).",
+          en: "gebe (Col. 2) + Ihnen (Dative) ... + Bescheid (Col. 4).",
         },
       },
       {
         id: "uex_12_c",
+        germanContextPrompt:
+          "Statusbericht an Mandanten: [Perfekt: den Prüfungsbericht + fristgerecht + ein·reichen]",
+        visualSceneCues: [
+          "[Wir haben]",
+          "[Akk. masc. : den Prüfungsbericht]",
+          "[fristgerecht]",
+          "[ein·ge·reicht]",
+        ],
         promptTranslation: {
-          fr: "Nous avons déposé le rapport dans les délais impartis.",
-          en: "We submitted the report within the statutory deadline.",
+          fr: "Nous avons déposé le rapport d'audit dans les délais.",
+          en: "We submitted the audit report within the deadline.",
         },
         targetGerman: "Wir haben den Prüfungsbericht fristgerecht eingereicht.",
         scrambledBricks: ["Wir", "haben", "den Prüfungsbericht", "fristgerecht", "eingereicht."],
         coachingHint: {
-          fr: "Perfekt pro : « haben » en Position 2 + objet direct masculin « den Prüfungsbericht » + « eingereicht » à la fin.",
-          en: "Spoken pro Perfekt: 'haben' in Pos. 2 + masculine Accusative 'den Prüfungsbericht' + 'eingereicht' at the end.",
+          fr: "haben (Col. 2) + den Prüfungsbericht (Acc.) + eingereicht (Col. 4).",
+          en: "haben (Col. 2) + den Prüfungsbericht (Acc.) + eingereicht (Col. 4).",
         },
       },
     ],

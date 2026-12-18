@@ -41,6 +41,7 @@ function renderLineTokens(
 
 export function BerlinWorkspace({
   locale,
+  zeroTranslationMode = true,
   activeCefr,
   activeCornelsenTopicId = "ALL",
   knownLexemeIds,
@@ -49,6 +50,7 @@ export function BerlinWorkspace({
   onPlayAudio,
 }: {
   locale: UiLocale;
+  zeroTranslationMode?: boolean;
   activeCefr: CefrLevel | "ALL";
   activeCornelsenTopicId?: string | "ALL";
   knownLexemeIds: string[];
@@ -61,6 +63,7 @@ export function BerlinWorkspace({
   const [targetVerbId, setTargetVerbId] = useState<string>(DEFAULT_CORPUS_SELECTION.VERB_ID);
   const [generatedScene, setGeneratedScene] = useState<GeneratedBerlinScene | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [revealedLineKeys, setRevealedLineKeys] = useState<Record<string, boolean>>({});
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -241,22 +244,44 @@ export function BerlinWorkspace({
                 })}
               </span>
             </div>
-            {generatedScene.lines.map((line, idx) => (
-              <div key={`${line.speaker}-${idx}`} className="helle-row-between">
-                <div className="helle-stack-xs">
-                  <div>
-                    <span className="helle-meta-caption">{line.speaker}: </span>
-                    <span lang="de">{line.de}</span>
+            {generatedScene.lines.map((line, idx) => {
+              const genKey = `gen-${idx}`;
+              const showTranslation = !zeroTranslationMode || Boolean(revealedLineKeys[genKey]);
+              return (
+                <div key={`${line.speaker}-${idx}`} className="helle-row-between">
+                  <div className="helle-stack-xs">
+                    <div>
+                      <span className="helle-meta-caption">{line.speaker}: </span>
+                      <span lang="de">{line.de}</span>
+                    </div>
+                    {showTranslation ? (
+                      <div className="helle-secondary-text">{line.translation}</div>
+                    ) : null}
                   </div>
-                  <div className="helle-secondary-text">{line.translation}</div>
+                  <div className="helle-row-wrap">
+                    {zeroTranslationMode ? (
+                      <button
+                        type="button"
+                        className="helle-pill-btn"
+                        onClick={() =>
+                          setRevealedLineKeys((prev) => ({ ...prev, [genKey]: !prev[genKey] }))
+                        }
+                      >
+                        {translate(
+                          locale,
+                          showTranslation ? "course.zeroTrans.hide" : "course.zeroTrans.peek",
+                        )}
+                      </button>
+                    ) : null}
+                    <AudioIconButton
+                      germanText={line.de}
+                      locale={locale}
+                      onPlay={() => onPlayAudio(line.de)}
+                    />
+                  </div>
                 </div>
-                <AudioIconButton
-                  germanText={line.de}
-                  locale={locale}
-                  onPlay={() => onPlayAudio(line.de)}
-                />
-              </div>
-            ))}
+              );
+            })}
           </div>
         ) : null}
       </section>
@@ -274,25 +299,48 @@ export function BerlinWorkspace({
             <strong className="helle-section-title">{dlg.title[locale]}</strong>
 
             {dlg.lines.map((line, idx) => {
+              const lineKey = `${dlg.id}-${idx}`;
+              const showTranslation = !zeroTranslationMode || Boolean(revealedLineKeys[lineKey]);
               const deText = speechMode === "clear" ? line.clearDe : line.streetDe;
               const activeTranslation =
                 speechMode === "street" && line.streetTranslation
                   ? line.streetTranslation[locale]
                   : line.translation[locale];
               return (
-                <div key={`${dlg.id}-${idx}`} className="helle-dialogue-line">
+                <div key={lineKey} className="helle-dialogue-line">
                   <div className="helle-row-between">
                     <span className="helle-meta-caption">{line.speaker}</span>
-                    <AudioIconButton
-                      germanText={deText}
-                      locale={locale}
-                      onPlay={() => onPlayAudio(deText)}
-                    />
+                    <div className="helle-row-wrap">
+                      {zeroTranslationMode ? (
+                        <button
+                          type="button"
+                          className="helle-pill-btn"
+                          onClick={() =>
+                            setRevealedLineKeys((prev) => ({
+                              ...prev,
+                              [lineKey]: !prev[lineKey],
+                            }))
+                          }
+                        >
+                          {translate(
+                            locale,
+                            showTranslation ? "course.zeroTrans.hide" : "course.zeroTrans.peek",
+                          )}
+                        </button>
+                      ) : null}
+                      <AudioIconButton
+                        germanText={deText}
+                        locale={locale}
+                        onPlay={() => onPlayAudio(deText)}
+                      />
+                    </div>
                   </div>
                   <div className="helle-clause-words" lang="de">
                     <span>{renderLineTokens(line, speechMode)}</span>
                   </div>
-                  <div className="helle-secondary-text">{activeTranslation}</div>
+                  {showTranslation ? (
+                    <div className="helle-secondary-text">{activeTranslation}</div>
+                  ) : null}
                   {speechMode === "street" && line.streetNote ? (
                     <div className="helle-street-note">
                       {translate(locale, "berlin.streetNotePrefix", {

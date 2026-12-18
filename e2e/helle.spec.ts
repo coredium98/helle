@@ -1,14 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("Helle Guided A1-A2 Course, SCOBA Grammar Theory, True 1-to-1 Tree, Single-Verb Matrix, and fr-CA/en-US lenses", () => {
-  test("boots on Guided Path Unit 1, validates SCOBA Theory, True 1-to-1 Tree geometry, Single-Verb Matrix, and fr-CA/en-US switch", async ({
+test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 Reference Tables, and Visual Verb Tree", () => {
+  test("boots in Zero-Translation Guided Path, validates 7 complete concept chapters & Chunk-to-Slot builder, Visual Reference Tree, and fr-CA/en-US switch", async ({
     page,
   }) => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "fr-CA");
 
-    // 1. Verify 3-column macOS Split View geometry
-    const sidebarBox = await page.locator("aside.helle-sidebar").boundingBox();
+    // 1. Verify 3-column macOS Split View geometry & new sidebar hierarchy (Learn German vs Visual Reference)
+    const sidebar = page.locator("aside.helle-sidebar");
+    await expect(sidebar).toContainText("Apprendre l'allemand");
+    await expect(sidebar).toContainText("Aide-mémoire visuel");
+
+    const sidebarBox = await sidebar.boundingBox();
     const stageBox = await page.locator("div.helle-stage-column").boundingBox();
     const inspectorBox = await page.locator("aside.helle-inspector").boundingBox();
     const inspectorTopbarBox = await page.locator(".helle-inspector-topbar").boundingBox();
@@ -23,51 +27,62 @@ test.describe("Helle Guided A1-A2 Course, SCOBA Grammar Theory, True 1-to-1 Tree
     expect(Math.abs(toolbarBox.height - 52)).toBeLessThanOrEqual(2);
     expect(Math.abs(inspectorTopbarBox.height - 52)).toBeLessThanOrEqual(2);
 
-    // 2. Verify Home Screen is Guided Course (Unit 1 A1 Survival) & Inspector matches Unit 1
+    // 2. Verify Home Screen is Guided Course (Unit 1) with Chunk-to-Slot Builder & Inspector
     await expect(page.getByTestId("guided-course-workspace")).toBeVisible();
     await expect(
       page.getByRole("heading", { name: /U1 · Lire l'allemand, saluer et se présenter/i }),
     ).toBeVisible();
+    await expect(page.getByTestId("chunk-to-slot-builder")).toBeVisible();
     const inspector = page.locator("aside.helle-inspector");
     await expect(inspector).toContainText("Brique essentielle");
     await expect(inspector).toContainText("Pont contrastif : Français québécois (fr-CA)");
 
-    // Step through Unit 1: Core Words -> Berlin Dialogue (Québécois street register) -> Unit Practice -> Complete Unit 1
-    await page.getByRole("button", { name: "2. Mots essentiels" }).click();
+    // Step through Unit 1 in Zero-Translation mode: translations stay hidden until "Indice de sens" is clicked
+    await page.getByRole("button", { name: "2. Briques & Sons" }).click();
     await expect(page.getByText(/être \(le verbe #1 de l'allemand\)/i)).toBeVisible();
 
-    await page.getByRole("button", { name: "3. Dialogue Berlin" }).click();
+    await page.getByRole("button", { name: "3. Immersion Berlin" }).click();
     await page.getByRole("button", { name: /Rue berlinoise/i }).click();
+    await expect(page.getByText(/T'es-tu nouveau dans le bloc/i)).toHaveCount(0);
+    await page.getByRole("button", { name: "Indice de sens" }).first().click();
     await expect(page.getByText(/T'es-tu nouveau dans le bloc/i)).toBeVisible();
 
-    await page.getByRole("button", { name: "4. Pratique de l'unité" }).click();
+    await page.getByRole("button", { name: "4. Pratique Zéro-Traduction" }).click();
+    await expect(
+      page.getByText(/Nachbar Jonas fragt: Hallo! Woher kommst du und wo wohnst du jetzt\?/i),
+    ).toBeVisible();
+    await expect(page.getByText("Je suis du Canada et j'habite maintenant à Berlin.")).toHaveCount(
+      0,
+    );
+    await page.getByTestId("peek-meaning-uex_01_a").click();
+    await expect(
+      page.getByText("Je suis du Canada et j'habite maintenant à Berlin."),
+    ).toBeVisible();
+
     await page
       .getByRole("button", { name: /Marquer l'Unité 1 complétée et passer à l'Unité 2/i })
       .click();
     await expect(
-      page.getByRole("heading", { name: /U2 · Commander au café, les 3 genres et dire non/i }),
+      page.getByRole("heading", { name: /U2 · Commander au café, relais du genre et dire non/i }),
     ).toBeVisible();
     await expect(page.getByText(/1 \/ 12 unités complétées/i)).toBeVisible();
 
-    // 3. Navigate to dedicated Grammar & Theory pillar (6 SCOBA modules)
-    await page
-      .locator("aside.helle-sidebar")
-      .getByRole("button", { name: "Grammaire et Théorie" })
-      .click();
+    // 3. Navigate to Concepts & Grammar (7 complete chapters, Chunk-to-Slot, and 20 audio reference tables)
+    await sidebar.getByRole("button", { name: "Concepts et Grammaire" }).click();
     await expect(page.getByTestId("grammar-theory-workspace")).toBeVisible();
+    await expect(page.getByTestId("chunk-to-slot-builder")).toBeVisible();
+    await expect(page.getByTestId("grammar-reference-tables")).toBeVisible();
+
     await page
-      .getByRole("button", { name: /3\. Le secret #1 de l'allemand : la tenaille/i })
+      .getByRole("button", { name: /3\. Concept 2 : Le Plan fixe à 5 Champs/i })
       .first()
       .click();
-    await expect(page.getByText(/Stade Pienemann 4 & CBLI/i)).toBeVisible();
-    await page.getByRole("button", { name: /A\. zahlen/i }).click();
-    await expect(page.getByText(/Génial : « möchte » fait déjà tout le travail/i)).toBeVisible();
+    await expect(page.getByText(/Topologisches Feldermodell/i)).toBeVisible();
+    await page.getByRole("button", { name: /A\. fahre ich mit dem Zug/i }).click();
+    await expect(page.getByText(/Col\. 1 = Morgen -> Col\. 2 fixe = fahre/i)).toBeVisible();
 
-    // 4. Navigate to Root Workshop -> Verify True 1-to-1 Tree SVG alignment & Single-Verb Matrix
-    await page
-      .locator("aside.helle-sidebar")
-      .getByRole("button", { name: "Atelier des Racines" })
-      .click();
+    // 4. Navigate to Visual Reference -> Arbre et Verbes -> Verify True 1-to-1 Tree SVG alignment & Single-Verb Matrix
+    await sidebar.getByRole("button", { name: "Arbre et Verbes" }).click();
 
     const leadBar = await page.locator(".helle-toolbar-leading").boundingBox();
     const trailBar = await page.locator(".helle-toolbar-trailing").boundingBox();
@@ -164,10 +179,10 @@ test.describe("Helle Guided A1-A2 Course, SCOBA Grammar Theory, True 1-to-1 Tree
     await expect(page.locator("html")).toHaveAttribute("lang", "en-US");
     await expect(page.getByRole("heading", { name: "Helle Settings" })).toBeVisible();
 
-    // Return to Root Workshop -> bekommen and verify US English false-friend & Germanic cognate bridge
+    // Return to Visual Reference -> Verb Tree & Reference -> bekommen and verify US English false-friend & Germanic cognate bridge
     await page
       .locator("aside.helle-sidebar")
-      .getByRole("button", { name: "Root Workshop" })
+      .getByRole("button", { name: "Verb Tree & Reference" })
       .click();
     await page.getByRole("button", { name: "Tree", exact: true }).click();
     await page.locator(".helle-root-pill", { hasText: /kom·men/ }).click();
@@ -175,11 +190,12 @@ test.describe("Helle Guided A1-A2 Course, SCOBA Grammar Theory, True 1-to-1 Tree
     await expect(inspector).toContainText("L1 Bridge: American English (en-US)");
     await expect(inspector).toContainText("Major US English false friend");
 
-    // Verify Active Practice, Fluency, and Slate Dark theme switch in Settings
+    // Verify Active Practice (in Zero-Translation mode with Meaning hint button), Fluency, and Slate Dark theme switch in Settings
     await page.getByRole("button", { name: "Active Practice" }).click();
     await expect(page.getByText(/5-Band Adaptive Placement Calibration/i)).toBeVisible();
     await page.getByRole("button", { name: /Initialize my FSRS profile/i }).click();
     await expect(page.getByText(/Tier 1\/3: Tactile Brick Assembly/i)).toBeVisible();
+    await expect(page.getByTestId("practice-peek-meaning")).toBeVisible();
 
     await page.getByRole("button", { name: "Fluency and Voice" }).click();
     await expect(page.getByText(/100%-known sequences ready/i)).toBeVisible();

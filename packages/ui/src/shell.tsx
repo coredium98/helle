@@ -12,10 +12,11 @@ import {
   type CorpusSearchResult,
 } from "@helle/corpus";
 import {
+  LEARNING_STRAND_ORDER,
   LOCALE_BADGE_CODE,
   MORPHOLOGY_VIEW_ORDER,
+  REFERENCE_STRAND_ORDER,
   STRAND_IDS,
-  STRAND_ORDER,
   translate,
   type MorphologyViewId,
   type StrandId,
@@ -41,6 +42,7 @@ export interface HelleShellSettingsView {
   germanFontFloorPx: number;
   showSyllableDots: boolean;
   showVowelLength: boolean;
+  zeroTranslationMode: boolean;
   audioSpeed: 0.8 | 1.0;
   activeCefrFilter: CefrLevel | "ALL";
   activeCornelsenTopicId: string | "ALL";
@@ -147,7 +149,27 @@ export function HelleWindowShell({
           <div className="helle-sidebar-group-title">
             {translate(locale, "nav.section.strands")}
           </div>
-          {STRAND_ORDER.map((strandId) => (
+          {LEARNING_STRAND_ORDER.map((strandId) => (
+            <button
+              key={strandId}
+              type="button"
+              className="helle-nav-item"
+              data-primary-strand="true"
+              data-active={activeStrand === strandId}
+              aria-current={activeStrand === strandId ? "page" : undefined}
+              onClick={() => onSelectStrand(strandId)}
+            >
+              <span className="helle-nav-icon">
+                <SfIcon name={STRAND_ICONS[strandId]} />
+              </span>
+              <span className="helle-nav-label">{translate(locale, strandId)}</span>
+            </button>
+          ))}
+
+          <div className="helle-sidebar-group-title">
+            {translate(locale, "nav.section.reference")}
+          </div>
+          {REFERENCE_STRAND_ORDER.map((strandId) => (
             <button
               key={strandId}
               type="button"
@@ -693,6 +715,15 @@ export function SettingsWorkspace({
                 { value: "slate-dark", label: translate(locale, "settings.theme.dark") },
               ]}
               onChange={(next) => onUpdate({ theme: next })}
+            />
+          </div>
+
+          <div className="helle-settings-row">
+            <span>{translate(locale, "settings.zeroTranslation")}</span>
+            <MacSwitch
+              checked={settings.zeroTranslationMode}
+              ariaLabel={translate(locale, "settings.zeroTranslation")}
+              onChange={(next) => onUpdate({ zeroTranslationMode: next })}
             />
           </div>
 

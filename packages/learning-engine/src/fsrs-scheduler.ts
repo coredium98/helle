@@ -239,6 +239,8 @@ export interface GraduatedProductionSpec {
   tier: ProductionTierCode;
   lexemeId: string;
   cefr: CefrLevel;
+  directGermanStimulus: string;
+  visualConceptCues: string[];
   promptMeaning: string;
   morphHint: string;
   morphMeta: string;
@@ -284,10 +286,14 @@ export function buildGraduatedProductionPrompt(
     const rawWords = lexeme.exampleDe.split(/\s+/).filter(Boolean);
     const clozeIdx = rawWords.length > 1 ? 1 : 0;
     const clozeWord = (rawWords[clozeIdx] ?? lexeme.german).replace(/[.,!?]/g, "");
+    const contextPreview =
+      `${rawWords.slice(0, clozeIdx).join(" ")} [ ___ ] ${rawWords.slice(clozeIdx + 1).join(" ")}`.trim();
     return {
       tier,
       lexemeId: lexeme.id,
       cefr: lexeme.cefr,
+      directGermanStimulus: `Baustein im Kontext: ${lexeme.german}`,
+      visualConceptCues: [`[${lexeme.category}]`, `[Muster : ${contextPreview}]`],
       promptMeaning:
         tier === PRODUCTION_TIER_CODES.MORPHEME_CLOZE
           ? `${lexeme.meaning[locale]} : ${lexeme.exampleTranslation[locale]}`
@@ -310,6 +316,12 @@ export function buildGraduatedProductionPrompt(
     const targetIdx = rawWords.findIndex((w) => w.replace(/[.,!?]/g, "").toLowerCase() === v2Clean);
     const clozeIdx = targetIdx >= 0 ? targetIdx : 0;
     const clozeWord = (rawWords[clozeIdx] ?? lexeme.verb).replace(/[.,!?]/g, "");
+    const isSep =
+      lexeme.separability === "SEPARABLE" ||
+      (lexeme.separability === "DUAL_STRESS" && lexeme.stressedSyllableIndex === 0);
+    const middleContext = rawWords
+      .filter((_, idx) => idx !== clozeIdx && (!isSep || idx !== rawWords.length - 1))
+      .join(" ");
 
     const expectedTargetText =
       tier === PRODUCTION_TIER_CODES.BRICK_ASSEMBLY
@@ -322,6 +334,12 @@ export function buildGraduatedProductionPrompt(
       tier,
       lexemeId: lexeme.id,
       cefr: lexeme.cefr,
+      directGermanStimulus: `Verb-Baukasten: ${lexeme.prefix} + ${lexeme.syllables.replace(lexeme.prefix.slice(0, -1), "").replace(/^·/, "")} -> ${lexeme.syllables}`,
+      visualConceptCues: [
+        isSep ? "[Trennbar : Pos. 2 ... Präfix Ende]" : "[Fest verbunden in Pos. 2]",
+        `[Perfekt : ${lexeme.auxiliary} ${lexeme.partizipII}]`,
+        `[Satzrahmen : ${middleContext}]`,
+      ],
       promptMeaning:
         tier === PRODUCTION_TIER_CODES.MORPHEME_CLOZE
           ? `${lexeme.natural[locale]} : ${clause.natural[locale]}`
@@ -333,19 +351,25 @@ export function buildGraduatedProductionPrompt(
       shuffledBricks: deterministicShuffle(rawWords, lexeme.id),
       clozeBefore: rawWords.slice(0, clozeIdx).join(" "),
       clozeAfter: rawWords.slice(clozeIdx + 1).join(" "),
-      ...(lexeme.separability === "SEPARABLE" ||
-      (lexeme.separability === "DUAL_STRESS" && lexeme.stressedSyllableIndex === 0)
-        ? { separablePrefixHint: lexeme.prefix }
-        : {}),
+      ...(isSep ? { separablePrefixHint: lexeme.prefix } : {}),
     };
   }
 
   const rawWords = lexeme.berlinExample.de.split(/\s+/).filter(Boolean);
   const fullPhrase = `${lexeme.article} ${lexeme.noun}`;
+  const maskedExample = lexeme.berlinExample.de.replace(
+    new RegExp(lexeme.noun, "i"),
+    `[ ___ ${lexeme.syllables} ]`,
+  );
   return {
     tier,
     lexemeId: lexeme.id,
     cefr: lexeme.cefr,
+    directGermanStimulus: `Nomen im Satz: ${maskedExample}`,
+    visualConceptCues: [
+      `[Bausteine : ${lexeme.bricks.map((b) => b.segment).join(" + ")}]`,
+      `[Plural : ${lexeme.plural}]`,
+    ],
     promptMeaning:
       tier === PRODUCTION_TIER_CODES.BRICK_ASSEMBLY
         ? lexeme.berlinExample.translation[locale]

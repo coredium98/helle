@@ -10,13 +10,19 @@ export const STRAND_IDS = {
 
 export type StrandId = (typeof STRAND_IDS)[keyof typeof STRAND_IDS];
 
-export const STRAND_ORDER: readonly StrandId[] = [
+export const LEARNING_STRAND_ORDER: readonly StrandId[] = [
   STRAND_IDS.COURSE,
   STRAND_IDS.GRAMMAR,
-  STRAND_IDS.MORPHOLOGY,
-  STRAND_IDS.BERLIN,
   STRAND_IDS.PRACTICE,
+  STRAND_IDS.BERLIN,
   STRAND_IDS.FLUENCY,
+];
+
+export const REFERENCE_STRAND_ORDER: readonly StrandId[] = [STRAND_IDS.MORPHOLOGY];
+
+export const STRAND_ORDER: readonly StrandId[] = [
+  ...LEARNING_STRAND_ORDER,
+  ...REFERENCE_STRAND_ORDER,
 ];
 
 export const LOCALE_BCP47 = {

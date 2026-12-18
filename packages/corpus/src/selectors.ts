@@ -206,13 +206,26 @@ export interface CorpusSearchResult {
   volume?: "A1-B1" | "B2-C1";
 }
 
+function computeSearchRank(q: string, headword: string, titleText: string): number {
+  const hw = headword.toLowerCase();
+  const tt = titleText.toLowerCase();
+  if (hw === q || tt === q) return 0;
+  if (hw.startsWith(q) || tt.startsWith(q)) return 1;
+  if (hw.includes(q) || tt.includes(q)) return 2;
+  return 3;
+}
+
 export function searchCorpus(
   rawQuery: string,
   locale: "fr" | "en",
   limit = 16,
 ): CorpusSearchResult[] {
   const q = rawQuery.trim().toLowerCase();
-  const hits: CorpusSearchResult[] = [];
+  const hits: Array<{ rank: number; order: number; item: CorpusSearchResult }> = [];
+  const pushHit = (headword: string, item: CorpusSearchResult): void => {
+    const rank = q ? computeSearchRank(q, headword, item.titleDe.replaceAll("·", "")) : 0;
+    hits.push({ rank, order: hits.length, item });
+  };
 
   for (const u of COURSE_UNITS) {
     const unitCode = `U${u.unitNumber}`;
@@ -224,7 +237,7 @@ export function searchCorpus(
       u.goal.fr.toLowerCase().includes(q) ||
       u.goal.en.toLowerCase().includes(q)
     ) {
-      hits.push({
+      pushHit(unitCode, {
         id: u.id,
         kind: "UNIT",
         cefr: u.cefr,
@@ -241,7 +254,7 @@ export function searchCorpus(
       m.title.en.toLowerCase().includes(q) ||
       m.cornelsenRef.toLowerCase().includes(q)
     ) {
-      hits.push({
+      pushHit(m.title[locale], {
         id: m.id,
         kind: "GRAMMAR",
         cefr: m.cefr,
@@ -258,7 +271,7 @@ export function searchCorpus(
       f.meaning.fr.toLowerCase().includes(q) ||
       f.meaning.en.toLowerCase().includes(q)
     ) {
-      hits.push({
+      pushHit(f.german, {
         id: f.id,
         kind: "FOUNDATION",
         cefr: f.cefr,
@@ -276,7 +289,7 @@ export function searchCorpus(
       d.natural.en.toLowerCase().includes(q) ||
       d.prefix.toLowerCase().includes(q)
     ) {
-      hits.push({
+      pushHit(d.verb, {
         id: d.id,
         kind: "VERB",
         cefr: d.cefr,
@@ -294,7 +307,7 @@ export function searchCorpus(
       n.meaning.fr.toLowerCase().includes(q) ||
       n.meaning.en.toLowerCase().includes(q)
     ) {
-      hits.push({
+      pushHit(n.noun, {
         id: n.id,
         kind: "NOUN",
         cefr: n.cefr,
@@ -311,7 +324,7 @@ export function searchCorpus(
       a.meaning.fr.toLowerCase().includes(q) ||
       a.meaning.en.toLowerCase().includes(q)
     ) {
-      hits.push({
+      pushHit(a.lemma, {
         id: a.id,
         kind: "ADJECTIVE",
         cefr: a.cefr,
@@ -329,7 +342,7 @@ export function searchCorpus(
       c.label.fr.toLowerCase().includes(q) ||
       c.label.en.toLowerCase().includes(q)
     ) {
-      hits.push({
+      pushHit(c.chapterCode, {
         id: c.id,
         kind: "CORNELSEN",
         cefr: c.cefr,
@@ -340,5 +353,8 @@ export function searchCorpus(
     }
   }
 
-  return hits.slice(0, limit);
+  if (q) {
+    hits.sort((a, b) => a.rank - b.rank || a.order - b.order);
+  }
+  return hits.slice(0, limit).map((h) => h.item);
 }

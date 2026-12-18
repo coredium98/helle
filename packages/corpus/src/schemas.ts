@@ -330,13 +330,50 @@ export type FoundationLexeme = z.infer<typeof FoundationLexemeSchema>;
 
 export const ScobaWidgetKindSchema = z.enum([
   "SOUND_BOARD",
+  "POSTURE_PROPULSION",
   "SVO_GENDER_NEGATION",
   "SATZKLAMMER_4WAY",
   "CASE_ROLES_SPACE",
   "V2_SLOT_MOVER",
+  "MONOFLEXION_RELAY",
   "CONNECTOR_MAGNETS",
 ]);
 export type ScobaWidgetKind = z.infer<typeof ScobaWidgetKindSchema>;
+
+export const GrammarTableRowSchema = z.object({
+  cells: z.array(LocalizedTextSchema).min(2).max(5),
+  audioDe: z.string().min(1).optional(),
+});
+export type GrammarTableRow = z.infer<typeof GrammarTableRowSchema>;
+
+export const GrammarReferenceTableSchema = z.object({
+  id: z.string().regex(/^tbl_[a-z0-9_]+$/),
+  title: LocalizedTextSchema,
+  caption: LocalizedTextSchema.optional(),
+  headers: z.array(LocalizedTextSchema).min(2).max(5),
+  rows: z.array(GrammarTableRowSchema).min(3),
+});
+export type GrammarReferenceTable = z.infer<typeof GrammarReferenceTableSchema>;
+
+export const SlotChoiceSchema = z.object({
+  id: z.string().min(1),
+  visualCue: z.string().min(1),
+  germanChunk: z.string().min(1),
+  roleNote: LocalizedTextSchema,
+});
+export type SlotChoice = z.infer<typeof SlotChoiceSchema>;
+
+export const SlotFrameGeneratorSchema = z.object({
+  title: LocalizedTextSchema,
+  instruction: LocalizedTextSchema,
+  slotALabel: LocalizedTextSchema,
+  slotAChoices: z.array(SlotChoiceSchema).min(2),
+  slotBLabel: LocalizedTextSchema,
+  slotBChoices: z.array(SlotChoiceSchema).min(2),
+  slotCLabel: LocalizedTextSchema,
+  slotCChoices: z.array(SlotChoiceSchema).min(2),
+});
+export type SlotFrameGenerator = z.infer<typeof SlotFrameGeneratorSchema>;
 
 export const GrammarMicroCheckSchema = z.object({
   id: z.string().regex(/^chk_[a-z0-9_]+$/),
@@ -359,15 +396,25 @@ export const GrammarTheoryModuleSchema = z.object({
   linkedCornelsenTopicIds: z.array(z.string()).min(1),
   title: LocalizedTextSchema,
   subtitle: LocalizedTextSchema,
+  nativeLensComparison: z.object({
+    l1Habit: LocalizedTextSchema,
+    germanIntuition: LocalizedTextSchema,
+  }),
   whyItWorksL1: LocalizedTextSchema,
   keyTakeaways: z.array(LocalizedTextSchema).min(3),
   scobaKind: ScobaWidgetKindSchema,
+  slotGenerator: SlotFrameGeneratorSchema,
+  referenceTables: z.array(GrammarReferenceTableSchema).min(2),
+  realExceptions: z.array(LocalizedTextSchema).min(2),
+  safeToIgnoreNow: z.array(LocalizedTextSchema).min(2),
   microChecks: z.array(GrammarMicroCheckSchema).min(3),
 });
 export type GrammarTheoryModule = z.infer<typeof GrammarTheoryModuleSchema>;
 
 export const CourseUnitPracticeItemSchema = z.object({
   id: z.string().regex(/^uex_[a-z0-9_]+$/),
+  germanContextPrompt: z.string().min(4),
+  visualSceneCues: z.array(z.string().min(2)).min(2),
   promptTranslation: LocalizedTextSchema,
   targetGerman: z.string().min(3),
   scrambledBricks: z.array(z.string().min(1)).min(3),

@@ -7,6 +7,7 @@ import {
 import { translate, type UiLocale } from "@helle/i18n";
 import { SfIcon } from "@helle/ui";
 import { ScobaInteractiveDiagram } from "./ScobaInteractiveDiagrams";
+import { ChunkToSlotBuilder, GrammarReferenceTablesSection } from "./SlotAndTableWidgets";
 
 export function GrammarTheoryWorkspace({
   activeModuleId,
@@ -38,6 +39,7 @@ export function GrammarTheoryWorkspace({
         <p className="helle-secondary-text">{translate(locale, "grammar.subtitle")}</p>
       </header>
 
+      {/* Chapter Picker */}
       <div className="helle-card helle-stack-sm">
         <div className="helle-stack-xs">
           <span className="helle-meta-caption">
@@ -76,6 +78,7 @@ export function GrammarTheoryWorkspace({
         </div>
       </div>
 
+      {/* Full Chapter Content */}
       <article className="helle-card helle-stack-md">
         <div className="helle-row-between-wrap">
           <span className="helle-tag-chip">{activeModule.scienceTag[locale]}</span>
@@ -89,11 +92,28 @@ export function GrammarTheoryWorkspace({
           <p className="helle-primary-meaning">{activeModule.subtitle[locale]}</p>
         </div>
 
+        {/* Native German Camera vs L1 Translation Habit */}
+        <div className="helle-grid-2">
+          <div className="helle-inset-well helle-stack-xs">
+            <span className="helle-tag-warn">{translate(locale, "grammar.lens.l1Habit")}</span>
+            <p className="helle-secondary-text">
+              {activeModule.nativeLensComparison.l1Habit[locale]}
+            </p>
+          </div>
+          <div className="helle-l1-bridge-box helle-stack-xs">
+            <span className="helle-tag-chip">{translate(locale, "grammar.lens.germanEye")}</span>
+            <p className="helle-secondary-text">
+              {activeModule.nativeLensComparison.germanIntuition[locale]}
+            </p>
+          </div>
+        </div>
+
         <div className="helle-l1-bridge-box helle-stack-xs">
           <span className="helle-meta-caption">{translate(locale, "grammar.whyL1Title")}</span>
           <p className="helle-secondary-text">{activeModule.whyItWorksL1[locale]}</p>
         </div>
 
+        {/* 1. Interactive Visual Lens (SCOBA) */}
         <div className="helle-stack-xs">
           <span className="helle-meta-caption">{translate(locale, "grammar.scobaTitle")}</span>
           <ScobaInteractiveDiagram
@@ -103,6 +123,19 @@ export function GrammarTheoryWorkspace({
           />
         </div>
 
+        {/* 2. Generative Chunk-to-Slot Builder */}
+        <div className="helle-stack-xs">
+          <span className="helle-meta-caption">
+            {translate(locale, "grammar.slotBuilderTitle")}
+          </span>
+          <ChunkToSlotBuilder
+            generator={activeModule.slotGenerator}
+            locale={locale}
+            onPlayAudio={onPlayAudio}
+          />
+        </div>
+
+        {/* Core 4 Laws */}
         <div className="helle-stack-xs">
           <span className="helle-meta-caption">{translate(locale, "grammar.takeawaysTitle")}</span>
           <div className="helle-grid-2">
@@ -118,6 +151,37 @@ export function GrammarTheoryWorkspace({
           </div>
         </div>
 
+        {/* 3. Complete Reference Tables */}
+        <div className="helle-stack-xs">
+          <span className="helle-meta-caption">{translate(locale, "grammar.tablesTitle")}</span>
+          <GrammarReferenceTablesSection
+            tables={activeModule.referenceTables}
+            locale={locale}
+            onPlayAudio={onPlayAudio}
+          />
+        </div>
+
+        {/* Real Exceptions vs Safe to Ignore Now */}
+        <div className="helle-grid-2">
+          <div className="helle-inset-well helle-stack-xs">
+            <strong>{translate(locale, "grammar.exceptionsTitle")}</strong>
+            {activeModule.realExceptions.map((ex, i) => (
+              <p key={`${activeModule.id}-exc-${i}`} className="helle-secondary-text">
+                • {ex[locale]}
+              </p>
+            ))}
+          </div>
+          <div className="helle-inset-well helle-stack-xs">
+            <strong>{translate(locale, "grammar.ignoreTitle")}</strong>
+            {activeModule.safeToIgnoreNow.map((ig, i) => (
+              <p key={`${activeModule.id}-ign-${i}`} className="helle-secondary-text">
+                • {ig[locale]}
+              </p>
+            ))}
+          </div>
+        </div>
+
+        {/* 4. Instant Concept Micro-Checks */}
         <div className="helle-stack-sm">
           <span className="helle-meta-caption">{translate(locale, "grammar.checksTitle")}</span>
           <div className="helle-stack-sm">

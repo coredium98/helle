@@ -13,8 +13,9 @@ import {
   type CourseUnit,
 } from "@helle/corpus";
 import { translate, type UiLocale } from "@helle/i18n";
-import { AudioIconButton, MacSegmentedControl, SfIcon } from "@helle/ui";
+import { AudioIconButton, MacSegmentedControl, MacSwitch, SfIcon } from "@helle/ui";
 import { ScobaInteractiveDiagram } from "./ScobaInteractiveDiagrams";
+import { ChunkToSlotBuilder } from "./SlotAndTableWidgets";
 
 type UnitLessonStep = "step1" | "step2" | "step3" | "step4";
 
@@ -118,9 +119,11 @@ export function CourseWorkspace({
   activeUnitId,
   completedUnitIds,
   showDots,
+  zeroTranslationMode = true,
   locale,
   onSelectUnit,
   onCompleteUnit,
+  onToggleZeroTranslation,
   onOpenGrammarModule,
   onOpenRootInTree,
   onInspectLexeme,
@@ -129,9 +132,11 @@ export function CourseWorkspace({
   activeUnitId: string;
   completedUnitIds: readonly string[];
   showDots: boolean;
+  zeroTranslationMode?: boolean;
   locale: UiLocale;
   onSelectUnit: (unitId: string) => void;
   onCompleteUnit: (unitId: string, nextUnitId?: string) => void;
+  onToggleZeroTranslation?: () => void;
   onOpenGrammarModule: (moduleId: string) => void;
   onOpenRootInTree: (rootId: string) => void;
   onInspectLexeme: (lexemeId: string) => void;
@@ -140,9 +145,11 @@ export function CourseWorkspace({
   const [step, setStep] = useState<UnitLessonStep>("step1");
   const [speechMode, setSpeechMode] = useState<"clear" | "street">("clear");
   const [pickedBricksByEx, setPickedBricksByEx] = useState<Record<string, number[]>>({});
+  const [revealedHints, setRevealedHints] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setStep("step1");
+    setRevealedHints({});
   }, [activeUnitId]);
 
   const completedSet = useMemo(() => new Set(completedUnitIds), [completedUnitIds]);
@@ -173,6 +180,10 @@ export function CourseWorkspace({
     return built === ex.targetGerman;
   }).length;
 
+  function togglePeek(key: string): void {
+    setRevealedHints((prev) => ({ ...prev, [key]: !prev[key] }));
+  }
+
   return (
     <div className="helle-stack-lg" data-testid="guided-course-workspace">
       {/* Roadmap Header */}
@@ -183,13 +194,27 @@ export function CourseWorkspace({
               ? translate(locale, "course.header.trackA1A2")
               : translate(locale, "course.header.trackB1B2")}
           </strong>
-          <span className="helle-tag-chip">
-            {translate(locale, "course.header.progress", {
-              done: completedSet.size,
-              total: COURSE_UNITS.length,
-              a1Done: a1DoneCount,
-            })}
-          </span>
+          <div className="helle-row-wrap">
+            {onToggleZeroTranslation ? (
+              <div className="helle-row-wrap">
+                <span className="helle-meta-caption">
+                  {translate(locale, "course.zeroTrans.toggle")}
+                </span>
+                <MacSwitch
+                  checked={zeroTranslationMode}
+                  ariaLabel={translate(locale, "course.zeroTrans.toggle")}
+                  onChange={() => onToggleZeroTranslation()}
+                />
+              </div>
+            ) : null}
+            <span className="helle-tag-chip">
+              {translate(locale, "course.header.progress", {
+                done: completedSet.size,
+                total: COURSE_UNITS.length,
+                a1Done: a1DoneCount,
+              })}
+            </span>
+          </div>
         </div>
 
         <div className="helle-stack-xs">
@@ -282,12 +307,24 @@ export function CourseWorkspace({
           ]}
         />
 
-        {/* STEP 1: VISUAL THEORY (SCOBA) */}
+        {/* STEP 1: NATIVE GERMAN LENS & CHUNK-TO-SLOT GENERATOR */}
         {step === "step1" && grammarMod ? (
           <div className="helle-stack-md">
-            <div className="helle-l1-bridge-box helle-stack-xs">
-              <strong>{grammarMod.title[locale]}</strong>
-              <p className="helle-secondary-text">{grammarMod.whyItWorksL1[locale]}</p>
+            <div className="helle-grid-2">
+              <div className="helle-inset-well helle-stack-xs">
+                <span className="helle-tag-warn">{translate(locale, "grammar.lens.l1Habit")}</span>
+                <p className="helle-secondary-text">
+                  {grammarMod.nativeLensComparison.l1Habit[locale]}
+                </p>
+              </div>
+              <div className="helle-l1-bridge-box helle-stack-xs">
+                <span className="helle-tag-chip">
+                  {translate(locale, "grammar.lens.germanEye")}
+                </span>
+                <p className="helle-secondary-text">
+                  {grammarMod.nativeLensComparison.germanIntuition[locale]}
+                </p>
+              </div>
             </div>
 
             <ScobaInteractiveDiagram
@@ -296,14 +333,11 @@ export function CourseWorkspace({
               onPlayAudio={onPlayAudio}
             />
 
-            <div className="helle-grid-2">
-              {grammarMod.keyTakeaways.map((tk, idx) => (
-                <div key={`${unit.id}-tk-${idx}`} className="helle-inset-well helle-row-start">
-                  <SfIcon name="checkmark.seal" size={15} />
-                  <span className="helle-secondary-text">{tk[locale]}</span>
-                </div>
-              ))}
-            </div>
+            <ChunkToSlotBuilder
+              generator={grammarMod.slotGenerator}
+              locale={locale}
+              onPlayAudio={onPlayAudio}
+            />
 
             <div className="helle-row-between-wrap">
               <button
@@ -327,7 +361,7 @@ export function CourseWorkspace({
           </div>
         ) : null}
 
-        {/* STEP 2: ESSENTIAL WORDS & CHUNKS */}
+        {/* STEP 2: DIRECT GERMAN BRICKS & SOUND */}
         {step === "step2" ? (
           <div className="helle-stack-md">
             <span className="helle-meta-caption">
@@ -359,14 +393,14 @@ export function CourseWorkspace({
                     </strong>
                     <span className="helle-tag-chip">{card.badge}</span>
                   </div>
-                  <div>
-                    <strong>{card.meaning}</strong>{" "}
+                  <div className="helle-secondary-text" lang="de">
+                    <strong>{card.exampleDe}</strong>{" "}
                     <span className="helle-meta-caption">({card.phonetics})</span>
                   </div>
-                  <p className="helle-secondary-text">{card.bridge}</p>
-                  <div className="helle-meta-caption" lang="de">
-                    {card.exampleDe} · {card.exampleTrans}
+                  <div>
+                    <span className="helle-meta-caption">{card.meaning}</span>
                   </div>
+                  {card.bridge ? <p className="helle-secondary-text">{card.bridge}</p> : null}
                 </div>
               ))}
             </div>
@@ -399,7 +433,7 @@ export function CourseWorkspace({
           </div>
         ) : null}
 
-        {/* STEP 3: AUTHENTIC BERLIN DIALOGUE */}
+        {/* STEP 3: BERLIN IMMERSION DIALOGUE (TRANSLATION COLLAPSED IN ZERO-TRANSLATION MODE) */}
         {step === "step3" && dialogue ? (
           <div className="helle-stack-md">
             <div className="helle-row-between-wrap">
@@ -429,20 +463,38 @@ export function CourseWorkspace({
                   speechMode === "street" && line.streetTranslation
                     ? line.streetTranslation[locale]
                     : line.translation[locale];
+                const peekKey = `${dialogue.id}-line-${idx}`;
+                const showMeaning = !zeroTranslationMode || Boolean(revealedHints[peekKey]);
+
                 return (
-                  <div key={`${dialogue.id}-${idx}`} className="helle-inset-well helle-stack-xs">
+                  <div key={peekKey} className="helle-inset-well helle-stack-xs">
                     <div className="helle-row-between">
                       <span className="helle-meta-caption">{line.speaker}</span>
-                      <AudioIconButton
-                        germanText={spokenDe}
-                        locale={locale}
-                        onPlay={() => onPlayAudio(spokenDe)}
-                      />
+                      <div className="helle-row-wrap">
+                        {zeroTranslationMode ? (
+                          <button
+                            type="button"
+                            className="helle-pill-btn"
+                            onClick={() => togglePeek(peekKey)}
+                          >
+                            {showMeaning
+                              ? translate(locale, "course.zeroTrans.hide")
+                              : translate(locale, "course.zeroTrans.peek")}
+                          </button>
+                        ) : null}
+                        <AudioIconButton
+                          germanText={spokenDe}
+                          locale={locale}
+                          onPlay={() => onPlayAudio(spokenDe)}
+                        />
+                      </div>
                     </div>
                     <div className="helle-primary-meaning" lang="de">
                       {spokenDe}
                     </div>
-                    <div className="helle-secondary-text">{localizedTrans}</div>
+                    {showMeaning ? (
+                      <div className="helle-secondary-text">{localizedTrans}</div>
+                    ) : null}
                     {speechMode === "street" && line.streetNote ? (
                       <div className="helle-meta-caption">
                         {translate(locale, "berlin.streetNotePrefix", {
@@ -472,7 +524,7 @@ export function CourseWorkspace({
           </div>
         ) : null}
 
-        {/* STEP 4: GUIDED UNIT PRACTICE & COMPLETION */}
+        {/* STEP 4: ZERO-TRANSLATION SCENE PRACTICE & COMPLETION */}
         {step === "step4" ? (
           <div className="helle-stack-md">
             <div className="helle-row-between-wrap">
@@ -494,19 +546,49 @@ export function CourseWorkspace({
                 const isSolved = assembled === ex.targetGerman;
                 const isFullWrong =
                   picked.length === shuffled.length && assembled !== ex.targetGerman;
+                const showL1Hint = !zeroTranslationMode || Boolean(revealedHints[ex.id]);
 
                 return (
                   <div key={ex.id} className="helle-inset-well helle-stack-sm">
+                    {/* Direct German Context Stimulus + Optional Meaning Hint */}
                     <div className="helle-row-between-wrap">
-                      <strong>{ex.promptTranslation[locale]}</strong>
-                      {isSolved ? (
+                      <strong lang="de">{ex.germanContextPrompt}</strong>
+                      <div className="helle-row-wrap">
+                        {zeroTranslationMode ? (
+                          <button
+                            type="button"
+                            className="helle-pill-btn"
+                            data-testid={`peek-meaning-${ex.id}`}
+                            onClick={() => togglePeek(ex.id)}
+                          >
+                            {showL1Hint
+                              ? translate(locale, "course.zeroTrans.hide")
+                              : translate(locale, "course.zeroTrans.peek")}
+                          </button>
+                        ) : null}
                         <AudioIconButton
-                          germanText={ex.targetGerman}
+                          germanText={isSolved ? ex.targetGerman : ex.germanContextPrompt}
                           locale={locale}
-                          onPlay={() => onPlayAudio(ex.targetGerman)}
+                          onPlay={() =>
+                            onPlayAudio(isSolved ? ex.targetGerman : ex.germanContextPrompt)
+                          }
                         />
-                      ) : null}
+                      </div>
                     </div>
+
+                    {/* Visual Non-Translation Concept Chips */}
+                    <div className="helle-row-wrap" lang="de">
+                      {ex.visualSceneCues.map((cue, cIdx) => (
+                        <span key={`${ex.id}-cue-${cIdx}`} className="helle-tag-chip">
+                          {cue}
+                        </span>
+                      ))}
+                    </div>
+
+                    {showL1Hint ? (
+                      <div className="helle-secondary-text">{ex.promptTranslation[locale]}</div>
+                    ) : null}
+
                     <span className="helle-meta-caption">
                       {translate(locale, "course.practiceInstruction")}
                     </span>

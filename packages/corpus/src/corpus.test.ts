@@ -34,6 +34,7 @@ import {
   NounEntrySchema,
   PREFIX_ENTRIES,
   PrefixEntrySchema,
+  searchCorpus,
   SPATIAL_PREPOSITIONS,
   SpatialPrepositionPairSchema,
   VANPATTEN_ITEMS,
@@ -179,9 +180,9 @@ describe("@helle/corpus linguistic integrity, French localization, and schema va
     }
   });
 
-  it("validates A1-A2 survival foundations, 6 SCOBA grammar modules, and 12 guided course units with 100% referential integrity", () => {
+  it("validates A1-A2 survival foundations, 7 complete generative concept chapters (20 reference tables), and 12 Zero-Translation guided units", () => {
     expect(FOUNDATION_LEXEMES.length).toBeGreaterThanOrEqual(28);
-    expect(GRAMMAR_THEORY_MODULES.length).toBe(6);
+    expect(GRAMMAR_THEORY_MODULES.length).toBe(7);
     expect(COURSE_UNITS.length).toBe(12);
 
     const fndIds = new Set<string>();
@@ -192,10 +193,23 @@ describe("@helle/corpus linguistic integrity, French localization, and schema va
       expect(parsed.l1Bridge.fr).not.toBe(parsed.l1Bridge.en);
     }
 
+    let totalReferenceTables = 0;
     for (const mod of GRAMMAR_THEORY_MODULES) {
       const parsed = GrammarTheoryModuleSchema.parse(mod);
       expect(parsed.whyItWorksL1.fr).not.toBe(parsed.whyItWorksL1.en);
+      expect(parsed.nativeLensComparison.germanIntuition.fr).not.toBe(
+        parsed.nativeLensComparison.germanIntuition.en,
+      );
+      expect(parsed.slotGenerator.slotAChoices.length).toBeGreaterThanOrEqual(2);
+      expect(parsed.slotGenerator.slotBChoices.length).toBeGreaterThanOrEqual(2);
+      expect(parsed.referenceTables.length).toBeGreaterThanOrEqual(2);
+      expect(parsed.realExceptions.length).toBeGreaterThanOrEqual(2);
+      expect(parsed.safeToIgnoreNow.length).toBeGreaterThanOrEqual(2);
+      totalReferenceTables += parsed.referenceTables.length;
     }
+    expect(totalReferenceTables).toBeGreaterThanOrEqual(20);
+    expect(searchCorpus("anrufen", "fr")[0]?.id).toBe("lex_v_anrufen_01");
+    expect(searchCorpus("abschließen", "fr")[0]?.id).toBe("lex_v_abschliessen_01");
 
     const a1a2Units = COURSE_UNITS.filter((u) => u.track === "FOUNDATION_A1_A2");
     const b1b2Units = COURSE_UNITS.filter((u) => u.track === "EXTENSION_B1_B2");
@@ -218,6 +232,8 @@ describe("@helle/corpus linguistic integrity, French localization, and schema va
       }
       for (const ex of parsed.practiceExercises) {
         expect(ex.scrambledBricks.join(" ")).toBe(ex.targetGerman);
+        expect(ex.germanContextPrompt.length).toBeGreaterThan(8);
+        expect(ex.visualSceneCues.length).toBeGreaterThanOrEqual(2);
       }
     }
   });

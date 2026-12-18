@@ -35,9 +35,11 @@ export function App(): React.ReactElement {
             activeUnitId={settings.activeUnitId}
             completedUnitIds={settings.completedUnitIds}
             showDots={settings.showSyllableDots}
+            zeroTranslationMode={settings.zeroTranslationMode}
             locale={locale}
             onSelectUnit={ctl.selectUnit}
             onCompleteUnit={ctl.completeUnit}
+            onToggleZeroTranslation={ctl.toggleZeroTranslation}
             onOpenGrammarModule={ctl.selectGrammarModule}
             onOpenRootInTree={ctl.openRootInTree}
             onInspectLexeme={ctl.focusLexemeInInspectorOnly}
@@ -51,30 +53,11 @@ export function App(): React.ReactElement {
             onPlayAudio={ctl.playGerman}
           />
         ) : ctl.activeStrand === STRAND_IDS.MORPHOLOGY ? (
-          <MorphologyWorkspace
-            activeView={ctl.morphView}
-            activeCategoryId={ctl.activeCategoryId}
-            activeCefr={settings.activeCefrFilter}
-            activeCornelsenTopicId={settings.activeCornelsenTopicId}
-            selectedRootId={ctl.selectedRootId}
-            selectedVerbId={ctl.selectedVerbId}
-            selectedNounId={ctl.selectedNounId}
-            selectedAdjectiveId={ctl.selectedAdjectiveId}
-            locale={locale}
-            showDots={settings.showSyllableDots}
-            showVowelLength={settings.showVowelLength}
-            zoomStep={ctl.zoomStep}
-            coverage={ctl.coverage}
-            onChangeZoom={ctl.setZoomStep}
-            onSelectRoot={ctl.selectRoot}
-            onSelectVerb={ctl.selectVerb}
-            onSelectNoun={ctl.selectNoun}
-            onSelectAdjective={ctl.selectAdjective}
-            onPlayAudio={ctl.playGerman}
-          />
+          <MorphologyWorkspace {...ctl.morphologyProps} />
         ) : ctl.activeStrand === STRAND_IDS.BERLIN ? (
           <BerlinWorkspace
             locale={locale}
+            zeroTranslationMode={settings.zeroTranslationMode}
             activeCefr={settings.activeCefrFilter}
             activeCornelsenTopicId={settings.activeCornelsenTopicId}
             knownLexemeIds={ctl.knownIds}
@@ -86,6 +69,7 @@ export function App(): React.ReactElement {
           <PracticeWorkspace
             locale={locale}
             calibrationCompleted={settings.calibrationCompleted}
+            zeroTranslationMode={settings.zeroTranslationMode}
             activeCefr={settings.activeCefrFilter}
             activeCornelsenTopicId={settings.activeCornelsenTopicId}
             cards={ctl.snapshot.cards}
@@ -96,20 +80,7 @@ export function App(): React.ReactElement {
             onPlayAudio={ctl.playGerman}
           />
         ) : ctl.activeStrand === STRAND_IDS.SETTINGS ? (
-          <SettingsWorkspace
-            settings={settings}
-            limits={ctl.limits}
-            hasKeychainKey={ctl.hasKeychainKey}
-            apkgSummaryText={ctl.apkgSummaryText}
-            onUpdate={ctl.updateSettings}
-            onSaveKeychainKey={ctl.handleSaveKeychainKey}
-            onClearKeychainKey={ctl.handleClearKeychainKey}
-            onImportApkgBytes={ctl.importApkgBytes}
-            onExportCsv={ctl.exportCsv}
-            onExportAnki={ctl.exportAnki}
-            onOpenVoicePrefs={ctl.openVoicePrefs}
-            onClose={ctl.closeSettingsStrand}
-          />
+          <SettingsWorkspace {...ctl.settingsProps} />
         ) : (
           <FluencyWorkspace
             locale={locale}

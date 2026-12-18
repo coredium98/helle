@@ -241,6 +241,122 @@ export function ScobaInteractiveDiagram({
   const [caseTab, setCaseTab] = useState<"nom" | "akk" | "dat">("akk");
   const [v2Id, setV2Id] = useState<string>("time");
   const [connMode, setConnMode] = useState<"pos0" | "end" | "pos1">("end");
+  const [postureMode, setPostureMode] = useState<"upright" | "flat" | "propulsion">("upright");
+  const [monoMode, setMonoMode] = useState<"der" | "ein" | "dat">("ein");
+
+  if (kind === "POSTURE_PROPULSION") {
+    const sampleDe =
+      postureMode === "upright"
+        ? "Die Tasse steht auf dem Tisch. Ich stelle die Tasse auf den Tisch."
+        : postureMode === "flat"
+          ? "Das Buch liegt auf dem Tisch. Ich lege das Buch auf den Tisch."
+          : "Ich gehe zu Fuß zum Bäcker, aber ich fahre mit der U-Bahn ins Büro.";
+    return (
+      <div className="helle-inset-well helle-stack-sm">
+        <MacSegmentedControl
+          ariaLabel={translate(locale, "grammar.scobaTitle")}
+          value={postureMode}
+          onChange={setPostureMode}
+          options={[
+            { value: "upright", label: translate(locale, "grammar.scoba.posture.upright") },
+            { value: "flat", label: translate(locale, "grammar.scoba.posture.flat") },
+            { value: "propulsion", label: translate(locale, "grammar.scoba.posture.propulsion") },
+          ]}
+        />
+        <div className="helle-card helle-row-between-wrap">
+          <div className="helle-stack-xs">
+            <div className="helle-scoba-sentence-track" lang="de">
+              {postureMode === "upright" ? (
+                <>
+                  <span className="helle-scoba-slot-neutral">[Aufrecht ↕]</span>
+                  <span className="helle-scoba-slot-v2">steht (Wo · dem)</span>
+                  <span className="helle-scoba-slot-end">stellt (Wohin · den)</span>
+                </>
+              ) : postureMode === "flat" ? (
+                <>
+                  <span className="helle-scoba-slot-neutral">[Flach ↔]</span>
+                  <span className="helle-scoba-slot-v2">liegt (Wo · dem)</span>
+                  <span className="helle-scoba-slot-end">legt (Wohin · den)</span>
+                </>
+              ) : (
+                <>
+                  <span className="helle-scoba-slot-v2">gehen (zu Fuß)</span>
+                  <span className="helle-scoba-slot-end">fahren (Bahn / Auto)</span>
+                  <span className="helle-scoba-slot-neutral">fliegen (Flugzeug)</span>
+                </>
+              )}
+            </div>
+            <span className="helle-secondary-text" lang="de">
+              {sampleDe}
+            </span>
+          </div>
+          <AudioIconButton
+            germanText={sampleDe}
+            locale={locale}
+            label={translate(locale, "inspector.listen")}
+            onPlay={() => onPlayAudio(sampleDe)}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "MONOFLEXION_RELAY") {
+    const sampleDe =
+      monoMode === "der"
+        ? "der kalte Kaffee, das frische Brot"
+        : monoMode === "ein"
+          ? "ein kalter Kaffee, ein frisches Brot"
+          : "mit dem kalten Kaffee, mit einem frischen Brot";
+    return (
+      <div className="helle-inset-well helle-stack-sm">
+        <MacSegmentedControl
+          ariaLabel={translate(locale, "grammar.scobaTitle")}
+          value={monoMode}
+          onChange={setMonoMode}
+          options={[
+            { value: "der", label: translate(locale, "grammar.scoba.mono.withDer") },
+            { value: "ein", label: translate(locale, "grammar.scoba.mono.withEin") },
+            { value: "dat", label: translate(locale, "grammar.scoba.mono.dative") },
+          ]}
+        />
+        <div className="helle-card helle-row-between-wrap">
+          <div className="helle-stack-xs">
+            <div className="helle-scoba-sentence-track" lang="de">
+              {monoMode === "der" ? (
+                <>
+                  <span className="helle-scoba-slot-v2">deR / daS</span>
+                  <span className="helle-scoba-slot-neutral">kalt·e / frisch·e (-e)</span>
+                  <span className="helle-scoba-slot-neutral">Kaffee / Brot</span>
+                </>
+              ) : monoMode === "ein" ? (
+                <>
+                  <span className="helle-scoba-slot-neutral">ein</span>
+                  <span className="helle-scoba-slot-v2">kalt·eR / frisch·eS</span>
+                  <span className="helle-scoba-slot-neutral">Kaffee / Brot</span>
+                </>
+              ) : (
+                <>
+                  <span className="helle-scoba-slot-v2">mit deM / eineM</span>
+                  <span className="helle-scoba-slot-neutral">kalt·en / frisch·en (-en)</span>
+                  <span className="helle-scoba-slot-neutral">Kaffee / Brot</span>
+                </>
+              )}
+            </div>
+            <span className="helle-secondary-text" lang="de">
+              {sampleDe}
+            </span>
+          </div>
+          <AudioIconButton
+            germanText={sampleDe}
+            locale={locale}
+            label={translate(locale, "inspector.listen")}
+            onPlay={() => onPlayAudio(sampleDe)}
+          />
+        </div>
+      </div>
+    );
+  }
 
   if (kind === "SOUND_BOARD") {
     const activeSound = SOUND_KEYS.find((s) => s.id === activeSoundId) ?? SOUND_KEYS[0];

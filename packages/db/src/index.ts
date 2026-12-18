@@ -40,6 +40,7 @@ export interface LearnerSettings {
   activeUnitId: string;
   activeGrammarModuleId: string;
   completedUnitIds: string[];
+  zeroTranslationMode: boolean;
 }
 
 export interface HelleDatabaseSnapshot {
@@ -70,6 +71,7 @@ export const DEFAULT_SETTINGS: LearnerSettings = {
   activeUnitId: "unit_01_sounds_greetings",
   activeGrammarModuleId: "mod_msl_sounds",
   completedUnitIds: [],
+  zeroTranslationMode: true,
 };
 
 const FsrsCardRecordSchema = z.object({
@@ -118,6 +120,7 @@ const PartialSettingsSchema = z.object({
   activeUnitId: z.string().min(1).optional(),
   activeGrammarModuleId: z.string().min(1).optional(),
   completedUnitIds: z.array(z.string()).optional(),
+  zeroTranslationMode: z.boolean().optional(),
 });
 
 const RawSnapshotSchema = z.object({
@@ -159,6 +162,7 @@ export function parseValidatedSnapshot(rawJson: string): HelleDatabaseSnapshot |
       activeGrammarModuleId:
         rawSettings.activeGrammarModuleId ?? DEFAULT_SETTINGS.activeGrammarModuleId,
       completedUnitIds: rawSettings.completedUnitIds ?? DEFAULT_SETTINGS.completedUnitIds,
+      zeroTranslationMode: rawSettings.zeroTranslationMode ?? DEFAULT_SETTINGS.zeroTranslationMode,
     };
     const cleanedCards: Record<string, FsrsCardRecord> = {};
     for (const [k, v] of Object.entries(parsed.data.cards ?? {})) {
