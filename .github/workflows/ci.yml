@@ -33,6 +33,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           pnpm format:check
+          npx --yes markdownlint-cli "**/*.md" --ignore node_modules --config .github/markdownlint.json
           pnpm lint
           pnpm typecheck
           pnpm test

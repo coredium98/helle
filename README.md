@@ -30,7 +30,9 @@ helle/
 │   ├── feature-practice/        # Vertical slice: 5-band Calibration, FSRS v5, 3-tier output, VanPatten OVS
 │   └── feature-fluency/         # Vertical slice: 100%-known syllable-karaoke shadowing and STT pronunciation check
 ├── tooling/                     # Shared TypeScript and DRY ESLint boundary configurations
-├── scripts/                     # Linguistic ETL sanitizer, hygiene verifier, macOS .app bundler
+├── scripts/
+│   ├── build/                   # Permanent build, icon generator, and hygiene verification scripts
+│   └── etl/                     # Corpus ingestion and legacy sanitization scripts
 └── e2e/                         # Playwright E2E and DOM getBoundingClientRect() collision suite
 ```
 
