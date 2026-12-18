@@ -13,6 +13,7 @@ export const FOUNDATION_PACKAGES = [
 ];
 
 export const FEATURE_PACKAGES = [
+  "@helle/feature-course",
   "@helle/feature-morphology",
   "@helle/feature-berlin",
   "@helle/feature-practice",

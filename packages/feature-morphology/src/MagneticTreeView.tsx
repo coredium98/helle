@@ -1,16 +1,27 @@
-import React from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
-  DEFAULT_CORPUS_SELECTION,
   formatPresentDuForm,
   formatSyllableDisplay,
   PREFIX_BY_ID,
   type DerivedVerb,
+  type Separability,
   type VerbRoot,
 } from "@helle/corpus";
 import { translate, type UiLocale } from "@helle/i18n";
 import { AudioIconButton, MagneticVerbBrick, SfIcon } from "@helle/ui";
 
 export type TreeZoomStep = 90 | 100 | 115;
+
+interface MeasuredBranchPath {
+  readonly id: string;
+  readonly d: string;
+  readonly startX: number;
+  readonly startY: number;
+  readonly endX: number;
+  readonly endY: number;
+  readonly separability: Separability;
+  readonly active: boolean;
+}
 
 export function MagneticTreeView({
   activeRoot,
@@ -20,7 +31,6 @@ export function MagneticTreeView({
   zoomStep,
   locale,
   onChangeZoom,
-  onSelectRoot,
   onSelectVerb,
   onPlayAudio,
 }: {
@@ -35,9 +45,91 @@ export function MagneticTreeView({
   onSelectVerb: (verbId: string) => void;
   onPlayAudio: (germanText: string, syllables?: string) => void;
 }): React.ReactElement {
-  const sepVerbs = activeRoot.derivatives.filter((d) => d.separability === "SEPARABLE");
-  const dualVerbs = activeRoot.derivatives.filter((d) => d.separability === "DUAL_STRESS");
-  const insepVerbs = activeRoot.derivatives.filter((d) => d.separability === "INSEPARABLE");
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const rootAnchorRef = useRef<HTMLDivElement | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const nodeRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const [branches, setBranches] = useState<readonly MeasuredBranchPath[]>([]);
+
+  const orderedDerivatives: readonly DerivedVerb[] = useMemo(
+    () => [
+      ...activeRoot.derivatives.filter((d) => d.separability === "SEPARABLE"),
+      ...activeRoot.derivatives.filter((d) => d.separability === "DUAL_STRESS"),
+      ...activeRoot.derivatives.filter((d) => d.separability === "INSEPARABLE"),
+    ],
+    [activeRoot.derivatives],
+  );
+
+  const activeVerb: DerivedVerb | undefined =
+    orderedDerivatives.find((d) => d.id === selectedVerbId) ?? orderedDerivatives[0];
+
+  const recomputeBranches = useCallback(() => {
+    const svgEl = svgRef.current;
+    const rootEl = rootAnchorRef.current;
+    if (!svgEl || !rootEl) return;
+
+    const svgRect = svgEl.getBoundingClientRect();
+    const rootRect = rootEl.getBoundingClientRect();
+    if (svgRect.width <= 0 || svgRect.height <= 0) return;
+
+    const startX = 4;
+    const startY = rootRect.top + rootRect.height / 2 - svgRect.top;
+    const endX = Math.max(12, svgRect.width - 4);
+    const c1X = (endX * 0.46).toFixed(1);
+    const c2X = (endX * 0.54).toFixed(1);
+
+    const next: MeasuredBranchPath[] = [];
+    for (const verb of orderedDerivatives) {
+      const btn = nodeRefs.current.get(verb.id);
+      if (!btn) continue;
+      const rect = btn.getBoundingClientRect();
+      const endY = rect.top + rect.height / 2 - svgRect.top;
+      const d = `M ${startX} ${startY.toFixed(1)} C ${c1X} ${startY.toFixed(1)}, ${c2X} ${endY.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`;
+      next.push({
+        id: verb.id,
+        d,
+        startX,
+        startY,
+        endX,
+        endY,
+        separability: verb.separability,
+        active: activeVerb?.id === verb.id,
+      });
+    }
+    setBranches((prev) => {
+      if (
+        prev.length === next.length &&
+        prev.every(
+          (item, i) =>
+            item.id === next[i]?.id && item.d === next[i]?.d && item.active === next[i]?.active,
+        )
+      ) {
+        return prev;
+      }
+      return next;
+    });
+  }, [activeVerb?.id, orderedDerivatives]);
+
+  useLayoutEffect(() => {
+    recomputeBranches();
+  }, [recomputeBranches, zoomStep, showDots, showVowelLength, locale]);
+
+  useEffect(() => {
+    const stageEl = stageRef.current;
+    if (!stageEl || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      recomputeBranches();
+    });
+    observer.observe(stageEl);
+    for (const btn of nodeRefs.current.values()) {
+      observer.observe(btn);
+    }
+    window.addEventListener("resize", recomputeBranches);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", recomputeBranches);
+    };
+  }, [recomputeBranches, activeRoot.id]);
 
   const zoomClass =
     zoomStep === 90
@@ -53,9 +145,11 @@ export function MagneticTreeView({
         ? "tree.vowel.DIPHTHONG"
         : "tree.vowel.SHORT";
 
+  const anchorDot = branches[0];
+
   return (
     <div className="helle-stack-md">
-      <div className="helle-row-between">
+      <div className="helle-row-between-wrap">
         <div className="helle-stack-xs">
           <span className="helle-secondary-text">{activeRoot.l1Bridge[locale]}</span>
           <span className="helle-meta-caption">{activeRoot.spokenExplanation[locale]}</span>
@@ -94,9 +188,14 @@ export function MagneticTreeView({
         </div>
       </div>
 
-      <div className={`helle-tree-grid ${zoomClass}`}>
-        {/* Pinned Left Root Stem Anchor (Zero physics, zero floating movement) */}
-        <div className="helle-root-anchor-card" data-testid="pinned-root-anchor">
+      {/* True Dynamically Measured 1-to-1 Tree Stage */}
+      <div ref={stageRef} className={`helle-true-tree-stage ${zoomClass}`}>
+        {/* Left Root Card (Centered vertically so 1-to-1 branches fan cleanly) */}
+        <div
+          ref={rootAnchorRef}
+          className="helle-root-anchor-card"
+          data-testid="pinned-root-anchor"
+        >
           <div className="helle-row-between">
             <span className="helle-meta-caption">{translate(locale, "tree.root.anchor")}</span>
             <span className="helle-meta-caption">
@@ -123,6 +222,13 @@ export function MagneticTreeView({
             </span>
           </div>
 
+          <div className="helle-tree-legend">
+            <span className="helle-meta-caption">{translate(locale, "tree.legend.separable")}</span>
+            <span className="helle-meta-caption">
+              {translate(locale, "tree.legend.inseparable")}
+            </span>
+          </div>
+
           <div className="helle-row-between">
             <span className="helle-meta-caption">{activeRoot.phonetics[locale]}</span>
             <AudioIconButton
@@ -134,131 +240,61 @@ export function MagneticTreeView({
           </div>
         </div>
 
-        {/* Visual SVG Magnetic Stem Spine branching from Root Anchor to the 3 Grammatical Rails */}
-        <div className="helle-stem-spine-col" aria-hidden="true">
-          <svg className="helle-stem-spine-svg" viewBox="0 0 44 360" fill="none">
-            <circle cx="4" cy="60" r="4" fill="var(--morph-root)" />
-            <path
-              d="M 4 60 C 24 60, 20 26, 42 26"
-              stroke="var(--morph-sep-prefix)"
-              strokeWidth="2"
-            />
-            <circle cx="41" cy="26" r="3" fill="var(--morph-sep-prefix)" />
-            <path d="M 4 60 C 24 60, 20 180, 42 180" stroke="var(--morph-dual)" strokeWidth="2" />
-            <circle cx="41" cy="180" r="3" fill="var(--morph-dual)" />
-            <path d="M 4 60 C 24 60, 20 326, 42 326" stroke="var(--morph-insep)" strokeWidth="2" />
-            <circle cx="41" cy="326" r="3" fill="var(--morph-insep)" />
+        {/* Exact 1-to-1 SVG Connector Column (Measured via getBoundingClientRect) */}
+        <div className="helle-true-tree-connector" aria-hidden="true">
+          <svg ref={svgRef} className="helle-true-tree-svg" data-testid="true-tree-svg">
+            {anchorDot ? (
+              <circle
+                cx={anchorDot.startX}
+                cy={anchorDot.startY}
+                r={4}
+                className="helle-tree-anchor-dot"
+              />
+            ) : null}
+            {branches.map((br) => (
+              <g key={br.id}>
+                <path
+                  d={br.d}
+                  className="helle-tree-branch"
+                  data-kind={br.separability}
+                  data-active={br.active ? "true" : "false"}
+                />
+                <circle
+                  cx={br.endX}
+                  cy={br.endY}
+                  r={br.active ? 3.6 : 2.5}
+                  className="helle-tree-node-dot"
+                  data-kind={br.separability}
+                  data-active={br.active ? "true" : "false"}
+                />
+              </g>
+            ))}
           </svg>
         </div>
 
-        {/* 3 Fixed Horizontal Grammatical Rails (macOS Inset Grouped Lists) */}
-        <div className="helle-rails-column">
-          <VerbSeparabilityRail
-            testId="tree-rail-separable"
-            headerClass="helle-rail-header-sep"
-            title={`${translate(locale, "tree.rail.separable")} (${sepVerbs.length})`}
-            emptyText={translate(locale, "tree.rail.empty.separable")}
-            verbs={sepVerbs}
-            selectedVerbId={selectedVerbId}
-            showDots={showDots}
-            showVowelLength={showVowelLength}
-            locale={locale}
-            onSelectVerb={onSelectVerb}
-            onPlayAudio={onPlayAudio}
-          />
+        {/* Individual Derived Verb Nodes (1 card = 1 direct branch) */}
+        <div className="helle-true-tree-nodes" data-testid="true-tree-nodes">
+          {orderedDerivatives.map((v) => {
+            const isSelected = activeVerb?.id === v.id;
+            const pfx = PREFIX_BY_ID.get(v.prefixId);
+            const badgeKey =
+              v.separability === "SEPARABLE"
+                ? "tree.badge.separable"
+                : v.separability === "INSEPARABLE"
+                  ? "tree.badge.inseparable"
+                  : "tree.badge.dual";
 
-          <VerbSeparabilityRail
-            testId="tree-rail-dual"
-            headerClass="helle-rail-header-dual"
-            title={`${translate(locale, "tree.rail.dual")} (${dualVerbs.length})`}
-            emptyText={translate(locale, "tree.rail.empty.dual")}
-            headerAction={
-              dualVerbs.length === 0 ? (
-                <button
-                  type="button"
-                  className="helle-pill-btn"
-                  onClick={() => {
-                    onSelectRoot(DEFAULT_CORPUS_SELECTION.DUAL_SAMPLE_ROOT_ID);
-                    onSelectVerb(DEFAULT_CORPUS_SELECTION.DUAL_SAMPLE_VERB_ID);
-                  }}
-                >
-                  {translate(locale, "tree.rail.dualJumpCta")}
-                </button>
-              ) : undefined
-            }
-            verbs={dualVerbs}
-            selectedVerbId={selectedVerbId}
-            showDots={showDots}
-            showVowelLength={showVowelLength}
-            locale={locale}
-            onSelectVerb={onSelectVerb}
-            onPlayAudio={onPlayAudio}
-          />
-
-          <VerbSeparabilityRail
-            testId="tree-rail-inseparable"
-            headerClass="helle-rail-header-insep"
-            title={`${translate(locale, "tree.rail.inseparable")} (${insepVerbs.length})`}
-            emptyText={translate(locale, "tree.rail.empty.inseparable")}
-            verbs={insepVerbs}
-            selectedVerbId={selectedVerbId}
-            showDots={showDots}
-            showVowelLength={showVowelLength}
-            locale={locale}
-            onSelectVerb={onSelectVerb}
-            onPlayAudio={onPlayAudio}
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function VerbSeparabilityRail({
-  testId,
-  headerClass,
-  title,
-  emptyText,
-  headerAction,
-  verbs,
-  selectedVerbId,
-  showDots,
-  showVowelLength,
-  locale,
-  onSelectVerb,
-  onPlayAudio,
-}: {
-  testId: string;
-  headerClass: string;
-  title: string;
-  emptyText: string;
-  headerAction?: React.ReactNode;
-  verbs: readonly DerivedVerb[];
-  selectedVerbId: string | null;
-  showDots: boolean;
-  showVowelLength: boolean;
-  locale: UiLocale;
-  onSelectVerb: (verbId: string) => void;
-  onPlayAudio: (germanText: string, syllables?: string) => void;
-}): React.ReactElement {
-  return (
-    <section className="helle-rail-group" data-testid={testId}>
-      <div className={`helle-rail-header ${headerClass}`}>
-        <span>{title}</span>
-        {headerAction}
-      </div>
-
-      {verbs.length === 0 ? (
-        <div className="helle-rail-empty">{emptyText}</div>
-      ) : (
-        <div className="helle-rail-list">
-          {verbs.map((v) => {
-            const isSelected = selectedVerbId === v.id;
             return (
               <button
                 key={v.id}
+                ref={(el) => {
+                  if (el) nodeRefs.current.set(v.id, el);
+                  else nodeRefs.current.delete(v.id);
+                }}
                 type="button"
-                className="helle-rail-row"
+                className="helle-tree-node-card"
+                data-testid="tree-verb-node"
+                data-kind={v.separability}
                 data-selected={isSelected}
                 aria-label={`${v.verb}: ${v.natural[locale]}`}
                 onClick={() => {
@@ -269,7 +305,7 @@ function VerbSeparabilityRail({
                 <div className="helle-rail-row-main">
                   <MagneticVerbBrick
                     verb={v}
-                    prefixSvgPath={PREFIX_BY_ID.get(v.prefixId)?.svgPath}
+                    prefixSvgPath={pfx?.svgPath}
                     showDots={showDots}
                     showVowelLength={showVowelLength}
                     locale={locale}
@@ -279,7 +315,11 @@ function VerbSeparabilityRail({
                   <div className="helle-rail-row-gloss">
                     <strong>{v.natural[locale]}</strong>
                     <span className="helle-secondary-text">
-                      {v.stressVariantNote ? v.stressVariantNote[locale] : v.literal[locale]}
+                      {v.stressVariantNote
+                        ? v.stressVariantNote[locale]
+                        : pfx
+                          ? `${v.prefix} (${pfx.literalGloss[locale]})`
+                          : v.literal[locale]}
                     </span>
                   </div>
                 </div>
@@ -290,15 +330,54 @@ function VerbSeparabilityRail({
                       {translate(locale, "inspector.falseFriend")}
                     </span>
                   ) : null}
-                  <span className="helle-tag-chip">
-                    {v.auxiliary} · {v.valency} · {v.cefr}
-                  </span>
+                  <span className="helle-tag-chip">{translate(locale, badgeKey)}</span>
                 </div>
               </button>
             );
           })}
         </div>
-      )}
-    </section>
+      </div>
+
+      {/* Live Visual Sentence Bracket Preview for the Active Node */}
+      {activeVerb ? (
+        <div className="helle-card helle-row-between-wrap" data-testid="tree-live-sentence">
+          <div className="helle-stack-xs">
+            <span className="helle-meta-caption">
+              {translate(locale, "tree.liveSentenceTitle", { verb: activeVerb.verb })}
+            </span>
+            <div className="helle-scoba-sentence-track" lang="de">
+              <span className="helle-scoba-slot-v2">
+                {translate(locale, "inspector.bracket.slotV2", {
+                  token: activeVerb.clauses.hauptsatz.v2Token,
+                })}
+              </span>
+              <span className="helle-scoba-slot-neutral">
+                {activeVerb.clauses.hauptsatz.germanPlain}
+              </span>
+              {activeVerb.clauses.hauptsatz.closingToken ? (
+                <span className="helle-scoba-slot-end">
+                  {translate(locale, "inspector.bracket.slotEnd", {
+                    token: activeVerb.clauses.hauptsatz.closingToken,
+                  })}
+                </span>
+              ) : (
+                <span className="helle-scoba-slot-empty">
+                  {translate(locale, "tree.liveSentenceWelded")}
+                </span>
+              )}
+            </div>
+            <span className="helle-secondary-text">
+              {activeVerb.clauses.hauptsatz.natural[locale]}
+            </span>
+          </div>
+          <AudioIconButton
+            germanText={activeVerb.clauses.hauptsatz.germanPlain}
+            locale={locale}
+            label={translate(locale, "inspector.listen")}
+            onPlay={() => onPlayAudio(activeVerb.clauses.hauptsatz.germanPlain)}
+          />
+        </div>
+      ) : null}
+    </div>
   );
 }

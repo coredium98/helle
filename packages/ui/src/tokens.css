@@ -1931,6 +1931,284 @@ select:focus-visible {
   border-bottom: none;
 }
 
+/* True 1-to-1 Measured Tree Stage (Option B) */
+.helle-true-tree-stage {
+  display: grid;
+  grid-template-columns: 236px 64px minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+}
+
+.helle-true-tree-connector {
+  position: relative;
+  width: 100%;
+  align-self: stretch;
+  pointer-events: none;
+}
+
+.helle-true-tree-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.helle-tree-anchor-dot {
+  fill: var(--accent-fill);
+}
+
+.helle-tree-branch {
+  fill: none;
+  stroke: var(--morph-sep-prefix);
+  stroke-width: 1.75;
+  stroke-opacity: 0.48;
+  transition:
+    stroke-opacity 140ms ease,
+    stroke-width 140ms ease;
+}
+
+.helle-tree-branch[data-kind="SEPARABLE"] {
+  stroke: var(--morph-sep-prefix);
+  stroke-dasharray: 5 4;
+}
+
+.helle-tree-branch[data-kind="DUAL_STRESS"] {
+  stroke: var(--morph-dual);
+  stroke-dasharray: 7 3;
+}
+
+.helle-tree-branch[data-kind="INSEPARABLE"] {
+  stroke: var(--morph-insep);
+}
+
+.helle-tree-branch[data-active="true"] {
+  stroke-width: 2.5;
+  stroke-opacity: 1;
+}
+
+.helle-tree-node-dot {
+  fill: var(--morph-sep-prefix);
+  fill-opacity: 0.65;
+}
+
+.helle-tree-node-dot[data-kind="DUAL_STRESS"] {
+  fill: var(--morph-dual);
+}
+
+.helle-tree-node-dot[data-kind="INSEPARABLE"] {
+  fill: var(--morph-insep);
+}
+
+.helle-tree-node-dot[data-active="true"] {
+  fill-opacity: 1;
+}
+
+.helle-tree-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 6px;
+  border-top: 1px solid var(--divider-hairline);
+}
+
+.helle-true-tree-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.helle-tree-node-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border-card);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.helle-tree-node-card:hover {
+  background: var(--surface-card-hover);
+}
+
+.helle-tree-node-card[data-selected="true"] {
+  border-color: var(--accent-fill);
+  box-shadow: 0 0 0 1px var(--accent-fill);
+  background: var(--accent-macos-soft);
+}
+
+/* Guided Course & SCOBA Interactive Blueprints */
+.helle-unit-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 7px;
+}
+
+.helle-unit-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-card);
+  background: var(--surface-subtle);
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.helle-unit-pill:hover {
+  background: var(--surface-card-hover);
+}
+
+.helle-unit-pill[data-done="true"] {
+  border-color: var(--status-ok);
+}
+
+.helle-unit-pill[data-active="true"] {
+  background: var(--accent-macos-soft);
+  border-color: var(--accent-fill);
+  box-shadow: 0 0 0 1px var(--accent-fill);
+}
+
+.helle-unit-pill-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-macos);
+  flex-shrink: 0;
+}
+
+.helle-unit-pill-title {
+  font-size: 12px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helle-scoba-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.helle-scoba-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-card);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.helle-scoba-tile:hover {
+  background: var(--surface-card-hover);
+}
+
+.helle-scoba-tile[data-active="true"] {
+  border-color: var(--accent-fill);
+  box-shadow: 0 0 0 1px var(--accent-fill);
+  background: var(--accent-macos-soft);
+}
+
+.helle-scoba-sentence-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.helle-scoba-slot-neutral {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--divider-hairline);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.helle-scoba-slot-v2 {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--accent-fill);
+  color: var(--ink-on-accent);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.helle-scoba-slot-end {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--accent-macos-soft);
+  border: 1px solid var(--accent-fill);
+  color: var(--accent-macos);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.helle-scoba-slot-empty {
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px dashed var(--border-card);
+  color: var(--ink-tertiary);
+  font-size: 12px;
+}
+
+.helle-row-start {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.helle-clickable-card {
+  cursor: pointer;
+  transition: border-color 140ms ease;
+}
+
+.helle-clickable-card:hover {
+  border-color: var(--accent-fill);
+}
+
+.helle-brick-tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--border-card);
+  background: var(--surface-card);
+}
+
+.helle-brick-tray[data-solved="true"] {
+  border-style: solid;
+  border-color: var(--status-ok);
+}
+
+.helle-brick-tray[data-wrong="true"] {
+  border-style: solid;
+  border-color: var(--status-warn);
+}
+
 @media (max-width: 1180px) {
   .helle-window {
     --sidebar-w: 206px;
@@ -1939,8 +2217,9 @@ select:focus-visible {
   .helle-toolbar {
     flex-wrap: wrap;
   }
-  .helle-tree-grid {
-    grid-template-columns: 210px 28px minmax(0, 1fr);
+  .helle-tree-grid,
+  .helle-true-tree-stage {
+    grid-template-columns: 210px 44px minmax(0, 1fr);
   }
 }
 
@@ -1968,12 +2247,14 @@ select:focus-visible {
     border-top: 1px solid var(--divider-hairline);
   }
   .helle-tree-grid,
+  .helle-true-tree-stage,
   .helle-grid-3,
   .helle-grid-2,
   .helle-l1-profile-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .helle-stem-spine-col {
+  .helle-stem-spine-col,
+  .helle-true-tree-connector {
     display: none;
   }
 }

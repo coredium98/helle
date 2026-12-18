@@ -37,6 +37,9 @@ export interface LearnerSettings {
   activeCornelsenTopicId: string | "ALL";
   calibrationCompleted: boolean;
   aiMode: AiProviderMode;
+  activeUnitId: string;
+  activeGrammarModuleId: string;
+  completedUnitIds: string[];
 }
 
 export interface HelleDatabaseSnapshot {
@@ -64,6 +67,9 @@ export const DEFAULT_SETTINGS: LearnerSettings = {
   activeCornelsenTopicId: "ALL",
   calibrationCompleted: false,
   aiMode: "OFFLINE_COMPOSER",
+  activeUnitId: "unit_01_sounds_greetings",
+  activeGrammarModuleId: "mod_msl_sounds",
+  completedUnitIds: [],
 };
 
 const FsrsCardRecordSchema = z.object({
@@ -109,6 +115,9 @@ const PartialSettingsSchema = z.object({
   activeCornelsenTopicId: z.string().optional(),
   calibrationCompleted: z.boolean().optional(),
   aiMode: z.enum(["OFFLINE_COMPOSER", "LOCAL_OLLAMA", "MACOS_KEYCHAIN"]).optional(),
+  activeUnitId: z.string().min(1).optional(),
+  activeGrammarModuleId: z.string().min(1).optional(),
+  completedUnitIds: z.array(z.string()).optional(),
 });
 
 const RawSnapshotSchema = z.object({
@@ -146,6 +155,10 @@ export function parseValidatedSnapshot(rawJson: string): HelleDatabaseSnapshot |
       calibrationCompleted:
         rawSettings.calibrationCompleted ?? DEFAULT_SETTINGS.calibrationCompleted,
       aiMode: rawSettings.aiMode ?? DEFAULT_SETTINGS.aiMode,
+      activeUnitId: rawSettings.activeUnitId ?? DEFAULT_SETTINGS.activeUnitId,
+      activeGrammarModuleId:
+        rawSettings.activeGrammarModuleId ?? DEFAULT_SETTINGS.activeGrammarModuleId,
+      completedUnitIds: rawSettings.completedUnitIds ?? DEFAULT_SETTINGS.completedUnitIds,
     };
     const cleanedCards: Record<string, FsrsCardRecord> = {};
     for (const [k, v] of Object.entries(parsed.data.cards ?? {})) {

@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   CEFR_LEVELS,
   CORNELSEN_TOPICS,
+  COURSE_UNITS,
+  GRAMMAR_THEORY_MODULES,
   searchCorpus,
   VERB_CATEGORIES,
   VERB_ROOTS,
@@ -23,6 +25,8 @@ import { resolveCategoryIconName, SfIcon, type SfIconName } from "./icons";
 import { MacSegmentedControl, MacSwitch } from "./primitives";
 
 const STRAND_ICONS: Readonly<Record<StrandId, SfIconName>> = {
+  STRAND_COURSE: "safari.compass",
+  STRAND_GRAMMAR: "book.closed",
   STRAND_MORPHOLOGY: "point.3.connected.trianglepath",
   STRAND_BERLIN: "tram",
   STRAND_PRACTICE: "checkmark.seal",
@@ -50,6 +54,9 @@ export function HelleWindowShell({
   inspectorOpen,
   activeStrand,
   morphView,
+  activeUnitId = "unit_01_sounds_greetings",
+  activeGrammarModuleId = "mod_msl_sounds",
+  completedUnitIds = [],
   activeCategoryId,
   activeCefrFilter,
   activeCornelsenTopicId,
@@ -61,6 +68,8 @@ export function HelleWindowShell({
   onToggleInspector,
   onSelectStrand,
   onSelectMorphView,
+  onSelectUnit,
+  onSelectGrammarModule,
   onSelectCategory,
   onSelectCefr,
   onSelectCornelsen,
@@ -78,6 +87,9 @@ export function HelleWindowShell({
   inspectorOpen: boolean;
   activeStrand: StrandId;
   morphView: MorphologyViewId;
+  activeUnitId?: string;
+  activeGrammarModuleId?: string;
+  completedUnitIds?: readonly string[];
   activeCategoryId: string | "ALL";
   activeCefrFilter: CefrLevel | "ALL";
   activeCornelsenTopicId: string | "ALL";
@@ -89,6 +101,8 @@ export function HelleWindowShell({
   onToggleInspector: () => void;
   onSelectStrand: (strand: StrandId) => void;
   onSelectMorphView: (view: MorphologyViewId) => void;
+  onSelectUnit?: (unitId: string) => void;
+  onSelectGrammarModule?: (moduleId: string) => void;
   onSelectCategory: (categoryId: string | "ALL", firstRootId?: string) => void;
   onSelectCefr: (level: CefrLevel | "ALL") => void;
   onSelectCornelsen: (topic: CornelsenTopic | null) => void;
@@ -150,84 +164,150 @@ export function HelleWindowShell({
             </button>
           ))}
 
-          <button
-            type="button"
-            className="helle-sidebar-group-header"
-            aria-expanded={categoriesOpen}
-            onClick={() => setCategoriesOpen((v) => !v)}
-          >
-            <span>{translate(locale, "nav.section.categories")}</span>
-            <SfIcon name={categoriesOpen ? "chevron.down" : "chevron.right"} size={12} />
-          </button>
-
-          {categoriesOpen ? (
+          {activeStrand === STRAND_IDS.COURSE ? (
             <>
-              <button
-                type="button"
-                className="helle-nav-item"
-                data-active={
-                  activeStrand === STRAND_IDS.MORPHOLOGY &&
-                  activeCategoryId === "ALL" &&
-                  activeCornelsenTopicId === "ALL"
-                }
-                onClick={() => onSelectCategory("ALL")}
-              >
-                <span className="helle-nav-icon">
-                  <SfIcon name="square.grid.2x2" />
-                </span>
-                <span className="helle-nav-label">
-                  {translate(locale, "nav.allRoots", { count: VERB_ROOTS.length })}
-                </span>
-              </button>
-              {VERB_CATEGORIES.map((cat) => (
+              <div className="helle-sidebar-group-title">
+                {translate(locale, "nav.section.courseA1A2")}
+              </div>
+              {COURSE_UNITS.filter((u) => u.track === "FOUNDATION_A1_A2").map((u) => {
+                const done = completedUnitIds.includes(u.id);
+                return (
+                  <button
+                    key={u.id}
+                    type="button"
+                    className="helle-nav-item"
+                    data-active={activeUnitId === u.id}
+                    onClick={() => onSelectUnit?.(u.id)}
+                  >
+                    <span className="helle-nav-count">{done ? "✓" : `U${u.unitNumber}`}</span>
+                    <span className="helle-nav-label">{u.title[locale]}</span>
+                  </button>
+                );
+              })}
+
+              <div className="helle-sidebar-group-title">
+                {translate(locale, "nav.section.courseB1B2")}
+              </div>
+              {COURSE_UNITS.filter((u) => u.track === "EXTENSION_B1_B2").map((u) => {
+                const done = completedUnitIds.includes(u.id);
+                return (
+                  <button
+                    key={u.id}
+                    type="button"
+                    className="helle-nav-item"
+                    data-active={activeUnitId === u.id}
+                    onClick={() => onSelectUnit?.(u.id)}
+                  >
+                    <span className="helle-nav-count">{done ? "✓" : `U${u.unitNumber}`}</span>
+                    <span className="helle-nav-label">{u.title[locale]}</span>
+                  </button>
+                );
+              })}
+            </>
+          ) : activeStrand === STRAND_IDS.GRAMMAR ? (
+            <>
+              <div className="helle-sidebar-group-title">
+                {translate(locale, "nav.section.grammarModules")}
+              </div>
+              {GRAMMAR_THEORY_MODULES.map((m) => (
                 <button
-                  key={cat.id}
+                  key={m.id}
                   type="button"
                   className="helle-nav-item"
-                  data-active={activeCategoryId === cat.id}
-                  onClick={() => onSelectCategory(cat.id, cat.rootIds[0])}
+                  data-active={activeGrammarModuleId === m.id}
+                  onClick={() => onSelectGrammarModule?.(m.id)}
                 >
-                  <span className="helle-nav-icon">
-                    <SfIcon name={resolveCategoryIconName(cat.iconName)} />
-                  </span>
-                  <span className="helle-nav-label">{cat.label[locale]}</span>
-                  <span className="helle-nav-count">{cat.rootIds.length}</span>
+                  <span className="helle-nav-count">{m.cefr}</span>
+                  <span className="helle-nav-label">{m.title[locale]}</span>
                 </button>
               ))}
             </>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="helle-sidebar-group-header"
+                aria-expanded={categoriesOpen}
+                onClick={() => setCategoriesOpen((v) => !v)}
+              >
+                <span>{translate(locale, "nav.section.categories")}</span>
+                <SfIcon name={categoriesOpen ? "chevron.down" : "chevron.right"} size={12} />
+              </button>
+
+              {categoriesOpen ? (
+                <>
+                  <button
+                    type="button"
+                    className="helle-nav-item"
+                    data-active={
+                      activeStrand === STRAND_IDS.MORPHOLOGY &&
+                      activeCategoryId === "ALL" &&
+                      activeCornelsenTopicId === "ALL"
+                    }
+                    onClick={() => onSelectCategory("ALL")}
+                  >
+                    <span className="helle-nav-icon">
+                      <SfIcon name="square.grid.2x2" />
+                    </span>
+                    <span className="helle-nav-label">
+                      {translate(locale, "nav.allRoots", { count: VERB_ROOTS.length })}
+                    </span>
+                  </button>
+                  {VERB_CATEGORIES.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      className="helle-nav-item"
+                      data-active={activeCategoryId === cat.id}
+                      onClick={() => onSelectCategory(cat.id, cat.rootIds[0])}
+                    >
+                      <span className="helle-nav-icon">
+                        <SfIcon name={resolveCategoryIconName(cat.iconName)} />
+                      </span>
+                      <span className="helle-nav-label">{cat.label[locale]}</span>
+                      <span className="helle-nav-count">{cat.rootIds.length}</span>
+                    </button>
+                  ))}
+                </>
+              ) : null}
+            </>
+          )}
+
+          {activeStrand !== STRAND_IDS.COURSE ? (
+            <>
+              <button
+                type="button"
+                className="helle-sidebar-group-header"
+                aria-expanded={cornelsenOpen}
+                onClick={() => setCornelsenOpen((v) => !v)}
+              >
+                <span>{translate(locale, "nav.section.cornelsen")}</span>
+                <SfIcon name={cornelsenOpen ? "chevron.down" : "chevron.right"} size={12} />
+              </button>
+
+              {cornelsenOpen
+                ? CORNELSEN_TOPICS.map((topic) => (
+                    <button
+                      key={topic.id}
+                      type="button"
+                      className="helle-nav-item"
+                      data-active={activeCornelsenTopicId === topic.id}
+                      onClick={() =>
+                        onSelectCornelsen(activeCornelsenTopicId === topic.id ? null : topic)
+                      }
+                    >
+                      <span className="helle-nav-icon">
+                        <SfIcon name="book.closed" />
+                      </span>
+                      <span className="helle-nav-label-stack">
+                        <span className="helle-nav-label-main">{topic.shortTitle[locale]}</span>
+                        <span className="helle-nav-label-sub">{topic.chapterCode}</span>
+                      </span>
+                    </button>
+                  ))
+                : null}
+            </>
           ) : null}
-
-          <button
-            type="button"
-            className="helle-sidebar-group-header"
-            aria-expanded={cornelsenOpen}
-            onClick={() => setCornelsenOpen((v) => !v)}
-          >
-            <span>{translate(locale, "nav.section.cornelsen")}</span>
-            <SfIcon name={cornelsenOpen ? "chevron.down" : "chevron.right"} size={12} />
-          </button>
-
-          {cornelsenOpen
-            ? CORNELSEN_TOPICS.map((topic) => (
-                <button
-                  key={topic.id}
-                  type="button"
-                  className="helle-nav-item"
-                  data-active={activeCornelsenTopicId === topic.id}
-                  onClick={() =>
-                    onSelectCornelsen(activeCornelsenTopicId === topic.id ? null : topic)
-                  }
-                >
-                  <span className="helle-nav-icon">
-                    <SfIcon name="book.closed" />
-                  </span>
-                  <span className="helle-nav-label-stack">
-                    <span className="helle-nav-label-main">{topic.shortTitle[locale]}</span>
-                    <span className="helle-nav-label-sub">{topic.chapterCode}</span>
-                  </span>
-                </button>
-              ))
-            : null}
         </div>
 
         <div className="helle-sidebar-footer">
@@ -292,7 +372,9 @@ export function HelleWindowShell({
                 </button>
               ))}
             </div>
-          ) : activeStrand === STRAND_IDS.SETTINGS ? (
+          ) : activeStrand === STRAND_IDS.SETTINGS ||
+            activeStrand === STRAND_IDS.COURSE ||
+            activeStrand === STRAND_IDS.GRAMMAR ? (
             <div />
           ) : (
             <div
@@ -422,6 +504,10 @@ export function QuickJumpSpotlight({
   }
 
   function formatBadge(hit: CorpusSearchResult): string {
+    if (hit.kind === "UNIT") return translate(locale, "cmdk.badge.unit", { cefr: hit.cefr });
+    if (hit.kind === "GRAMMAR") return translate(locale, "cmdk.badge.grammar", { cefr: hit.cefr });
+    if (hit.kind === "FOUNDATION")
+      return translate(locale, "cmdk.badge.foundation", { cefr: hit.cefr });
     if (hit.kind === "VERB") return translate(locale, "cmdk.badge.verb", { cefr: hit.cefr });
     if (hit.kind === "NOUN") return translate(locale, "cmdk.badge.noun", { cefr: hit.cefr });
     if (hit.kind === "ADJECTIVE") return translate(locale, "cmdk.badge.adj", { cefr: hit.cefr });

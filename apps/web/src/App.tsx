@@ -1,5 +1,6 @@
 import React from "react";
 import { BerlinWorkspace } from "@helle/feature-berlin";
+import { CourseWorkspace, GrammarTheoryWorkspace } from "@helle/feature-course";
 import { FluencyWorkspace } from "@helle/feature-fluency";
 import { MorphologyInspector, MorphologyWorkspace } from "@helle/feature-morphology";
 import { PracticeWorkspace } from "@helle/feature-practice";
@@ -20,6 +21,7 @@ export function App(): React.ReactElement {
             selectedVerb={ctl.selectedVerb}
             selectedNoun={ctl.selectedNoun}
             selectedAdjective={ctl.selectedAdjective}
+            selectedFoundation={ctl.selectedFoundation}
             locale={locale}
             showDots={settings.showSyllableDots}
             showVowelLength={settings.showVowelLength}
@@ -28,7 +30,27 @@ export function App(): React.ReactElement {
           />
         }
       >
-        {ctl.activeStrand === STRAND_IDS.MORPHOLOGY ? (
+        {ctl.activeStrand === STRAND_IDS.COURSE ? (
+          <CourseWorkspace
+            activeUnitId={settings.activeUnitId}
+            completedUnitIds={settings.completedUnitIds}
+            showDots={settings.showSyllableDots}
+            locale={locale}
+            onSelectUnit={ctl.selectUnit}
+            onCompleteUnit={ctl.completeUnit}
+            onOpenGrammarModule={ctl.selectGrammarModule}
+            onOpenRootInTree={ctl.openRootInTree}
+            onInspectLexeme={ctl.focusLexemeInInspectorOnly}
+            onPlayAudio={ctl.playGerman}
+          />
+        ) : ctl.activeStrand === STRAND_IDS.GRAMMAR ? (
+          <GrammarTheoryWorkspace
+            activeModuleId={settings.activeGrammarModuleId}
+            locale={locale}
+            onSelectModule={ctl.selectGrammarModule}
+            onPlayAudio={ctl.playGerman}
+          />
+        ) : ctl.activeStrand === STRAND_IDS.MORPHOLOGY ? (
           <MorphologyWorkspace
             activeView={ctl.morphView}
             activeCategoryId={ctl.activeCategoryId}
@@ -97,7 +119,6 @@ export function App(): React.ReactElement {
           />
         )}
       </HelleWindowShell>
-
       {ctl.spotlightOpen ? (
         <QuickJumpSpotlight
           locale={locale}

@@ -29,6 +29,7 @@ const FOUNDATION_PACKAGES = new Set([
 ]);
 
 const FEATURE_PACKAGES = new Set([
+  "@helle/feature-course",
   "@helle/feature-morphology",
   "@helle/feature-berlin",
   "@helle/feature-practice",

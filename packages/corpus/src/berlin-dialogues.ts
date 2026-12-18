@@ -2,6 +2,242 @@ import type { BerlinDialogue } from "./schemas";
 
 export const BERLIN_DIALOGUES: BerlinDialogue[] = [
   {
+    id: "dlg_berlin_kiez_intro_01",
+    cefr: "A1",
+    district: "Mitte · Rosenthaler Platz",
+    title: {
+      fr: "Faire connaissance avec un voisin dans la cour",
+      en: "Meeting a Neighbor in the Courtyard",
+    },
+    cornelsenTopicId: "corn_a1b1_praesens_vokal",
+    lines: [
+      {
+        speaker: "Nachbar",
+        clearDe: "Hallo! Ich bin Jonas aus dem dritten Stock. Bist du neu im Haus?",
+        streetDe: "Hi! Ich bin Jonas aus'm dritten Stock. Bist du neu hier im Haus?",
+        streetNote: {
+          fr: "« aus dem » se contracte à l'oral en « aus'm » (du 3e étage). Entre voisins d'immeuble à Berlin, le tutoiement (« du ») est immédiat.",
+          en: "'aus dem' contracts to 'aus'm' in natural speech. Neighbors in Berlin apartment courtyards almost always use 'du'.",
+        },
+        translation: {
+          fr: "Salut ! Je suis Jonas du troisième étage. Es-tu nouveau dans l'immeuble ?",
+          en: "Hello! I am Jonas from the third floor. Are you new in the building?",
+        },
+        streetTranslation: {
+          fr: "Salut ! Moi c'est Jonas du troisième. T'es-tu nouveau dans le bloc ?",
+          en: "Hey! I'm Jonas from the third floor. You new in the building?",
+        },
+      },
+      {
+        speaker: "Du",
+        clearDe: "Hallo Jonas! Ja, ich komme aus Kanada, aus Québec, und lerne noch Deutsch.",
+        streetDe: "Hi Jonas! Ja, ich komm aus Kanada, aus Québec, und lern noch Deutsch.",
+        translation: {
+          fr: "Salut Jonas ! Oui, je viens du Canada, du Québec, et j'apprends encore l'allemand.",
+          en: "Hello Jonas! Yes, I am from Canada, from Québec, and I am still learning German.",
+        },
+        streetTranslation: {
+          fr: "Salut Jonas ! Oui, j'viens du Canada, du Québec, pis j'apprends encore l'allemand.",
+          en: "Hey Jonas! Yeah, I'm from Canada, from Québec, and still learning German.",
+        },
+      },
+      {
+        speaker: "Nachbar",
+        clearDe: "Willkommen in Berlin! Wenn du Hilfe brauchst, sag einfach Bescheid.",
+        streetDe: "Cool, willkommen! Wenn de was brauchst, sag einfach kurz Bescheid.",
+        translation: {
+          fr: "Bienvenue à Berlin ! Si tu as besoin d'aide, fais simplement signe.",
+          en: "Welcome to Berlin! If you need any help, just let me know.",
+        },
+        streetTranslation: {
+          fr: "Cool, bienvenue ! Si t'as besoin de quoi que ce soit, fais-moi signe.",
+          en: "Awesome, welcome! If you need anything at all, just give me a shout.",
+        },
+      },
+    ],
+  },
+  {
+    id: "dlg_berlin_markt_preise_01",
+    cefr: "A1",
+    district: "Neukölln · Maybachufer",
+    title: {
+      fr: "Prix, monnaie et heure au marché du canal",
+      en: "Prices, Change, and Time at the Canal Market",
+    },
+    cornelsenTopicId: "corn_a1b1_praesens_vokal",
+    lines: [
+      {
+        speaker: "Du",
+        clearDe: "Entschuldigung, wie viel kosten die Äpfel und bis wann sind Sie heute hier?",
+        streetDe: "Tschuldigung, was kosten die Äpfel und bis wann sind Se heut hier?",
+        streetNote: {
+          fr: "« Entschuldigung » perd sa première syllabe à l'oral (« Tschuldigung! »), exactement comme « 'Scusez ! » au Québec.",
+          en: "'Entschuldigung' drops its first syllable to ''Tschuldigung!' on the street, just like 'Scuse me!'.",
+        },
+        translation: {
+          fr: "Excusez-moi, combien coûtent les pommes et jusqu'à quelle heure êtes-vous ici aujourd'hui ?",
+          en: "Excuse me, how much do the apples cost and until what time are you here today?",
+        },
+        streetTranslation: {
+          fr: "'Scusez, c'est combien les pommes pis vous êtes là jusqu'à quelle heure aujourd'hui ?",
+          en: "'Scuse me, how much are the apples and how late are you guys here today?",
+        },
+      },
+      {
+        speaker: "Händler",
+        clearDe: "Ein Kilo kostet drei Euro fünfzig. Wir schließen heute schon um halb drei.",
+        streetDe: "'N Kilo macht drei fünfzig. Wir machen heut schon um halb drei zu.",
+        streetNote: {
+          fr: "Rappel vital : « um halb drei » = à 14 h 30 (la moitié vers 3 h) ! Et « drei Euro fünfzig » se raccourcit en « drei fünfzig ».",
+          en: "Crucial check: 'halb drei' = 2:30 PM (halfway to 3), and 'drei Euro fünfzig' shortens to 'drei fünfzig'.",
+        },
+        translation: {
+          fr: "Un kilo coûte trois euros cinquante. Nous fermons déjà à quatorze heures trente aujourd'hui.",
+          en: "One kilo costs three euros fifty. Today we are closing at two-thirty already.",
+        },
+        streetTranslation: {
+          fr: "Un kilo ça fait trois et cinquante. Aujourd'hui on ferme déjà à deux heures et demie.",
+          en: "A kilo's three-fifty. We're shutting down at two-thirty today.",
+        },
+      },
+      {
+        speaker: "Händler",
+        clearDe: "Haben Sie gar kein Kleingeld? - Doch, Moment, hier sind vier Euro!",
+        streetDe: "Ham Se gar kein Kleingeld? - Doch, warte mal, hier sind vier Euro!",
+        translation: {
+          fr: "Vous n'avez pas du tout de monnaie ? - Mais si, un instant, voici quatre euros !",
+          en: "Don't you have any small change at all? - Actually yes, hold on, here are four euros!",
+        },
+        streetTranslation: {
+          fr: "Vous avez pas de p'tit change pantoute ? - Ben oui, attendez une seconde, v'là quatre euros !",
+          en: "Got zero small change on you? - Oh wait, I actually do, here's four euros!",
+        },
+      },
+    ],
+  },
+  {
+    id: "dlg_berlin_supermarkt_01",
+    cefr: "A1",
+    district: "Prenzlauer Berg · Schönhauser Allee",
+    title: {
+      fr: "Faire l'épicerie avec les verbes modaux",
+      en: "Grocery Run with Modal Verbs",
+    },
+    cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
+    lines: [
+      {
+        speaker: "Du",
+        clearDe: "Entschuldigung, können Sie mir helfen? Ich möchte Hafermilch kaufen.",
+        streetDe: "Tschuldigung, könn' Se mir kurz helfen? Ich such Hafermilch.",
+        translation: {
+          fr: "Excusez-moi, pouvez-vous m'aider ? Je voudrais acheter du lait d'avoine.",
+          en: "Excuse me, can you help me? I would like to buy oat milk.",
+        },
+        streetTranslation: {
+          fr: "'Scusez, pouvez-vous m'aider deux secondes ? J'cherche le lait d'avoine.",
+          en: "'Scuse me, can you help me out real quick? Looking for oat milk.",
+        },
+        v2Token: "möchte",
+        closingToken: "kaufen",
+      },
+      {
+        speaker: "Mitarbeiter",
+        clearDe: "Sie müssen den zweiten Gang geradeaus gehen, gleich links neben dem Kaffee.",
+        streetDe: "Da müssen Se den zweiten Gang geradeaus, direkt links neben'm Kaffee.",
+        translation: {
+          fr: "Vous devez prendre la deuxième allée tout droit, juste à gauche à côté du café.",
+          en: "You need to go straight down the second aisle, right on the left next to the coffee.",
+        },
+        streetTranslation: {
+          fr: "Faut prendre la deuxième rangée tout droit, drette à gauche à côté du café.",
+          en: "Just head straight down aisle two, right on the left next to the coffee.",
+        },
+        v2Token: "müssen",
+        closingToken: "gehen",
+      },
+      {
+        speaker: "Kasse",
+        clearDe: "Möchten Sie mit Karte zahlen und brauchen Sie den Kassenbon?",
+        streetDe: "Mit Karte? Und brauchen Se den Bon?",
+        streetNote: {
+          fr: "À la caisse d'épicerie, tout va vite : « Mit Karte? » et « Kassenbon / Bon? » (le reçu de caisse).",
+          en: "German supermarket checkouts move fast: cashiers shorten everything to 'Mit Karte?' and 'Den Bon?' (the receipt).",
+        },
+        translation: {
+          fr: "Voulez-vous payer par carte et avez-vous besoin du reçu de caisse ?",
+          en: "Would you like to pay by card, and do you need the receipt?",
+        },
+        streetTranslation: {
+          fr: "Par carte ? Pis avez-vous besoin d'la facture ?",
+          en: "Card? And do you need the receipt?",
+        },
+        v2Token: "Möchten",
+        closingToken: "zahlen",
+      },
+    ],
+  },
+  {
+    id: "dlg_berlin_ubahn_weg_01",
+    cefr: "A1",
+    district: "Friedrichshain · Warschauer Straße",
+    title: {
+      fr: "Prendre le U-Bahn et changer de ligne",
+      en: "Riding the U-Bahn and Transferring Lines",
+    },
+    cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
+    lines: [
+      {
+        speaker: "Du",
+        clearDe: "Entschuldigung, fährt diese U-Bahn direkt zum Hauptbahnhof durch?",
+        streetDe: "Tschuldigung, fährt die U-Bahn hier direkt zum Hauptbahnhof durch?",
+        translation: {
+          fr: "Excusez-moi, est-ce que ce métro va directement jusqu'à la gare centrale sans arrêt ?",
+          en: "Excuse me, does this U-Bahn go straight through to Central Station?",
+        },
+        streetTranslation: {
+          fr: "'Scusez, ce métro-là s'rend-tu direct à la gare centrale ?",
+          en: "'Scuse me, does this train run straight through to Central Station?",
+        },
+        v2Token: "fährt",
+        closingToken: "durch",
+      },
+      {
+        speaker: "Fahrgast",
+        clearDe: "Nein, Sie steigen hier ein, fahren vier Stationen mit und steigen am Alex um.",
+        streetDe: "Nee, hier einsteigen, vier Stationen mitfahren und dann am Alex umsteigen.",
+        streetNote: {
+          fr: "« Alexanderplatz » s'appelle toujours « der Alex » à Berlin ! Regarde le trio magique sur « steigen » : einsteigen (embarquer) -> mitfahren -> umsteigen (changer).",
+          en: "Berliners always call Alexanderplatz 'der Alex'. Notice how one stem ('steigen') builds boarding ('einsteigen') and transferring ('umsteigen').",
+        },
+        translation: {
+          fr: "Non, vous montez ici, faites quatre stations et changez de ligne à Alexanderplatz.",
+          en: "No, you board here, ride four stops, and transfer at Alexanderplatz.",
+        },
+        streetTranslation: {
+          fr: "Non, embarquez ici, faites quatre stations pis transférez à Alex.",
+          en: "Nah, hop on here, ride four stops, and switch at Alex.",
+        },
+        v2Token: "steigen",
+        closingToken: "ein",
+      },
+      {
+        speaker: "Du",
+        clearDe: "Super, vielen Dank! Ich steige dann am Alexanderplatz in die U5 um.",
+        streetDe: "Top, danke! Dann steig ich am Alex in die U5 um.",
+        translation: {
+          fr: "Super, merci beaucoup ! Je change donc pour la ligne U5 à Alexanderplatz.",
+          en: "Great, thank you very much! Then I will transfer to the U5 at Alexanderplatz.",
+        },
+        streetTranslation: {
+          fr: "Super, gros merci ! M'as changer pour la U5 rendu à Alex.",
+          en: "Awesome, thanks! I'll switch over to the U5 at Alex then.",
+        },
+        v2Token: "steige",
+        closingToken: "um",
+      },
+    ],
+  },
+  {
     id: "dlg_berlin_spaeti_01",
     cefr: "A1",
     district: "Kreuzberg · Oranienstraße",

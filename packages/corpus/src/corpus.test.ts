@@ -9,18 +9,27 @@ import {
   ConnectorMagnetSchema,
   CORNELSEN_TOPICS,
   CornelsenTopicSchema,
+  COURSE_UNITS,
+  CourseUnitSchema,
   conjugateDerivedVerb,
   DERIVED_VERB_BY_ID,
+  DIALOGUE_BY_ID,
   FIXED_CASE_PREPOSITIONS,
   FixedCasePrepositionGroupSchema,
   FLUENCY_STARTER_SEQUENCES,
   FluencySequenceSchema,
   formatPartizipWithGeWedge,
   formatPresentDuForm,
+  FOUNDATION_LEXEMES,
+  FoundationLexemeSchema,
   FUNCTIONAL_COLLOCATIONS,
   FunctionalVerbCollocationSchema,
   GENDER_SUFFIX_RULES,
   GenderSuffixRuleSchema,
+  GRAMMAR_MODULE_BY_ID,
+  GRAMMAR_THEORY_MODULES,
+  GrammarTheoryModuleSchema,
+  LEXEME_KIND_BY_ID,
   NOUN_ENTRIES,
   NounEntrySchema,
   PREFIX_ENTRIES,
@@ -166,6 +175,49 @@ describe("@helle/corpus linguistic integrity, French localization, and schema va
         expect(line.streetTranslation?.fr).toBeDefined();
         expect(line.streetTranslation?.en).toBeDefined();
         expect(line.streetTranslation?.fr).not.toBe(line.translation.fr);
+      }
+    }
+  });
+
+  it("validates A1-A2 survival foundations, 6 SCOBA grammar modules, and 12 guided course units with 100% referential integrity", () => {
+    expect(FOUNDATION_LEXEMES.length).toBeGreaterThanOrEqual(28);
+    expect(GRAMMAR_THEORY_MODULES.length).toBe(6);
+    expect(COURSE_UNITS.length).toBe(12);
+
+    const fndIds = new Set<string>();
+    for (const fnd of FOUNDATION_LEXEMES) {
+      const parsed = FoundationLexemeSchema.parse(fnd);
+      expect(fndIds.has(parsed.id)).toBe(false);
+      fndIds.add(parsed.id);
+      expect(parsed.l1Bridge.fr).not.toBe(parsed.l1Bridge.en);
+    }
+
+    for (const mod of GRAMMAR_THEORY_MODULES) {
+      const parsed = GrammarTheoryModuleSchema.parse(mod);
+      expect(parsed.whyItWorksL1.fr).not.toBe(parsed.whyItWorksL1.en);
+    }
+
+    const a1a2Units = COURSE_UNITS.filter((u) => u.track === "FOUNDATION_A1_A2");
+    const b1b2Units = COURSE_UNITS.filter((u) => u.track === "EXTENSION_B1_B2");
+    expect(a1a2Units.length).toBe(8);
+    expect(b1b2Units.length).toBe(4);
+
+    const usedDialogues = new Set<string>();
+    for (const unit of COURSE_UNITS) {
+      const parsed = CourseUnitSchema.parse(unit);
+      expect(GRAMMAR_MODULE_BY_ID.has(parsed.grammarModuleId)).toBe(true);
+      expect(DIALOGUE_BY_ID.has(parsed.dialogueId)).toBe(true);
+      expect(usedDialogues.has(parsed.dialogueId)).toBe(false);
+      usedDialogues.add(parsed.dialogueId);
+
+      if (parsed.recommendedRootId) {
+        expect(VERB_ROOT_BY_ID.has(parsed.recommendedRootId)).toBe(true);
+      }
+      for (const lexId of parsed.essentialLexemeIds) {
+        expect(LEXEME_KIND_BY_ID.has(lexId)).toBe(true);
+      }
+      for (const ex of parsed.practiceExercises) {
+        expect(ex.scrambledBricks.join(" ")).toBe(ex.targetGerman);
       }
     }
   });

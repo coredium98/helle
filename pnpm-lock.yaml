@@ -242,6 +242,9 @@ importers:
       '@helle/feature-berlin':
         specifier: workspace:*
         version: link:../../packages/feature-berlin
+      '@helle/feature-course':
+        specifier: workspace:*
+        version: link:../../packages/feature-course
       '@helle/feature-fluency':
         specifier: workspace:*
         version: link:../../packages/feature-fluency
@@ -338,6 +341,37 @@ importers:
       '@helle/platform':
         specifier: workspace:*
         version: link:../platform
+      '@helle/ui':
+        specifier: workspace:*
+        version: link:../ui
+      react:
+        specifier: ^19.0.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@helle/eslint-config':
+        specifier: workspace:*
+        version: link:../../tooling/eslint
+      '@helle/tsconfig':
+        specifier: workspace:*
+        version: link:../../tooling/typescript
+      '@types/react':
+        specifier: ^19.0.10
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.0.4
+        version: 19.3.0(@types/react@19.3.4)
+
+  packages/feature-course:
+    dependencies:
+      '@helle/corpus':
+        specifier: workspace:*
+        version: link:../corpus
+      '@helle/i18n':
+        specifier: workspace:*
+        version: link:../i18n
       '@helle/ui':
         specifier: workspace:*
         version: link:../ui
