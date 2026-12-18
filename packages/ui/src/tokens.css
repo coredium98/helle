@@ -740,6 +740,8 @@ select:focus-visible {
   background: var(--surface-card);
   border: 1px solid var(--border-card);
   color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .helle-tag-warn {
@@ -750,6 +752,8 @@ select:focus-visible {
   padding: 3px 7px;
   border-radius: 6px;
   background: var(--status-warn-bg);
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--status-warn);
 }
 
@@ -1826,7 +1830,7 @@ select:focus-visible {
 .helle-l1-profile-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 8px;
   padding: 14px 15px;
   border-radius: 11px;
