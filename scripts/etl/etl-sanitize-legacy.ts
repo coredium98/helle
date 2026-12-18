@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { PREFIX_ENTRIES } from "../packages/corpus/src/prefixes";
+import { PREFIX_ENTRIES } from "../../packages/corpus/src/prefixes";
 import type {
   CefrLevel,
   ClauseSentence,
@@ -9,7 +9,7 @@ import type {
   VerbCategory,
   VerbRoot,
   VowelLength,
-} from "../packages/corpus/src/schemas";
+} from "../../packages/corpus/src/schemas";
 import { CLAUSE_FR_PART_1, type FrenchClauseTriple } from "./clause-fr-part1";
 import { CLAUSE_FR_PART_2 } from "./clause-fr-part2";
 import {
@@ -65,7 +65,7 @@ const LEGACY_HTML = process.argv[2];
 if (!LEGACY_HTML) {
   throw new Error("Usage: tsx scripts/etl-sanitize-legacy.ts <path-to-legacy-index.html>");
 }
-const OUT_DIR = path.resolve(import.meta.dirname, "../packages/corpus/src/verbs");
+const OUT_DIR = path.resolve(import.meta.dirname, "../../packages/corpus/src/verbs");
 
 function cleanText(raw: string): string {
   return raw

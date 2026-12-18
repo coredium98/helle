@@ -2,7 +2,7 @@ import type {
   LocalizedText,
   PartialLocalizedText,
   VowelLength,
-} from "../packages/corpus/src/schemas";
+} from "../../packages/corpus/src/schemas";
 
 export interface RootL1Profile {
   frNatQc?: string;
