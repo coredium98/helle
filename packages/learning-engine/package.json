@@ -1,0 +1,21 @@
+{
+  "name": "@helle/learning-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@helle/corpus": "workspace:*",
+    "ts-fsrs": "^4.5.0"
+  },
+  "devDependencies": {
+    "@helle/eslint-config": "workspace:*",
+    "@helle/tsconfig": "workspace:*"
+  }
+}

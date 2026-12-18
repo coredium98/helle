@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist.noindex/
+.turbo/
+.build/
+.swiftpm/
+playwright-report/
+test-results/
+coverage/
+.DS_Store
+*.apkg
+*.sqlite
+*.sqlite-*
+.env
+.env.*

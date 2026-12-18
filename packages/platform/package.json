@@ -1,0 +1,20 @@
+{
+  "name": "@helle/platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@helle/corpus": "workspace:*"
+  },
+  "devDependencies": {
+    "@helle/eslint-config": "workspace:*",
+    "@helle/tsconfig": "workspace:*"
+  }
+}

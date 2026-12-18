@@ -1,0 +1,564 @@
+:root {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui,
+    sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+  /* Dyslexia reading floor for German words */
+  --german-font-floor: 17px;
+  --helle-glass-alpha: 0.72;
+
+  /* Warm Matte Paper Light Theme (Zero #FFFFFF glare, zero Liquid Glass in content layer) */
+  --canvas-bg: #faf8f5;
+  --canvas-elevated: #f3efe8;
+  --surface-card: #ffffff;
+  --surface-card-hover: #f7f4ee;
+  --surface-subtle: #ede8df;
+
+  --ink-primary: #1c1d20;
+  --ink-secondary: #4a4e57;
+  --ink-tertiary: #6e737f;
+
+  --divider-hairline: rgba(28, 29, 32, 0.11);
+  --border-card: rgba(28, 29, 32, 0.13);
+
+  /* Liquid Glass Navigation Layer (Sidebar & Floating Toolbar Capsules only) */
+  --glass-bg: rgba(247, 245, 240, var(--helle-glass-alpha));
+  --glass-capsule-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-rim-shadow: 0 1px 2px rgba(15, 18, 24, 0.07), 0 6px 18px rgba(15, 18, 24, 0.05);
+
+  /* macOS System Accent & Functional Morphology Semantics (WCAG AA >= 4.5:1) */
+  --accent-macos: #0066cc;
+  --accent-macos-soft: rgba(0, 102, 204, 0.11);
+
+  --morph-root: #1e3a5f;
+  --morph-root-bg: #e8eef6;
+  --morph-sep-prefix: #0b5cab;
+  --morph-sep-prefix-bg: #e3f0fc;
+  --morph-dual: #8a4b08;
+  --morph-dual-bg: #fdf1e1;
+  --morph-insep: #245c43;
+  --morph-insep-bg: #e4f3ec;
+  --morph-ge-wedge: #7c2d12;
+  --morph-ge-wedge-bg: #ffedd5;
+
+  /* Shape + Color Gender Anchors */
+  --gender-der: #1d4ed8;
+  --gender-der-bg: #e8effd;
+  --gender-die: #b42318;
+  --gender-die-bg: #fdeceb;
+  --gender-das: #157347;
+  --gender-das-bg: #e6f5ed;
+
+  --status-ok: #157347;
+  --status-ok-bg: #e6f5ed;
+  --status-warn: #9a5b00;
+  --status-warn-bg: #fef4e2;
+}
+
+[data-theme="slate-dark"] {
+  --canvas-bg: #1c1e22;
+  --canvas-elevated: #23262c;
+  --surface-card: #272a31;
+  --surface-card-hover: #2e323b;
+  --surface-subtle: #323640;
+
+  --ink-primary: #eceae4;
+  --ink-secondary: #b9b7b0;
+  --ink-tertiary: #8c8b85;
+
+  --divider-hairline: rgba(255, 255, 255, 0.1);
+  --border-card: rgba(255, 255, 255, 0.12);
+
+  --glass-bg: rgba(30, 32, 38, var(--helle-glass-alpha));
+  --glass-capsule-bg: rgba(44, 48, 57, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-rim-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.24);
+
+  --accent-macos: #4da3ff;
+  --accent-macos-soft: rgba(77, 163, 255, 0.16);
+
+  --morph-root: #d8e6f8;
+  --morph-root-bg: #253549;
+  --morph-sep-prefix: #82c4ff;
+  --morph-sep-prefix-bg: #1c3652;
+  --morph-dual: #f7be76;
+  --morph-dual-bg: #3d2d1a;
+  --morph-insep: #85dfb1;
+  --morph-insep-bg: #1c3b2e;
+  --morph-ge-wedge: #fdba74;
+  --morph-ge-wedge-bg: #432818;
+
+  --gender-der: #8ab4f8;
+  --gender-der-bg: #1f304d;
+  --gender-die: #f98b85;
+  --gender-die-bg: #472425;
+  --gender-das: #81d9a6;
+  --gender-das-bg: #1e3b2d;
+
+  --status-ok: #81d9a6;
+  --status-ok-bg: #1e3b2d;
+  --status-warn: #f6c177;
+  --status-warn-bg: #3e301d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--canvas-bg);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Global Dyslexia Purity Rule: ZERO italics anywhere in Helle */
+em,
+i,
+cite,
+dfn {
+  font-style: normal;
+}
+
+[lang="de"] {
+  font-size: var(--german-font-floor);
+  line-height: 1.56;
+  letter-spacing: 0.02em;
+  font-style: normal;
+  font-variant-ligatures: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+  font-style: normal;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-macos);
+  outline-offset: 2px;
+}
+
+/* macOS 27 3-Column Split View Anatomy (1pt hairline dividers) */
+.helle-window {
+  display: grid;
+  grid-template-columns: var(--sidebar-w, 240px) minmax(0, 1fr) var(--inspector-w, 370px);
+  height: 100vh;
+  width: 100vw;
+  background: var(--canvas-bg);
+}
+
+.helle-window[data-sidebar="collapsed"] {
+  --sidebar-w: 0px;
+}
+
+.helle-window[data-inspector="collapsed"] {
+  --inspector-w: 0px;
+}
+
+/* Leading Floating Liquid Glass Sidebar */
+.helle-sidebar {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border-right: 1px solid var(--divider-hairline);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 10px 14px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.helle-window[data-sidebar="collapsed"] .helle-sidebar {
+  padding: 0;
+  border-right: none;
+}
+
+/* Native macOS traffic-light safe zone when running inside Helle.app */
+.helle-sidebar-traffic-spacer {
+  height: 22px;
+  flex-shrink: 0;
+  -webkit-app-region: drag;
+}
+
+.helle-sidebar-group-title {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  color: var(--ink-tertiary);
+  padding: 12px 10px 5px;
+  /* Apple HIG Adopting Liquid Glass: Title Case headers, NEVER all-caps */
+  text-transform: none;
+}
+
+.helle-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.helle-nav-item:hover {
+  background: var(--accent-macos-soft);
+}
+
+.helle-nav-item[aria-current="page"],
+.helle-nav-item[data-active="true"] {
+  background: var(--accent-macos-soft);
+  color: var(--accent-macos);
+  font-weight: 600;
+}
+
+.helle-nav-icon {
+  color: var(--accent-macos);
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+/* Central Column: Unified Floating Liquid Glass Toolbar + Clean Matte Canvas */
+.helle-stage-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  background: var(--canvas-bg);
+}
+
+.helle-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-height: 52px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--divider-hairline);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  z-index: 10;
+  -webkit-app-region: drag;
+}
+
+.helle-toolbar button,
+.helle-toolbar input {
+  -webkit-app-region: no-drag;
+}
+
+.helle-toolbar-leading,
+.helle-toolbar-trailing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Liquid Glass Capsule Grouping (Never mix text buttons and icon-only buttons inside one capsule) */
+.helle-glass-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--glass-capsule-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-rim-shadow);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.helle-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.helle-icon-btn:hover {
+  background: var(--accent-macos-soft);
+  color: var(--accent-macos);
+}
+
+.helle-icon-btn[data-active="true"] {
+  background: var(--accent-macos-soft);
+  color: var(--accent-macos);
+}
+
+.helle-segmented-btn {
+  height: 28px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.helle-segmented-btn:hover {
+  color: var(--ink-primary);
+}
+
+.helle-segmented-btn[aria-pressed="true"] {
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.helle-inline-title {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.helle-inline-title strong {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.helle-inline-title span {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--ink-tertiary);
+}
+
+/* Pure Warm Matte Paper Content Canvas */
+.helle-canvas {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: clip;
+  padding: 22px 24px 36px;
+  background: var(--canvas-bg);
+}
+
+/* Trailing 1pt Inspector Split Pane */
+.helle-inspector {
+  border-left: 1px solid var(--divider-hairline);
+  background: var(--canvas-elevated);
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: clip;
+  padding: 18px 18px 32px;
+}
+
+.helle-window[data-inspector="collapsed"] .helle-inspector {
+  padding: 0;
+  border-left: none;
+}
+
+/* Morphological Magnetic Bricks */
+.helle-brick-btn {
+  display: inline-flex;
+  align-items: stretch;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  border-radius: 10px;
+}
+
+.helle-brick-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  font-weight: 600;
+  border: 1.5px solid var(--border-card);
+}
+
+.helle-brick-prefix-sep {
+  background: var(--morph-sep-prefix-bg);
+  color: var(--morph-sep-prefix);
+  border-color: rgba(11, 92, 171, 0.28);
+  border-radius: 10px 4px 4px 10px;
+}
+
+.helle-brick-notch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  color: var(--ink-tertiary);
+  font-size: 12px;
+  user-select: none;
+}
+
+.helle-brick-stem-sep {
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  border-radius: 4px 10px 10px 4px;
+}
+
+.helle-brick-welded {
+  background: var(--morph-insep-bg);
+  color: var(--morph-insep);
+  border-color: rgba(36, 92, 67, 0.3);
+  border-radius: 10px;
+}
+
+.helle-brick-dual {
+  background: var(--morph-dual-bg);
+  color: var(--morph-dual);
+  border-color: rgba(138, 75, 8, 0.32);
+  border-radius: 10px;
+}
+
+.helle-brick-btn[data-selected="true"] .helle-brick-part {
+  box-shadow: 0 0 0 2px var(--accent-macos);
+}
+
+.helle-stress-bar {
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 4px;
+}
+
+/* Gender Shape + Article Badges */
+.helle-gender-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.helle-gender-DER {
+  background: var(--gender-der-bg);
+  color: var(--gender-der);
+}
+
+.helle-gender-DIE {
+  background: var(--gender-die-bg);
+  color: var(--gender-die);
+}
+
+.helle-gender-DAS {
+  background: var(--gender-das-bg);
+  color: var(--gender-das);
+}
+
+.helle-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.helle-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--border-card);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.helle-pill-btn:hover {
+  background: var(--surface-card-hover);
+}
+
+.helle-pill-btn[data-primary="true"] {
+  background: var(--accent-macos);
+  border-color: var(--accent-macos);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 1180px) {
+  .helle-window {
+    --sidebar-w: 204px;
+    --inspector-w: 310px;
+  }
+  .helle-toolbar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 920px) {
+  .helle-window {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 100vh;
+  }
+  html,
+  body {
+    overflow: auto;
+  }
+  .helle-sidebar,
+  .helle-stage-column,
+  .helle-inspector {
+    height: auto;
+  }
+  .helle-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--divider-hairline);
+  }
+  .helle-inspector {
+    border-left: none;
+    border-top: 1px solid var(--divider-hairline);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .helle-sidebar,
+  .helle-toolbar,
+  .helle-glass-capsule {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--canvas-elevated);
+  }
+}

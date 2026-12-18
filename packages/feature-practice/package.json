@@ -1,0 +1,29 @@
+{
+  "name": "@helle/feature-practice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@helle/corpus": "workspace:*",
+    "@helle/i18n": "workspace:*",
+    "@helle/ui": "workspace:*",
+    "@helle/learning-engine": "workspace:*",
+    "@helle/db": "workspace:*",
+    "@helle/platform": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@helle/eslint-config": "workspace:*",
+    "@helle/tsconfig": "workspace:*",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4"
+  }
+}

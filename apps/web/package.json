@@ -1,0 +1,33 @@
+{
+  "name": "@helle/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@helle/corpus": "workspace:*",
+    "@helle/db": "workspace:*",
+    "@helle/feature-berlin": "workspace:*",
+    "@helle/feature-fluency": "workspace:*",
+    "@helle/feature-morphology": "workspace:*",
+    "@helle/feature-practice": "workspace:*",
+    "@helle/i18n": "workspace:*",
+    "@helle/learning-engine": "workspace:*",
+    "@helle/platform": "workspace:*",
+    "@helle/ui": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@helle/eslint-config": "workspace:*",
+    "@helle/tsconfig": "workspace:*",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4"
+  }
+}
