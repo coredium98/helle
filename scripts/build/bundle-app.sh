@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 APP_NAME="Helle"
 OUT_DIR="${1:-${ROOT_DIR}/dist.noindex}"
 APP_BUNDLE="${OUT_DIR}/${APP_NAME}.app"
@@ -31,7 +31,7 @@ ICON_WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/helle-icon.XXXXXX")"
 trap 'rm -rf "${ICON_WORK_DIR}"' EXIT
 ICONSET_DIR="${ICONSET_DIR_OVERRIDE:-${ICON_WORK_DIR}/AppIcon.iconset}"
 mkdir -p "${ICONSET_DIR}"
-swift "${ROOT_DIR}/scripts/generate-icon.swift" "${ICONSET_DIR}"
+swift "${ROOT_DIR}/scripts/build/generate-icon.swift" "${ICONSET_DIR}"
 iconutil -c icns "${ICONSET_DIR}" -o "${RESOURCES_DIR}/AppIcon.icns"
 
 codesign --force --deep --sign - "${APP_BUNDLE}" >/dev/null 2>&1
