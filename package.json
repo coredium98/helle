@@ -1,6 +1,6 @@
 {
   "name": "helle",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Apple-native macOS German learning environment grounded in SLA cognitive science and dyslexia ergonomics.",
   "packageManager": "pnpm@12.29.0",
@@ -16,6 +16,8 @@
     "test:e2e": "playwright test",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,css,md,yml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,css,md,yml}\"",
+    "version:bump": "tsx scripts/build/bump-version.ts",
+    "version:verify-pr": "tsx scripts/build/verify-version-bump.ts",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
   "devDependencies": {

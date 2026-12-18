@@ -12,15 +12,18 @@ import {
   type CorpusSearchResult,
 } from "@helle/corpus";
 import {
+  HELLE_APP_VERSION,
   LEARNING_STRAND_ORDER,
   LOCALE_BADGE_CODE,
   MORPHOLOGY_VIEW_ORDER,
   REFERENCE_STRAND_ORDER,
   STRAND_IDS,
   translate,
+  UPDATE_STATUS_CODES,
   type MorphologyViewId,
   type StrandId,
   type UiLocale,
+  type UpdateStatusCode,
 } from "@helle/i18n";
 import { resolveCategoryIconName, SfIcon, type SfIconName } from "./icons";
 import { MacSegmentedControl, MacSwitch } from "./primitives";
@@ -43,6 +46,8 @@ export interface HelleShellSettingsView {
   showSyllableDots: boolean;
   showVowelLength: boolean;
   zeroTranslationMode: boolean;
+  autoCheckUpdates: boolean;
+  dismissedUpdateVersion?: string;
   audioSpeed: 0.8 | 1.0;
   activeCefrFilter: CefrLevel | "ALL";
   activeCornelsenTopicId: string | "ALL";
@@ -78,6 +83,12 @@ export function HelleWindowShell({
   onToggleAudioSpeed,
   onOpenSearch,
   onOpenSettings,
+  appVersion = HELLE_APP_VERSION,
+  updateStatus = UPDATE_STATUS_CODES.IDLE,
+  latestVersion = HELLE_APP_VERSION,
+  showUpdateBanner = false,
+  onOpenReleaseDownload,
+  onDismissUpdateBanner,
   onNativeWindowDrag,
   canvasRef,
   inspectorContent,
@@ -111,6 +122,12 @@ export function HelleWindowShell({
   onToggleAudioSpeed: () => void;
   onOpenSearch: () => void;
   onOpenSettings: () => void;
+  appVersion?: string;
+  updateStatus?: UpdateStatusCode;
+  latestVersion?: string;
+  showUpdateBanner?: boolean;
+  onOpenReleaseDownload?: () => void;
+  onDismissUpdateBanner?: () => void;
   onNativeWindowDrag?: (isDoubleClick: boolean) => void;
   canvasRef: React.RefObject<HTMLElement | null>;
   inspectorContent: React.ReactNode;
@@ -141,7 +158,10 @@ export function HelleWindowShell({
         {isNativeHost ? <div className="helle-sidebar-traffic-spacer" /> : null}
 
         <div className="helle-sidebar-brand">
-          <strong className="helle-sidebar-brand-name">{translate(locale, "app.name")}</strong>
+          <div className="helle-row-wrap">
+            <strong className="helle-sidebar-brand-name">{translate(locale, "app.name")}</strong>
+            <span className="helle-meta-caption">v{appVersion}</span>
+          </div>
           <span className="helle-sidebar-brand-cov">{spokenCoveragePercent} %</span>
         </div>
 
@@ -345,6 +365,9 @@ export function HelleWindowShell({
               <SfIcon name="gearshape" />
             </span>
             <span className="helle-nav-label">{translate(locale, STRAND_IDS.SETTINGS)}</span>
+            {updateStatus === UPDATE_STATUS_CODES.AVAILABLE ? (
+              <span className="helle-tag-warn">↑ v{latestVersion}</span>
+            ) : null}
             <span className="helle-tag-chip">{LOCALE_BADGE_CODE[locale]}</span>
           </button>
         </div>
@@ -466,6 +489,36 @@ export function HelleWindowShell({
             </div>
           </div>
         </header>
+
+        {showUpdateBanner ? (
+          <div className="helle-update-alert-bar" role="status" data-testid="update-alert-banner">
+            <span className="helle-secondary-text">
+              {translate(locale, "update.banner.message", {
+                latest: latestVersion,
+                current: appVersion,
+              })}
+            </span>
+            <div className="helle-row-wrap">
+              <button
+                type="button"
+                className="helle-pill-btn"
+                data-primary="true"
+                data-testid="update-banner-download"
+                onClick={onOpenReleaseDownload}
+              >
+                {translate(locale, "update.banner.download", { latest: latestVersion })}
+              </button>
+              <button
+                type="button"
+                className="helle-pill-btn"
+                data-testid="update-banner-dismiss"
+                onClick={onDismissUpdateBanner}
+              >
+                {translate(locale, "update.banner.dismiss")}
+              </button>
+            </div>
+          </div>
+        ) : null}
 
         <main ref={canvasRef} className="helle-canvas">
           {children}
@@ -604,9 +657,14 @@ export function QuickJumpSpotlight({
 export function SettingsWorkspace({
   settings,
   limits,
+  appVersion = HELLE_APP_VERSION,
+  updateStatus = UPDATE_STATUS_CODES.IDLE,
+  latestVersion = HELLE_APP_VERSION,
   hasKeychainKey,
   apkgSummaryText,
   onUpdate,
+  onCheckUpdates,
+  onOpenReleaseDownload,
   onSaveKeychainKey,
   onClearKeychainKey,
   onImportApkgBytes,
@@ -622,9 +680,14 @@ export function SettingsWorkspace({
     GERMAN_FONT_MIN_PX: number;
     GERMAN_FONT_MAX_PX: number;
   };
+  appVersion?: string;
+  updateStatus?: UpdateStatusCode;
+  latestVersion?: string;
   hasKeychainKey: boolean;
   apkgSummaryText: string | null;
   onUpdate: (patch: Partial<HelleShellSettingsView>) => void;
+  onCheckUpdates?: () => void;
+  onOpenReleaseDownload?: () => void;
   onSaveKeychainKey: (key: string) => void;
   onClearKeychainKey: () => void;
   onImportApkgBytes: (bytes: Uint8Array) => void;
@@ -888,6 +951,70 @@ export function SettingsWorkspace({
               <SfIcon name="speaker.wave.2" size={14} />
               <span>{translate(locale, "settings.openVoicePrefs")}</span>
             </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Group 5: Application Version and GitHub Release Update Alerts */}
+      <section className="helle-stack-xs" data-testid="settings-version-section">
+        <div className="helle-settings-group-title">
+          {translate(locale, "settings.group.updates")}
+        </div>
+        <div className="helle-settings-group">
+          <div className="helle-settings-row-stack">
+            <div className="helle-row-between-wrap">
+              <strong data-testid="settings-installed-version">
+                {translate(locale, "settings.version.current", { version: appVersion })}
+              </strong>
+              <span className="helle-tag-chip">v{appVersion}</span>
+            </div>
+            <span className="helle-secondary-text" data-testid="settings-update-status">
+              {translate(locale, updateStatus, {
+                current: appVersion,
+                latest: latestVersion,
+              })}
+            </span>
+          </div>
+
+          <div className="helle-settings-row">
+            <span>{translate(locale, "settings.updates.autoCheck")}</span>
+            <MacSwitch
+              checked={settings.autoCheckUpdates}
+              ariaLabel={translate(locale, "settings.updates.autoCheck")}
+              onChange={(next) => onUpdate({ autoCheckUpdates: next })}
+            />
+          </div>
+
+          <div className="helle-settings-row">
+            <div className="helle-row-wrap">
+              <button
+                type="button"
+                className="helle-pill-btn"
+                data-testid="settings-check-updates-btn"
+                disabled={updateStatus === UPDATE_STATUS_CODES.CHECKING}
+                onClick={onCheckUpdates}
+              >
+                <span>
+                  {updateStatus === UPDATE_STATUS_CODES.CHECKING
+                    ? translate(locale, "settings.updates.checking")
+                    : translate(locale, "settings.updates.checkNow")}
+                </span>
+              </button>
+              <button
+                type="button"
+                className="helle-pill-btn"
+                data-primary={updateStatus === UPDATE_STATUS_CODES.AVAILABLE ? "true" : undefined}
+                data-testid="settings-open-releases-btn"
+                onClick={onOpenReleaseDownload}
+              >
+                <SfIcon name="tray.and.arrow.down" size={14} />
+                <span>
+                  {updateStatus === UPDATE_STATUS_CODES.AVAILABLE
+                    ? translate(locale, "settings.updates.downloadCta", { version: latestVersion })
+                    : translate(locale, "settings.updates.openReleases")}
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </section>

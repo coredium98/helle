@@ -127,6 +127,13 @@ public final class HelleBridgeCoordinator: NSObject, WKScriptMessageHandler, AVS
             if let url = URL(string: HelleHostConstants.spokenContentPrefsUrl) {
                 NSWorkspace.shared.open(url)
             }
+        case "openExternalUrl":
+            if let payload = body["payload"] as? [String: Any],
+               let raw = payload["url"] as? String,
+               raw.hasPrefix("https://github.com/coredium98/helle/"),
+               let url = URL(string: raw) {
+                NSWorkspace.shared.open(url)
+            }
         case "speakGerman":
             guard let payload = body["payload"] as? [String: Any],
                   let text = payload["text"] as? String else {
@@ -258,6 +265,7 @@ public enum HelleMenuBuilder {
         appMenu.addItem(withTitle: isFr ? "À propos de Helle" : "About Helle", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
         appMenu.addItem(cmd(isFr ? "Réglages..." : "Settings...", ",", [.command], "openSettings"))
+        appMenu.addItem(cmd(isFr ? "Vérifier les mises à jour..." : "Check for Updates...", "u", [.command, .shift], "checkUpdates"))
         appMenu.addItem(cmd(isFr ? "Exporter les progrès en CSV..." : "Export Progress CSV...", "e", [.command, .shift], "exportCsv"))
         appMenu.addItem(cmd(isFr ? "Exporter le paquet TSV Anki..." : "Export Anki TSV...", "a", [.command, .shift], "exportAnki"))
         appMenu.addItem(.separator())

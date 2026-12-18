@@ -347,6 +347,24 @@ export const fr = {
   "settings.exportCsv": "Exporter en CSV",
   "settings.exportAnki": "Exporter en TSV Anki",
   "settings.openVoicePrefs": "Voix neurales macOS",
+  "settings.group.updates": "Version de l'application et mises à jour",
+  "settings.version.current": "Version installée : Helle v{version}",
+  "settings.updates.autoCheck":
+    "Alerter automatiquement quand une nouvelle version est disponible sur GitHub",
+  "settings.updates.checkNow": "Vérifier les mises à jour",
+  "settings.updates.checking": "Vérification...",
+  "settings.updates.downloadCta": "Télécharger Helle v{version}",
+  "settings.updates.openReleases": "Voir les versions GitHub",
+  "update.banner.message":
+    "Nouvelle version disponible : Helle v{latest} (version actuelle : v{current}).",
+  "update.banner.download": "Mettre à jour (v{latest})",
+  "update.banner.dismiss": "Plus tard",
+  UPDATE_STATUS_IDLE: "Vérification automatique prête (dépôt officiel coredium98/helle).",
+  UPDATE_STATUS_CHECKING: "Recherche d'une nouvelle version sur GitHub Releases...",
+  UPDATE_STATUS_UP_TO_DATE: "Tu utilises la version la plus récente (v{current}).",
+  UPDATE_STATUS_AVAILABLE: "Mise à jour disponible : Helle v{latest} est prête à télécharger.",
+  UPDATE_STATUS_ERROR:
+    "Impossible de vérifier les mises à jour hors-ligne (l'application fonctionne à 100 % en local).",
   "cmdk.aria": "Recherche rapide Spotlight",
   "cmdk.placeholder":
     "Aller à une racine, un préfixe, un nom, un adjectif, un chapitre Cornelsen...",
