@@ -1,154 +1,192 @@
-import React, { useMemo, useState } from "react";
-import { BERLIN_DIALOGUES, VERB_ROOTS, type CefrLevel } from "@helle/corpus";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ALL_DERIVED_VERBS,
+  BERLIN_DIALOGUES,
+  DEFAULT_CORPUS_SELECTION,
+  DERIVED_VERB_BY_ID,
+  type BerlinDialogueLine,
+  type CefrLevel,
+} from "@helle/corpus";
 import { translate, type UiLocale } from "@helle/i18n";
 import { analyzeGermanSentence } from "@helle/learning-engine";
 import { generateConstrainedBerlinScene, type GeneratedBerlinScene } from "@helle/platform";
-import { GenderBadge } from "@helle/ui";
+import { AudioIconButton, GenderBadge, MacSegmentedControl, SfIcon } from "@helle/ui";
 
-export interface BerlinWorkspaceProps {
-  locale: UiLocale;
-  activeCefr: CefrLevel | "ALL";
-  knownLexemeIds: string[];
-  preferOllama: boolean;
-  onInspectLexeme: (lexemeId: string) => void;
-  onPlayAudio: (germanText: string) => void;
+function renderLineTokens(
+  line: BerlinDialogueLine,
+  speechMode: "clear" | "street",
+): React.ReactNode {
+  const text = speechMode === "clear" ? line.clearDe : line.streetDe;
+  if (speechMode === "street" || (!line.v2Token && !line.closingToken)) {
+    return text;
+  }
+  const words = text.split(/\s+/);
+  return words.map((word, idx) => {
+    const clean = word.replace(/[.,!?;:]/g, "").toLowerCase();
+    const isV2 = line.v2Token !== undefined && clean === line.v2Token.toLowerCase();
+    const isClosing = line.closingToken !== undefined && clean === line.closingToken.toLowerCase();
+    const cls = isV2
+      ? "helle-clause-token-v2"
+      : isClosing
+        ? "helle-clause-token-end"
+        : "helle-clause-token";
+    return (
+      <React.Fragment key={`${word}-${idx}`}>
+        {idx > 0 ? " " : ""}
+        <span className={cls}>{word}</span>
+      </React.Fragment>
+    );
+  });
 }
 
 export function BerlinWorkspace({
   locale,
   activeCefr,
+  activeCornelsenTopicId = "ALL",
   knownLexemeIds,
-  preferOllama,
+  aiMode,
   onInspectLexeme,
   onPlayAudio,
-}: BerlinWorkspaceProps): React.ReactElement {
+}: {
+  locale: UiLocale;
+  activeCefr: CefrLevel | "ALL";
+  activeCornelsenTopicId?: string | "ALL";
+  knownLexemeIds: string[];
+  aiMode: "OFFLINE_COMPOSER" | "LOCAL_OLLAMA" | "MACOS_KEYCHAIN";
+  onInspectLexeme: (lexemeId: string) => void;
+  onPlayAudio: (germanText: string) => void;
+}): React.ReactElement {
   const [speechMode, setSpeechMode] = useState<"clear" | "street">("clear");
-  const [xrayInput, setXrayInput] = useState(
-    "Ich drucke Ihre Meldebescheinigung im Bürgeramt sofort aus.",
-  );
-  const [targetVerbId, setTargetVerbId] = useState("lex_v_ankommen_01");
+  const [xrayInput, setXrayInput] = useState<string>(DEFAULT_CORPUS_SELECTION.XRAY_SAMPLE_SENTENCE);
+  const [targetVerbId, setTargetVerbId] = useState<string>(DEFAULT_CORPUS_SELECTION.VERB_ID);
   const [generatedScene, setGeneratedScene] = useState<GeneratedBerlinScene | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
 
-  const xrayReport = useMemo(() => analyzeGermanSentence(xrayInput), [xrayInput]);
-  const allVerbs = useMemo(() => VERB_ROOTS.flatMap((r) => r.derivatives), []);
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, []);
 
-  const visibleDialogues = useMemo(
-    () => BERLIN_DIALOGUES.filter((d) => activeCefr === "ALL" || d.cefr === activeCefr),
-    [activeCefr],
+  const knownSet = useMemo(() => new Set(knownLexemeIds), [knownLexemeIds]);
+  const xrayReport = useMemo(
+    () => analyzeGermanSentence(xrayInput, knownSet),
+    [xrayInput, knownSet],
+  );
+
+  const visibleDialogues = useMemo(() => {
+    const filtered = BERLIN_DIALOGUES.filter(
+      (d) =>
+        (activeCefr === "ALL" || d.cefr === activeCefr) &&
+        (activeCornelsenTopicId === "ALL" || d.cornelsenTopicId === activeCornelsenTopicId),
+    );
+    return filtered.length > 0 ? filtered : BERLIN_DIALOGUES;
+  }, [activeCefr, activeCornelsenTopicId]);
+
+  const sortedTargetVerbs = useMemo(
+    () => [...ALL_DERIVED_VERBS].sort((a, b) => a.frequencyRank - b.frequencyRank),
+    [],
   );
 
   async function handleGenerateScene(): Promise<void> {
-    const verb = allVerbs.find((v) => v.id === targetVerbId) ?? allVerbs[0]!;
-    const scene = await generateConstrainedBerlinScene({
-      targetVerb: verb,
-      knownVerbIds: knownLexemeIds,
-      locale,
-      preferOllama,
-    });
-    setGeneratedScene(scene);
+    const verb = DERIVED_VERB_BY_ID.get(targetVerbId) ?? sortedTargetVerbs[0];
+    if (!verb) return;
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setIsGenerating(true);
+    try {
+      const scene = await generateConstrainedBerlinScene({
+        targetVerb: verb,
+        knownVerbIds: knownLexemeIds,
+        locale,
+        aiMode,
+        signal: controller.signal,
+      });
+      if (!controller.signal.aborted) {
+        setGeneratedScene(scene);
+      }
+    } finally {
+      if (!controller.signal.aborted) {
+        setIsGenerating(false);
+      }
+    }
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: 12,
-        }}
-      >
-        <h1 style={{ margin: 0, fontSize: 22, lineHeight: "26px", fontWeight: 700 }}>
-          {translate(locale, "berlin.title")}
-        </h1>
-
-        <div style={{ display: "flex", gap: 6 }}>
-          <button
-            type="button"
-            className="helle-pill-btn"
-            data-primary={speechMode === "clear"}
-            onClick={() => setSpeechMode("clear")}
-          >
-            {translate(locale, "berlin.speechMode.clear")}
-          </button>
-          <button
-            type="button"
-            className="helle-pill-btn"
-            data-primary={speechMode === "street"}
-            onClick={() => setSpeechMode("street")}
-          >
-            {translate(locale, "berlin.speechMode.street")}
-          </button>
-        </div>
+    <div className="helle-stack-lg">
+      <div className="helle-row-between-wrap">
+        <h1 className="helle-page-title">{translate(locale, "berlin.title")}</h1>
+        <MacSegmentedControl
+          ariaLabel={translate(locale, "berlin.title")}
+          value={speechMode}
+          options={[
+            { value: "clear", label: translate(locale, "berlin.speechMode.clear") },
+            { value: "street", label: translate(locale, "berlin.speechMode.street") },
+          ]}
+          onChange={setSpeechMode}
+        />
       </div>
 
-      {/* Offline X-Ray Morphological & Satzklammer Scanner */}
-      <section className="helle-card" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <div style={{ fontSize: 14, fontWeight: 700 }}>
-          {translate(locale, "berlin.xray.title")}
+      {/* Offline Morphological & Satzklammer X-Ray Scanner */}
+      <section className="helle-card helle-stack-md">
+        <div className="helle-row-between-wrap">
+          <strong className="helle-section-title">{translate(locale, "berlin.xray.title")}</strong>
+          <div className="helle-row-wrap">
+            <span className="helle-tag-chip">
+              {translate(locale, "berlin.xray.coverageBadge", {
+                percent: xrayReport.knownCoveragePercent,
+              })}
+            </span>
+            <button
+              type="button"
+              className="helle-pill-btn"
+              onClick={() => setXrayInput(DEFAULT_CORPUS_SELECTION.XRAY_SAMPLE_SENTENCE)}
+            >
+              {translate(locale, "berlin.xray.analyze")}
+            </button>
+          </div>
         </div>
+
         <textarea
+          rows={2}
+          lang="de"
+          className="helle-mac-textarea"
           value={xrayInput}
           onChange={(e) => setXrayInput(e.target.value)}
           placeholder={translate(locale, "berlin.xray.placeholder")}
-          rows={2}
-          lang="de"
-          style={{
-            width: "100%",
-            padding: "10px 12px",
-            borderRadius: 8,
-            border: "1px solid var(--border-card)",
-            background: "var(--canvas-bg)",
-            color: "var(--ink-primary)",
-            resize: "vertical",
-          }}
         />
 
         {xrayReport.bracketSpan ? (
-          <div
-            style={{
-              fontSize: 12,
-              fontWeight: 700,
-              color: "var(--accent-macos)",
-              padding: "6px 10px",
-              borderRadius: 7,
-              background: "var(--accent-macos-soft)",
-            }}
-          >
-            ⌒ {xrayReport.bracketSpan.label}
+          <div className="helle-banner-accent">
+            <span>
+              {translate(locale, xrayReport.bracketSpan.kindCode, {
+                start: xrayReport.bracketSpan.startToken,
+                end: xrayReport.bracketSpan.endToken,
+              })}
+            </span>
           </div>
         ) : null}
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }} lang="de">
+        <div className="helle-row-wrap" lang="de">
           {xrayReport.tokens.map((tok) => {
-            const isBracket = tok.role === "V2_ANCHOR" || tok.role === "CLOSING_BRACKET";
+            const isBracket =
+              tok.role === "V2_ANCHOR" ||
+              tok.role === "CLOSING_BRACKET" ||
+              tok.role === "SUBORDINATOR";
             return (
               <button
                 key={`${tok.rawToken}-${tok.index}`}
                 type="button"
+                className="helle-xray-token"
+                data-bracket={isBracket}
                 onClick={() => {
-                  onPlayAudio(tok.cleanWord);
                   if (tok.matchedLexemeId) onInspectLexeme(tok.matchedLexemeId);
-                }}
-                style={{
-                  display: "inline-flex",
-                  flexDirection: "column",
-                  alignItems: "flex-start",
-                  gap: 3,
-                  padding: "7px 10px",
-                  borderRadius: 8,
-                  border: isBracket
-                    ? "1.5px solid var(--accent-macos)"
-                    : "1px solid var(--border-card)",
-                  background: isBracket ? "var(--accent-macos-soft)" : "var(--canvas-bg)",
-                  color: "var(--ink-primary)",
-                  cursor: "pointer",
+                  onPlayAudio(tok.cleanWord);
                 }}
               >
-                <span style={{ fontWeight: isBracket || tok.bricks.length > 1 ? 700 : 500 }}>
-                  {tok.segmentedDisplay}
-                </span>
+                <span>{tok.segmentedDisplay}</span>
                 {tok.predictedGender ? <GenderBadge gender={tok.predictedGender} /> : null}
               </button>
             );
@@ -156,35 +194,22 @@ export function BerlinWorkspace({
         </div>
       </section>
 
-      {/* i+1 Constrained Berlin Scene Generator */}
-      <section className="helle-card" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: 10,
-          }}
-        >
-          <strong style={{ fontSize: 14 }}>{translate(locale, "berlin.generator.title")}</strong>
-          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+      {/* Constrained i+1 Berlin Micro-Scene Generator */}
+      <section className="helle-card helle-stack-md">
+        <div className="helle-row-between-wrap">
+          <strong className="helle-section-title">
+            {translate(locale, "berlin.generator.title")}
+          </strong>
+          <div className="helle-row-wrap">
             <select
+              className="helle-mac-select"
+              aria-label={translate(locale, "berlin.generator.targetAria")}
               value={targetVerbId}
               onChange={(e) => setTargetVerbId(e.target.value)}
-              aria-label="Target verb"
-              style={{
-                height: 30,
-                borderRadius: 8,
-                padding: "0 10px",
-                border: "1px solid var(--border-card)",
-                background: "var(--surface-card)",
-                color: "var(--ink-primary)",
-              }}
             >
-              {allVerbs.slice(0, 35).map((v) => (
+              {sortedTargetVerbs.map((v) => (
                 <option key={v.id} value={v.id}>
-                  {v.verb} ({v.natural[locale]})
+                  {v.syllables} ({v.cefr}) : {v.natural[locale]}
                 </option>
               ))}
             </select>
@@ -192,114 +217,88 @@ export function BerlinWorkspace({
               type="button"
               className="helle-pill-btn"
               data-primary="true"
+              disabled={isGenerating}
               onClick={() => void handleGenerateScene()}
             >
-              {translate(locale, "berlin.generator.cta")}
+              <SfIcon name="sparkles" size={14} />
+              <span>
+                {isGenerating
+                  ? translate(locale, "berlin.generator.loading")
+                  : translate(locale, "berlin.generator.cta")}
+              </span>
             </button>
           </div>
         </div>
 
         {generatedScene ? (
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 8,
-              padding: 12,
-              borderRadius: 9,
-              background: "var(--canvas-bg)",
-            }}
-          >
-            <div style={{ fontSize: 12, fontWeight: 700, color: "var(--accent-macos)" }}>
-              {generatedScene.title}
+          <div className="helle-inset-well helle-stack-sm">
+            <div className="helle-row-between-wrap">
+              <strong lang="de">{generatedScene.title}</strong>
+              <span className="helle-meta-caption">
+                {translate(locale, "berlin.generator.sourceBadge", {
+                  source: translate(locale, `berlin.generator.source.${generatedScene.source}`),
+                  coverage: generatedScene.knownCoveragePercent,
+                })}
+              </span>
             </div>
             {generatedScene.lines.map((line, idx) => (
-              <div key={idx} style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <div lang="de">
-                  <strong>{line.speaker} :</strong> {line.de}
+              <div key={`${line.speaker}-${idx}`} className="helle-row-between">
+                <div className="helle-stack-xs">
+                  <div>
+                    <span className="helle-meta-caption">{line.speaker}: </span>
+                    <span lang="de">{line.de}</span>
+                  </div>
+                  <div className="helle-secondary-text">{line.translation}</div>
                 </div>
-                <div style={{ fontSize: 12, color: "var(--ink-secondary)" }}>
-                  {line.translation}
-                </div>
+                <AudioIconButton
+                  germanText={line.de}
+                  locale={locale}
+                  onPlay={() => onPlayAudio(line.de)}
+                />
               </div>
             ))}
           </div>
         ) : null}
       </section>
 
-      {/* Authentic Berlin A1-C1 Dialogues */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))",
-          gap: 14,
-        }}
-      >
+      {/* Curated Berlin Kiez & Professional Dialogues */}
+      <div className="helle-grid-auto-wide">
         {visibleDialogues.map((dlg) => (
-          <article
-            key={dlg.id}
-            className="helle-card"
-            style={{ display: "flex", flexDirection: "column", gap: 12 }}
-          >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <div>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "var(--accent-macos)" }}>
-                  {dlg.cefr} · {dlg.district}
-                </div>
-                <h2 style={{ margin: "2px 0 0", fontSize: 16, fontWeight: 700 }}>
-                  {dlg.title[locale]}
-                </h2>
-              </div>
+          <article key={dlg.id} className="helle-card helle-stack-sm">
+            <div className="helle-row-between">
+              <span className="helle-meta-caption">
+                {dlg.cefr} · {dlg.district}
+              </span>
+              <SfIcon name="tram" size={15} />
             </div>
+            <strong className="helle-section-title">{dlg.title[locale]}</strong>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {dlg.lines.map((line, idx) => {
-                const activeGerman = speechMode === "street" ? line.streetDe : line.clearDe;
-                return (
-                  <div
-                    key={idx}
-                    style={{
-                      padding: "10px 12px",
-                      borderRadius: 9,
-                      background: "var(--canvas-bg)",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 4,
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                      }}
-                    >
-                      <span style={{ fontSize: 11, fontWeight: 700, color: "var(--ink-tertiary)" }}>
-                        {line.speaker}
-                      </span>
-                      <button
-                        type="button"
-                        className="helle-pill-btn"
-                        onClick={() => onPlayAudio(activeGerman)}
-                      >
-                        🔊
-                      </button>
-                    </div>
-                    <div lang="de" style={{ fontWeight: 600 }}>
-                      {activeGerman}
-                    </div>
-                    <div style={{ fontSize: 12, color: "var(--ink-secondary)" }}>
-                      {line.translation[locale]}
-                    </div>
-                    {speechMode === "street" && line.streetNote ? (
-                      <div style={{ fontSize: 11, color: "var(--morph-dual)", fontWeight: 600 }}>
-                        Oreille Berlin : {line.streetNote[locale]}
-                      </div>
-                    ) : null}
+            {dlg.lines.map((line, idx) => {
+              const deText = speechMode === "clear" ? line.clearDe : line.streetDe;
+              return (
+                <div key={`${dlg.id}-${idx}`} className="helle-dialogue-line">
+                  <div className="helle-row-between">
+                    <span className="helle-meta-caption">{line.speaker}</span>
+                    <AudioIconButton
+                      germanText={deText}
+                      locale={locale}
+                      onPlay={() => onPlayAudio(deText)}
+                    />
                   </div>
-                );
-              })}
-            </div>
+                  <div className="helle-clause-words" lang="de">
+                    <span>{renderLineTokens(line, speechMode)}</span>
+                  </div>
+                  <div className="helle-secondary-text">{line.translation[locale]}</div>
+                  {speechMode === "street" && line.streetNote ? (
+                    <div className="helle-street-note">
+                      {translate(locale, "berlin.streetNotePrefix", {
+                        note: line.streetNote[locale],
+                      })}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
           </article>
         ))}
       </div>

@@ -5,7 +5,7 @@ This document defines the architectural, scientific, and code-quality invariants
 ## 1. Architectural Boundaries (Thin Apps, Vertical Feature Slices)
 
 - `apps/web` and `apps/desktop` are thin host shells (< 150 lines of composition code). They never implement learning algorithms, UI design-system primitives, or linguistic corpus entries.
-- `packages/corpus`, `packages/i18n`, `packages/ui`, `packages/learning-engine`, `packages/db`, and `packages/platform` are foundation packages. They must never import from `packages/feature-*` or `apps/*`.
+- `packages/corpus`, `packages/i18n`, `packages/ui`, `packages/learning-engine`, `packages/db`, `packages/importer-apkg`, and `packages/platform` are foundation packages. They must never import from `packages/feature-*` or `apps/*`.
 - `packages/feature-*` (`feature-morphology`, `feature-berlin`, `feature-practice`, `feature-fluency`) are vertical slices. Cross-feature imports are forbidden, and imports must target a package's public root (`@helle/<pkg>`), never internal deep paths (`@helle/<pkg>/src/*`).
 
 ## 2. Code Language, Identifiers, and Internationalization

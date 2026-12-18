@@ -1,47 +1,9 @@
-import type { CefrLevel, LocalizedText } from "./schemas";
-
-export interface SpatialPrepositionPair {
-  id: string;
-  preposition: string;
-  spatialLabel: LocalizedText;
-  wohinExample: {
-    verb: string;
-    de: string;
-    casePin: "AKK (-n / das / die)";
-    translation: LocalizedText;
-  };
-  woExample: {
-    verb: string;
-    de: string;
-    casePin: "DAT (-m / -r)";
-    translation: LocalizedText;
-  };
-}
-
-export interface ConnectorMagnet {
-  id: string;
-  groupName: LocalizedText;
-  positionRule: "POS_0_PASS" | "END_VERB_MAGNET" | "POS_1_INVERTER";
-  cefr: CefrLevel;
-  connectors: string[];
-  visualFormula: string;
-  exampleDe: string;
-  translation: LocalizedText;
-  cornelsenTopicId: string;
-}
-
-export interface FunctionalVerbCollocation {
-  id: string;
-  cefr: "B1" | "B2" | "C1";
-  chunk: string;
-  syllables: string;
-  plainVerbEquivalent: string;
-  valency: string;
-  meaning: LocalizedText;
-  exampleDe: string;
-  translation: LocalizedText;
-  cornelsenTopicId: string;
-}
+import type {
+  ConnectorMagnet,
+  FixedCasePrepositionGroup,
+  FunctionalVerbCollocation,
+  SpatialPrepositionPair,
+} from "./schemas";
 
 export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
   {
@@ -80,7 +42,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
       casePin: "AKK (-n / das / die)",
       translation: {
         fr: "Nous accrochons le plan au mur (franchissement -> die).",
-        en: "We hang the map onto the wall.",
+        en: "We hang the map onto the wall (-> die).",
       },
     },
     woExample: {
@@ -89,7 +51,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
       casePin: "DAT (-m / -r)",
       translation: {
         fr: "Le plan est accroché au mur (statique -> der).",
-        en: "The map hangs on the wall.",
+        en: "The map hangs on the wall (-> der).",
       },
     },
   },
@@ -108,11 +70,11 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
     },
     woExample: {
       verb: "sein / stehen",
-      de: "Ich stehe schon im (in dem) Späti.",
+      de: "Ich stehe schon im Späti.",
       casePin: "DAT (-m / -r)",
       translation: {
-        fr: "Je suis déjà dans le Späti (dedans -> dem).",
-        en: "I am already inside the Späti (inside -> dem).",
+        fr: "Je suis déjà dans le Späti (im = in dem).",
+        en: "I am already inside the Späti (im = in dem).",
       },
     },
   },
@@ -137,6 +99,169 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
         fr: "Le sac est sous la chaise (-> dem).",
         en: "The bag sits under the chair (-> dem).",
       },
+    },
+  },
+  {
+    id: "prep_ueber",
+    preposition: "über",
+    spatialLabel: { fr: "Au-dessus de (sans contact)", en: "Above / over (without contact)" },
+    wohinExample: {
+      verb: "hängen (suspendre)",
+      de: "Sie hängt die Lampe über den Esstisch.",
+      casePin: "AKK (-n / das / die)",
+      translation: {
+        fr: "Elle suspend la lampe au-dessus de la table (-> den).",
+        en: "She hangs the lamp above the dining table (-> den).",
+      },
+    },
+    woExample: {
+      verb: "hängen (être suspendu)",
+      de: "Die Lampe hängt über dem Esstisch.",
+      casePin: "DAT (-m / -r)",
+      translation: {
+        fr: "La lampe est suspendue au-dessus de la table (-> dem).",
+        en: "The lamp hangs above the dining table (-> dem).",
+      },
+    },
+  },
+  {
+    id: "prep_vor",
+    preposition: "vor",
+    spatialLabel: { fr: "Devant", en: "In front of" },
+    wohinExample: {
+      verb: "fahren / stellen",
+      de: "Das Taxi fährt direkt vor den Eingang.",
+      casePin: "AKK (-n / das / die)",
+      translation: {
+        fr: "Le taxi avance droit devant l'entrée (-> den).",
+        en: "The taxi pulls right in front of the entrance (-> den).",
+      },
+    },
+    woExample: {
+      verb: "warten / stehen",
+      de: "Das Taxi wartet schon vor dem Eingang.",
+      casePin: "DAT (-m / -r)",
+      translation: {
+        fr: "Le taxi attend déjà devant l'entrée (-> dem).",
+        en: "The taxi is already waiting in front of the entrance (-> dem).",
+      },
+    },
+  },
+  {
+    id: "prep_hinter",
+    preposition: "hinter",
+    spatialLabel: { fr: "Derrière", en: "Behind" },
+    wohinExample: {
+      verb: "stellen",
+      de: "Ich stelle das Fahrrad hinter den Hofeingang.",
+      casePin: "AKK (-n / das / die)",
+      translation: {
+        fr: "Je range le vélo derrière l'entrée de la cour (-> den).",
+        en: "I park the bike behind the courtyard gate (-> den).",
+      },
+    },
+    woExample: {
+      verb: "stehen",
+      de: "Das Fahrrad steht sicher hinter dem Hofeingang.",
+      casePin: "DAT (-m / -r)",
+      translation: {
+        fr: "Le vélo est en sécurité derrière l'entrée de la cour (-> dem).",
+        en: "The bike stands safely behind the courtyard gate (-> dem).",
+      },
+    },
+  },
+  {
+    id: "prep_neben",
+    preposition: "neben",
+    spatialLabel: { fr: "À côté de", en: "Next to / beside" },
+    wohinExample: {
+      verb: "setzen (s'asseoir)",
+      de: "Ich setze mich neben den Kollegen.",
+      casePin: "AKK (-n / das / die)",
+      translation: {
+        fr: "Je m'assois à côté du collègue (mouvement -> den).",
+        en: "I sit down next to my colleague (movement -> den).",
+      },
+    },
+    woExample: {
+      verb: "sitzen (être assis)",
+      de: "Ich sitze neben dem Kollegen.",
+      casePin: "DAT (-m / -r)",
+      translation: {
+        fr: "Je suis assis à côté du collègue (statique -> dem).",
+        en: "I am sitting next to my colleague (static -> dem).",
+      },
+    },
+  },
+  {
+    id: "prep_zwischen",
+    preposition: "zwischen",
+    spatialLabel: { fr: "Entre deux repères", en: "Between two landmarks" },
+    wohinExample: {
+      verb: "legen",
+      de: "Leg den Vertrag bitte zwischen den Brief und den Pass.",
+      casePin: "AKK (-n / das / die)",
+      translation: {
+        fr: "Pose le contrat entre la lettre et le passeport (-> den).",
+        en: "Place the contract between the letter and the passport (-> den).",
+      },
+    },
+    woExample: {
+      verb: "liegen",
+      de: "Der Vertrag liegt zwischen dem Brief und dem Pass.",
+      casePin: "DAT (-m / -r)",
+      translation: {
+        fr: "Le contrat se trouve entre la lettre et le passeport (-> dem).",
+        en: "The contract lies between the letter and the passport (-> dem).",
+      },
+    },
+  },
+];
+
+export const FIXED_CASE_PREPOSITIONS: FixedCasePrepositionGroup[] = [
+  {
+    id: "prep_grp_akk",
+    governedCase: "AKKUSATIV",
+    cefr: "A1",
+    title: {
+      fr: "Toujours Accusatif (-n : cible ou trajectoire)",
+      en: "Always Accusative (-n: target or trajectory)",
+    },
+    prepositions: ["durch", "für", "gegen", "ohne", "um"],
+    exampleDe: "Ohne den neuen Mietvertrag gibt es keine Anmeldung.",
+    translation: {
+      fr: "Sans le nouveau bail (den), il n'y a pas d'inscription domiciliaire.",
+      en: "Without the new lease (den), there is no address registration.",
+    },
+  },
+  {
+    id: "prep_grp_dat",
+    governedCase: "DATIV",
+    cefr: "A1",
+    title: {
+      fr: "Toujours Datif (-m / -r : origine, moyen ou accompagnement)",
+      en: "Always Dative (-m / -r: origin, accompaniment, or means)",
+    },
+    prepositions: ["aus", "bei", "mit", "nach", "seit", "von", "zu", "gegenüber"],
+    exampleDe: "Ich fahre seit einem Monat täglich mit der S-Bahn zum Büro.",
+    translation: {
+      fr: "Depuis un mois (einem), je vais tous les jours au bureau (zum) en S-Bahn (der).",
+      en: "For a month (einem), I have been taking the S-Bahn (der) to the office (zum) daily.",
+    },
+  },
+  {
+    id: "prep_grp_gen",
+    governedCase: "GENITIV",
+    cefr: "C1",
+    title: {
+      fr: "Toujours Génitif administratif (des + -s / der : courriers et rapports)",
+      en: "Always Administrative Genitive (des + -s / der: formal reports)",
+    },
+    prepositions: ["aufgrund", "während", "trotz", "statt", "innerhalb", "hinsichtlich"],
+    exampleDe: "Aufgrund des neuen Gesetzes prüfen wir die Belege innerhalb einer Woche.",
+    translation: {
+      fr: "En raison de la nouvelle loi (des Gesetzes), nous vérifions les pièces sous une semaine.",
+      en: "Due to the new law (des Gesetzes), we audit the vouchers within one week.",
     },
   },
 ];
@@ -167,7 +292,7 @@ export const CONNECTOR_MAGNETS: ConnectorMagnet[] = [
     },
     positionRule: "END_VERB_MAGNET",
     cefr: "B1",
-    connectors: ["weil", "dass", "obwohl", "wenn", "während", "bevor", "falls"],
+    connectors: ["weil", "dass", "obwohl", "wenn", "während", "bevor", "falls", "sobald"],
     visualFormula: "..., [weil] + [Sujet] + ... + [PRÉFIXE·VERBE]",
     exampleDe: "Ich bleibe zu Hause, weil die S-Bahn heute nicht fährt.",
     translation: {
@@ -197,20 +322,56 @@ export const CONNECTOR_MAGNETS: ConnectorMagnet[] = [
 
 export const FUNCTIONAL_COLLOCATIONS: FunctionalVerbCollocation[] = [
   {
-    id: "fvg_in_anspruch_nehmen",
-    cefr: "B2",
-    chunk: "in Anspruch nehmen",
-    syllables: "in An·spruch neh·men",
-    plainVerbEquivalent: "nutzen / beanspruchen",
-    valency: "+ Akk",
+    id: "fvg_bescheid_geben",
+    cefr: "B1",
+    chunk: "Bescheid geben",
+    syllables: "Be·scheid ge·ben",
+    plainVerbEquivalent: "informieren",
+    valency: "jdm. (Dat)",
     meaning: {
-      fr: "recourir à, solliciter (un service, du temps)",
-      en: "avail oneself of / take up (time, service)",
+      fr: "tenir au courant, faire signe (ultra-fréquent à Berlin)",
+      en: "let someone know / notify",
     },
-    exampleDe: "Die Prüfung des Berichts nimmt zwei Tage in Anspruch.",
+    exampleDe: "Gib mir bitte kurz Bescheid, wann du am Ostkreuz ankommst.",
     translation: {
-      fr: "La vérification du rapport prend deux jours.",
-      en: "Auditing the report takes up two days.",
+      fr: "Fais-moi vite signe quand tu arrives à Ostkreuz.",
+      en: "Please let me know briefly when you arrive at Ostkreuz.",
+    },
+    cornelsenTopicId: "corn_b2c1_nomen_verb",
+  },
+  {
+    id: "fvg_eine_entscheidung_treffen",
+    cefr: "B1",
+    chunk: "eine Entscheidung treffen",
+    syllables: "ei·ne Ent·schei·dung tref·fen",
+    plainVerbEquivalent: "entscheiden",
+    valency: "über + Akk",
+    meaning: {
+      fr: "prendre une décision (tref·fen en allemand, jamais nehmen !)",
+      en: "make a decision (always treffen, never nehmen!)",
+    },
+    exampleDe: "Der Vorstand trifft morgen eine endgültige Entscheidung.",
+    translation: {
+      fr: "Le comité exécutif prend demain une décision définitive.",
+      en: "The executive board will make a final decision tomorrow.",
+    },
+    cornelsenTopicId: "corn_b2c1_nomen_verb",
+  },
+  {
+    id: "fvg_einen_antrag_stellen",
+    cefr: "B1",
+    chunk: "einen Antrag stellen",
+    syllables: "ei·nen An·trag stel·len",
+    plainVerbEquivalent: "beantragen",
+    valency: "auf + Akk / bei + Dat",
+    meaning: {
+      fr: "déposer une demande officielle",
+      en: "submit an official application",
+    },
+    exampleDe: "Sie können den Antrag direkt beim Berliner Bürgeramt stellen.",
+    translation: {
+      fr: "Vous pouvez déposer la demande directement auprès du Bürgeramt.",
+      en: "You can submit the application directly at the Berlin citizens' office.",
     },
     cornelsenTopicId: "corn_b2c1_nomen_verb",
   },
@@ -233,20 +394,74 @@ export const FUNCTIONAL_COLLOCATIONS: FunctionalVerbCollocation[] = [
     cornelsenTopicId: "corn_b2c1_nomen_verb",
   },
   {
-    id: "fvg_bescheid_geben",
-    cefr: "B1",
-    chunk: "Bescheid geben",
-    syllables: "Be·scheid ge·ben",
-    plainVerbEquivalent: "informieren",
-    valency: "jdm. (Dat)",
+    id: "fvg_zur_verfuegung_stellen",
+    cefr: "B2",
+    chunk: "zur Verfügung stellen",
+    syllables: "zur Ver·fü·gung stel·len",
+    plainVerbEquivalent: "bereitstellen",
+    valency: "jdm. (Dat) + etw. (Akk)",
     meaning: {
-      fr: "tenir au courant, faire signe (ultra-fréquent à Berlin)",
-      en: "let someone know / notify",
+      fr: "mettre à disposition, fournir (actif : stellen vs statique : stehen)",
+      en: "make available / provide (active stellen vs static stehen)",
     },
-    exampleDe: "Gib mir bitte kurz Bescheid, wann du am Ostkreuz ankommst.",
+    exampleDe: "Der Mandant stellt uns alle Belege digital zur Verfügung.",
     translation: {
-      fr: "Fais-moi vite signe quand tu arrives à Ostkreuz.",
-      en: "Please let me know briefly when you arrive at Ostkreuz.",
+      fr: "Le client met toutes les pièces justificatives à notre disposition en format numérique.",
+      en: "The client provides all vouchers to us digitally.",
+    },
+    cornelsenTopicId: "corn_b2c1_nomen_verb",
+  },
+  {
+    id: "fvg_in_anspruch_nehmen",
+    cefr: "B2",
+    chunk: "in Anspruch nehmen",
+    syllables: "in An·spruch neh·men",
+    plainVerbEquivalent: "nutzen / dauern",
+    valency: "+ Akk",
+    meaning: {
+      fr: "recourir à (un service), mobiliser (du temps)",
+      en: "avail oneself of / take up (time, service)",
+    },
+    exampleDe: "Die Prüfung des Berichts nimmt zwei Tage in Anspruch.",
+    translation: {
+      fr: "La vérification du rapport mobilise deux jours.",
+      en: "Auditing the report takes up two days.",
+    },
+    cornelsenTopicId: "corn_b2c1_nomen_verb",
+  },
+  {
+    id: "fvg_in_kauf_nehmen",
+    cefr: "B2",
+    chunk: "in Kauf nehmen",
+    syllables: "in Kauf neh·men",
+    plainVerbEquivalent: "akzeptieren",
+    valency: "+ Akk",
+    meaning: {
+      fr: "accepter un inconvénient en connaissance de cause",
+      en: "accept a drawback as part of the deal",
+    },
+    exampleDe: "Für den Altbau in Kreuzberg nehme ich die vierte Etage ohne Aufzug in Kauf.",
+    translation: {
+      fr: "Pour le charme de l'ancien à Kreuzberg, j'accepte le 4e étage sans ascenseur.",
+      en: "For the pre-war apartment in Kreuzberg, I accept the fourth floor without an elevator.",
+    },
+    cornelsenTopicId: "corn_b2c1_nomen_verb",
+  },
+  {
+    id: "fvg_zum_ausdruck_bringen",
+    cefr: "B2",
+    chunk: "zum Ausdruck bringen",
+    syllables: "zum Aus·druck brin·gen",
+    plainVerbEquivalent: "ausdrücken",
+    valency: "+ Akk",
+    meaning: {
+      fr: "exprimer formellement",
+      en: "express / convey formally",
+    },
+    exampleDe: "Die Leitung brachte ihre Zustimmung klar zum Ausdruck.",
+    translation: {
+      fr: "La direction a exprimé clairement son approbation.",
+      en: "Management clearly expressed its approval.",
     },
     cornelsenTopicId: "corn_b2c1_nomen_verb",
   },
@@ -259,12 +474,66 @@ export const FUNCTIONAL_COLLOCATIONS: FunctionalVerbCollocation[] = [
     valency: "für + Akk",
     meaning: {
       fr: "entrer en ligne de compte, être envisageable",
-      en: "be considered / be an option",
+      en: "be considered / be a viable option",
     },
     exampleDe: "Diese Wohnung in Charlottenburg kommt für mich definitiv infrage.",
     translation: {
       fr: "Cet appartement à Charlottenburg entre clairement en ligne de compte pour moi.",
-      en: "This apartment in Charlottenburg is definitely a contender for me.",
+      en: "This apartment in Charlottenburg is definitely a viable contender for me.",
+    },
+    cornelsenTopicId: "corn_b2c1_nomen_verb",
+  },
+  {
+    id: "fvg_infrage_stellen",
+    cefr: "C1",
+    chunk: "infrage stellen",
+    syllables: "in·fra·ge stel·len",
+    plainVerbEquivalent: "anzweifeln",
+    valency: "+ Akk",
+    meaning: {
+      fr: "remettre en question, contester",
+      en: "call into question / challenge",
+    },
+    exampleDe: "Niemand stellt die Zuverlässigkeit dieser Zahlen infrage.",
+    translation: {
+      fr: "Personne ne remet en question la fiabilité de ces chiffres.",
+      en: "Nobody calls the reliability of these figures into question.",
+    },
+    cornelsenTopicId: "corn_b2c1_nomen_verb",
+  },
+  {
+    id: "fvg_in_betracht_ziehen",
+    cefr: "C1",
+    chunk: "in Betracht ziehen",
+    syllables: "in Be·tracht zie·hen",
+    plainVerbEquivalent: "erwägen",
+    valency: "+ Akk",
+    meaning: {
+      fr: "envisager, prendre en considération",
+      en: "take into consideration / contemplate",
+    },
+    exampleDe: "Wir ziehen einen Umzug nach Berlin im Herbst ernsthaft in Betracht.",
+    translation: {
+      fr: "Nous envisageons sérieusement un déménagement à Berlin à l'automne.",
+      en: "We are seriously considering a move to Berlin in the fall.",
+    },
+    cornelsenTopicId: "corn_b2c1_nomen_verb",
+  },
+  {
+    id: "fvg_rechenschaft_ablegen",
+    cefr: "C1",
+    chunk: "Rechenschaft ablegen",
+    syllables: "Re·chen·schaft ab·le·gen",
+    plainVerbEquivalent: "verantworten",
+    valency: "über + Akk / gegenüber + Dat",
+    meaning: {
+      fr: "rendre des comptes (gouvernance / audit)",
+      en: "render account / report accountability",
+    },
+    exampleDe: "Der Vorstand legt jährlich gegenüber dem Ausschuss Rechenschaft ab.",
+    translation: {
+      fr: "Le conseil rend des comptes chaque année devant le comité.",
+      en: "The board renders account annually to the committee.",
     },
     cornelsenTopicId: "corn_b2c1_nomen_verb",
   },

@@ -1,14 +1,2 @@
-import { createEslintConfig } from "@helle/eslint-config";
-export default createEslintConfig({
-  forbiddenImports: [
-    {
-      group: [
-        "@helle/feature-berlin",
-        "@helle/feature-practice",
-        "@helle/feature-fluency",
-        "@helle/web",
-      ],
-      message: "Features cannot import other features or apps.",
-    },
-  ],
-});
+import { createFeatureEslintConfig } from "@helle/eslint-config";
+export default createFeatureEslintConfig("@helle/feature-morphology");

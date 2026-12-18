@@ -18,7 +18,7 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     prefix: "ab-",
     separability: "SEPARABLE",
     sector: "SOUTH",
-    literalGloss: { fr: "détachement / vers le bas", en: "off / away / down" },
+    literalGloss: { fr: "détachement / retrait", en: "off / away / down" },
     spatialVector: {
       fr: "Détachement d'un point de départ, départ, diminution ou retrait",
       en: "Detachment from origin, departure, decrease, or removal",
@@ -54,7 +54,7 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     prefix: "aus-",
     separability: "SEPARABLE",
     sector: "OUTWARD",
-    literalGloss: { fr: "hors de / éteint", en: "out / off / complete" },
+    literalGloss: { fr: "hors de / jusqu'au bout", en: "out / off / complete" },
     spatialVector: {
       fr: "Sortie hors d'un contenant, extinction d'un appareil ou achèvement complet",
       en: "Exit from inside, deactivation, or full completion",
@@ -78,7 +78,7 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     prefix: "nach-",
     separability: "SEPARABLE",
     sector: "SOUTHWEST",
-    literalGloss: { fr: "après / suivi / vérification", en: "after / follow / re-check" },
+    literalGloss: { fr: "après / vérification", en: "after / follow / re-check" },
     spatialVector: {
       fr: "Poursuite derrière, réflexion approfondie après coup ou vérification",
       en: "Following behind, deep reflection afterward, or double-checking",
@@ -90,7 +90,7 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     prefix: "mit-",
     separability: "SEPARABLE",
     sector: "EAST",
-    literalGloss: { fr: "avec / ensemble", en: "along / co-" },
+    literalGloss: { fr: "avec / conjointement", en: "along / co-" },
     spatialVector: {
       fr: "Accompagnement parallèle ou participation conjointe à l'action",
       en: "Parallel accompaniment or joint participation",
@@ -126,7 +126,7 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     prefix: "los-",
     separability: "SEPARABLE",
     sector: "NORTHEAST",
-    literalGloss: { fr: "départ brusque / lâcher", en: "off / start / release" },
+    literalGloss: { fr: "départ brusque / élan", en: "off / start / release" },
     spatialVector: {
       fr: "Impulsion de départ immédiat ou relâchement d'une attache",
       en: "Sudden launch into motion or releasing a hold",
@@ -150,7 +150,7 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     prefix: "hin-",
     separability: "SEPARABLE",
     sector: "EAST",
-    literalGloss: { fr: "là-bas (éloignement)", en: "thither / pointing toward" },
+    literalGloss: { fr: "pointé vers là-bas", en: "thither / pointing toward" },
     spatialVector: {
       fr: "Direction partant du locuteur vers un point ciblé au loin",
       en: "Vector away from speaker pointing at a target",
@@ -174,7 +174,7 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     prefix: "statt-",
     separability: "SEPARABLE",
     sector: "TARGET",
-    literalGloss: { fr: "avoir lieu", en: "take place" },
+    literalGloss: { fr: "ancrage de lieu", en: "take place" },
     spatialVector: {
       fr: "Ancrage d'un événement dans un lieu et un moment précis",
       en: "Occurrence anchored in place and time",
@@ -185,8 +185,8 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     id: "pfx_kennen_sep",
     prefix: "kennen-",
     separability: "SEPARABLE",
-    sector: "TARGET",
-    literalGloss: { fr: "faire connaissance", en: "get to know" },
+    sector: "INWARD",
+    literalGloss: { fr: "mise en connaissance", en: "get to know" },
     spatialVector: {
       fr: "Premier contact transformant l'inconnu en familier",
       en: "Initial encounter turning unfamiliar into known",
@@ -198,7 +198,7 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     prefix: "be-",
     separability: "INSEPARABLE",
     sector: "TARGET",
-    literalGloss: { fr: "rend transitif direct (Acc.)", en: "directs action onto object" },
+    literalGloss: { fr: "cible directe (Acc.)", en: "directs action onto object" },
     spatialVector: {
       fr: "Braque le verbe directement sur un objet à l'accusatif sans préposition",
       en: "Converts an intransitive verb into a direct-object Accusative action",
@@ -210,7 +210,7 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     prefix: "ver-",
     separability: "INSEPARABLE",
     sector: "CYCLE",
-    literalGloss: { fr: "transformation / écart / épuisement", en: "transform / astray / consume" },
+    literalGloss: { fr: "mutation / écart / épuisement", en: "transform / astray / consume" },
     spatialVector: {
       fr: "Changement d'état profond, épuisement d'une ressource ou fausse route",
       en: "State transformation, depletion, or going astray",
@@ -233,8 +233,8 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     id: "pfx_ent_insep",
     prefix: "ent-",
     separability: "INSEPARABLE",
-    sector: "OUTWARD",
-    literalGloss: { fr: "extraction / échappée / origine", en: "away from / emerge / escape" },
+    sector: "SOUTHEAST",
+    literalGloss: { fr: "émergence / extraction", en: "away from / emerge / escape" },
     spatialVector: {
       fr: "Séparation nette, fuite hors d'un danger ou naissance d'un phénomène",
       en: "Breaking away, escaping, or originating from a source",
@@ -242,17 +242,29 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     svgPath: "M8 14 L20 14 L20 28 L8 28 Z M20 18 Q28 10 34 16 M29 12 L34 16 L30 20",
   },
   {
+    id: "pfx_wider_insep",
+    prefix: "wider-",
+    separability: "INSEPARABLE",
+    sector: "WEST",
+    literalGloss: { fr: "contre / réfutation", en: "against / counter / refute" },
+    spatialVector: {
+      fr: "Opposition frontale ou réfutation logique (à ne jamais confondre avec wieder- = de nouveau)",
+      en: "Direct opposition or refutation (distinct from wieder- = again)",
+    },
+    svgPath: "M27 8 L27 32 M7 20 L23 20 M18 15 L23 20 L18 25 M23 20 L15 11",
+  },
+  {
     id: "pfx_um_dual",
     prefix: "um-",
     separability: "DUAL_STRESS",
     sector: "CYCLE",
     literalGloss: {
-      fr: "changement (accentué) vs contour (non accentué)",
+      fr: "bascule (accent préfixe) vs contour (accent radical)",
       en: "flip/relocate vs around",
     },
     spatialVector: {
-      fr: "ÚM- (séparable) : bascule, déménagement, renversement. um- (inséparable) : contourner.",
-      en: "ÚM- (separable): switch, relocate, knock over. um- (inseparable): circle around.",
+      fr: "Préfixe accentué (séparable) : bascule, déménagement, renversement. Radical accentué (inséparable) : contourner.",
+      en: "Prefix stressed (separable): switch, relocate, knock over. Stem stressed (inseparable): circle around.",
     },
     svgPath: "M12 13 A11 11 0 1 1 12 27 M7 22 L12 27 L17 22",
   },
@@ -262,12 +274,12 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     separability: "DUAL_STRESS",
     sector: "NORTH",
     literalGloss: {
-      fr: "par-dessus (accentué) vs transfert/omission",
+      fr: "par-dessus (accent préfixe) vs transfert (accent radical)",
       en: "across vs transfer/overlook",
     },
     spatialVector: {
-      fr: "ÜBER- (séparable) : traverser physiquement. über- (inséparable) : traduire, virer, omettre.",
-      en: "ÜBER- (separable): cross physically. über- (inseparable): translate, transfer, overlook.",
+      fr: "Préfixe accentué (séparable) : traverser physiquement. Radical accentué (inséparable) : traduire, virer, omettre.",
+      en: "Prefix stressed (separable): cross physically. Stem stressed (inseparable): translate, transfer, overlook.",
     },
     svgPath: "M6 26 Q20 8 34 26 M28 26 L34 26 L34 20",
   },
@@ -277,12 +289,12 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     separability: "DUAL_STRESS",
     sector: "SOUTH",
     literalGloss: {
-      fr: "dessous (accentué) vs mutuel/abstrait",
+      fr: "dessous (accent préfixe) vs abstrait (accent radical)",
       en: "underneath vs converse/sign",
     },
     spatialVector: {
-      fr: "ÚNTER- (séparable) : mettre dessous/à l'abri. unter- (inséparable) : signer, converser, insinuer.",
-      en: "ÚNTER- (separable): shelter underneath. unter- (inseparable): sign, converse, insinuate.",
+      fr: "Préfixe accentué (séparable) : abriter dessous. Radical accentué (inséparable) : signer, converser, insinuer.",
+      en: "Prefix stressed (separable): shelter underneath. Stem stressed (inseparable): sign, converse, insinuate.",
     },
     svgPath: "M6 14 Q20 32 34 14 M28 14 L34 14 L34 20",
   },
@@ -291,10 +303,13 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     prefix: "durch-",
     separability: "DUAL_STRESS",
     sector: "EAST",
-    literalGloss: { fr: "à travers de bout en bout vs percer à jour", en: "through vs penetrate" },
+    literalGloss: {
+      fr: "de bout en bout vs percer à jour",
+      en: "through vs penetrate",
+    },
     spatialVector: {
-      fr: "DÚRCH- (séparable) : imposer, traverser. durch- (inséparable) : percer une ruse à jour.",
-      en: "DÚRCH- (separable): push through, enforce. durch- (inseparable): see right through.",
+      fr: "Préfixe accentué (séparable) : imposer, traverser. Radical accentué (inséparable) : percer une ruse à jour.",
+      en: "Prefix stressed (separable): push through, enforce. Stem stressed (inseparable): see right through.",
     },
     svgPath: "M20 7 L20 33 M6 20 L34 20 M28 14 L34 20 L28 26",
   },
@@ -304,12 +319,12 @@ export const PREFIX_ENTRIES: PrefixEntry[] = [
     separability: "DUAL_STRESS",
     sector: "WEST",
     literalGloss: {
-      fr: "rapporter (accentué) vs répéter (non accentué)",
+      fr: "rapporter (accent préfixe) vs répéter (accent radical)",
       en: "fetch back vs repeat",
     },
     spatialVector: {
-      fr: "WÍEDER- (séparable) : ramener un objet. wieder- (inséparable) : répéter, réviser.",
-      en: "WÍEDER- (separable): bring back physically. wieder- (inseparable): repeat.",
+      fr: "Préfixe accentué (séparable) : rapporter un objet. Radical accentué (inséparable) : répéter, réviser.",
+      en: "Prefix stressed (separable): bring back physically. Stem stressed (inseparable): repeat.",
     },
     svgPath: "M31 14 L11 14 M16 9 L11 14 L16 19 M11 26 L31 26",
   },

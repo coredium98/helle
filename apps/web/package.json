@@ -18,6 +18,7 @@
     "@helle/feature-morphology": "workspace:*",
     "@helle/feature-practice": "workspace:*",
     "@helle/i18n": "workspace:*",
+    "@helle/importer-apkg": "workspace:*",
     "@helle/learning-engine": "workspace:*",
     "@helle/platform": "workspace:*",
     "@helle/ui": "workspace:*",

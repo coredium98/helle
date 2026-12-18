@@ -1,0 +1,7 @@
+{
+  "extends": "@helle/tsconfig/base.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["src"]
+}

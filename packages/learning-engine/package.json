@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@helle/corpus": "workspace:*",
+    "@helle/i18n": "workspace:*",
     "ts-fsrs": "^4.5.0"
   },
   "devDependencies": {

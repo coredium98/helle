@@ -48,6 +48,52 @@ export const BERLIN_DIALOGUES: BerlinDialogue[] = [
     ],
   },
   {
+    id: "dlg_berlin_baeckerei_01",
+    cefr: "A1",
+    district: "Schöneberg · Akazienstraße",
+    title: { fr: "Boulangerie du dimanche matin", en: "Sunday Morning Bakery Run" },
+    cornelsenTopicId: "corn_a1b1_genus_komposita",
+    lines: [
+      {
+        speaker: "Bäckerin",
+        clearDe: "Guten Morgen! Der nächste Kunde bitte.",
+        streetDe: "Morgen! Wer kriegt noch was?",
+        streetNote: {
+          fr: "En boulangerie berlinoise, « Wer bekommt/kriegt? » signifie « À qui le tour ? ».",
+          en: "In Berlin bakeries, 'Wer bekommt/kriegt?' means 'Who is next in line?'.",
+        },
+        translation: {
+          fr: "Bonjour ! Au client suivant, s'il vous plaît.",
+          en: "Good morning! Next customer, please.",
+        },
+      },
+      {
+        speaker: "Du",
+        clearDe: "Ich hätte gern zwei frische Brötchen und trinke meinen Kaffee gleich hier aus.",
+        streetDe: "Zwei Schrippen bitte, und den Kaffee trink ich gleich hier aus.",
+        streetNote: {
+          fr: "À Berlin, « das Brötchen » s'appelle traditionnellement « die Schrippe ».",
+          en: "In Berlin, a classic bread roll ('das Brötchen') is called 'die Schrippe'.",
+        },
+        translation: {
+          fr: "Je voudrais deux petits pains frais et je finis mon café directement sur place.",
+          en: "I would like two fresh rolls and I will finish my coffee right here.",
+        },
+        v2Token: "trinke",
+        closingToken: "aus",
+      },
+      {
+        speaker: "Bäckerin",
+        clearDe: "Sehr gern. Setzen Sie sich einfach an das Fenster.",
+        streetDe: "Gerne doch. Setzen Se sich ruhig ans Fenster.",
+        translation: {
+          fr: "Avec plaisir. Installez-vous simplement près de la fenêtre.",
+          en: "Gladly. Just grab a seat right by the window.",
+        },
+      },
+    ],
+  },
+  {
     id: "dlg_berlin_buergeramt_01",
     cefr: "A2",
     district: "Neukölln · Karl-Marx-Straße",
@@ -95,6 +141,50 @@ export const BERLIN_DIALOGUES: BerlinDialogue[] = [
     ],
   },
   {
+    id: "dlg_berlin_fahrrad_01",
+    cefr: "A2",
+    district: "Kreuzberg · Bergmannkiez",
+    title: { fr: "Réparation de vélo dans la cour", en: "Courtyard Bike Shop Drop-Off" },
+    cornelsenTopicId: "corn_a1b1_wechselpraep",
+    lines: [
+      {
+        speaker: "Mechaniker",
+        clearDe: "Stellen Sie das Fahrrad bitte dort neben den Eingang.",
+        streetDe: "Stell'n Se das Rad mal da neben den Eingang.",
+        translation: {
+          fr: "Placez le vélo là-bas à côté de l'entrée (mouvement -> den).",
+          en: "Please put the bike right next to the entrance (movement -> den).",
+        },
+      },
+      {
+        speaker: "Du",
+        clearDe: "Das Vorderlicht geht leider nicht mehr an, wenn es regnet.",
+        streetDe: "Vorne das Licht geht nich mehr an, sobald's regnet.",
+        streetNote: {
+          fr: "« nicht » perd souvent son -t final (« nich ») dans le parlé berlinois.",
+          en: "'nicht' often drops its final '-t' ('nich') in casual Berlin speech.",
+        },
+        translation: {
+          fr: "Le phare avant ne s'allume malheureusement plus quand il pleut.",
+          en: "Unfortunately the front light no longer turns on when it rains.",
+        },
+        v2Token: "geht",
+        closingToken: "an",
+      },
+      {
+        speaker: "Mechaniker",
+        clearDe: "Kein Problem, ich schaue mir das Kabel heute Nachmittag an.",
+        streetDe: "Kein Ding, ich schau mir das Kabel heut Nachmittag an.",
+        translation: {
+          fr: "Aucun problème, je regarde le câble cet après-midi.",
+          en: "No problem, I will inspect the cable this afternoon.",
+        },
+        v2Token: "schaue",
+        closingToken: "an",
+      },
+    ],
+  },
+  {
     id: "dlg_berlin_ringbahn_01",
     cefr: "B1",
     district: "Friedrichshain · Ostkreuz",
@@ -135,6 +225,46 @@ export const BERLIN_DIALOGUES: BerlinDialogue[] = [
           fr: "Non, nous devons monter un escalier pour attraper le Ringbahn.",
           en: "No, we have to go up one flight of stairs to catch the Ringbahn.",
         },
+      },
+    ],
+  },
+  {
+    id: "dlg_berlin_praxis_01",
+    cefr: "B1",
+    district: "Charlottenburg · Savignyplatz",
+    title: { fr: "Accueil au cabinet médical", en: "Checking In at a Medical Clinic" },
+    cornelsenTopicId: "corn_a1b1_verben_praep",
+    lines: [
+      {
+        speaker: "Empfang",
+        clearDe: "Haben Sie Ihre Krankenversicherungskarte heute mitgebracht?",
+        streetDe: "Ham Se Ihre Versicherungskarte heute dabei?",
+        translation: {
+          fr: "Avez-vous apporté votre carte d'assurance maladie aujourd'hui ?",
+          en: "Did you bring your health insurance card along today?",
+        },
+        v2Token: "Haben",
+        closingToken: "mitgebracht",
+      },
+      {
+        speaker: "Du",
+        clearDe: "Ja, hier bitte. Ich warte schon seit zwei Wochen auf diesen Termin.",
+        streetDe: "Klar, hier. Ich wart schon seit zwei Wochen auf den Termin.",
+        translation: {
+          fr: "Oui, voici. J'attends ce rendez-vous depuis deux semaines déjà.",
+          en: "Yes, here you go. I have been waiting two weeks for this appointment.",
+        },
+      },
+      {
+        speaker: "Empfang",
+        clearDe: "Nehmen Sie kurz Platz, die Ärztin ruft Sie gleich auf.",
+        streetDe: "Setzen Se sich kurz, die Ärztin ruft Se gleich auf.",
+        translation: {
+          fr: "Prenez place un instant, la médecin vous appelle tout de suite.",
+          en: "Please take a seat for a moment, the doctor will call you right in.",
+        },
+        v2Token: "ruft",
+        closingToken: "auf",
       },
     ],
   },

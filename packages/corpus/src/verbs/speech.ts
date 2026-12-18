@@ -6,9 +6,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     categoryId: "cat_speech",
     root: "wissen",
     syllables: "wis·sen",
+    syllablesWithLength: "wis·sen",
     vowelLengthHint: "SHORT",
     cefr: "A1",
     frequencyRank: 15,
+    presentIch: "weiß",
     presentDuStem: "weiß",
     presentErForm: "weiß",
     praeteritumIch: "wusste",
@@ -28,7 +30,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Präteritum (Simple Past)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens (Present Tense) & Präteritum (Simple Past) (auxiliaire hat, participe gewusst).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Präteritum oral (auxiliaire hat, participe gewusst).",
       en: "Factual knowledge is spoken in Präsens (Present Tense) ('Ich weiß das' : 'I know that') or Präteritum (Simple Past) ('Ich wusste das nicht' : 'I didn't know that').",
     },
     derivatives: [
@@ -39,14 +41,15 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "mit-",
         verb: "mitwissen",
         syllables: "mit·wis·sen",
+        syllablesWithLength: "mit·wis·sen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "von + Dat",
         praeteritumRoot: "wusste",
         partizipII: "mitgewusst",
-        cefr: "B1",
-        frequencyRank: 652,
+        cefr: "C1",
+        frequencyRank: 640,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "MIT-vis-sène",
@@ -57,11 +60,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To be aware of / share knowledge",
         },
         literal: {
-          fr: "mit- (être au courant d'un secret) + savoir",
+          fr: "mit- (avec / conjointement) + détenir une information",
           en: "To know along with",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (Present Tense) (auxiliaire hat, participe mitgewusst).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat, participe mitgewusst).",
           en: "Shared knowledge uses Präsens (Present Tense): 'Er weiß davon mit' ('He shares knowledge of it').",
         },
         clauses: {
@@ -70,11 +73,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "weiß",
             closingToken: "mit",
             natural: {
-              fr: "He is aware of the plan.",
+              fr: "Il est dans la confidence du plan.",
               en: "He is aware of the plan.",
             },
             literal: {
-              fr: "He knows of the plan with.",
+              fr: "Il sait du plan conjointement [mit].",
               en: "He knows of the plan with.",
             },
           },
@@ -83,11 +86,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "mitgewusst",
             natural: {
-              fr: "She was aware of it.",
+              fr: "Elle était au courant.",
               en: "She was aware of it.",
             },
             literal: {
-              fr: "She has of-it with-known.",
+              fr: "Elle a de-cela conjointement-su [mit-ge-wusst].",
               en: "She has of-it with-known.",
             },
           },
@@ -96,11 +99,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "mitweiß",
             closingToken: "",
             natural: {
-              fr: "I know that he is aware of it.",
+              fr: "Je sais qu'il est au courant.",
               en: "I know that he is aware of it.",
             },
             literal: {
-              fr: "I know that he of-it with-knows.",
+              fr: "Je sais qu'il de-cela conjointement-sait [mitweiß].",
               en: "I know that he of-it with-knows.",
             },
           },
@@ -113,6 +116,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     categoryId: "cat_speech",
     root: "denken",
     syllables: "den·ken",
+    syllablesWithLength: "den·ken",
     vowelLengthHint: "SHORT",
     cefr: "A1",
     frequencyRank: 22,
@@ -135,7 +139,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe gedacht).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gedacht).",
       en: "Opinions use Präsens (Present Tense) ('Was denkst du?' : 'What do you think?'); past thoughts use Perfekt (Present Perfect) ('Ich habe an dich gedacht' : 'I thought of you').",
     },
     derivatives: [
@@ -146,15 +150,16 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "nach-",
         verb: "nachdenken",
         syllables: "nach·den·ken",
+        syllablesWithLength: "nāch·den·ken",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "über + Akk",
         praeteritumRoot: "dachte",
         partizipII: "nachgedacht",
-        cefr: "B1",
-        frequencyRank: 400,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 134,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "NAK-denn-kène",
           en: "NAKH-denk-en",
@@ -164,11 +169,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To reflect / ponder",
         },
         literal: {
-          fr: "nach- (réfléchir mûrement) + penser",
+          fr: "nach- (après / vérification) + former une pensée",
           en: "To think after / deeply",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe nachgedacht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe nachgedacht).",
           en: "Reflecting uses Perfekt (Present Perfect): 'Ich habe darüber nachgedacht' ('I thought about it').",
         },
         clauses: {
@@ -177,11 +182,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "denkt",
             closingToken: "nach",
             natural: {
-              fr: "He reflects on the offer.",
+              fr: "Il réfléchit à l'offre.",
               en: "He reflects on the offer.",
             },
             literal: {
-              fr: "He thinks over the offer after.",
+              fr: "Il pense sur l'offre en-suivi [nach].",
               en: "He thinks over the offer after.",
             },
           },
@@ -190,11 +195,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "habe",
             closingToken: "nachgedacht",
             natural: {
-              fr: "I reflected for a long time.",
+              fr: "J'ai longuement réfléchi.",
               en: "I reflected for a long time.",
             },
             literal: {
-              fr: "I have long after-thought.",
+              fr: "J'ai longtemps après-pensé [nach-ge-dacht].",
               en: "I have long after-thought.",
             },
           },
@@ -203,11 +208,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "nachdenke",
             closingToken: "",
             natural: {
-              fr: "Give me time so I can reflect.",
+              fr: "Laisse-moi du temps pour réfléchir.",
               en: "Give me time so I can reflect.",
             },
             literal: {
-              fr: "Give me time so that I after-think.",
+              fr: "Donne-moi du temps afin que j'après-pense [nachdenke].",
               en: "Give me time so that I after-think.",
             },
           },
@@ -220,6 +225,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     categoryId: "cat_speech",
     root: "sprechen",
     syllables: "spre·chen",
+    syllablesWithLength: "spre·chen",
     vowelLengthHint: "SHORT",
     cefr: "A1",
     frequencyRank: 27,
@@ -242,7 +248,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe gesprochen).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gesprochen).",
       en: "Speaking a language uses Präsens (Present Tense) ('Sprichst du Deutsch?' : 'Do you speak German?'); past conversation uses Perfekt (Present Perfect) ('Wir haben gesprochen' : 'We spoke').",
     },
     derivatives: [
@@ -253,15 +259,16 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "be-",
         verb: "besprechen",
         syllables: "be·spre·chen",
+        syllablesWithLength: "be·spre·chen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "sprach",
         partizipII: "besprochen",
-        cefr: "B1",
-        frequencyRank: 386,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 166,
+        cornelsenTopicId: "corn_a1b1_praesens_vokal",
         phonetics: {
           fr: "bEU-chprek-ène",
           en: "be-SHPREKH-en",
@@ -271,11 +278,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To discuss / talk over",
         },
         literal: {
-          fr: "be- (discuter en réunion) + parler",
+          fr: "be- (cible directe (Acc.)) + articuler la parole",
           en: "To speak about",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe besprochen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe besprochen).",
           en: "Discussing topics uses Perfekt (Present Perfect): 'Wir haben das Thema besprochen' ('We discussed the topic').",
         },
         clauses: {
@@ -284,11 +291,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "bespricht",
             closingToken: "",
             natural: {
-              fr: "The team discusses the details.",
+              fr: "L'équipe examine les détails en réunion.",
               en: "The team discusses the details.",
             },
             literal: {
-              fr: "The team discusses the details.",
+              fr: "L'équipe discute [bespricht] les détails.",
               en: "The team discusses the details.",
             },
           },
@@ -297,11 +304,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "besprochen",
             natural: {
-              fr: "We discussed the problem.",
+              fr: "Nous avons discuté du problème.",
               en: "We discussed the problem.",
             },
             literal: {
-              fr: "We have the problem discussed.",
+              fr: "Nous avons le problème discuté [besprochen, sans ge-].",
               en: "We have the problem discussed.",
             },
           },
@@ -310,11 +317,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "besprechen",
             closingToken: "",
             natural: {
-              fr: "Before deciding, we must discuss that.",
+              fr: "Avant de trancher, nous devons en discuter.",
               en: "Before deciding, we must discuss that.",
             },
             literal: {
-              fr: "Before we decide must we that discuss.",
+              fr: "Avant que nous décidions, devons-nous cela discuter [besprechen].",
               en: "Before we decide must we that discuss.",
             },
           },
@@ -327,15 +334,16 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "ver-",
         verb: "versprechen",
         syllables: "ver·spre·chen",
+        syllablesWithLength: "ver·spre·chen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Dat + Akk",
         praeteritumRoot: "sprach",
         partizipII: "versprochen",
-        cefr: "B1",
-        frequencyRank: 393,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 158,
+        cornelsenTopicId: "corn_a1b1_praesens_vokal",
         phonetics: {
           fr: "fair-CHPREK-ène",
           en: "fehr-SHPREKH-en",
@@ -345,11 +353,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To promise",
         },
         literal: {
-          fr: "ver- (promettre) + parler",
+          fr: "ver- (mutation / écart / épuisement) + articuler la parole",
           en: "To speak firmly to bind",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe versprochen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe versprochen).",
           en: "Making a promise uses Perfekt (Present Perfect): 'Er hat es mir versprochen' ('He promised it to me').",
         },
         clauses: {
@@ -358,11 +366,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "verspreche",
             closingToken: "",
             natural: {
-              fr: "I promise to help you.",
+              fr: "Je te promets de t'aider.",
               en: "I promise to help you.",
             },
             literal: {
-              fr: "I promise to-you to help.",
+              fr: "Je promets [verspreche] à-toi d'aider.",
               en: "I promise to-you to help.",
             },
           },
@@ -371,11 +379,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "versprochen",
             natural: {
-              fr: "He promised me the book.",
+              fr: "Il m'avait promis le livre.",
               en: "He promised me the book.",
             },
             literal: {
-              fr: "He has to-me the book promised.",
+              fr: "Il a à-moi le livre promis [versprochen, sans ge-].",
               en: "He has to-me the book promised.",
             },
           },
@@ -384,12 +392,91 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "versprichst",
             closingToken: "",
             natural: {
-              fr: "I hope you keep what you promise.",
+              fr: "J'espère que tu tiens ce que tu promets.",
               en: "I hope you keep what you promise.",
             },
             literal: {
-              fr: "I hope that you keep what you promise.",
+              fr: "J'espère que tu tiens ce que tu promets [versprichst].",
               en: "I hope that you keep what you promise.",
+            },
+          },
+        },
+      },
+      {
+        id: "lex_v_widersprechen_01",
+        rootId: "root_v_sprechen",
+        prefixId: "pfx_wider_insep",
+        prefix: "wider-",
+        verb: "widersprechen",
+        syllables: "wi·der·spre·chen",
+        syllablesWithLength: "wī·der·spre·chen",
+        stressedSyllableIndex: 2,
+        separability: "INSEPARABLE",
+        auxiliary: "hat",
+        valency: "+ Dat",
+        praeteritumRoot: "sprach",
+        partizipII: "widersprochen",
+        cefr: "B2",
+        frequencyRank: 282,
+        cornelsenTopicId: "corn_a1b1_praesens_vokal",
+        phonetics: {
+          fr: "vi-deur-CHPRÈ-heun",
+          en: "vee-der-SHPREH-khen",
+        },
+        natural: {
+          fr: "contredire, s'opposer formellement (+ Dat)",
+          en: "To contradict / object (+ Dat)",
+        },
+        literal: {
+          fr: "wider- (contre) + parler à l'encontre",
+          en: "Speak against",
+        },
+        falseFriendAlert: {
+          fr: "Gouverne le Datif ('Ich widerspreche dem Bescheid' = je conteste l'avis officiel) et s'écrit wider- (sans ie).",
+          en: "Takes Dative ('dem Bescheid widersprechen' = file a formal objection) and spells wider- without 'ie'.",
+        },
+        spokenRegisterNote: {
+          fr: "Terme juridique et quotidien clé à Berlin, inséparable : Ich habe der Rechnung widersprochen.",
+          en: "Key legal and everyday verb, inseparable: Ich habe der Rechnung widersprochen.",
+        },
+        clauses: {
+          hauptsatz: {
+            germanPlain: "Ich widerspreche dieser Darstellung in zwei Punkten.",
+            v2Token: "widerspreche",
+            closingToken: "",
+            natural: {
+              fr: "Je conteste cette présentation sur deux points.",
+              en: "I object to this account on two points.",
+            },
+            literal: {
+              fr: "Je contredis [widerspreche] à-cette présentation.",
+              en: "I speak-against (welded) to-this account.",
+            },
+          },
+          perfekt: {
+            germanPlain: "Der Mieter hat der Erhöhung fristgerecht widersprochen.",
+            v2Token: "hat",
+            closingToken: "widersprochen",
+            natural: {
+              fr: "Le locataire s'est opposé à la hausse dans les délais.",
+              en: "The tenant formally objected to the increase within the deadline.",
+            },
+            literal: {
+              fr: "Le locataire a à-la hausse contredit [widersprochen, sans ge-].",
+              en: "The tenant has objected to the increase.",
+            },
+          },
+          nebensatz: {
+            germanPlain: "Er schweigt, obwohl die Zahl dem Beleg widerspricht.",
+            v2Token: "obwohl",
+            closingToken: "widerspricht",
+            natural: {
+              fr: "Il garde le silence bien que le chiffre contredise la pièce justificative.",
+              en: "He stays silent even though the figure contradicts the voucher.",
+            },
+            literal: {
+              fr: "Bien que le chiffre à-la pièce contredise [widerspricht].",
+              en: "Although the number contradicts the voucher.",
             },
           },
         },
@@ -401,6 +488,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     categoryId: "cat_speech",
     root: "hören",
     syllables: "hö·ren",
+    syllablesWithLength: "hȫ·ren",
     vowelLengthHint: "LONG",
     cefr: "A1",
     frequencyRank: 29,
@@ -423,7 +511,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe gehört).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gehört).",
       en: "Hearing is Präsens (Present Tense) ('Hörst du das?' : 'Do you hear that?'); past listening uses Perfekt (Present Perfect) ('Ich habe es gehört' : 'I heard it').",
     },
     derivatives: [
@@ -434,14 +522,15 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "auf-",
         verb: "aufhören",
         syllables: "auf·hö·ren",
+        syllablesWithLength: "auf·hȫ·ren",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "mit + Dat",
         praeteritumRoot: "hörte",
         partizipII: "aufgehört",
-        cefr: "B1",
-        frequencyRank: 435,
+        cefr: "A1",
+        frequencyRank: 86,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "OFF-reu-rène",
@@ -452,11 +541,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To stop / cease",
         },
         literal: {
-          fr: "auf- (arrêter) + entendre",
+          fr: "auf- (vers le haut / ouvert) + percevoir par l'oreille",
           en: "To hear up / cease",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe aufgehört).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe aufgehört).",
           en: "Stopping an action uses Perfekt (Present Perfect): 'Es hat aufgehört zu regnen' ('It stopped raining').",
         },
         clauses: {
@@ -465,11 +554,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "hört",
             closingToken: "auf",
             natural: {
-              fr: "The rain finally stops.",
+              fr: "La pluie s'arrête enfin.",
               en: "The rain finally stops.",
             },
             literal: {
-              fr: "The rain hears finally up.",
+              fr: "La pluie cesse enfin vers-le-haut [auf].",
               en: "The rain hears finally up.",
             },
           },
@@ -478,11 +567,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "aufgehört",
             natural: {
-              fr: "He quit smoking.",
+              fr: "Il a arrêté de fumer.",
               en: "He quit smoking.",
             },
             literal: {
-              fr: "He has with the smoking up-heard.",
+              fr: "Il a avec le fumer cessé [auf-ge-hört].",
               en: "He has with the smoking up-heard.",
             },
           },
@@ -491,11 +580,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "aufhört",
             closingToken: "",
             natural: {
-              fr: "Let me know when it stops.",
+              fr: "Fais-moi signe quand cela s'arrête.",
               en: "Let me know when it stops.",
             },
             literal: {
-              fr: "Tell notice when it up-hears.",
+              fr: "Dis avis quand cela cesse [aufhört].",
               en: "Tell notice when it up-hears.",
             },
           },
@@ -508,15 +597,16 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "zu-",
         verb: "zuhören",
         syllables: "zu·hö·ren",
+        syllablesWithLength: "zū·hȫ·ren",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Dat",
         praeteritumRoot: "hörte",
         partizipII: "zugehört",
-        cefr: "B1",
-        frequencyRank: 442,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A1",
+        frequencyRank: 97,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "TSOU-reu-rène",
           en: "TSOO-hue-ren",
@@ -526,11 +616,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To listen attentively",
         },
         literal: {
-          fr: "zu- (écouter attentivement) + entendre",
+          fr: "zu- (fermé / orienté vers) + percevoir par l'oreille",
           en: "To hear towards someone",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe zugehört).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe zugehört).",
           en: "Listening attentively uses Perfekt (Present Perfect): 'Hast du mir zugehört?' ('Were you listening to me?').",
         },
         clauses: {
@@ -539,11 +629,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "hören",
             closingToken: "zu",
             natural: {
-              fr: "The students listen to the teacher.",
+              fr: "Les élèves écoutent attentivement l'enseignant.",
               en: "The students listen to the teacher.",
             },
             literal: {
-              fr: "The students hear to-the teacher to.",
+              fr: "Les élèves entendent vers l'enseignant orienté [zu].",
               en: "The students hear to-the teacher to.",
             },
           },
@@ -552,11 +642,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "hast",
             closingToken: "zugehört",
             natural: {
-              fr: "You didn't listen to me at all.",
+              fr: "Tu ne m'as pas du tout écouté.",
               en: "You didn't listen to me at all.",
             },
             literal: {
-              fr: "You have to-me at-all not to-heard.",
+              fr: "Tu n'as à-moi pas du tout orienté-entendu [zu-ge-hört].",
               en: "You have to-me at-all not to-heard.",
             },
           },
@@ -565,11 +655,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "zuhört",
             closingToken: "",
             natural: {
-              fr: "It is important to listen carefully.",
+              fr: "Il est important d'écouter attentivement.",
               en: "It is important to listen carefully.",
             },
             literal: {
-              fr: "It is important that one exactly to-hears.",
+              fr: "Il est important qu'on exactement orienté-entende [zuhört].",
               en: "It is important that one exactly to-hears.",
             },
           },
@@ -582,6 +672,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     categoryId: "cat_speech",
     root: "lernen",
     syllables: "ler·nen",
+    syllablesWithLength: "ler·nen",
     vowelLengthHint: "SHORT",
     cefr: "A1",
     frequencyRank: 33,
@@ -604,8 +695,8 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe gelernt).",
-      en: "Studying is **Präsens (Present Tense)** ('Ich lerne Deutsch' : 'I am learning German'); past learning uses **Perfekt (Present Perfect)** ('Er hat viel gelernt' : 'He learned a lot').",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gelernt).",
+      en: "Studying is Präsens (Present Tense) ('Ich lerne Deutsch' : 'I am learning German'); past learning uses Perfekt (Present Perfect) ('Er hat viel gelernt' : 'He learned a lot').",
     },
     derivatives: [
       {
@@ -614,16 +705,17 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefixId: "pfx_kennen_sep",
         prefix: "kennen-",
         verb: "kennenlernen",
-        syllables: "kennen·ler·nen",
+        syllables: "ken·nen·ler·nen",
+        syllablesWithLength: "ken·nen·ler·nen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "lernte",
         partizipII: "kennengelernt",
-        cefr: "B1",
-        frequencyRank: 659,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A1",
+        frequencyRank: 91,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "KEN-nène-lair-nène",
           en: "KEN-nen-lair-nen",
@@ -633,11 +725,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To get to know / meet",
         },
         literal: {
-          fr: "kennen- (faire la connaissance de) + apprendre",
+          fr: "kennen- (mise en connaissance) + acquérir un savoir",
           en: "To learn to know someone",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe kennengelernt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe kennengelernt).",
           en: "Meeting someone for the first time strictly uses Perfekt (Present Perfect): 'Ich habe ihn gestern kennengelernt' ('I met him yesterday').",
         },
         clauses: {
@@ -646,11 +738,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "lernt",
             closingToken: "kennen",
             natural: {
-              fr: "He gets to know her.",
+              fr: "Il fait sa connaissance.",
               en: "He gets to know her.",
             },
             literal: {
-              fr: "He learns her to-know.",
+              fr: "Il apprend elle à-connaître [kennen].",
               en: "He learns her to-know.",
             },
           },
@@ -659,11 +751,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "kennengelernt",
             natural: {
-              fr: "We met during vacation.",
+              fr: "Nous nous sommes rencontrés en vacances.",
               en: "We met during vacation.",
             },
             literal: {
-              fr: "We have us in-the vacation known-learned.",
+              fr: "Nous nous sommes en vacances connaître-appris [kennen-ge-lernt].",
               en: "We have us in-the vacation known-learned.",
             },
           },
@@ -672,11 +764,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "kennenlerne",
             closingToken: "",
             natural: {
-              fr: "Nice to get to know you.",
+              fr: "Ravi de faire ta connaissance.",
               en: "Nice to get to know you.",
             },
             literal: {
-              fr: "Nice that I you know-learn.",
+              fr: "Beau que je toi connaître-apprenne [kennenlerne].",
               en: "Nice that I you know-learn.",
             },
           },
@@ -689,15 +781,16 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "er-",
         verb: "erlernen",
         syllables: "er·ler·nen",
+        syllablesWithLength: "er·ler·nen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "lernte",
         partizipII: "erlernt",
-        cefr: "B1",
-        frequencyRank: 666,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "B2",
+        frequencyRank: 386,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "air-LAIR-nène",
           en: "ehr-LAIR-nen",
@@ -707,11 +800,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To master / learn thoroughly",
         },
         literal: {
-          fr: "er- (maîtriser par l'étude) + apprendre",
+          fr: "er- (aboutissement / conquête) + acquérir un savoir",
           en: "To learn to completion",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe erlernt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe erlernt).",
           en: "Mastering a trade or profession uses Perfekt (Present Perfect): 'Er hat einen Beruf erlernt' ('He learned a profession').",
         },
         clauses: {
@@ -720,11 +813,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "erlernt",
             closingToken: "",
             natural: {
-              fr: "She is learning the trade of a carpenter.",
+              fr: "Elle apprend le métier de menuisier.",
               en: "She is learning the trade of a carpenter.",
             },
             literal: {
-              fr: "She masters the trade of-the carpenter.",
+              fr: "Elle acquiert-à-fond [erlernt] le métier de menuisier.",
               en: "She masters the trade of-the carpenter.",
             },
           },
@@ -733,11 +826,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "erlernt",
             natural: {
-              fr: "He learned the trade.",
+              fr: "Il a maîtrisé l'artisanat.",
               en: "He learned the trade.",
             },
             literal: {
-              fr: "He has the trade learned.",
+              fr: "Il a le métier acquis [erlernt, sans ge-].",
               en: "He has the trade learned.",
             },
           },
@@ -746,11 +839,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "erlernt",
             closingToken: "",
             natural: {
-              fr: "Good that he is mastering a language.",
+              fr: "C'est précieux qu'il apprenne une langue à fond.",
               en: "Good that he is mastering a language.",
             },
             literal: {
-              fr: "Good that he a language masters.",
+              fr: "Bien qu'il une langue maîtrise [erlernt].",
               en: "Good that he a language masters.",
             },
           },
@@ -763,6 +856,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     categoryId: "cat_speech",
     root: "schreiben",
     syllables: "schrei·ben",
+    syllablesWithLength: "schrei·ben",
     vowelLengthHint: "DIPHTHONG",
     cefr: "A1",
     frequencyRank: 35,
@@ -785,7 +879,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Perfekt (Present Perfect) (auxiliaire hat, participe geschrieben).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe geschrieben).",
       en: "Written messages in daily German strictly use Perfekt (Present Perfect): 'Ich habe dir eine E-Mail geschrieben' ('I wrote you an email').",
     },
     derivatives: [
@@ -796,15 +890,16 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "auf-",
         verb: "aufschreiben",
         syllables: "auf·schrei·ben",
+        syllablesWithLength: "auf·schrei·ben",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "schrieb",
         partizipII: "aufgeschrieben",
-        cefr: "B1",
-        frequencyRank: 365,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A1",
+        frequencyRank: 146,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "OFF-chraï-bène",
           en: "OWF-shrye-ben",
@@ -814,11 +909,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To write down / note",
         },
         literal: {
-          fr: "auf- (noter par écrit) + écrire",
+          fr: "auf- (vers le haut / ouvert) + tracer par écrit",
           en: "To write on [paper]",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe aufgeschrieben).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe aufgeschrieben).",
           en: "Taking notes uses Perfekt (Present Perfect): 'Hast du die Adresse aufgeschrieben?' ('Did you write down the address?').",
         },
         clauses: {
@@ -827,11 +922,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "schreibt",
             closingToken: "auf",
             natural: {
-              fr: "He writes down the number.",
+              fr: "Il note le numéro par écrit.",
               en: "He writes down the number.",
             },
             literal: {
-              fr: "He writes the number on.",
+              fr: "Il écrit le numéro dessus [auf].",
               en: "He writes the number on.",
             },
           },
@@ -840,11 +935,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "habe",
             closingToken: "aufgeschrieben",
             natural: {
-              fr: "I wrote down the list.",
+              fr: "J'ai noté la liste.",
               en: "I wrote down the list.",
             },
             literal: {
-              fr: "I have the list on-written.",
+              fr: "J'ai la liste dessus-écrite [auf-ge-schrieben].",
               en: "I have the list on-written.",
             },
           },
@@ -853,11 +948,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "aufschreibe",
             closingToken: "",
             natural: {
-              fr: "Wait until I write that down.",
+              fr: "Attends que je me note cela.",
               en: "Wait until I write that down.",
             },
             literal: {
-              fr: "Wait until I to-me that on-write.",
+              fr: "Attends jusqu'à ce que je pour-moi cela dessus-écrive [aufschreibe].",
               en: "Wait until I to-me that on-write.",
             },
           },
@@ -870,15 +965,16 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "be-",
         verb: "beschreiben",
         syllables: "be·schrei·ben",
+        syllablesWithLength: "be·schrei·ben",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "schrieb",
         partizipII: "beschrieben",
-        cefr: "B1",
-        frequencyRank: 372,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 114,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "bEU-chraï-bène",
           en: "be-SHRYE-ben",
@@ -888,11 +984,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To describe",
         },
         literal: {
-          fr: "be- (décrire) + écrire",
+          fr: "be- (cible directe (Acc.)) + tracer par écrit",
           en: "To cover in writing",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe beschrieben).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe beschrieben).",
           en: "Describing something uses Präsens (Present Tense) ('Wie beschreibst du das?' : 'How do you describe that?') or Perfekt (Present Perfect).",
         },
         clauses: {
@@ -901,11 +997,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "beschreibt",
             closingToken: "",
             natural: {
-              fr: "She describes the place accurately.",
+              fr: "Elle décrit l'endroit avec précision.",
               en: "She describes the place accurately.",
             },
             literal: {
-              fr: "She describes the place exactly.",
+              fr: "Elle décrit [beschreibt] le lieu exactement.",
               en: "She describes the place exactly.",
             },
           },
@@ -914,11 +1010,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "beschrieben",
             natural: {
-              fr: "He described the situation.",
+              fr: "Il a décrit la situation.",
               en: "He described the situation.",
             },
             literal: {
-              fr: "He has the situation described.",
+              fr: "Il a la situation décrit [beschrieben, sans ge-].",
               en: "He has the situation described.",
             },
           },
@@ -927,11 +1023,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "beschreibst",
             closingToken: "",
             natural: {
-              fr: "Can you tell how it is when you describe it?",
+              fr: "Peux-tu expliquer comment c'est quand tu le décris ?",
               en: "Can you tell how it is when you describe it?",
             },
             literal: {
-              fr: "Can you say how it is when you it describe?",
+              fr: "Peux-tu dire comment c'est quand tu le décris [beschreibst] ?",
               en: "Can you say how it is when you it describe?",
             },
           },
@@ -943,16 +1039,17 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefixId: "pfx_unter_dual",
         prefix: "unter-",
         verb: "unterschreiben",
-        syllables: "unter·schrei·ben",
-        stressedSyllableIndex: 1,
+        syllables: "un·ter·schrei·ben",
+        syllablesWithLength: "un·ter·schrei·ben",
+        stressedSyllableIndex: 2,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "schrieb",
         partizipII: "unterschrieben",
-        cefr: "B1",
-        frequencyRank: 379,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 144,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "ounn-tair-CHRAÏ-bène",
           en: "oon-ter-SHRYE-ben",
@@ -962,11 +1059,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To sign a document",
         },
         literal: {
-          fr: "unter- (signer) + écrire",
+          fr: "unter- (dessous (accent préfixe) vs abstrait (accent radical)) + tracer par écrit",
           en: "To write under",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe unterschrieben).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe unterschrieben).",
           en: "Signing documents uses Perfekt (Present Perfect): 'Ich habe den Vertrag unterschrieben' ('I signed the contract').",
         },
         clauses: {
@@ -975,11 +1072,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "unterschreibt",
             closingToken: "",
             natural: {
-              fr: "He signs the contract.",
+              fr: "Il signe le contrat.",
               en: "He signs the contract.",
             },
             literal: {
-              fr: "He signs the contract.",
+              fr: "Il signe-dessous [unterschreibt] le contrat.",
               en: "He signs the contract.",
             },
           },
@@ -988,11 +1085,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "unterschrieben",
             natural: {
-              fr: "We signed the paper.",
+              fr: "Nous avons signé le document.",
               en: "We signed the paper.",
             },
             literal: {
-              fr: "We have the paper signed.",
+              fr: "Nous avons le feuillet signé [unterschrieben, sans ge-].",
               en: "We have the paper signed.",
             },
           },
@@ -1001,12 +1098,172 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "unterschreibst",
             closingToken: "",
             natural: {
-              fr: "Give me the form after you sign it.",
+              fr: "Remets-moi le formulaire après l'avoir signé.",
               en: "Give me the form after you sign it.",
             },
             literal: {
-              fr: "Give me the form after you it sign.",
+              fr: "Donne-moi le formulaire après que tu le signes [unterschreibst].",
               en: "Give me the form after you it sign.",
+            },
+          },
+        },
+      },
+      {
+        id: "lex_v_umschreiben_sep_01",
+        rootId: "root_v_schreiben",
+        prefixId: "pfx_um_dual",
+        prefix: "um-",
+        verb: "umschreiben",
+        syllables: "um·schrei·ben",
+        syllablesWithLength: "um·schrei·ben",
+        stressedSyllableIndex: 0,
+        separability: "DUAL_STRESS",
+        pairLexemeId: "lex_v_umschreiben_insep_01",
+        stressVariantNote: {
+          fr: "Accent sur um- (séparable, umgeschrieben) : réécrire ou transférer un contrat.",
+          en: "Stress on um- (separable, umgeschrieben): rewrite or transfer registration.",
+        },
+        auxiliary: "hat",
+        valency: "+ Akk",
+        praeteritumRoot: "schrieb",
+        partizipII: "umgeschrieben",
+        cefr: "B2",
+        frequencyRank: 455,
+        cornelsenTopicId: "corn_b2c1_wechselpraefixe",
+        phonetics: {
+          fr: "OUM-chraï-beun",
+          en: "OOM-shry-ben",
+        },
+        natural: {
+          fr: "réécrire, transférer à un autre nom",
+          en: "To rewrite / re-register",
+        },
+        literal: {
+          fr: "um- (changement) + écrire autrement",
+          en: "Write anew / switch registration",
+        },
+        spokenRegisterNote: {
+          fr: "Séparable avec -ge- : Ich habe den Absatz komplett umgeschrieben.",
+          en: "Separable with -ge-: Ich habe den Absatz komplett umgeschrieben.",
+        },
+        clauses: {
+          hauptsatz: {
+            germanPlain: "Ich schreibe die Einleitung des Berichts komplett um.",
+            v2Token: "schreibe",
+            closingToken: "um",
+            natural: {
+              fr: "Je réécris entièrement l'introduction du rapport.",
+              en: "I am completely rewriting the introduction of the report.",
+            },
+            literal: {
+              fr: "J'écris l'introduction du rapport à-neuf [um].",
+              en: "I write the introduction completely over.",
+            },
+          },
+          perfekt: {
+            germanPlain: "Sie hat ihren Führerschein in Berlin umgeschrieben.",
+            v2Token: "hat",
+            closingToken: "umgeschrieben",
+            natural: {
+              fr: "Elle a fait convertir son permis de conduire à Berlin.",
+              en: "She had her driver's license converted in Berlin.",
+            },
+            literal: {
+              fr: "Elle a son permis réinscrit [um-ge-schrieben].",
+              en: "She has her license re-registered.",
+            },
+          },
+          nebensatz: {
+            germanPlain: "Es klingt klarer, wenn du diesen Satz umschreibst.",
+            v2Token: "wenn",
+            closingToken: "umschreibst",
+            natural: {
+              fr: "Cela sonne plus clair si tu réécris cette phrase.",
+              en: "It sounds clearer if you rewrite this sentence.",
+            },
+            literal: {
+              fr: "Si tu cette phrase réécris [umschreibst].",
+              en: "If you this sentence rewrite.",
+            },
+          },
+        },
+      },
+      {
+        id: "lex_v_umschreiben_insep_01",
+        rootId: "root_v_schreiben",
+        prefixId: "pfx_um_dual",
+        prefix: "um-",
+        verb: "umschreiben",
+        syllables: "um·schrei·ben",
+        syllablesWithLength: "um·schrei·ben",
+        stressedSyllableIndex: 1,
+        separability: "DUAL_STRESS",
+        pairLexemeId: "lex_v_umschreiben_sep_01",
+        stressVariantNote: {
+          fr: "Accent sur -schrei- (inséparable, umschrieben) : paraphraser quand un mot manque.",
+          en: "Stress on -schrei- (inseparable, umschrieben): paraphrase around a word.",
+        },
+        auxiliary: "hat",
+        valency: "+ Akk",
+        praeteritumRoot: "schrieb",
+        partizipII: "umschrieben",
+        cefr: "C1",
+        frequencyRank: 530,
+        cornelsenTopicId: "corn_b2c1_wechselpraefixe",
+        phonetics: {
+          fr: "oum-CHRAÏ-beun",
+          en: "oom-SHRY-ben",
+        },
+        natural: {
+          fr: "paraphraser, décrire autrement",
+          en: "To paraphrase / circumscribe",
+        },
+        literal: {
+          fr: "um- (autour) + écrire autour du concept",
+          en: "Write around a concept",
+        },
+        spokenRegisterNote: {
+          fr: "Stratégie clé à l'oral : si un mot t'échappe, 'umschreibe es einfach' (sans -ge- : umschrieben).",
+          en: "Essential spoken strategy: paraphrase unknown words ('ich habe den Begriff umschrieben').",
+        },
+        clauses: {
+          hauptsatz: {
+            germanPlain: "Wenn mir ein Wort fehlt, umschreibe ich den Begriff einfach.",
+            v2Token: "umschreibe",
+            closingToken: "",
+            natural: {
+              fr: "Quand un mot me manque, je paraphrase simplement l'idée.",
+              en: "Whenever I lack a word, I simply paraphrase the concept.",
+            },
+            literal: {
+              fr: "Je paraphrase [umschreibe, soudé] la notion simplement.",
+              en: "I circumscribe (welded) the term simply.",
+            },
+          },
+          perfekt: {
+            germanPlain: "Er hat das Fachwort im Gespräch elegant umschrieben.",
+            v2Token: "hat",
+            closingToken: "umschrieben",
+            natural: {
+              fr: "Il a élégamment paraphrasé le terme technique pendant l'entretien.",
+              en: "He elegantly paraphrased the technical term during the meeting.",
+            },
+            literal: {
+              fr: "Il a le terme paraphrasé [umschrieben, sans ge-].",
+              en: "He has paraphrased the term (no -ge-).",
+            },
+          },
+          nebensatz: {
+            germanPlain: "Alle verstanden ihn, obwohl er das Wort nur umschrieb.",
+            v2Token: "obwohl",
+            closingToken: "umschrieb",
+            natural: {
+              fr: "Tout le monde l'a compris bien qu'il ait seulement paraphrasé le mot.",
+              en: "Everyone understood him even though he only paraphrased the word.",
+            },
+            literal: {
+              fr: "Bien qu'il le mot seulement paraphrasât [umschrieb].",
+              en: "Although he only circumscribed the word.",
             },
           },
         },
@@ -1018,6 +1275,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     categoryId: "cat_speech",
     root: "rufen",
     syllables: "ru·fen",
+    syllablesWithLength: "rū·fen",
     vowelLengthHint: "LONG",
     cefr: "A1",
     frequencyRank: 79,
@@ -1040,7 +1298,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe gerufen).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gerufen).",
       en: "Shouting is Präsens (Present Tense) ('Er ruft deinen Namen' : 'He is calling your name'); past calls use Perfekt (Present Perfect).",
     },
     derivatives: [
@@ -1051,15 +1309,16 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "an-",
         verb: "anrufen",
         syllables: "an·ru·fen",
+        syllablesWithLength: "an·rū·fen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "rief",
         partizipII: "angerufen",
-        cefr: "B1",
-        frequencyRank: 519,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A1",
+        frequencyRank: 67,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "ANE-rou-fène",
           en: "AHN-roo-fen",
@@ -1069,11 +1328,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To phone / call someone",
         },
         literal: {
-          fr: "an- (téléphoner à) + appeler",
+          fr: "an- (contact / mise en marche) + lancer un appel vocal",
           en: "To call at via phone",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe angerufen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angerufen).",
           en: "Phoning someone in daily German strictly uses Perfekt (Present Perfect): 'Ich habe dich gestern angerufen' ('I called you yesterday').",
         },
         clauses: {
@@ -1082,11 +1341,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "ruft",
             closingToken: "an",
             natural: {
-              fr: "He calls his mother on the phone.",
+              fr: "Il téléphone à sa mère.",
               en: "He calls his mother on the phone.",
             },
             literal: {
-              fr: "He calls his mother at.",
+              fr: "Il appelle sa mère en-ligne [an].",
               en: "He calls his mother at.",
             },
           },
@@ -1095,11 +1354,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "habe",
             closingToken: "angerufen",
             natural: {
-              fr: "I called you three times.",
+              fr: "Je t'ai appelé trois fois.",
               en: "I called you three times.",
             },
             literal: {
-              fr: "I have you thrice at-called.",
+              fr: "Je t'ai trois-fois en-ligne-appelé [an-ge-rufen].",
               en: "I have you thrice at-called.",
             },
           },
@@ -1108,11 +1367,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "anruft",
             closingToken: "",
             natural: {
-              fr: "Tell him to call me.",
+              fr: "Dis-lui de m'appeler.",
               en: "Tell him to call me.",
             },
             literal: {
-              fr: "Tell him that he me at-calls.",
+              fr: "Dis-lui qu'il m'en-ligne-appelle [anruft].",
               en: "Tell him that he me at-calls.",
             },
           },
@@ -1125,15 +1384,16 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "ab-",
         verb: "abrufen",
         syllables: "ab·ru·fen",
+        syllablesWithLength: "ab·rū·fen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "rief",
         partizipII: "abgerufen",
-        cefr: "B1",
-        frequencyRank: 526,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "B2",
+        frequencyRank: 378,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "ABE-rou-fène",
           en: "AHP-roo-fen",
@@ -1143,11 +1403,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To retrieve / fetch data",
         },
         literal: {
-          fr: "ab- (consulter) + appeler",
+          fr: "ab- (détachement / retrait) + lancer un appel vocal",
           en: "To call off data",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe abgerufen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe abgerufen).",
           en: "Fetching data or emails uses Perfekt (Present Perfect): 'Ich habe meine Mails abgerufen' ('I fetched my emails').",
         },
         clauses: {
@@ -1156,11 +1416,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "ruft",
             closingToken: "ab",
             natural: {
-              fr: "The server fetches the data.",
+              fr: "Le serveur récupère les données.",
               en: "The server fetches the data.",
             },
             literal: {
-              fr: "The server calls the data off.",
+              fr: "Le serveur appelle les données en-extraction [ab].",
               en: "The server calls the data off.",
             },
           },
@@ -1169,11 +1429,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "abgerufen",
             natural: {
-              fr: "He retrieved the messages.",
+              fr: "Il a consulté ses messages.",
               en: "He retrieved the messages.",
             },
             literal: {
-              fr: "He has the messages off-called.",
+              fr: "Il a les messages en-extraction-appelés [ab-ge-rufen].",
               en: "He has the messages off-called.",
             },
           },
@@ -1182,11 +1442,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "abruft",
             closingToken: "",
             natural: {
-              fr: "It is important that the system retrieves the data.",
+              fr: "Il faut que le système récupère les données.",
               en: "It is important that the system retrieves the data.",
             },
             literal: {
-              fr: "Important is that the system the data off-calls.",
+              fr: "Important est que le système les données récupère [abruft].",
               en: "Important is that the system the data off-calls.",
             },
           },
@@ -1199,6 +1459,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     categoryId: "cat_speech",
     root: "teilen",
     syllables: "tei·len",
+    syllablesWithLength: "tei·len",
     vowelLengthHint: "DIPHTHONG",
     cefr: "A2",
     frequencyRank: 84,
@@ -1221,7 +1482,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens & Perfekt (auxiliaire hat, participe geteilt).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe geteilt).",
       en: 'Sharing now is Präsens ("Wir teilen das Essen"), past sharing uses Perfekt.',
     },
     derivatives: [
@@ -1232,6 +1493,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "mit-",
         verb: "mitteilen",
         syllables: "mit·tei·len",
+        syllablesWithLength: "mit·tei·len",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
@@ -1239,8 +1501,8 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         praeteritumRoot: "teilte",
         partizipII: "mitgeteilt",
         cefr: "B1",
-        frequencyRank: 743,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        frequencyRank: 170,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "MIT-taï-lène",
           en: "MIT-tye-len",
@@ -1250,11 +1512,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To inform / communicate",
         },
         literal: {
-          fr: "mit- (communiquer) + partager",
+          fr: "mit- (avec / conjointement) + séparer en parts",
           en: "To share info with someone",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (auxiliaire hat, participe mitgeteilt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe mitgeteilt).",
           en: 'Informing someone uses Perfekt: "Er hat mir das Ergebnis mitgeteilt" ("He communicated the result to me").',
         },
         clauses: {
@@ -1263,11 +1525,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "teilt",
             closingToken: "mit",
             natural: {
-              fr: "He informs us of the decision.",
+              fr: "Il nous communique la décision.",
               en: "He informs us of the decision.",
             },
             literal: {
-              fr: "He shares to-us the decision with.",
+              fr: "Il partage à-nous la décision avec [mit].",
               en: "He shares to-us the decision with.",
             },
           },
@@ -1276,11 +1538,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "mitgeteilt",
             natural: {
-              fr: "She informed me of the appointment.",
+              fr: "Elle m'a communiqué la date du rendez-vous.",
               en: "She informed me of the appointment.",
             },
             literal: {
-              fr: "She has to-me the appointment with-shared.",
+              fr: "Elle a à-moi le rendez-vous avec-partagé [mit-ge-teilt].",
               en: "She has to-me the appointment with-shared.",
             },
           },
@@ -1289,11 +1551,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "mitteilst",
             closingToken: "",
             natural: {
-              fr: "Thanks for letting me know.",
+              fr: "Merci de m'en informer.",
               en: "Thanks for letting me know.",
             },
             literal: {
-              fr: "Thanks that you to-me that with-share.",
+              fr: "Merci que tu à-moi cela communiques [mitteilst].",
               en: "Thanks that you to-me that with-share.",
             },
           },
@@ -1306,14 +1568,15 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "ver-",
         verb: "verteilen",
         syllables: "ver·tei·len",
+        syllablesWithLength: "ver·tei·len",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk + an + Akk",
         praeteritumRoot: "teilte",
         partizipII: "verteilt",
-        cefr: "B1",
-        frequencyRank: 750,
+        cefr: "A2",
+        frequencyRank: 206,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "fair-TAÏ-lène",
@@ -1324,11 +1587,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To distribute / spread out",
         },
         literal: {
-          fr: "ver- (distribuer) + partager",
+          fr: "ver- (mutation / écart / épuisement) + séparer en parts",
           en: "To divide out into distribution",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (auxiliaire hat, participe verteilt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe verteilt).",
           en: 'Distributing items uses Perfekt: "Wir haben die Aufgaben verteilt" ("We distributed the tasks").',
         },
         clauses: {
@@ -1337,11 +1600,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "verteilt",
             closingToken: "",
             natural: {
-              fr: "He distributes the worksheets in class.",
+              fr: "Il distribue les feuilles en classe.",
               en: "He distributes the worksheets in class.",
             },
             literal: {
-              fr: "He distributes the notes in the class.",
+              fr: "Il répartit [verteilt] les feuillets dans la classe.",
               en: "He distributes the notes in the class.",
             },
           },
@@ -1350,11 +1613,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "verteilt",
             natural: {
-              fr: "We distributed the gifts.",
+              fr: "Nous avons distribué les cadeaux.",
               en: "We distributed the gifts.",
             },
             literal: {
-              fr: "We have the gifts distributed.",
+              fr: "Nous avons les cadeaux réparti [verteilt, sans ge-].",
               en: "We have the gifts distributed.",
             },
           },
@@ -1363,11 +1626,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "verteilt",
             closingToken: "",
             natural: {
-              fr: "He helps when flyers are distributed.",
+              fr: "Il aide lorsqu'on distribue les prospectus.",
               en: "He helps when flyers are distributed.",
             },
             literal: {
-              fr: "He helps when one the flyers distributes.",
+              fr: "Il aide quand on les tracts répartit [verteilt].",
               en: "He helps when one the flyers distributes.",
             },
           },
@@ -1380,6 +1643,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
     categoryId: "cat_speech",
     root: "weisen",
     syllables: "wei·sen",
+    syllablesWithLength: "wei·sen",
     vowelLengthHint: "DIPHTHONG",
     cefr: "B1",
     frequencyRank: 118,
@@ -1397,12 +1661,12 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
       en: "To point / show",
     },
     literal: {
-      fr: "pointer du doigt",
+      fr: "pointer vers un repère",
       en: "To point / Show direction",
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens & Perfekt (auxiliaire hat, participe gewiesen).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gewiesen).",
       en: 'Indicating or pointing is spoken in Präsens, while transfers/proofs use Perfekt: "Ich habe Geld überwiesen" ("I transferred money").',
     },
     derivatives: [
@@ -1412,16 +1676,17 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefixId: "pfx_ueber_dual",
         prefix: "über-",
         verb: "überweisen",
-        syllables: "über·wei·sen",
-        stressedSyllableIndex: 1,
+        syllables: "ü·ber·wei·sen",
+        syllablesWithLength: "ǖ·ber·wei·sen",
+        stressedSyllableIndex: 2,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Dat + Akk",
         praeteritumRoot: "wies",
         partizipII: "überwiesen",
-        cefr: "B1",
-        frequencyRank: 722,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 194,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "u-bair-VAÏ-zène",
           en: "ue-ber-VYE-zen",
@@ -1431,11 +1696,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To transfer money / refer patient",
         },
         literal: {
-          fr: "über- (faire un virement bancaire) + indiquer",
+          fr: "über- (par-dessus (accent préfixe) vs transfert (accent radical)) + pointer vers un repère",
           en: "To point across / transfer",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (auxiliaire hat, participe überwiesen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe überwiesen).",
           en: 'Bank transfers strictly use Perfekt in daily talk: "Ich habe das Geld überwiesen" ("I transferred the money").',
         },
         clauses: {
@@ -1444,11 +1709,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "überweist",
             closingToken: "",
             natural: {
-              fr: "He is transferring the rent today.",
+              fr: "Il vire le loyer aujourd'hui.",
               en: "He is transferring the rent today.",
             },
             literal: {
-              fr: "He transfers the rent today.",
+              fr: "Il transfère-par-virement [überweist] le loyer aujourd'hui.",
               en: "He transfers the rent today.",
             },
           },
@@ -1457,11 +1722,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "habe",
             closingToken: "überwiesen",
             natural: {
-              fr: "I transferred the money.",
+              fr: "J'ai effectué le virement.",
               en: "I transferred the money.",
             },
             literal: {
-              fr: "I have the money transferred.",
+              fr: "J'ai l'argent viré [überwiesen, sans ge-].",
               en: "I have the money transferred.",
             },
           },
@@ -1470,11 +1735,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "überweist",
             closingToken: "",
             natural: {
-              fr: "Tell me when you transfer the money.",
+              fr: "Préviens-moi quand tu vires la somme.",
               en: "Tell me when you transfer the money.",
             },
             literal: {
-              fr: "Tell me when you the money transfer.",
+              fr: "Dis-moi quand tu l'argent vires [überweist].",
               en: "Tell me when you the money transfer.",
             },
           },
@@ -1487,6 +1752,7 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "be-",
         verb: "beweisen",
         syllables: "be·wei·sen",
+        syllablesWithLength: "be·wei·sen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
@@ -1494,8 +1760,8 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         praeteritumRoot: "wies",
         partizipII: "bewiesen",
         cefr: "B1",
-        frequencyRank: 729,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        frequencyRank: 176,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "bEU-vaï-zène",
           en: "be-VYE-zen",
@@ -1505,11 +1771,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To prove / demonstrate",
         },
         literal: {
-          fr: "be- (prouver) + indiquer",
+          fr: "be- (cible directe (Acc.)) + pointer vers un repère",
           en: "To point proof onto object",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (auxiliaire hat, participe bewiesen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe bewiesen).",
           en: 'Proving facts in past uses Perfekt: "Er hat seine Unschuld bewiesen" ("He proved his innocence").',
         },
         clauses: {
@@ -1518,11 +1784,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "beweist",
             closingToken: "",
             natural: {
-              fr: "The study proves the theory.",
+              fr: "L'étude démontre la théorie.",
               en: "The study proves the theory.",
             },
             literal: {
-              fr: "The study proves the theory.",
+              fr: "L'étude prouve [beweist] la théorie.",
               en: "The study proves the theory.",
             },
           },
@@ -1531,11 +1797,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "bewiesen",
             natural: {
-              fr: "He proved his theory.",
+              fr: "Il a prouvé sa théorie.",
               en: "He proved his theory.",
             },
             literal: {
-              fr: "He has his theory proven.",
+              fr: "Il a sa théorie prouvé [bewiesen, sans ge-].",
               en: "He has his theory proven.",
             },
           },
@@ -1544,11 +1810,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "beweist",
             closingToken: "",
             natural: {
-              fr: "It is good that he proves that.",
+              fr: "C'est une bonne chose qu'il le démontre.",
               en: "It is good that he proves that.",
             },
             literal: {
-              fr: "It is good that he that proves.",
+              fr: "C'est bien qu'il cela prouve [beweist].",
               en: "It is good that he that proves.",
             },
           },
@@ -1561,14 +1827,15 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
         prefix: "hin-",
         verb: "hinweisen",
         syllables: "hin·wei·sen",
+        syllablesWithLength: "hin·wei·sen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "auf + Akk",
         praeteritumRoot: "wies",
         partizipII: "hingewiesen",
-        cefr: "B1",
-        frequencyRank: 736,
+        cefr: "B2",
+        frequencyRank: 184,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "HINN-vaï-zène",
@@ -1579,11 +1846,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
           en: "To point out / indicate",
         },
         literal: {
-          fr: "hin- (attirer l'attention sur) + indiquer",
+          fr: "hin- (pointé vers là-bas) + pointer vers un repère",
           en: "To point towards detail",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (auxiliaire hat, participe hingewiesen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe hingewiesen).",
           en: 'Pointing out facts uses Perfekt: "Er hat auf den Fehler hingewiesen" ("He pointed out the mistake").',
         },
         clauses: {
@@ -1592,11 +1859,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "weist",
             closingToken: "hin",
             natural: {
-              fr: "He points out the risk.",
+              fr: "Il attire l'attention sur le risque.",
               en: "He points out the risk.",
             },
             literal: {
-              fr: "He points on the risk towards.",
+              fr: "Il pointe sur le risque là-bas [hin].",
               en: "He points on the risk towards.",
             },
           },
@@ -1605,11 +1872,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "hingewiesen",
             natural: {
-              fr: "She pointed out the problem.",
+              fr: "Elle a signalé le problème.",
               en: "She pointed out the problem.",
             },
             literal: {
-              fr: "She has on the problem towards-pointed.",
+              fr: "Elle a sur le problème là-bas-pointé [hin-ge-wiesen].",
               en: "She has on the problem towards-pointed.",
             },
           },
@@ -1618,11 +1885,11 @@ export const VERB_ROOTS_SPEECH: VerbRoot[] = [
             v2Token: "hinweist",
             closingToken: "",
             natural: {
-              fr: "It is important that he points that out.",
+              fr: "Il est crucial qu'il le signale.",
               en: "It is important that he points that out.",
             },
             literal: {
-              fr: "Important is that he on-it towards-points.",
+              fr: "Important est qu'il là-dessus pointe [hinweist].",
               en: "Important is that he on-it towards-points.",
             },
           },

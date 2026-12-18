@@ -12,7 +12,13 @@ export interface ConjugatedTableRow {
   person: "ich" | "du" | "er/sie/es" | "wir";
   praesens: string;
   praeteritum: string;
+  praesensForm: string;
+  praeteritumForm: string;
   hasStemMutation: boolean;
+}
+
+export function stripPrefixHyphen(prefixRaw: string): string {
+  return prefixRaw.replace(/-$/, "");
 }
 
 function bareStem(infinitive: string): string {
@@ -21,7 +27,7 @@ function bareStem(infinitive: string): string {
   return infinitive;
 }
 
-function formatDuEnding(duStem: string): string {
+export function formatPresentDuForm(duStem: string): string {
   if (duStem === "weiß") return "weißt";
   if (/[sßzx]$/.test(duStem)) return `${duStem}t`;
   if (/[dt]$/.test(duStem) && !duStem.endsWith("hält") && !duStem.endsWith("läd")) {
@@ -47,10 +53,10 @@ export function conjugateDerivedVerb(
   separability: Separability,
   isSeparableVariant = separability === "SEPARABLE",
 ): ConjugatedTableRow[] {
-  const pref = prefixRaw.replace(/-$/, "");
+  const pref = stripPrefixHyphen(prefixRaw);
   const regularStem = bareStem(rootSpec.root);
   const ichBase = rootSpec.presentIch ?? `${regularStem}e`;
-  const duBase = formatDuEnding(rootSpec.presentDuStem);
+  const duBase = formatPresentDuForm(rootSpec.presentDuStem);
   const erBase = rootSpec.presentErForm;
   const wirBase = rootSpec.root;
 
@@ -64,29 +70,46 @@ export function conjugateDerivedVerb(
   const attach = (form: string): string =>
     isSeparableVariant ? `${form} ${pref}` : `${pref}${form}`;
 
+  const ichPres = attach(ichBase);
+  const ichPraet = attach(praetIch);
+  const duPres = attach(duBase);
+  const duPraet = attach(praetDu);
+  const erPres = attach(erBase);
+  const erPraet = attach(praetEr);
+  const wirPres = attach(wirBase);
+  const wirPraet = attach(praetWir);
+
   return [
     {
       person: "ich",
-      praesens: `ich ${attach(ichBase)}`,
-      praeteritum: `ich ${attach(praetIch)}`,
+      praesens: `ich ${ichPres}`,
+      praeteritum: `ich ${ichPraet}`,
+      praesensForm: ichPres,
+      praeteritumForm: ichPraet,
       hasStemMutation: rootSpec.presentIch !== undefined,
     },
     {
       person: "du",
-      praesens: `du ${attach(duBase)}`,
-      praeteritum: `du ${attach(praetDu)}`,
+      praesens: `du ${duPres}`,
+      praeteritum: `du ${duPraet}`,
+      praesensForm: duPres,
+      praeteritumForm: duPraet,
       hasStemMutation: mutated,
     },
     {
       person: "er/sie/es",
-      praesens: `er/sie/es ${attach(erBase)}`,
-      praeteritum: `er/sie/es ${attach(praetEr)}`,
+      praesens: `er/sie/es ${erPres}`,
+      praeteritum: `er/sie/es ${erPraet}`,
+      praesensForm: erPres,
+      praeteritumForm: erPraet,
       hasStemMutation: mutated,
     },
     {
       person: "wir",
-      praesens: `wir ${attach(wirBase)}`,
-      praeteritum: `wir ${attach(praetWir)}`,
+      praesens: `wir ${wirPres}`,
+      praeteritum: `wir ${wirPraet}`,
+      praesensForm: wirPres,
+      praeteritumForm: wirPraet,
       hasStemMutation: false,
     },
   ];

@@ -6,6 +6,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     categoryId: "cat_perception",
     root: "sehen",
     syllables: "se·hen",
+    syllablesWithLength: "sē·hen",
     vowelLengthHint: "LONG",
     cefr: "A1",
     frequencyRank: 14,
@@ -28,7 +29,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect) & Präsens (Present Tense)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Perfekt (Present Perfect) & Präsens (Present Tense) (auxiliaire hat, participe gesehen).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gesehen).",
       en: "Seeing something live is Präsens (Present Tense); past seeing is spoken in Perfekt (Present Perfect): 'Hast du das gesehen?' ('Have you seen that?').",
     },
     derivatives: [
@@ -39,15 +40,16 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         prefix: "an-",
         verb: "ansehen",
         syllables: "an·se·hen",
+        syllablesWithLength: "an·sē·hen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk (sich Dat)",
         praeteritumRoot: "sah",
         partizipII: "angesehen",
-        cefr: "B1",
-        frequencyRank: 106,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A1",
+        frequencyRank: 78,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "ANE-zé-ène",
           en: "AHN-zay-en",
@@ -57,11 +59,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To watch / inspect / look at",
         },
         literal: {
-          fr: "an- (regarder attentivement) + voir",
+          fr: "an- (contact / mise en marche) + percevoir par la vue",
           en: "To look at / gaze upon",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe angesehen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angesehen).",
           en: "Watching a film/picture in the past uses Perfekt (Present Perfect): 'Ich habe mir den Film angesehen' ('I watched the movie').",
         },
         clauses: {
@@ -70,24 +72,24 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "sieht",
             closingToken: "an",
             natural: {
-              fr: "Lukas is watching the new movie.",
+              fr: "Lukas regarde le nouveau film.",
               en: "Lukas is watching the new movie.",
             },
             literal: {
-              fr: "Lukas sees to-himself the new movie at.",
+              fr: "Lukas voit pour-soi le nouveau film au-contact [an].",
               en: "Lukas sees to-himself the new movie at.",
             },
           },
           perfekt: {
             germanPlain: "Hast du dir das Bild genauer angesehen?",
-            v2Token: "hat",
+            v2Token: "Hast",
             closingToken: "angesehen",
             natural: {
-              fr: "Did you take a closer look at the picture?",
+              fr: "As-tu regardé le tableau de plus près ?",
               en: "Did you take a closer look at the picture?",
             },
             literal: {
-              fr: "Have you to-yourself the picture closer at-seen?",
+              fr: "As-tu pour-toi l'image de plus près au-contact-vue [an-ge-sehen] ?",
               en: "Have you to-yourself the picture closer at-seen?",
             },
           },
@@ -96,11 +98,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "ansieht",
             closingToken: "",
             natural: {
-              fr: "It is worth visiting this museum.",
+              fr: "Cela vaut la peine de visiter ce musée.",
               en: "It is worth visiting this museum.",
             },
             literal: {
-              fr: "It pays off when one to-oneself this museum at-sees.",
+              fr: "Cela vaut quand on pour-soi ce musée au-contact-voit [ansieht].",
               en: "It pays off when one to-oneself this museum at-sees.",
             },
           },
@@ -113,6 +115,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         prefix: "aus-",
         verb: "aussehen",
         syllables: "aus·se·hen",
+        syllablesWithLength: "aus·sē·hen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
@@ -120,7 +123,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         praeteritumRoot: "sah",
         partizipII: "ausgesehen",
         cefr: "A1",
-        frequencyRank: 113,
+        frequencyRank: 65,
         cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "OUSS-zé-ène",
@@ -131,11 +134,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To look like / appear",
         },
         literal: {
-          fr: "aus- (avoir l'air) + voir",
+          fr: "aus- (hors de / jusqu'au bout) + percevoir par la vue",
           en: "To look out / project appearance",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (Present Tense) (auxiliaire hat, participe ausgesehen).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat, participe ausgesehen).",
           en: "Describing current appearance is predominantly spoken in Präsens (Present Tense): 'Das sieht super aus' ('That looks great').",
         },
         clauses: {
@@ -144,11 +147,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "sieht",
             closingToken: "aus",
             natural: {
-              fr: "The new project looks very promising.",
+              fr: "Le nouveau projet s'annonce très bien.",
               en: "The new project looks very promising.",
             },
             literal: {
-              fr: "The new project sees very good out.",
+              fr: "Le nouveau projet voit très bien vers-l'extérieur [aus].",
               en: "The new project sees very good out.",
             },
           },
@@ -157,11 +160,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "ausgesehen",
             natural: {
-              fr: "He looked quite tired yesterday.",
+              fr: "Il avait l'air assez fatigué hier.",
               en: "He looked quite tired yesterday.",
             },
             literal: {
-              fr: "He has yesterday quite tired out-seen.",
+              fr: "Il a hier assez fatigué dehors-vu [aus-ge-sehen].",
               en: "He has yesterday quite tired out-seen.",
             },
           },
@@ -170,11 +173,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "regnet",
             closingToken: "",
             natural: {
-              fr: "It looks like it will rain soon.",
+              fr: "On dirait qu'il va bientôt pleuvoir.",
               en: "It looks like it will rain soon.",
             },
             literal: {
-              fr: "It sees so out as if it soon rains.",
+              fr: "Cela voit ainsi dehors [aus], comme s'il bientôt pleut.",
               en: "It sees so out as if it soon rains.",
             },
           },
@@ -186,16 +189,17 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         prefixId: "pfx_ueber_dual",
         prefix: "über-",
         verb: "übersehen",
-        syllables: "über·se·hen",
-        stressedSyllableIndex: 1,
+        syllables: "ü·ber·se·hen",
+        syllablesWithLength: "ǖ·ber·sē·hen",
+        stressedSyllableIndex: 2,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "sah",
         partizipII: "übersehen",
-        cefr: "B1",
-        frequencyRank: 120,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "B2",
+        frequencyRank: 342,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "u-bair-ZÉ-ène",
           en: "ue-ber-ZAY-en",
@@ -205,12 +209,16 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To overlook / miss / fail to notice",
         },
         literal: {
-          fr: "über- (ne pas remarquer) + voir",
+          fr: "über- (par-dessus (accent préfixe) vs transfert (accent radical)) + percevoir par la vue",
           en: "To over-see / look past",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe übersehen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe übersehen).",
           en: "Overlooking a detail in the past uses Perfekt (Present Perfect): 'Ich habe das Schild übersehen' ('I overlooked the sign').",
+        },
+        falseFriendAlert: {
+          fr: "Faux-ami avec l'anglais 'oversee' (superviser = überwachen) : übersehen signifie manquer / laisser échapper un détail.",
+          en: "False friend: übersehen means 'to overlook / miss', never 'to supervise' (überwachen / leiten).",
         },
         clauses: {
           hauptsatz: {
@@ -218,11 +226,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "übersehe",
             closingToken: "",
             natural: {
-              fr: "I often overlook small mistakes.",
+              fr: "Je laisse souvent passer de petites erreurs.",
               en: "I often overlook small mistakes.",
             },
             literal: {
-              fr: "I over-see often small mistakes.",
+              fr: "Je vois-par-dessus [übersehe] souvent de petites erreurs.",
               en: "I over-see often small mistakes.",
             },
           },
@@ -231,11 +239,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "habe",
             closingToken: "übersehen",
             natural: {
-              fr: "I missed the stop sign.",
+              fr: "Je n'ai pas vu le panneau stop.",
               en: "I missed the stop sign.",
             },
             literal: {
-              fr: "I have the stop-sign over-seen.",
+              fr: "J'ai le panneau-stop vu-par-dessus [übersehen, sans ge-].",
               en: "I have the stop-sign over-seen.",
             },
           },
@@ -244,11 +252,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "übersieht",
             closingToken: "",
             natural: {
-              fr: "It is dangerous when one misses signals.",
+              fr: "C'est dangereux quand on rate des signaux.",
               en: "It is dangerous when one misses signals.",
             },
             literal: {
-              fr: "It is dangerous when one signals over-sees.",
+              fr: "C'est dangereux quand on des signaux voit-par-dessus [übersieht].",
               en: "It is dangerous when one signals over-sees.",
             },
           },
@@ -261,6 +269,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     categoryId: "cat_perception",
     root: "finden",
     syllables: "fin·den",
+    syllablesWithLength: "fin·den",
     vowelLengthHint: "SHORT",
     cefr: "A1",
     frequencyRank: 19,
@@ -278,12 +287,12 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
       en: "To find",
     },
     literal: {
-      fr: "tomber sur / découvrir",
+      fr: "découvrir",
       en: "To find / Discover something",
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe gefunden).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gefunden).",
       en: "Opinions are spoken in Präsens (Present Tense) ('Ich finde das gut' : 'I find that good'); discovering things uses Perfekt (Present Perfect) ('Er hat den Schlüssel gefunden' : 'He found the key').",
     },
     derivatives: [
@@ -294,15 +303,16 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         prefix: "er-",
         verb: "erfinden",
         syllables: "er·fin·den",
+        syllablesWithLength: "er·fin·den",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "fand",
         partizipII: "erfunden",
-        cefr: "B1",
-        frequencyRank: 505,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 284,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "air-FINN-dène",
           en: "ehr-FIN-den",
@@ -312,11 +322,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To invent / fabricate",
         },
         literal: {
-          fr: "er- (inventer) + trouver",
+          fr: "er- (aboutissement / conquête) + découvrir",
           en: "To find out of nothing",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe erfunden).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe erfunden).",
           en: "Inventing technology in past uses Perfekt (Present Perfect): 'Edison hat die Glühbirne erfunden' ('Edison invented the lightbulb').",
         },
         clauses: {
@@ -325,11 +335,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "erfindet",
             closingToken: "",
             natural: {
-              fr: "The engineer invents a new machine.",
+              fr: "L'ingénieur invente une nouvelle machine.",
               en: "The engineer invents a new machine.",
             },
             literal: {
-              fr: "The engineer invents a new machine.",
+              fr: "L'ingénieur crée-par-découverte [erfindet] une nouvelle machine.",
               en: "The engineer invents a new machine.",
             },
           },
@@ -338,11 +348,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "erfunden",
             natural: {
-              fr: "Who invented the wheel?",
+              fr: "Qui a inventé la roue ?",
               en: "Who invented the wheel?",
             },
             literal: {
-              fr: "Who has the wheel invented?",
+              fr: "Qui a la roue inventé [erfunden, sans ge-] ?",
               en: "Who has the wheel invented?",
             },
           },
@@ -351,11 +361,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "erfindet",
             closingToken: "",
             natural: {
-              fr: "He tells a story that he is fabricating.",
+              fr: "Il raconte une histoire qu'il invente de toutes pièces.",
               en: "He tells a story that he is fabricating.",
             },
             literal: {
-              fr: "He tells a story that he invents.",
+              fr: "Il raconte une histoire qu'il invente [erfindet].",
               en: "He tells a story that he invents.",
             },
           },
@@ -368,14 +378,15 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         prefix: "statt-",
         verb: "stattfinden",
         syllables: "statt·fin·den",
+        syllablesWithLength: "statt·fin·den",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "in + Dat",
         praeteritumRoot: "fand",
         partizipII: "stattgefunden",
-        cefr: "B1",
-        frequencyRank: 512,
+        cefr: "A2",
+        frequencyRank: 116,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "CHTAT-finn-dène",
@@ -386,11 +397,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To take place / occur",
         },
         literal: {
-          fr: "statt- (avoir lieu) + trouver",
+          fr: "statt- (ancrage de lieu) + découvrir",
           en: "To find place/location",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe stattgefunden).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe stattgefunden).",
           en: "Events taking place use Präsens (Present Tense) ('Das Konzert findet heute statt' : 'The concert takes place today') or Perfekt (Present Perfect).",
         },
         clauses: {
@@ -399,11 +410,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "findet",
             closingToken: "statt",
             natural: {
-              fr: "The meeting takes place at 10 o'clock.",
+              fr: "La réunion a lieu à 10 h.",
               en: "The meeting takes place at 10 o'clock.",
             },
             literal: {
-              fr: "The meeting finds place at 10 o'clock.",
+              fr: "La rencontre trouve lieu [statt] à 10 h.",
               en: "The meeting finds place at 10 o'clock.",
             },
           },
@@ -412,11 +423,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "stattgefunden",
             natural: {
-              fr: "The game took place yesterday.",
+              fr: "Le match a eu lieu hier.",
               en: "The game took place yesterday.",
             },
             literal: {
-              fr: "The game has yesterday place-found.",
+              fr: "Le match a hier lieu-trouvé [statt-ge-funden].",
               en: "The game has yesterday place-found.",
             },
           },
@@ -425,11 +436,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "stattfindet",
             closingToken: "",
             natural: {
-              fr: "I know that the conference takes place tomorrow.",
+              fr: "Je sais que la conférence a lieu demain.",
               en: "I know that the conference takes place tomorrow.",
             },
             literal: {
-              fr: "I know that the conference tomorrow place-finds.",
+              fr: "Je sais que la conférence demain lieu-trouve [stattfindet].",
               en: "I know that the conference tomorrow place-finds.",
             },
           },
@@ -442,6 +453,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     categoryId: "cat_perception",
     root: "suchen",
     syllables: "su·chen",
+    syllablesWithLength: "sū·chen",
     vowelLengthHint: "LONG",
     cefr: "A1",
     frequencyRank: 48,
@@ -464,7 +476,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe gesucht).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gesucht).",
       en: "Searching right now is Präsens (Present Tense) ('Ich suche den Schlüssel' : 'I am looking for the key'); completed search uses Perfekt (Present Perfect).",
     },
     derivatives: [
@@ -475,15 +487,16 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         prefix: "be-",
         verb: "besuchen",
         syllables: "be·su·chen",
+        syllablesWithLength: "be·sū·chen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "suchte",
         partizipII: "besucht",
-        cefr: "B1",
-        frequencyRank: 421,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A1",
+        frequencyRank: 73,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "bEU-zou-kène",
           en: "be-ZOO-khen",
@@ -493,12 +506,16 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To visit",
         },
         literal: {
-          fr: "be- (rendre visite) + chercher",
+          fr: "be- (cible directe (Acc.)) + être en quête de",
           en: "To search out person / place",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe besucht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe besucht).",
           en: "Visiting friends in past uses Perfekt (Present Perfect): 'Wir haben Oma besucht' ('We visited grandma').",
+        },
+        falseFriendAlert: {
+          fr: "Ne confonds jamais besuchen (rendre visite / fréquenter un cours) et versuchen (essayer).",
+          en: "Never confuse besuchen ('visit') with versuchen ('try / attempt').",
         },
         clauses: {
           hauptsatz: {
@@ -506,11 +523,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "besucht",
             closingToken: "",
             natural: {
-              fr: "He is visiting his parents.",
+              fr: "Il rend visite à ses parents.",
               en: "He is visiting his parents.",
             },
             literal: {
-              fr: "He visits his parents.",
+              fr: "Il visite [besucht] ses parents.",
               en: "He visits his parents.",
             },
           },
@@ -519,11 +536,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "besucht",
             natural: {
-              fr: "We visited Berlin.",
+              fr: "Nous avons visité Berlin.",
               en: "We visited Berlin.",
             },
             literal: {
-              fr: "We have Berlin visited.",
+              fr: "Nous avons Berlin visité [besucht, sans ge-].",
               en: "We have Berlin visited.",
             },
           },
@@ -532,11 +549,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "besuchst",
             closingToken: "",
             natural: {
-              fr: "I am happy when you visit us.",
+              fr: "Je suis content quand tu viens nous voir.",
               en: "I am happy when you visit us.",
             },
             literal: {
-              fr: "I am happy when you us visit.",
+              fr: "Je me réjouis quand tu nous visites [besuchst].",
               en: "I am happy when you us visit.",
             },
           },
@@ -549,15 +566,16 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         prefix: "ver-",
         verb: "versuchen",
         syllables: "ver·su·chen",
+        syllablesWithLength: "ver·sū·chen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk / + zu Inf",
         praeteritumRoot: "suchte",
         partizipII: "versucht",
-        cefr: "B1",
-        frequencyRank: 428,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A1",
+        frequencyRank: 51,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "fair-zou-kène",
           en: "fehr-ZOO-khen",
@@ -567,12 +585,16 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To try / attempt",
         },
         literal: {
-          fr: "ver- (essayer) + chercher",
+          fr: "ver- (mutation / écart / épuisement) + être en quête de",
           en: "To test through searching",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe versucht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe versucht).",
           en: "Attempting something in past uses Perfekt (Present Perfect): 'Ich habe es versucht' ('I tried it').",
+        },
+        falseFriendAlert: {
+          fr: "versuchen = essayer / tenter (tandis que besuchen = rendre visite).",
+          en: "versuchen means 'to try / attempt' (distinct from besuchen = 'to visit').",
         },
         clauses: {
           hauptsatz: {
@@ -580,11 +602,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "versucht",
             closingToken: "",
             natural: {
-              fr: "She tries it once more.",
+              fr: "Elle essaie encore une fois.",
               en: "She tries it once more.",
             },
             literal: {
-              fr: "She tries it once again.",
+              fr: "Elle tente [versucht] cela encore une fois.",
               en: "She tries it once again.",
             },
           },
@@ -593,11 +615,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "versucht",
             natural: {
-              fr: "He tried everything.",
+              fr: "Il a tout essayé.",
               en: "He tried everything.",
             },
             literal: {
-              fr: "He has all tried.",
+              fr: "Il a tout tenté [versucht, sans ge-].",
               en: "He has all tried.",
             },
           },
@@ -606,11 +628,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "versuchst",
             closingToken: "",
             natural: {
-              fr: "Good that you are trying it.",
+              fr: "C'est bien que tu essaies.",
               en: "Good that you are trying it.",
             },
             literal: {
-              fr: "Good that you it try.",
+              fr: "Bien que tu cela tentes [versuchst].",
               en: "Good that you it try.",
             },
           },
@@ -623,6 +645,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     categoryId: "cat_perception",
     root: "schauen",
     syllables: "schau·en",
+    syllablesWithLength: "schau·en",
     vowelLengthHint: "DIPHTHONG",
     cefr: "A1",
     frequencyRank: 63,
@@ -645,7 +668,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens & Perfekt (auxiliaire hat, participe geschaut).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe geschaut).",
       en: 'Looking is spoken in Präsens ("Schau mal!" : "Look!"); past watching uses Perfekt.',
     },
     derivatives: [
@@ -656,15 +679,16 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         prefix: "an-",
         verb: "anschauen",
         syllables: "an·schau·en",
+        syllablesWithLength: "an·schau·en",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk (sich Dat)",
         praeteritumRoot: "schaute",
         partizipII: "angeschaut",
-        cefr: "B1",
-        frequencyRank: 785,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A1",
+        frequencyRank: 96,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "ANE-chou-ène",
           en: "AHN-show-en",
@@ -674,11 +698,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To look at / watch",
         },
         literal: {
-          fr: "an- (regarder) + regarder",
+          fr: "an- (contact / mise en marche) + porter le regard",
           en: "To look at / watch closely",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (auxiliaire hat, participe angeschaut).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angeschaut).",
           en: 'Watching a video/picture uses Perfekt: "Ich habe mir das Video angeschaut" ("I watched the video").',
         },
         clauses: {
@@ -687,11 +711,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "schaut",
             closingToken: "an",
             natural: {
-              fr: "He is looking at the photo.",
+              fr: "Il regarde la photo.",
               en: "He is looking at the photo.",
             },
             literal: {
-              fr: "He looks to-himself the photo at.",
+              fr: "Il regarde pour-soi la photo au-contact [an].",
               en: "He looks to-himself the photo at.",
             },
           },
@@ -700,11 +724,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "angeschaut",
             natural: {
-              fr: "We watched the movie.",
+              fr: "Nous avons regardé le film.",
               en: "We watched the movie.",
             },
             literal: {
-              fr: "We have to-ourselves the movie at-looked.",
+              fr: "Nous avons pour-nous le film au-contact-regardé [an-ge-schaut].",
               en: "We have to-ourselves the movie at-looked.",
             },
           },
@@ -713,11 +737,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "anschaut",
             closingToken: "",
             natural: {
-              fr: "Look at how he is inspecting the picture.",
+              fr: "Regarde comment il observe le tableau.",
               en: "Look at how he is inspecting the picture.",
             },
             literal: {
-              fr: "Look once how he to-himself the picture at-looks.",
+              fr: "Vois un peu comment il pour-soi l'image observe [anschaut].",
               en: "Look once how he to-himself the picture at-looks.",
             },
           },
@@ -729,15 +753,16 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         prefixId: "pfx_vorbei_sep",
         prefix: "vorbei-",
         verb: "vorbeischauen",
-        syllables: "vorbei·schau·en",
+        syllables: "vor·bei·schau·en",
+        syllablesWithLength: "vor·bei·schau·en",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "bei + Dat",
         praeteritumRoot: "schaute",
         partizipII: "vorbeigeschaut",
-        cefr: "B1",
-        frequencyRank: 792,
+        cefr: "A2",
+        frequencyRank: 228,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "for-BAÏ-chou-ène",
@@ -748,12 +773,12 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To drop by / pop in",
         },
         literal: {
-          fr: "vorbei- (passer faire un tour) + regarder",
+          fr: "vorbei- (en passant devant) + porter le regard",
           en: "To look past / drop by",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (auxiliaire hat, participe vorbeigeschaut).",
-          en: 'Popping in to visit friends uses Perfekt: "Er ist gestern vorbeigeschaut" ("He dropped by yesterday").',
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe vorbeigeschaut).",
+          en: "Spoken Berlin German uses Perfekt with haben: 'Er hat gestern vorbeigeschaut' ('He dropped by yesterday').",
         },
         clauses: {
           hauptsatz: {
@@ -761,11 +786,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "schaut",
             closingToken: "vorbei",
             natural: {
-              fr: "He is dropping by our place this afternoon.",
+              fr: "Il passe nous voir cet après-midi.",
               en: "He is dropping by our place this afternoon.",
             },
             literal: {
-              fr: "He looks this afternoon by us past.",
+              fr: "Il regarde cet après-midi chez nous en-passant [vorbei].",
               en: "He looks this afternoon by us past.",
             },
           },
@@ -774,12 +799,12 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "vorbeigeschaut",
             natural: {
-              fr: "Lukas dropped by briefly.",
+              fr: "Lukas est passé faire un saut.",
               en: "Lukas dropped by briefly.",
             },
             literal: {
-              fr: "Lukas is briefly past-looked.",
-              en: "Lukas is briefly past-looked.",
+              fr: "Lukas a brièvement en-passant-regardé [vorbei-ge-schaut].",
+              en: "Lukas has briefly past-looked.",
             },
           },
           nebensatz: {
@@ -787,12 +812,172 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "vorbeischaust",
             closingToken: "",
             natural: {
-              fr: "I'll be happy if you drop by soon.",
+              fr: "Je serai ravi si tu passes bientôt.",
               en: "I'll be happy if you drop by soon.",
             },
             literal: {
-              fr: "I am happy when you soon past-look.",
+              fr: "Je me réjouis si tu bientôt passes-voir [vorbeischaust].",
               en: "I am happy when you soon past-look.",
+            },
+          },
+        },
+      },
+      {
+        id: "lex_v_durchschauen_sep_01",
+        rootId: "root_v_schauen",
+        prefixId: "pfx_durch_dual",
+        prefix: "durch-",
+        verb: "durchschauen",
+        syllables: "durch·schau·en",
+        syllablesWithLength: "durch·schau·en",
+        stressedSyllableIndex: 0,
+        separability: "DUAL_STRESS",
+        pairLexemeId: "lex_v_durchschauen_insep_01",
+        stressVariantNote: {
+          fr: "Accent sur durch- (séparable, durchgeschaut) : parcourir un dossier ou regarder au travers.",
+          en: "Stress on durch- (separable, durchgeschaut): look through documents.",
+        },
+        auxiliary: "hat",
+        valency: "+ Akk",
+        praeteritumRoot: "schaute",
+        partizipII: "durchgeschaut",
+        cefr: "B2",
+        frequencyRank: 485,
+        cornelsenTopicId: "corn_b2c1_wechselpraefixe",
+        phonetics: {
+          fr: "DOURH-chaou-eun",
+          en: "DOORCH-shou-en",
+        },
+        natural: {
+          fr: "parcourir, passer en revue (un dossier)",
+          en: "To look over / review pages",
+        },
+        literal: {
+          fr: "durch- (de bout en bout) + regarder chaque page",
+          en: "Look through from start to end",
+        },
+        spokenRegisterNote: {
+          fr: "Séparable avec -ge- : Ich habe die Unterlagen kurz durchgeschaut.",
+          en: "Separable with -ge-: Ich habe die Unterlagen kurz durchgeschaut.",
+        },
+        clauses: {
+          hauptsatz: {
+            germanPlain: "Ich schaue deinen Vertragsentwurf heute Abend ruhig durch.",
+            v2Token: "schaue",
+            closingToken: "durch",
+            natural: {
+              fr: "Je parcours ton projet de contrat tranquillement ce soir.",
+              en: "I will look through your draft contract tonight.",
+            },
+            literal: {
+              fr: "Je regarde ton projet ce soir de-bout-en-bout [durch].",
+              en: "I look your draft tonight through.",
+            },
+          },
+          perfekt: {
+            germanPlain: "Sie hat alle Belege vor dem Termin durchgeschaut.",
+            v2Token: "hat",
+            closingToken: "durchgeschaut",
+            natural: {
+              fr: "Elle a passé toutes les pièces en revue avant le rendez-vous.",
+              en: "She looked through all vouchers before the appointment.",
+            },
+            literal: {
+              fr: "Elle a les pièces parcourues [durch-ge-schaut].",
+              en: "She has looked-through all vouchers.",
+            },
+          },
+          nebensatz: {
+            germanPlain: "Warte kurz, bis ich die Zahlen durchschaue.",
+            v2Token: "bis",
+            closingToken: "durchschaue",
+            natural: {
+              fr: "Attends un instant que je passe les chiffres en revue.",
+              en: "Wait a moment while I look over the figures.",
+            },
+            literal: {
+              fr: "Jusqu'à ce que je les chiffres parcoure [durchschaue].",
+              en: "Until I look-through the numbers.",
+            },
+          },
+        },
+      },
+      {
+        id: "lex_v_durchschauen_insep_01",
+        rootId: "root_v_schauen",
+        prefixId: "pfx_durch_dual",
+        prefix: "durch-",
+        verb: "durchschauen",
+        syllables: "durch·schau·en",
+        syllablesWithLength: "durch·schau·en",
+        stressedSyllableIndex: 1,
+        separability: "DUAL_STRESS",
+        pairLexemeId: "lex_v_durchschauen_sep_01",
+        stressVariantNote: {
+          fr: "Accent sur -schau- (inséparable, durchschaut) : percer une ruse ou un système à jour.",
+          en: "Stress on -schau- (inseparable, durchschaut): see right through a scheme.",
+        },
+        auxiliary: "hat",
+        valency: "+ Akk",
+        praeteritumRoot: "schaute",
+        partizipII: "durchschaut",
+        cefr: "C1",
+        frequencyRank: 510,
+        cornelsenTopicId: "corn_b2c1_wechselpraefixe",
+        phonetics: {
+          fr: "dourh-CHAOU-eun",
+          en: "doorch-SHOU-en",
+        },
+        natural: {
+          fr: "percer à jour, démasquer",
+          en: "To see right through / fathom",
+        },
+        literal: {
+          fr: "durch- (transpercer) + voir derrière la façade",
+          en: "See straight behind a facade",
+        },
+        spokenRegisterNote: {
+          fr: "Inséparable sans -ge- : Wir haben den Trick sofort durchschaut.",
+          en: "Inseparable without -ge-: Wir haben den Trick sofort durchschaut.",
+        },
+        clauses: {
+          hauptsatz: {
+            germanPlain: "Die Prüferin durchschaut den Buchungsfehler sofort.",
+            v2Token: "durchschaut",
+            closingToken: "",
+            natural: {
+              fr: "L'auditrice perce immédiatement l'erreur d'écriture à jour.",
+              en: "The auditor sees right through the accounting error immediately.",
+            },
+            literal: {
+              fr: "L'auditrice perce-à-jour [durchschaut] l'erreur aussitôt.",
+              en: "The auditor sees-through (welded) the error at once.",
+            },
+          },
+          perfekt: {
+            germanPlain: "Wir haben seine Ausrede ziemlich schnell durchschaut.",
+            v2Token: "haben",
+            closingToken: "durchschaut",
+            natural: {
+              fr: "Nous avons percé son excuse à jour assez vite.",
+              en: "We saw right through his excuse pretty quickly.",
+            },
+            literal: {
+              fr: "Nous avons son excuse percé-à-jour [durchschaut, sans ge-].",
+              en: "We have seen-through his excuse (no -ge-).",
+            },
+          },
+          nebensatz: {
+            germanPlain: "Er merkt nicht, dass jeder seinen Plan durchschaut.",
+            v2Token: "dass",
+            closingToken: "durchschaut",
+            natural: {
+              fr: "Il ne remarque pas que chacun perce son plan à jour.",
+              en: "He does not realize that everyone sees right through his plan.",
+            },
+            literal: {
+              fr: "Que chacun son plan perce-à-jour [durchschaut].",
+              en: "That everyone sees-through his plan.",
             },
           },
         },
@@ -804,6 +989,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     categoryId: "cat_perception",
     root: "greifen",
     syllables: "grei·fen",
+    syllablesWithLength: "grei·fen",
     vowelLengthHint: "DIPHTHONG",
     cefr: "B1",
     frequencyRank: 115,
@@ -826,7 +1012,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Perfekt (Present Perfect) (auxiliaire hat, participe gegriffen).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gegriffen).",
       en: "Grabbing an object uses Perfekt (Present Perfect): 'Er hat nach dem Stift gegriffen' ('He reached for the pen').",
     },
     derivatives: [
@@ -837,6 +1023,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         prefix: "be-",
         verb: "begreifen",
         syllables: "be·grei·fen",
+        syllablesWithLength: "be·grei·fen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
@@ -844,8 +1031,8 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         praeteritumRoot: "griff",
         partizipII: "begriffen",
         cefr: "B1",
-        frequencyRank: 610,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        frequencyRank: 266,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "bEU-graïe-fène",
           en: "be-GRYE-fen",
@@ -855,11 +1042,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To comprehend / grasp",
         },
         literal: {
-          fr: "be- (saisir intellectuellement) + saisir",
+          fr: "be- (cible directe (Acc.)) + refermer la main sur",
           en: "To grasp mentally around",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe begriffen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe begriffen).",
           en: "Comprehending concepts uses Perfekt (Present Perfect): 'Ich habe das endlich begriffen' ('I finally grasped that').",
         },
         clauses: {
@@ -868,11 +1055,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "begreift",
             closingToken: "",
             natural: {
-              fr: "He comprehends the solution quickly.",
+              fr: "Il saisit vite la solution.",
               en: "He comprehends the solution quickly.",
             },
             literal: {
-              fr: "He grasps the solution quickly.",
+              fr: "Il saisit-par-l'esprit [begreift] la solution vite.",
               en: "He grasps the solution quickly.",
             },
           },
@@ -881,11 +1068,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "habe",
             closingToken: "begriffen",
             natural: {
-              fr: "I understood the context.",
+              fr: "J'ai compris l'enjeu global.",
               en: "I understood the context.",
             },
             literal: {
-              fr: "I have the connection grasped.",
+              fr: "J'ai le lien-d'ensemble saisi [begriffen, sans ge-].",
               en: "I have the connection grasped.",
             },
           },
@@ -894,11 +1081,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "begreift",
             closingToken: "",
             natural: {
-              fr: "It is hard until one comprehends that.",
+              fr: "C'est difficile tant qu'on n'a pas saisi cela.",
               en: "It is hard until one comprehends that.",
             },
             literal: {
-              fr: "It is hard until one that grasps.",
+              fr: "C'est dur jusqu'à ce qu'on cela saisisse [begreift].",
               en: "It is hard until one that grasps.",
             },
           },
@@ -911,6 +1098,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         prefix: "an-",
         verb: "angreifen",
         syllables: "an·grei·fen",
+        syllablesWithLength: "an·grei·fen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
@@ -918,8 +1106,8 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         praeteritumRoot: "griff",
         partizipII: "angegriffen",
         cefr: "B1",
-        frequencyRank: 617,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        frequencyRank: 252,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "ANE-graïe-fène",
           en: "AHN-grye-fen",
@@ -929,11 +1117,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To attack / charge",
         },
         literal: {
-          fr: "an- (attaquer) + saisir",
+          fr: "an- (contact / mise en marche) + refermer la main sur",
           en: "To reach aggressively at",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe angegriffen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angegriffen).",
           en: "Attacking in sports or military uses Perfekt (Present Perfect): 'Die Mannschaft hat angegriffen' ('The team attacked').",
         },
         clauses: {
@@ -942,11 +1130,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "greift",
             closingToken: "an",
             natural: {
-              fr: "The dog does not attack.",
+              fr: "Le chien n'attaque pas.",
               en: "The dog does not attack.",
             },
             literal: {
-              fr: "The dog grabs not at.",
+              fr: "Le chien n'agrippe pas à-l'assaut [an].",
               en: "The dog grabs not at.",
             },
           },
@@ -955,11 +1143,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "angegriffen",
             natural: {
-              fr: "The players attacked immediately.",
+              fr: "Les joueurs ont attaqué aussitôt.",
               en: "The players attacked immediately.",
             },
             literal: {
-              fr: "The players have immediately at-grabbed.",
+              fr: "Les joueurs ont aussitôt à-l'assaut-agrippé [an-ge-griffen].",
               en: "The players have immediately at-grabbed.",
             },
           },
@@ -968,11 +1156,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
             v2Token: "angreift",
             closingToken: "",
             natural: {
-              fr: "I hope people don't attack us.",
+              fr: "J'espère qu'on ne nous attaquera pas.",
               en: "I hope people don't attack us.",
             },
             literal: {
-              fr: "I hope not that one us at-grabs.",
+              fr: "J'espère pas qu'on nous attaque [angreift].",
               en: "I hope not that one us at-grabs.",
             },
           },

@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
+const MAX_THIN_SHELL_LOC = 150;
+
 const IGNORED_DIRS = new Set([
   "node_modules",
   ".git",
@@ -22,6 +24,7 @@ const FOUNDATION_PACKAGES = new Set([
   "@helle/ui",
   "@helle/learning-engine",
   "@helle/db",
+  "@helle/importer-apkg",
   "@helle/platform",
 ]);
 
@@ -49,6 +52,7 @@ function walk(dir: string): string[] {
 }
 
 const files = walk(ROOT);
+let webShellLoc = 0;
 
 for (const file of files) {
   const rel = path.relative(ROOT, file);
@@ -60,24 +64,45 @@ for (const file of files) {
 
   const ext = path.extname(file);
   if (!TEXT_EXTS.has(ext) || base === "pnpm-lock.yaml") continue;
-  // Skip this hygiene script itself when scanning literal escape comments
   if (rel === "scripts/verify-hygiene.ts") continue;
 
   const content = fs.readFileSync(file, "utf8");
   const lines = content.split("\n");
+
+  if (
+    rel.startsWith(`apps${path.sep}web${path.sep}src${path.sep}`) &&
+    (ext === ".ts" || ext === ".tsx")
+  ) {
+    webShellLoc += lines.filter((l) => l.trim().length > 0).length;
+  }
+
+  if (rel === path.join("apps", "desktop", "Sources", "HelleApp", "HelleMain.swift")) {
+    const swiftLoc = lines.filter((l) => l.trim().length > 0).length;
+    if (swiftLoc >= MAX_THIN_SHELL_LOC) {
+      violations.push(
+        `${rel}: thin host shell exceeds ${MAX_THIN_SHELL_LOC} non-empty lines (${swiftLoc})`,
+      );
+    }
+  }
+
   lines.forEach((line, idx) => {
     if (line.includes("\u2014") || line.includes("\u2013")) {
       violations.push(`${rel}:${idx + 1}: forbidden em-dash or en-dash character detected`);
     }
+    if (ext === ".tsx" && line.includes("style={{")) {
+      violations.push(
+        `${rel}:${idx + 1}: inline style={{...}} detected; move styling to @helle/ui tokens.css classes`,
+      );
+    }
   });
 
   if (rel.startsWith("packages/") && (ext === ".ts" || ext === ".tsx")) {
-    const pkgFolder = rel.split(path.sep)[1];
+    const pkgFolder = rel.split(path.sep)[1] ?? "";
     const pkgName = `@helle/${pkgFolder}`;
     const importRegex = /from\s+["'](@helle\/[^"']+)["']/g;
-    let match: RegExpExecArray | null;
-    while ((match = importRegex.exec(content)) !== null) {
-      const target = match[1]!;
+    for (const match of content.matchAll(importRegex)) {
+      const target = match[1];
+      if (!target) continue;
       if (target.includes("/src/")) {
         violations.push(
           `${rel}: deep internal import "${target}" violates public index.ts boundary`,
@@ -95,6 +120,12 @@ for (const file of files) {
   }
 }
 
+if (webShellLoc >= MAX_THIN_SHELL_LOC) {
+  violations.push(
+    `apps/web/src: thin host shell exceeds ${MAX_THIN_SHELL_LOC} non-empty lines (${webShellLoc})`,
+  );
+}
+
 if (violations.length > 0) {
   console.error("Repository hygiene and architectural boundary check failed:");
   for (const v of violations) {
@@ -103,4 +134,6 @@ if (violations.length > 0) {
   process.exit(1);
 }
 
-console.log(`Verified ${files.length} files: 0 dash violations, 0 boundary leaks.`);
+console.log(
+  `Verified ${files.length} files: 0 dash violations, 0 inline styles, 0 boundary leaks, thin host shells OK (web=${webShellLoc} LOC).`,
+);

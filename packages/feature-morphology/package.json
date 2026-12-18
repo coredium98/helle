@@ -13,10 +13,8 @@
   "dependencies": {
     "@helle/corpus": "workspace:*",
     "@helle/i18n": "workspace:*",
-    "@helle/ui": "workspace:*",
     "@helle/learning-engine": "workspace:*",
-    "@helle/db": "workspace:*",
-    "@helle/platform": "workspace:*",
+    "@helle/ui": "workspace:*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

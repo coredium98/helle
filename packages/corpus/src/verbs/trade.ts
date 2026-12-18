@@ -6,6 +6,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     categoryId: "cat_trade",
     root: "geben",
     syllables: "ge·ben",
+    syllablesWithLength: "gē·ben",
     vowelLengthHint: "LONG",
     cefr: "A1",
     frequencyRank: 11,
@@ -28,7 +29,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Perfekt (Present Perfect) (auxiliaire hat, participe gegeben).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gegeben).",
       en: "Giving something in past uses Perfekt (Present Perfect): 'Er hat mir das Buch gegeben' ('He gave me the book').",
     },
     derivatives: [
@@ -39,14 +40,15 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefix: "ab-",
         verb: "abgeben",
         syllables: "ab·ge·ben",
+        syllablesWithLength: "ab·gē·ben",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk / bei + Dat",
         praeteritumRoot: "gab",
         partizipII: "abgegeben",
-        cefr: "B1",
-        frequencyRank: 260,
+        cefr: "A2",
+        frequencyRank: 138,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "ABE-gué-bène",
@@ -57,11 +59,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To hand in / submit",
         },
         literal: {
-          fr: "ab- (remettre) + donner",
+          fr: "ab- (détachement / retrait) + remettre en main",
           en: "To give off / hand away",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe abgegeben).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe abgegeben).",
           en: "Handing in forms/assignments uses Perfekt (Present Perfect): 'Hast du das Formular abgegeben?' ('Did you hand in the form?').",
         },
         clauses: {
@@ -70,24 +72,24 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "gibt",
             closingToken: "ab",
             natural: {
-              fr: "He hands in his homework.",
+              fr: "Il remet son devoir.",
               en: "He hands in his homework.",
             },
             literal: {
-              fr: "He gives the homework off.",
+              fr: "Il donne le devoir en-remise [ab].",
               en: "He gives the homework off.",
             },
           },
           perfekt: {
             germanPlain: "Hast du das Formular abgegeben?",
-            v2Token: "hat",
+            v2Token: "Hast",
             closingToken: "abgegeben",
             natural: {
-              fr: "Did you hand in the form?",
+              fr: "As-tu déposé le formulaire ?",
               en: "Did you hand in the form?",
             },
             literal: {
-              fr: "Have you the form off-given?",
+              fr: "As-tu le formulaire en-remise-donné [ab-ge-geben] ?",
               en: "Have you the form off-given?",
             },
           },
@@ -96,11 +98,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "abgibst",
             closingToken: "",
             natural: {
-              fr: "Don't forget to hand in the key.",
+              fr: "N'oublie pas de rendre la clé.",
               en: "Don't forget to hand in the key.",
             },
             literal: {
-              fr: "Forget not that you the key off-give.",
+              fr: "N'oublie pas que tu la clé en-remise-donnes [abgibst].",
               en: "Forget not that you the key off-give.",
             },
           },
@@ -113,14 +115,15 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefix: "aus-",
         verb: "ausgeben",
         syllables: "aus·ge·ben",
+        syllablesWithLength: "aus·gē·ben",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "für + Akk",
         praeteritumRoot: "gab",
         partizipII: "ausgegeben",
-        cefr: "B1",
-        frequencyRank: 267,
+        cefr: "A2",
+        frequencyRank: 152,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "OUSS-gué-bène",
@@ -131,11 +134,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To spend (money) / issue",
         },
         literal: {
-          fr: "aus- (dépenser) + donner",
+          fr: "aus- (hors de / jusqu'au bout) + remettre en main",
           en: "To give out",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe ausgegeben).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe ausgegeben).",
           en: "Spending money in past uses Perfekt (Present Perfect): 'Wir haben viel Geld ausgegeben' ('We spent a lot of money').",
         },
         clauses: {
@@ -144,11 +147,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "gibt",
             closingToken: "aus",
             natural: {
-              fr: "He spends a lot of money on books.",
+              fr: "Il dépense beaucoup d'argent en livres.",
               en: "He spends a lot of money on books.",
             },
             literal: {
-              fr: "He gives much money for books out.",
+              fr: "Il donne beaucoup d'argent pour des livres dehors [aus].",
               en: "He gives much money for books out.",
             },
           },
@@ -157,11 +160,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "ausgegeben",
             natural: {
-              fr: "We spent too much money.",
+              fr: "Nous avons dépensé trop d'argent.",
               en: "We spent too much money.",
             },
             literal: {
-              fr: "We have too much money out-given.",
+              fr: "Nous avons trop d'argent dehors-donné [aus-ge-geben].",
               en: "We have too much money out-given.",
             },
           },
@@ -170,11 +173,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "ausgibt",
             closingToken: "",
             natural: {
-              fr: "He monitors how much he spends per month.",
+              fr: "Il surveille combien il dépense par mois.",
               en: "He monitors how much he spends per month.",
             },
             literal: {
-              fr: "He watches how much he in-the month out-gives.",
+              fr: "Il regarde combien il dans le mois dehors-donne [ausgibt].",
               en: "He watches how much he in-the month out-gives.",
             },
           },
@@ -187,15 +190,16 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefix: "er-",
         verb: "ergeben",
         syllables: "er·ge·ben",
+        syllablesWithLength: "er·gē·ben",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk / sich",
         praeteritumRoot: "gab",
         partizipII: "ergeben",
-        cefr: "B1",
-        frequencyRank: 274,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "B2",
+        frequencyRank: 218,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "air-GUÉ-bène",
           en: "ehr-GAY-ben",
@@ -205,11 +209,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To result in / yield / show",
         },
         literal: {
-          fr: "er- (donner comme résultat) + donner",
+          fr: "er- (aboutissement / conquête) + remettre en main",
           en: "To out-give / yield",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (Present Tense) (auxiliaire hat, participe ergeben).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat, participe ergeben).",
           en: "The phrase 'Das ergibt Sinn' ('That makes sense') is predominantly spoken in Präsens (Present Tense).",
         },
         clauses: {
@@ -218,24 +222,24 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "ergibt",
             closingToken: "",
             natural: {
-              fr: "The study shows a clear picture.",
+              fr: "L'étude dégage un portrait clair.",
               en: "The study shows a clear picture.",
             },
             literal: {
-              fr: "The study out-gives a clear picture.",
+              fr: "L'étude produit [ergibt] une image claire.",
               en: "The study out-gives a clear picture.",
             },
           },
           perfekt: {
-            germanPlain: "Die Recherche hat keine Hinweise ergaben.",
+            germanPlain: "Die Recherche hat keine Hinweise ergeben.",
             v2Token: "hat",
-            closingToken: "ergaben",
+            closingToken: "ergeben",
             natural: {
-              fr: "The research yielded no clues.",
+              fr: "La recherche n'a donné aucun indice.",
               en: "The research yielded no clues.",
             },
             literal: {
-              fr: "The research has no clues out-given.",
+              fr: "La recherche n'a aucun indice produit [ergeben, sans ge-].",
               en: "The research has no clues out-given.",
             },
           },
@@ -244,11 +248,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "ergibt",
             closingToken: "",
             natural: {
-              fr: "We are waiting to see what the analysis reveals.",
+              fr: "Nous attendons de voir ce que révèle l'analyse.",
               en: "We are waiting to see what the analysis reveals.",
             },
             literal: {
-              fr: "We wait out what the analysis out-gives.",
+              fr: "Nous attendons ce que l'analyse produit [ergibt].",
               en: "We wait out what the analysis out-gives.",
             },
           },
@@ -261,6 +265,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     categoryId: "cat_trade",
     root: "nehmen",
     syllables: "neh·men",
+    syllablesWithLength: "nēh·men",
     vowelLengthHint: "LONG",
     cefr: "A1",
     frequencyRank: 16,
@@ -283,7 +288,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Perfekt (Present Perfect) (auxiliaire hat, participe genommen).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe genommen).",
       en: "Taking an item in past uses Perfekt (Present Perfect): 'Ich habe das Geld genommen' ('I took the money').",
     },
     derivatives: [
@@ -294,15 +299,16 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefix: "an-",
         verb: "annehmen",
         syllables: "an·neh·men",
+        syllablesWithLength: "an·nēh·men",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "nahm",
         partizipII: "angenommen",
-        cefr: "B1",
-        frequencyRank: 239,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 119,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "ANE-né-mène",
           en: "AHN-nay-men",
@@ -312,11 +318,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To accept / assume",
         },
         literal: {
-          fr: "an- (accepter) + prendre",
+          fr: "an- (contact / mise en marche) + saisir vers soi",
           en: "To take on",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe angenommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angenommen).",
           en: "Accepting an offer in past uses Perfekt (Present Perfect): 'Er hat die Stelle angenommen' ('He accepted the job offer').",
         },
         clauses: {
@@ -325,11 +331,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "nehme",
             closingToken: "an",
             natural: {
-              fr: "I gladly accept the offer.",
+              fr: "J'accepte volontiers l'offre.",
               en: "I gladly accept the offer.",
             },
             literal: {
-              fr: "I take the offer gladly on.",
+              fr: "Je prends l'offre volontiers au-contact [an].",
               en: "I take the offer gladly on.",
             },
           },
@@ -338,11 +344,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "angenommen",
             natural: {
-              fr: "He accepted the position in Berlin.",
+              fr: "Il a accepté le poste à Berlin.",
               en: "He accepted the position in Berlin.",
             },
             literal: {
-              fr: "He has the position in Berlin on-taken.",
+              fr: "Il a le poste à Berlin au-contact-pris [an-ge-nommen].",
               en: "He has the position in Berlin on-taken.",
             },
           },
@@ -351,11 +357,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "annehmen",
             closingToken: "",
             natural: {
-              fr: "We agree if we assume that.",
+              fr: "Nous sommes d'accord si nous supposons cela.",
               en: "We agree if we assume that.",
             },
             literal: {
-              fr: "We agree if we that on-take.",
+              fr: "Nous approuvons si nous cela au-contact-prenons [annehmen].",
               en: "We agree if we that on-take.",
             },
           },
@@ -368,14 +374,15 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefix: "ab-",
         verb: "abnehmen",
         syllables: "ab·neh·men",
+        syllablesWithLength: "ab·nēh·men",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk / an + Dat",
         praeteritumRoot: "nahm",
         partizipII: "abgenommen",
-        cefr: "B1",
-        frequencyRank: 246,
+        cefr: "A2",
+        frequencyRank: 186,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "ABE-né-mène",
@@ -386,11 +393,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To lose weight / decrease / answer phone",
         },
         literal: {
-          fr: "ab- (maigrir) + prendre",
+          fr: "ab- (détachement / retrait) + saisir vers soi",
           en: "To take off",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe abgenommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe abgenommen).",
           en: "Losing weight in past uses Perfekt (Present Perfect): 'Sie hat drei Kilo abgenommen' ('She lost three kilos').",
         },
         clauses: {
@@ -399,11 +406,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "nimmt",
             closingToken: "ab",
             natural: {
-              fr: "He is losing weight through sports.",
+              fr: "Il perd du poids grâce au sport.",
               en: "He is losing weight through sports.",
             },
             literal: {
-              fr: "He takes through sports of weight off.",
+              fr: "Il prend par le sport en poids en-retrait [ab].",
               en: "He takes through sports of weight off.",
             },
           },
@@ -412,11 +419,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "abgenommen",
             natural: {
-              fr: "She lost three kilos.",
+              fr: "Elle a perdu trois kilos.",
               en: "She lost three kilos.",
             },
             literal: {
-              fr: "She has three kilos off-taken.",
+              fr: "Elle a trois kilos en-retrait-pris [ab-ge-nommen].",
               en: "She has three kilos off-taken.",
             },
           },
@@ -425,11 +432,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "abnimmt",
             closingToken: "",
             natural: {
-              fr: "It is good when one loses weight healthily.",
+              fr: "C'est bien quand on maigrit sainement.",
               en: "It is good when one loses weight healthily.",
             },
             literal: {
-              fr: "It is good when one healthily off-takes.",
+              fr: "C'est bien quand on sainement en-retrait-prend [abnimmt].",
               en: "It is good when one healthily off-takes.",
             },
           },
@@ -442,6 +449,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefix: "zu-",
         verb: "zunehmen",
         syllables: "zu·neh·men",
+        syllablesWithLength: "zū·nēh·men",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
@@ -449,7 +457,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         praeteritumRoot: "nahm",
         partizipII: "zugenommen",
         cefr: "B1",
-        frequencyRank: 253,
+        frequencyRank: 242,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "TSOU-né-mène",
@@ -460,11 +468,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To gain weight / increase",
         },
         literal: {
-          fr: "zu- (grossir) + prendre",
+          fr: "zu- (fermé / orienté vers) + saisir vers soi",
           en: "To take to / add on",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe zugenommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe zugenommen).",
           en: "Gaining weight in past uses Perfekt (Present Perfect): 'Ich habe im Winter zugenommen' ('I gained weight in winter').",
         },
         clauses: {
@@ -473,11 +481,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "nimmt",
             closingToken: "zu",
             natural: {
-              fr: "The population is steadily increasing.",
+              fr: "La population augmente régulièrement.",
               en: "The population is steadily increasing.",
             },
             literal: {
-              fr: "The population takes steadily to.",
+              fr: "La population prend constamment en-ajout [zu].",
               en: "The population takes steadily to.",
             },
           },
@@ -486,11 +494,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "habe",
             closingToken: "zugenommen",
             natural: {
-              fr: "In the winter I gained some weight.",
+              fr: "En hiver, j'ai pris un peu de poids.",
               en: "In the winter I gained some weight.",
             },
             literal: {
-              fr: "In-the winter have I somewhat to-taken.",
+              fr: "En hiver ai-je un peu en-ajout-pris [zu-ge-nommen].",
               en: "In-the winter have I somewhat to-taken.",
             },
           },
@@ -499,11 +507,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "zunimmt",
             closingToken: "",
             natural: {
-              fr: "One sees that interest is increasing.",
+              fr: "On voit que l'intérêt grandit.",
               en: "One sees that interest is increasing.",
             },
             literal: {
-              fr: "One sees that the interest to-takes.",
+              fr: "On voit que l'intérêt en-ajout-prend [zunimmt].",
               en: "One sees that the interest to-takes.",
             },
           },
@@ -516,6 +524,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     categoryId: "cat_trade",
     root: "kaufen",
     syllables: "kau·fen",
+    syllablesWithLength: "kau·fen",
     vowelLengthHint: "DIPHTHONG",
     cefr: "A1",
     frequencyRank: 39,
@@ -538,7 +547,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Perfekt (Present Perfect) (auxiliaire hat, participe gekauft).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gekauft).",
       en: "Purchases in spoken German use Perfekt (Present Perfect): 'Ich habe ein Buch gekauft' ('I bought a book').",
     },
     derivatives: [
@@ -549,6 +558,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefix: "ein-",
         verb: "einkaufen",
         syllables: "ein·kau·fen",
+        syllablesWithLength: "ein·kau·fen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
@@ -556,8 +566,8 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         praeteritumRoot: "kaufte",
         partizipII: "eingekauft",
         cefr: "A1",
-        frequencyRank: 407,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        frequencyRank: 75,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "AÏNE-koff-ène",
           en: "EYEN-kow-fen",
@@ -567,11 +577,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To shop / buy groceries",
         },
         literal: {
-          fr: "ein- (faire les courses) + acheter",
+          fr: "ein- (à l'intérieur) + acquérir contre paiement",
           en: "To buy into [store]",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe eingekauft).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe eingekauft).",
           en: "Grocery shopping uses Perfekt (Present Perfect): 'Wir haben im Supermarkt eingekauft' ('We bought groceries').",
         },
         clauses: {
@@ -580,11 +590,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "kauft",
             closingToken: "ein",
             natural: {
-              fr: "She goes shopping on Saturdays.",
+              fr: "Elle fait les courses le samedi.",
               en: "She goes shopping on Saturdays.",
             },
             literal: {
-              fr: "She buys Saturdays in.",
+              fr: "Elle achète le samedi en-réserve [ein].",
               en: "She buys Saturdays in.",
             },
           },
@@ -593,11 +603,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "eingekauft",
             natural: {
-              fr: "We bought bread.",
+              fr: "Nous avons acheté du pain.",
               en: "We bought bread.",
             },
             literal: {
-              fr: "We have bread in-bought.",
+              fr: "Nous avons du pain en-réserve-acheté [ein-ge-kauft].",
               en: "We have bread in-bought.",
             },
           },
@@ -606,11 +616,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "einkaufen",
             closingToken: "",
             natural: {
-              fr: "He asks when we go shopping.",
+              fr: "Il demande quand nous faisons les courses.",
               en: "He asks when we go shopping.",
             },
             literal: {
-              fr: "He asks when we in-buy.",
+              fr: "Il demande quand nous en-réserve-achetons [einkaufen].",
               en: "He asks when we in-buy.",
             },
           },
@@ -623,14 +633,15 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefix: "ver-",
         verb: "verkaufen",
         syllables: "ver·kau·fen",
+        syllablesWithLength: "ver·kau·fen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk + an + Akk",
         praeteritumRoot: "kaufte",
         partizipII: "verkauft",
-        cefr: "B1",
-        frequencyRank: 414,
+        cefr: "A1",
+        frequencyRank: 69,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "fair-KOFF-ène",
@@ -641,11 +652,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To sell",
         },
         literal: {
-          fr: "ver- (vendre) + acheter",
+          fr: "ver- (mutation / écart / épuisement) + acquérir contre paiement",
           en: "To trade away for money",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe verkauft).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe verkauft).",
           en: "Selling items uses Perfekt (Present Perfect): 'Er hat sein Fahrrad verkauft' ('He sold his bicycle').",
         },
         clauses: {
@@ -654,11 +665,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "verkauft",
             closingToken: "",
             natural: {
-              fr: "He is selling his car.",
+              fr: "Il vend sa voiture.",
               en: "He is selling his car.",
             },
             literal: {
-              fr: "He sells his car.",
+              fr: "Il cède-à-la-vente [verkauft] sa voiture.",
               en: "He sells his car.",
             },
           },
@@ -667,11 +678,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "verkauft",
             natural: {
-              fr: "They sold the house.",
+              fr: "Ils ont vendu la maison.",
               en: "They sold the house.",
             },
             literal: {
-              fr: "They have the house sold.",
+              fr: "Ils ont la maison vendu [verkauft, sans ge-].",
               en: "They have the house sold.",
             },
           },
@@ -680,11 +691,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "verkauft",
             closingToken: "",
             natural: {
-              fr: "I know that he sells the car.",
+              fr: "Je sais qu'il vend la voiture.",
               en: "I know that he sells the car.",
             },
             literal: {
-              fr: "I know that he the car sells.",
+              fr: "Je sais qu'il la voiture vend [verkauft].",
               en: "I know that he the car sells.",
             },
           },
@@ -697,6 +708,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     categoryId: "cat_trade",
     root: "tragen",
     syllables: "tra·gen",
+    syllablesWithLength: "trā·gen",
     vowelLengthHint: "LONG",
     cefr: "A2",
     frequencyRank: 50,
@@ -719,7 +731,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe getragen).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe getragen).",
       en: "Wearing clothes is spoken in Präsens (Present Tense) ('Sie trägt eine Jacke' : 'She is wearing a jacket'); past carrying uses Perfekt (Present Perfect).",
     },
     derivatives: [
@@ -730,14 +742,15 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefix: "bei-",
         verb: "beitragen",
         syllables: "bei·tra·gen",
+        syllablesWithLength: "bei·trā·gen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "zu + Dat",
         praeteritumRoot: "trug",
         partizipII: "beigetragen",
-        cefr: "B1",
-        frequencyRank: 477,
+        cefr: "B2",
+        frequencyRank: 226,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "BAÏE-tra-gène",
@@ -748,11 +761,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To contribute to",
         },
         literal: {
-          fr: "bei- (contribuer à) + porter",
+          fr: "bei- (apport à côté) + supporter un poids",
           en: "To carry to the pile",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe beigetragen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe beigetragen).",
           en: "Contributing to success uses Perfekt (Present Perfect): 'Er hat viel zum Erfolg beigetragen' ('He contributed a lot to the success').",
         },
         clauses: {
@@ -761,11 +774,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "trägt",
             closingToken: "bei",
             natural: {
-              fr: "Everyone contributes to the project.",
+              fr: "Chacun contribue au projet.",
               en: "Everyone contributes to the project.",
             },
             literal: {
-              fr: "Everyone carries to-the project by.",
+              fr: "Chacun porte vers le projet en-apport [bei].",
               en: "Everyone carries to-the project by.",
             },
           },
@@ -774,11 +787,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "beigetragen",
             natural: {
-              fr: "He contributed a lot to it.",
+              fr: "Il y a largement contribué.",
               en: "He contributed a lot to it.",
             },
             literal: {
-              fr: "He has much to-it by-carried.",
+              fr: "Il a beaucoup à-cela en-apport-porté [bei-ge-tragen].",
               en: "He has much to-it by-carried.",
             },
           },
@@ -787,11 +800,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "beiträgst",
             closingToken: "",
             natural: {
-              fr: "I am happy that you are contributing to it.",
+              fr: "Je me réjouis que tu y contribues.",
               en: "I am happy that you are contributing to it.",
             },
             literal: {
-              fr: "I am happy that you to-it by-carry.",
+              fr: "Je me réjouis que tu à-cela en-apport-portes [beiträgst].",
               en: "I am happy that you to-it by-carry.",
             },
           },
@@ -803,15 +816,16 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefixId: "pfx_ueber_dual",
         prefix: "über-",
         verb: "übertragen",
-        syllables: "über·tra·gen",
-        stressedSyllableIndex: 1,
+        syllables: "ü·ber·tra·gen",
+        syllablesWithLength: "ǖ·ber·trā·gen",
+        stressedSyllableIndex: 2,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk + auf + Akk",
         praeteritumRoot: "trug",
         partizipII: "übertragen",
-        cefr: "B1",
-        frequencyRank: 484,
+        cefr: "B2",
+        frequencyRank: 248,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "u-bair-TRA-gène",
@@ -822,11 +836,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To transfer / broadcast",
         },
         literal: {
-          fr: "über- (transférer) + porter",
+          fr: "über- (par-dessus (accent préfixe) vs transfert (accent radical)) + supporter un poids",
           en: "To carry across",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe übertragen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe übertragen).",
           en: "Broadcasting matches or transferring data uses Perfekt (Present Perfect): 'Das Spiel wurde live übertragen' ('The match was broadcast live').",
         },
         clauses: {
@@ -835,11 +849,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "überträgt",
             closingToken: "",
             natural: {
-              fr: "The station broadcasts the game live.",
+              fr: "La chaîne retransmet le match en direct.",
               en: "The station broadcasts the game live.",
             },
             literal: {
-              fr: "The station transfers the game live.",
+              fr: "L'émetteur transfère [überträgt] le match en direct.",
               en: "The station transfers the game live.",
             },
           },
@@ -848,11 +862,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "übertragen",
             natural: {
-              fr: "They transferred the rights.",
+              fr: "Ils ont cédé les droits.",
               en: "They transferred the rights.",
             },
             literal: {
-              fr: "They have the rights transferred.",
+              fr: "Ils ont les droits transféré [übertragen, sans ge-].",
               en: "They have the rights transferred.",
             },
           },
@@ -861,12 +875,281 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "überträgt",
             closingToken: "",
             natural: {
-              fr: "It is important to transfer the data.",
+              fr: "Il est essentiel de transférer les données.",
               en: "It is important to transfer the data.",
             },
             literal: {
-              fr: "Important is that one the data transfers.",
+              fr: "Important est qu'on les données transfère [überträgt].",
               en: "Important is that one the data transfers.",
+            },
+          },
+        },
+      },
+    ],
+  },
+  {
+    id: "root_v_holen",
+    categoryId: "cat_trade",
+    root: "holen",
+    syllables: "ho·len",
+    syllablesWithLength: "hō·len",
+    vowelLengthHint: "LONG",
+    cefr: "A1",
+    frequencyRank: 64,
+    presentDuStem: "hol",
+    presentErForm: "holt",
+    praeteritumIch: "holte",
+    partizipII: "geholt",
+    auxiliary: "hat",
+    phonetics: {
+      fr: "HÔ-leune",
+      en: "HOH-len",
+    },
+    natural: {
+      fr: "aller chercher, récupérer",
+      en: "To fetch / go get",
+    },
+    literal: {
+      fr: "ramener vers soi",
+      en: "To fetch toward oneself",
+    },
+    spokenTense: "Perfekt (Present Perfect)",
+    spokenExplanation: {
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe geholt).",
+      en: "Spoken Berlin German uses Perfekt: 'Ich habe Brötchen geholt' ('I picked up bread rolls').",
+    },
+    derivatives: [
+      {
+        id: "lex_v_abholen_01",
+        rootId: "root_v_holen",
+        prefixId: "pfx_ab_sep",
+        prefix: "ab-",
+        verb: "abholen",
+        syllables: "ab·ho·len",
+        syllablesWithLength: "ab·hō·len",
+        stressedSyllableIndex: 0,
+        separability: "SEPARABLE",
+        auxiliary: "hat",
+        valency: "+ Akk",
+        praeteritumRoot: "holte",
+        partizipII: "abgeholt",
+        cefr: "A1",
+        frequencyRank: 85,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
+        phonetics: {
+          fr: "AP-hô-leune",
+          en: "AHP-hoh-len",
+        },
+        natural: {
+          fr: "passer chercher (un colis, qqn à la gare)",
+          en: "To pick up / collect",
+        },
+        literal: {
+          fr: "ab- (détachement) + aller chercher",
+          en: "Fetch away from a pickup point",
+        },
+        spokenRegisterNote: {
+          fr: "Indispensable au quotidien : Ich habe das Paket im Späti abgeholt.",
+          en: "Everyday Berlin staple: Ich habe das Paket im Späti abgeholt.",
+        },
+        clauses: {
+          hauptsatz: {
+            germanPlain: "Ich hole dich um acht Uhr am Hauptbahnhof ab.",
+            v2Token: "hole",
+            closingToken: "ab",
+            natural: {
+              fr: "Je passe te chercher à 8 h à la gare centrale.",
+              en: "I will pick you up at Central Station at 8 o'clock.",
+            },
+            literal: {
+              fr: "Je cherche toi à 8 h à la gare en-retrait [ab].",
+              en: "I fetch you at 8 at Central Station off.",
+            },
+          },
+          perfekt: {
+            germanPlain: "Sie hat ihren neuen Reisepass beim Bürgeramt abgeholt.",
+            v2Token: "hat",
+            closingToken: "abgeholt",
+            natural: {
+              fr: "Elle a récupéré son nouveau passeport au Bürgeramt.",
+              en: "She picked up her new passport at the citizens' office.",
+            },
+            literal: {
+              fr: "Elle a son passeport récupéré [ab-ge-holt].",
+              en: "She has collected her passport.",
+            },
+          },
+          nebensatz: {
+            germanPlain: "Sag mir Bescheid, sobald du das Paket abholst.",
+            v2Token: "sobald",
+            closingToken: "abholst",
+            natural: {
+              fr: "Fais-moi signe dès que tu récupères le colis.",
+              en: "Let me know as soon as you pick up the package.",
+            },
+            literal: {
+              fr: "Dès que tu le colis récupères [abholst].",
+              en: "As soon as you pick-up the parcel.",
+            },
+          },
+        },
+      },
+      {
+        id: "lex_v_wiederholen_sep_01",
+        rootId: "root_v_holen",
+        prefixId: "pfx_wieder_dual",
+        prefix: "wieder-",
+        verb: "wiederholen",
+        syllables: "wie·der·ho·len",
+        syllablesWithLength: "wīe·der·hō·len",
+        stressedSyllableIndex: 0,
+        separability: "DUAL_STRESS",
+        pairLexemeId: "lex_v_wiederholen_insep_01",
+        stressVariantNote: {
+          fr: "Accent sur wie-der- (séparable, wiedergeholt) : rapporter physiquement un objet.",
+          en: "Stress on wie-der- (separable, wiedergeholt): fetch an object back physically.",
+        },
+        auxiliary: "hat",
+        valency: "+ Akk",
+        praeteritumRoot: "holte",
+        partizipII: "wiedergeholt",
+        cefr: "B2",
+        frequencyRank: 545,
+        cornelsenTopicId: "corn_b2c1_wechselpraefixe",
+        phonetics: {
+          fr: "VI-deur-hô-leune",
+          en: "VEE-der-hoh-len",
+        },
+        natural: {
+          fr: "aller rechercher, rapporter un objet",
+          en: "To fetch back physically",
+        },
+        literal: {
+          fr: "wieder- (en retour) + ramener l'objet",
+          en: "Fetch back to its origin",
+        },
+        spokenRegisterNote: {
+          fr: "Séparable uniquement au sens concret physique : Er hat den Ball wiedergeholt.",
+          en: "Separable only for physical retrieval: Er hat den Ball wiedergeholt.",
+        },
+        clauses: {
+          hauptsatz: {
+            germanPlain: "Ich hole meinen vergessenen Schirm aus dem Café wieder.",
+            v2Token: "hole",
+            closingToken: "wieder",
+            natural: {
+              fr: "Je retourne chercher mon parapluie oublié au café.",
+              en: "I am going back to retrieve my forgotten umbrella from the cafe.",
+            },
+            literal: {
+              fr: "Je cherche mon parapluie hors du café en-retour [wieder].",
+              en: "I fetch my umbrella from the cafe back.",
+            },
+          },
+          perfekt: {
+            germanPlain: "Der Hund hat den Ball sofort aus dem Wasser wiedergeholt.",
+            v2Token: "hat",
+            closingToken: "wiedergeholt",
+            natural: {
+              fr: "Le chien a aussitôt rapporté la balle hors de l'eau.",
+              en: "The dog fetched the ball right back out of the water.",
+            },
+            literal: {
+              fr: "Le chien a la balle rapportée [wieder-ge-holt].",
+              en: "The dog has fetched-back the ball.",
+            },
+          },
+          nebensatz: {
+            germanPlain: "Warte hier, während ich meinen Schlüssel wiederhole.",
+            v2Token: "während",
+            closingToken: "wiederhole",
+            natural: {
+              fr: "Attends ici pendant que je retourne chercher ma clé.",
+              en: "Wait here while I go retrieve my key.",
+            },
+            literal: {
+              fr: "Pendant que je ma clé rapporte [wiederhole].",
+              en: "While I fetch-back my key.",
+            },
+          },
+        },
+      },
+      {
+        id: "lex_v_wiederholen_insep_01",
+        rootId: "root_v_holen",
+        prefixId: "pfx_wieder_dual",
+        prefix: "wieder-",
+        verb: "wiederholen",
+        syllables: "wie·der·ho·len",
+        syllablesWithLength: "wīe·der·hō·len",
+        stressedSyllableIndex: 2,
+        separability: "DUAL_STRESS",
+        pairLexemeId: "lex_v_wiederholen_sep_01",
+        stressVariantNote: {
+          fr: "Accent sur -ho- (inséparable, wiederholt) : répéter une phrase ou réviser.",
+          en: "Stress on -ho- (inseparable, wiederholt): repeat a sentence or review.",
+        },
+        auxiliary: "hat",
+        valency: "+ Akk",
+        praeteritumRoot: "holte",
+        partizipII: "wiederholt",
+        cefr: "A1",
+        frequencyRank: 115,
+        cornelsenTopicId: "corn_b2c1_wechselpraefixe",
+        phonetics: {
+          fr: "vi-deur-HÔ-leune",
+          en: "vee-der-HOH-len",
+        },
+        natural: {
+          fr: "répéter, réviser",
+          en: "To repeat / review",
+        },
+        literal: {
+          fr: "wieder- (de nouveau) + refaire ou redire",
+          en: "Say or practice again",
+        },
+        spokenRegisterNote: {
+          fr: "Phrase de survie n° 1 : Können Sie das bitte wiederholen? (Participe sans -ge- : wiederholt).",
+          en: "Top survival phrase: Können Sie das bitte wiederholen? (No -ge-: wiederholt).",
+        },
+        clauses: {
+          hauptsatz: {
+            germanPlain: "Können Sie den letzten Satz bitte langsam wiederholen?",
+            v2Token: "Können",
+            closingToken: "wiederholen",
+            natural: {
+              fr: "Pouvez-vous répéter lentement la dernière phrase, s'il vous plaît ?",
+              en: "Could you please repeat the last sentence slowly?",
+            },
+            literal: {
+              fr: "Pouvez-vous la dernière phrase lentement répéter [wiederholen] ?",
+              en: "Can you the last sentence slowly repeat?",
+            },
+          },
+          perfekt: {
+            germanPlain: "Ich habe die schwierigen Verben heute Morgen wiederholt.",
+            v2Token: "habe",
+            closingToken: "wiederholt",
+            natural: {
+              fr: "J'ai révisé les verbes difficiles ce matin.",
+              en: "I reviewed the difficult verbs this morning.",
+            },
+            literal: {
+              fr: "J'ai les verbes révisé [wiederholt, sans ge-].",
+              en: "I have reviewed the verbs (no -ge-).",
+            },
+          },
+          nebensatz: {
+            germanPlain: "Es hilft enorm, wenn man neue Wörter laut wiederholt.",
+            v2Token: "wenn",
+            closingToken: "wiederholt",
+            natural: {
+              fr: "Cela aide énormément de répéter les nouveaux mots à voix haute.",
+              en: "It helps tremendously when you repeat new words aloud.",
+            },
+            literal: {
+              fr: "Quand on de nouveaux mots à voix haute répète [wiederholt].",
+              en: "When one new words aloud repeats.",
             },
           },
         },
@@ -878,6 +1161,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     categoryId: "cat_trade",
     root: "bieten",
     syllables: "bie·ten",
+    syllablesWithLength: "bīe·ten",
     vowelLengthHint: "LONG",
     cefr: "B1",
     frequencyRank: 77,
@@ -900,7 +1184,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe geboten).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe geboten).",
       en: "Presenting options uses Präsens (Present Tense) ('Das Hotel bietet guten Service' : 'The hotel offers good service'); past offers use Perfekt (Present Perfect).",
     },
     derivatives: [
@@ -911,15 +1195,16 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefix: "an-",
         verb: "anbieten",
         syllables: "an·bie·ten",
+        syllablesWithLength: "an·bīe·ten",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Dat + Akk",
         praeteritumRoot: "bot",
         partizipII: "angeboten",
-        cefr: "B1",
-        frequencyRank: 449,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 98,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "ANE-bi-tène",
           en: "AHN-bee-ten",
@@ -929,11 +1214,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To offer / provide",
         },
         literal: {
-          fr: "an- (offrir) + offrir",
+          fr: "an- (contact / mise en marche) + tendre une offre",
           en: "To offer towards",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe angeboten).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angeboten).",
           en: "Offering help or food uses Perfekt (Present Perfect): 'Er hat mir Hilfe angeboten' ('He offered me help').",
         },
         clauses: {
@@ -942,11 +1227,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "bietet",
             closingToken: "an",
             natural: {
-              fr: "He offers him a coffee.",
+              fr: "Il lui propose un café.",
               en: "He offers him a coffee.",
             },
             literal: {
-              fr: "He offers to-him a coffee at.",
+              fr: "Il offre à-lui un café au-contact [an].",
               en: "He offers to-him a coffee at.",
             },
           },
@@ -955,11 +1240,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "angeboten",
             natural: {
-              fr: "She offered help.",
+              fr: "Elle a proposé son aide.",
               en: "She offered help.",
             },
             literal: {
-              fr: "She has help at-offered.",
+              fr: "Elle a de l'aide proposée [an-ge-boten].",
               en: "She has help at-offered.",
             },
           },
@@ -968,11 +1253,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "anbietest",
             closingToken: "",
             natural: {
-              fr: "Good that you are offering your help.",
+              fr: "C'est gentil que tu proposes ton aide.",
               en: "Good that you are offering your help.",
             },
             literal: {
-              fr: "Good that you your help at-offer.",
+              fr: "Bien que tu ton aide proposes [anbietest].",
               en: "Good that you your help at-offer.",
             },
           },
@@ -985,15 +1270,16 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefix: "ver-",
         verb: "verbieten",
         syllables: "ver·bie·ten",
+        syllablesWithLength: "ver·bīe·ten",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Dat + Akk",
         praeteritumRoot: "bot",
         partizipII: "verboten",
-        cefr: "B1",
-        frequencyRank: 456,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 204,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "fair-BI-tène",
           en: "fehr-BEE-ten",
@@ -1003,11 +1289,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To forbid / ban",
         },
         literal: {
-          fr: "ver- (interdire) + offrir",
+          fr: "ver- (mutation / écart / épuisement) + tendre une offre",
           en: "To offer away into ban",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe verboten).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe verboten).",
           en: "Forbidding actions uses Perfekt (Present Perfect): 'Der Arzt hat das Rauchen verboten' ('The doctor forbade smoking').",
         },
         clauses: {
@@ -1016,11 +1302,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "verbietet",
             closingToken: "",
             natural: {
-              fr: "The law prohibits parking.",
+              fr: "La loi interdit le stationnement.",
               en: "The law prohibits parking.",
             },
             literal: {
-              fr: "The law forbids the parking.",
+              fr: "La loi interdit [verbietet] le stationnement.",
               en: "The law forbids the parking.",
             },
           },
@@ -1029,11 +1315,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "verboten",
             natural: {
-              fr: "He forbade that.",
+              fr: "Il a interdit cela.",
               en: "He forbade that.",
             },
             literal: {
-              fr: "He has that forbidden.",
+              fr: "Il a cela interdit [verboten, sans ge-].",
               en: "He has that forbidden.",
             },
           },
@@ -1042,11 +1328,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "verbietet",
             closingToken: "",
             natural: {
-              fr: "I know that that is prohibited.",
+              fr: "Je sais que cela est interdit.",
               en: "I know that that is prohibited.",
             },
             literal: {
-              fr: "I know that one that forbids.",
+              fr: "Je sais qu'on cela interdit [verbietet].",
               en: "I know that one that forbids.",
             },
           },
@@ -1059,6 +1345,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     categoryId: "cat_trade",
     root: "fordern",
     syllables: "for·dern",
+    syllablesWithLength: "for·dern",
     vowelLengthHint: "SHORT",
     cefr: "B1",
     frequencyRank: 108,
@@ -1081,7 +1368,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens & Perfekt (auxiliaire hat, participe gefordert).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gefordert).",
       en: "Demanding rights uses Präsens, while past requests use Perfekt.",
     },
     derivatives: [
@@ -1092,15 +1379,16 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefix: "an-",
         verb: "anfordern",
         syllables: "an·for·dern",
+        syllablesWithLength: "an·for·dern",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "forderte",
         partizipII: "angefordert",
-        cefr: "B1",
-        frequencyRank: 799,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "B2",
+        frequencyRank: 318,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "ANE-for-dairne",
           en: "AHN-for-dern",
@@ -1110,12 +1398,16 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To request (documents/files)",
         },
         literal: {
-          fr: "an- (réclamer officiellement) + exiger",
+          fr: "an- (contact / mise en marche) + demander formellement",
           en: "To demand towards oneself",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (auxiliaire hat, participe angefordert).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angefordert).",
           en: 'Requesting documents uses Perfekt: "Ich habe die Unterlagen angefordert" ("I requested the documents").',
+        },
+        falseFriendAlert: {
+          fr: "Ne confonds pas fordern / anfordern (exiger / réclamer, sans tréma) et fördern (encourager / subventionner, avec ö).",
+          en: "Watch the umlaut: fordern / anfordern (no umlaut) = demand/request; fördern (with ö) = promote/fund.",
         },
         clauses: {
           hauptsatz: {
@@ -1123,11 +1415,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "fordert",
             closingToken: "an",
             natural: {
-              fr: "The company requests the reports.",
+              fr: "L'entreprise réclame les rapports.",
               en: "The company requests the reports.",
             },
             literal: {
-              fr: "The company demands the reports towards.",
+              fr: "La firme exige les rapports vers-elle [an].",
               en: "The company demands the reports towards.",
             },
           },
@@ -1136,11 +1428,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "habe",
             closingToken: "angefordert",
             natural: {
-              fr: "I requested the form.",
+              fr: "J'ai demandé officiellement le formulaire.",
               en: "I requested the form.",
             },
             literal: {
-              fr: "I have the form towards-demanded.",
+              fr: "J'ai le formulaire réclamé [an-ge-fordert].",
               en: "I have the form towards-demanded.",
             },
           },
@@ -1149,11 +1441,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "anforderst",
             closingToken: "",
             natural: {
-              fr: "Good that you are requesting the documents.",
+              fr: "C'est bien que tu demandes les pièces justificatives.",
               en: "Good that you are requesting the documents.",
             },
             literal: {
-              fr: "Good that you the documents towards-demand.",
+              fr: "Bien que tu les documents réclames [anforderst].",
               en: "Good that you the documents towards-demand.",
             },
           },
@@ -1166,15 +1458,16 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
         prefix: "er-",
         verb: "erfordern",
         syllables: "er·for·dern",
+        syllablesWithLength: "er·for·dern",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "forderte",
         partizipII: "erfordert",
-        cefr: "B1",
-        frequencyRank: 806,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "B2",
+        frequencyRank: 224,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "air-FOR-dairne",
           en: "ehr-FOR-dern",
@@ -1184,11 +1477,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To require / call for",
         },
         literal: {
-          fr: "er- (exiger) + exiger",
+          fr: "er- (aboutissement / conquête) + demander formellement",
           en: "To require out as prerequisite",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (auxiliaire hat, participe erfordert).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat, participe erfordert).",
           en: 'Necessity is spoken in Präsens: "Das erfordert viel Geduld" ("That requires a lot of patience").',
         },
         clauses: {
@@ -1197,11 +1490,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "erfordert",
             closingToken: "",
             natural: {
-              fr: "This work requires high concentration.",
+              fr: "Ce travail exige une grande concentration.",
               en: "This work requires high concentration.",
             },
             literal: {
-              fr: "This work requires much concentration.",
+              fr: "Ce travail requiert [erfordert] beaucoup de concentration.",
               en: "This work requires much concentration.",
             },
           },
@@ -1210,11 +1503,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "erfordert",
             natural: {
-              fr: "The project required a lot of courage.",
+              fr: "Le projet a demandé beaucoup de courage.",
               en: "The project required a lot of courage.",
             },
             literal: {
-              fr: "The project has much courage required.",
+              fr: "Le projet a beaucoup de courage requis [erfordert, sans ge-].",
               en: "The project has much courage required.",
             },
           },
@@ -1223,11 +1516,11 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "erfordert",
             closingToken: "",
             natural: {
-              fr: "I know that this task requires time.",
+              fr: "Je sais que cette tâche demande du temps.",
               en: "I know that this task requires time.",
             },
             literal: {
-              fr: "I know that this task time requires.",
+              fr: "Je sais que cette tâche du temps requiert [erfordert].",
               en: "I know that this task time requires.",
             },
           },

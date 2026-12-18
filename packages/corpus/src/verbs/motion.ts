@@ -6,6 +6,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     categoryId: "cat_motion",
     root: "gehen",
     syllables: "ge·hen",
+    syllablesWithLength: "gē·hen",
     vowelLengthHint: "LONG",
     cefr: "A1",
     frequencyRank: 9,
@@ -28,7 +29,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect) & Präsens (Present Tense)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Perfekt (Present Perfect) & Präsens (Present Tense) (auxiliaire ist, participe gegangen).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire ist, participe gegangen).",
       en: "Going somewhere in the past uses Perfekt (Present Perfect): 'Er ist nach Hause gegangen' ('He went home').",
     },
     derivatives: [
@@ -39,6 +40,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "aus-",
         verb: "ausgehen",
         syllables: "aus·ge·hen",
+        syllablesWithLength: "aus·gē·hen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "ist",
@@ -46,7 +48,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         praeteritumRoot: "ging",
         partizipII: "ausgegangen",
         cefr: "A1",
-        frequencyRank: 176,
+        frequencyRank: 125,
         cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "OUSS-gué-ène",
@@ -57,11 +59,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To go out / turn off / extinguish",
         },
         literal: {
-          fr: "aus- (sortir) + aller",
+          fr: "aus- (hors de / jusqu'au bout) + avancer à pied",
           en: "To go out",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire ist, participe ausgegangen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe ausgegangen).",
           en: "Going out socially in past uses Perfekt (Present Perfect): 'Wir sind gestern ausgegangen' ('We went out yesterday').",
         },
         clauses: {
@@ -70,11 +72,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "gehen",
             closingToken: "aus",
             natural: {
-              fr: "We are going out with friends tonight.",
+              fr: "Nous sortons avec des amis ce soir.",
               en: "We are going out with friends tonight.",
             },
             literal: {
-              fr: "We go tonight with friends out.",
+              fr: "Nous allons ce soir avec des amis dehors [aus].",
               en: "We go tonight with friends out.",
             },
           },
@@ -83,11 +85,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "ist",
             closingToken: "ausgegangen",
             natural: {
-              fr: "Suddenly the light went out.",
+              fr: "Soudain, la lumière s'est éteinte.",
               en: "Suddenly the light went out.",
             },
             literal: {
-              fr: "Suddenly the light is out-gone.",
+              fr: "Soudain est la lumière dehors-allée [aus-ge-gangen].",
               en: "Suddenly the light is out-gone.",
             },
           },
@@ -96,11 +98,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "ausgehen",
             closingToken: "",
             natural: {
-              fr: "Friday is the day when we go out.",
+              fr: "Le vendredi est le jour où nous sortons.",
               en: "Friday is the day when we go out.",
             },
             literal: {
-              fr: "Fridays is the day on which we out-go.",
+              fr: "Vendredi est le jour auquel nous dehors-allons [ausgehen].",
               en: "Fridays is the day on which we out-go.",
             },
           },
@@ -113,14 +115,15 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "ver-",
         verb: "vergehen",
         syllables: "ver·ge·hen",
+        syllablesWithLength: "ver·gē·hen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "ist",
-        valency: "-",
+        valency: "intransitiv",
         praeteritumRoot: "ging",
         partizipII: "vergangen",
-        cefr: "A1",
-        frequencyRank: 183,
+        cefr: "B1",
+        frequencyRank: 274,
         cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "fair-GUÉ-ène",
@@ -131,11 +134,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To pass / elapse (time)",
         },
         literal: {
-          fr: "ver- (s'écouler) + aller",
+          fr: "ver- (mutation / écart / épuisement) + avancer à pied",
           en: "To for-go / pass away",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire ist, participe vergangen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire ist, participe vergangen).",
           en: "Idioms use Präsens (Present Tense) ('Die Zeit vergeht schnell' : 'Time passes quickly') while past elapsed time uses Perfekt (Present Perfect) ('Ein Jahr ist vergangen' : 'A year has passed').",
         },
         clauses: {
@@ -144,11 +147,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "vergeht",
             closingToken: "",
             natural: {
-              fr: "Time flies by on vacation.",
+              fr: "Le temps file à toute vitesse en vacances.",
               en: "Time flies by on vacation.",
             },
             literal: {
-              fr: "The time for-goes in-the vacation like in-the flight.",
+              fr: "Le temps s'écoule [vergeht] en vacances comme en vol.",
               en: "The time for-goes in-the vacation like in-the flight.",
             },
           },
@@ -157,11 +160,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "ist",
             closingToken: "vergangen",
             natural: {
-              fr: "A year has passed since the meeting.",
+              fr: "Un an s'est écoulé depuis la rencontre.",
               en: "A year has passed since the meeting.",
             },
             literal: {
-              fr: "Since the meeting is a year for-gone.",
+              fr: "Depuis la rencontre est un an écoulé [vergangen, sans ge-].",
               en: "Since the meeting is a year for-gone.",
             },
           },
@@ -170,11 +173,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "vergehen",
             closingToken: "",
             natural: {
-              fr: "We don't notice how quickly hours pass.",
+              fr: "Nous ne remarquons pas à quelle vitesse les heures passent.",
               en: "We don't notice how quickly hours pass.",
             },
             literal: {
-              fr: "We notice not how quickly hours for-go.",
+              fr: "Nous remarquons pas combien vite les heures s'écoulent [vergehen].",
               en: "We notice not how quickly hours for-go.",
             },
           },
@@ -187,15 +190,16 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "an-",
         verb: "angehen",
         syllables: "an·ge·hen",
+        syllablesWithLength: "an·gē·hen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat/ist",
         valency: "+ Akk",
         praeteritumRoot: "ging",
         partizipII: "angegangen",
-        cefr: "B1",
-        frequencyRank: 190,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 212,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "ANE-gué-ène",
           en: "AHN-gay-en",
@@ -205,11 +209,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To concern / turn on",
         },
         literal: {
-          fr: "an- (concerner) + aller",
+          fr: "an- (contact / mise en marche) + avancer à pied",
           en: "To go at / touch upon",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (Present Tense) (auxiliaire hat/ist, participe angegangen).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat/ist, participe angegangen).",
           en: "The common idiom is overwhelmingly spoken in Präsens (Present Tense): 'Das geht dich nichts an' ('That is none of your business').",
         },
         clauses: {
@@ -218,11 +222,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "geht",
             closingToken: "an",
             natural: {
-              fr: "That is none of your business at all!",
+              fr: "Cela ne te regarde absolument pas !",
               en: "That is none of your business at all!",
             },
             literal: {
-              fr: "That goes you at-all nothing at!",
+              fr: "Cela va toi absolument rien au-contact [an] !",
               en: "That goes you at-all nothing at!",
             },
           },
@@ -231,11 +235,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "ist",
             closingToken: "angegangen",
             natural: {
-              fr: "The street light finally turned on.",
+              fr: "Le lampadaire s'est enfin allumé.",
               en: "The street light finally turned on.",
             },
             literal: {
-              fr: "The street light is finally at-gone.",
+              fr: "L'éclairage de rue est enfin en-marche-allé [an-ge-gangen].",
               en: "The street light is finally at-gone.",
             },
           },
@@ -244,12 +248,172 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "angeht",
             closingToken: "",
             natural: {
-              fr: "That is something that concerns everyone.",
+              fr: "C'est un sujet qui concerne tout le monde.",
               en: "That is something that concerns everyone.",
             },
             literal: {
-              fr: "That is something that all at-goes.",
+              fr: "C'est quelque chose qui tous touche [angeht].",
               en: "That is something that all at-goes.",
+            },
+          },
+        },
+      },
+      {
+        id: "lex_v_umgehen_sep_01",
+        rootId: "root_v_gehen",
+        prefixId: "pfx_um_dual",
+        prefix: "um-",
+        verb: "umgehen",
+        syllables: "um·ge·hen",
+        syllablesWithLength: "um·gē·hen",
+        stressedSyllableIndex: 0,
+        separability: "DUAL_STRESS",
+        pairLexemeId: "lex_v_umgehen_insep_01",
+        stressVariantNote: {
+          fr: "Accent sur um- (séparable, ist umgegangen) : gérer une situation ou traiter qqn.",
+          en: "Stress on um- (separable, ist umgegangen): handle / deal with.",
+        },
+        auxiliary: "ist",
+        valency: "mit + Dat",
+        praeteritumRoot: "ging",
+        partizipII: "umgegangen",
+        cefr: "B2",
+        frequencyRank: 220,
+        cornelsenTopicId: "corn_b2c1_wechselpraefixe",
+        phonetics: {
+          fr: "OUM-gué-ène",
+          en: "OOM-gay-en",
+        },
+        natural: {
+          fr: "gérer, composer avec (mit + Dat)",
+          en: "To deal with / handle",
+        },
+        literal: {
+          fr: "um- (échange circulaire) + aller avec",
+          en: "Go around with / handle",
+        },
+        spokenRegisterNote: {
+          fr: "Séparable avec sein au Perfekt : Er ist ruhig mit der Kritik umgegangen.",
+          en: "Separable with sein in Perfekt: Er ist ruhig mit der Kritik umgegangen.",
+        },
+        clauses: {
+          hauptsatz: {
+            germanPlain: "Sie geht sehr souverän mit schwierigen Kunden um.",
+            v2Token: "geht",
+            closingToken: "um",
+            natural: {
+              fr: "Elle gère très sereinement les clients difficiles.",
+              en: "She handles difficult clients with great poise.",
+            },
+            literal: {
+              fr: "Elle va très sereinement avec des clients difficiles autour [um].",
+              en: "She goes calmly with difficult clients around.",
+            },
+          },
+          perfekt: {
+            germanPlain: "Das Team ist professionell mit dem Druck umgegangen.",
+            v2Token: "ist",
+            closingToken: "umgegangen",
+            natural: {
+              fr: "L'équipe a géré la pression de façon professionnelle.",
+              en: "The team dealt with the pressure professionally.",
+            },
+            literal: {
+              fr: "L'équipe est avec la pression gérée [um-ge-gangen].",
+              en: "The team is with the pressure around-gone.",
+            },
+          },
+          nebensatz: {
+            germanPlain: "Man merkt, wie gut er mit Zahlen umgeht.",
+            v2Token: "wie",
+            closingToken: "umgeht",
+            natural: {
+              fr: "On remarque à quel point il manie bien les chiffres.",
+              en: "You can tell how well he handles numbers.",
+            },
+            literal: {
+              fr: "On remarque combien bien il avec les chiffres manie [umgeht].",
+              en: "One notices how well he with numbers deals.",
+            },
+          },
+        },
+      },
+      {
+        id: "lex_v_umgehen_insep_01",
+        rootId: "root_v_gehen",
+        prefixId: "pfx_um_dual",
+        prefix: "um-",
+        verb: "umgehen",
+        syllables: "um·ge·hen",
+        syllablesWithLength: "um·gē·hen",
+        stressedSyllableIndex: 1,
+        separability: "DUAL_STRESS",
+        pairLexemeId: "lex_v_umgehen_sep_01",
+        stressVariantNote: {
+          fr: "Accent sur -ge- (inséparable, hat umgangen) : contourner une règle ou un obstacle.",
+          en: "Stress on -ge- (inseparable, hat umgangen): circumvent / bypass a rule.",
+        },
+        auxiliary: "hat",
+        valency: "+ Akk",
+        praeteritumRoot: "ging",
+        partizipII: "umgangen",
+        cefr: "C1",
+        frequencyRank: 430,
+        cornelsenTopicId: "corn_b2c1_wechselpraefixe",
+        phonetics: {
+          fr: "oum-GUÉ-ène",
+          en: "oom-GAY-en",
+        },
+        natural: {
+          fr: "contourner (une règle, un problème)",
+          en: "To circumvent / bypass",
+        },
+        literal: {
+          fr: "um- (autour) + marcher autour pour éviter",
+          en: "Walk around to evade",
+        },
+        spokenRegisterNote: {
+          fr: "Inséparable avec haben et sans -ge- : Er hat die Vorschrift umgangen.",
+          en: "Inseparable with haben and no -ge-: Er hat die Vorschrift umgangen.",
+        },
+        clauses: {
+          hauptsatz: {
+            germanPlain: "Man darf diese Sicherheitskontrolle niemals umgehen.",
+            v2Token: "darf",
+            closingToken: "umgehen",
+            natural: {
+              fr: "On ne doit jamais contourner ce contrôle de sécurité.",
+              en: "One must never bypass this security control.",
+            },
+            literal: {
+              fr: "On ne peut ce contrôle jamais contourner [umgehen].",
+              en: "One may this control never circumvent.",
+            },
+          },
+          perfekt: {
+            germanPlain: "Der Anbieter hat das Verbot geschickt umgangen.",
+            v2Token: "hat",
+            closingToken: "umgangen",
+            natural: {
+              fr: "Le fournisseur a habilement contourné l'interdiction.",
+              en: "The vendor cleverly circumvented the prohibition.",
+            },
+            literal: {
+              fr: "Le fournisseur a l'interdiction contourné [umgangen, sans ge-].",
+              en: "The vendor has the ban circumvented.",
+            },
+          },
+          nebensatz: {
+            germanPlain: "Der Prüfer fragt, warum die Firma die Regel umging.",
+            v2Token: "warum",
+            closingToken: "umging",
+            natural: {
+              fr: "L'auditeur demande pourquoi l'entreprise a contourné la règle.",
+              en: "The auditor asks why the company bypassed the rule.",
+            },
+            literal: {
+              fr: "L'auditeur demande pourquoi la firme la règle contourna [umging].",
+              en: "The auditor asks why the firm the rule bypassed.",
             },
           },
         },
@@ -261,6 +425,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     categoryId: "cat_motion",
     root: "kommen",
     syllables: "kom·men",
+    syllablesWithLength: "kom·men",
     vowelLengthHint: "SHORT",
     cefr: "A1",
     frequencyRank: 12,
@@ -283,7 +448,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire ist, participe gekommen).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire ist, participe gekommen).",
       en: "Native speakers use Präsens (Present Tense) for present/future coming ('Er kommt' : 'He is coming') and Perfekt (Present Perfect) for past arrival ('Er ist gekommen' : 'He has come').",
     },
     derivatives: [
@@ -294,6 +459,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "an-",
         verb: "ankommen",
         syllables: "an·kom·men",
+        syllablesWithLength: "an·kom·men",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "ist",
@@ -301,7 +467,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         praeteritumRoot: "kam",
         partizipII: "angekommen",
         cefr: "A1",
-        frequencyRank: 22,
+        frequencyRank: 42,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "ANE-kom-mène",
@@ -312,11 +478,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To arrive",
         },
         literal: {
-          fr: "an- (arriver à destination) + venir",
+          fr: "an- (contact / mise en marche) + se déplacer vers ici",
           en: "To come at [destination]",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire ist, participe angekommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe angekommen).",
           en: "Native speakers use Perfekt (Present Perfect) ~90% of the time in conversation: 'Der Zug ist angekommen' ('The train arrived / has arrived') rather than 'Der Zug kam an' ('The train arrived').",
         },
         clauses: {
@@ -325,11 +491,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "kommt",
             closingToken: "an",
             natural: {
-              fr: "The train arrives in Berlin at 8 o'clock.",
+              fr: "Le train arrive à Berlin à 8 h.",
               en: "The train arrives in Berlin at 8 o'clock.",
             },
             literal: {
-              fr: "The train comes at 8 o'clock in Berlin at [destination].",
+              fr: "Le train vient à 8 h dans Berlin au-contact [an].",
               en: "The train comes at 8 o'clock in Berlin at [destination].",
             },
           },
@@ -338,11 +504,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "ist",
             closingToken: "angekommen",
             natural: {
-              fr: "The train arrived in Berlin on time.",
+              fr: "Le train est arrivé à l'heure à Berlin.",
               en: "The train arrived in Berlin on time.",
             },
             literal: {
-              fr: "The train is on time in Berlin at-come [arrived].",
+              fr: "Le train est ponctuellement à Berlin au-contact-venu [an-ge-kommen].",
               en: "The train is on time in Berlin at-come [arrived].",
             },
           },
@@ -351,11 +517,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "ankommt",
             closingToken: "",
             natural: {
-              fr: "I know that the train arrives at 8 o'clock.",
+              fr: "Je sais que le train arrive à 8 h.",
               en: "I know that the train arrives at 8 o'clock.",
             },
             literal: {
-              fr: "I know that the train at 8 o'clock at-comes.",
+              fr: "Je sais que le train à 8 h au-contact-vient [ankommt].",
               en: "I know that the train at 8 o'clock at-comes.",
             },
           },
@@ -368,14 +534,15 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "ab-",
         verb: "abkommen",
         syllables: "ab·kom·men",
+        syllablesWithLength: "ab·kom·men",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "ist",
         valency: "von + Dat",
         praeteritumRoot: "kam",
         partizipII: "abgekommen",
-        cefr: "B1",
-        frequencyRank: 29,
+        cefr: "B2",
+        frequencyRank: 520,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "ABE-kom-mène",
@@ -386,11 +553,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To deviate / stray off course",
         },
         literal: {
-          fr: "ab- (dévier) + venir",
+          fr: "ab- (détachement / retrait) + se déplacer vers ici",
           en: "To come off [path]",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire ist, participe abgekommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe abgekommen).",
           en: "In spoken German, Perfekt (Present Perfect) is used to describe completed events: 'Das Auto ist abgekommen' ('The car strayed off / ran off').",
         },
         clauses: {
@@ -399,11 +566,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "kommt",
             closingToken: "ab",
             natural: {
-              fr: "The car strays off the road.",
+              fr: "La voiture sort de la route.",
               en: "The car strays off the road.",
             },
             literal: {
-              fr: "The car comes off the road off.",
+              fr: "La voiture vient hors de la route à-l'écart [ab].",
               en: "The car comes off the road off.",
             },
           },
@@ -412,11 +579,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "ist",
             closingToken: "abgekommen",
             natural: {
-              fr: "The vehicle strayed from the path.",
+              fr: "Le véhicule a dévié du chemin.",
               en: "The vehicle strayed from the path.",
             },
             literal: {
-              fr: "The vehicle is off the path off-come.",
+              fr: "Le véhicule est du chemin à-l'écart-venu [ab-ge-kommen].",
               en: "The vehicle is off the path off-come.",
             },
           },
@@ -425,11 +592,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "abkommt",
             closingToken: "",
             natural: {
-              fr: "It is dangerous when one strays from the path.",
+              fr: "C'est dangereux quand on s'écarte du chemin.",
               en: "It is dangerous when one strays from the path.",
             },
             literal: {
-              fr: "It is dangerous when one off the path off-comes.",
+              fr: "C'est dangereux quand on du chemin à-l'écart-vient [abkommt].",
               en: "It is dangerous when one off the path off-comes.",
             },
           },
@@ -442,14 +609,15 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "mit-",
         verb: "mitkommen",
         syllables: "mit·kom·men",
+        syllablesWithLength: "mit·kom·men",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "ist",
         valency: "mit + Dat",
         praeteritumRoot: "kam",
         partizipII: "mitgekommen",
-        cefr: "B1",
-        frequencyRank: 36,
+        cefr: "A1",
+        frequencyRank: 88,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "MIT-kom-mène",
@@ -460,11 +628,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To come along / accompany",
         },
         literal: {
-          fr: "mit- (venir avec) + venir",
+          fr: "mit- (avec / conjointement) + se déplacer vers ici",
           en: "To come with",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire ist, participe mitgekommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire ist, participe mitgekommen).",
           en: "Extremely common in Präsens (Present Tense) invitations ('Kommst du mit?' : 'Are you coming along?') and Perfekt (Present Perfect) for completed actions ('Er ist mitgekommen' : 'He came along').",
         },
         clauses: {
@@ -473,11 +641,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "kommt",
             closingToken: "mit",
             natural: {
-              fr: "Lukas is coming along to the cinema tonight.",
+              fr: "Lukas nous accompagne au cinéma ce soir.",
               en: "Lukas is coming along to the cinema tonight.",
             },
             literal: {
-              fr: "Lukas comes tonight into the cinema with.",
+              fr: "Lukas vient ce soir au cinéma avec [mit].",
               en: "Lukas comes tonight into the cinema with.",
             },
           },
@@ -486,11 +654,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "ist",
             closingToken: "mitgekommen",
             natural: {
-              fr: "Lukas was happy to come along yesterday.",
+              fr: "Lukas est volontiers venu avec nous hier.",
               en: "Lukas was happy to come along yesterday.",
             },
             literal: {
-              fr: "Lukas is yesterday gladly with-come.",
+              fr: "Lukas est hier volontiers avec-venu [mit-ge-kommen].",
               en: "Lukas is yesterday gladly with-come.",
             },
           },
@@ -499,11 +667,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "mitkommt",
             closingToken: "",
             natural: {
-              fr: "Ask him if he is coming along to the cinema.",
+              fr: "Demande-lui s'il vient avec nous au cinéma.",
               en: "Ask him if he is coming along to the cinema.",
             },
             literal: {
-              fr: "Ask him if he into the cinema with-comes.",
+              fr: "Demande-lui s'il au cinéma avec-vient [mitkommt].",
               en: "Ask him if he into the cinema with-comes.",
             },
           },
@@ -515,7 +683,8 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefixId: "pfx_zurueck_sep",
         prefix: "zurück-",
         verb: "zurückkommen",
-        syllables: "zurück·kom·men",
+        syllables: "zu·rück·kom·men",
+        syllablesWithLength: "zu·rück·kom·men",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "ist",
@@ -523,7 +692,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         praeteritumRoot: "kam",
         partizipII: "zurückgekommen",
         cefr: "A1",
-        frequencyRank: 43,
+        frequencyRank: 94,
         cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "tsou-RUKE-kom-mène",
@@ -534,11 +703,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To return / come back",
         },
         literal: {
-          fr: "zurück- (revenir) + venir",
+          fr: "zurück- (retour en arrière) + se déplacer vers ici",
           en: "To come back",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire ist, participe zurückgekommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe zurückgekommen).",
           en: "Native speakers prefer Perfekt (Present Perfect) in daily conversation: 'Er ist gestern zurückgekommen' ('He returned yesterday').",
         },
         clauses: {
@@ -547,11 +716,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "kommst",
             closingToken: "zurück",
             natural: {
-              fr: "When are you returning from vacation?",
+              fr: "Quand reviens-tu de vacances ?",
               en: "When are you returning from vacation?",
             },
             literal: {
-              fr: "When come you out of the vacation back?",
+              fr: "Quand viens-tu hors des vacances en-retour [zurück] ?",
               en: "When come you out of the vacation back?",
             },
           },
@@ -560,11 +729,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "ist",
             closingToken: "zurückgekommen",
             natural: {
-              fr: "He returned late yesterday evening.",
+              fr: "Il est rentré tard hier soir.",
               en: "He returned late yesterday evening.",
             },
             literal: {
-              fr: "He is yesterday late evening back-come.",
+              fr: "Il est hier tard soir en-retour-venu [zurück-ge-kommen].",
               en: "He is yesterday late evening back-come.",
             },
           },
@@ -573,11 +742,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "zurückkommst",
             closingToken: "",
             natural: {
-              fr: "I will be happy when you return soon.",
+              fr: "Je me réjouis que tu reviennes bientôt.",
               en: "I will be happy when you return soon.",
             },
             literal: {
-              fr: "I rejoice myself when you soon back-come.",
+              fr: "Je me réjouis quand tu bientôt en-retour-viens [zurückkommst].",
               en: "I rejoice myself when you soon back-come.",
             },
           },
@@ -590,6 +759,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "aus-",
         verb: "auskommen",
         syllables: "aus·kom·men",
+        syllablesWithLength: "aus·kom·men",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "ist",
@@ -597,7 +767,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         praeteritumRoot: "kam",
         partizipII: "ausgekommen",
         cefr: "B1",
-        frequencyRank: 50,
+        frequencyRank: 295,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "OUSS-kom-mène",
@@ -608,11 +778,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To get along / manage with",
         },
         literal: {
-          fr: "aus- (s'en sortir) + venir",
+          fr: "aus- (hors de / jusqu'au bout) + se déplacer vers ici",
           en: "To come out [with/manage]",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (Present Tense) (auxiliaire ist, participe ausgekommen).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire ist, participe ausgekommen).",
           en: "Most commonly spoken in Präsens (Present Tense) to state current living states: 'Er kommt gut mit dem Geld aus' ('He gets by well with the money').",
         },
         clauses: {
@@ -621,11 +791,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "kommt",
             closingToken: "aus",
             natural: {
-              fr: "He manages well on his budget.",
+              fr: "Il s'en sort bien avec son budget.",
               en: "He manages well on his budget.",
             },
             literal: {
-              fr: "He comes with his budget well out.",
+              fr: "Il vient avec son budget bien jusqu'au-bout [aus].",
               en: "He comes with his budget well out.",
             },
           },
@@ -634,11 +804,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "sind",
             closingToken: "ausgekommen",
             natural: {
-              fr: "They always got along well with each other.",
+              fr: "Ils se sont toujours bien entendus.",
               en: "They always got along well with each other.",
             },
             literal: {
-              fr: "They are always well with-one-another out-come.",
+              fr: "Ils sont toujours bien l'un-avec-l'autre dehors-venus [aus-ge-kommen].",
               en: "They are always well with-one-another out-come.",
             },
           },
@@ -647,11 +817,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "auskommt",
             closingToken: "",
             natural: {
-              fr: "It is important that people get along well with each other.",
+              fr: "Il est important que l'on s'entende bien.",
               en: "It is important that people get along well with each other.",
             },
             literal: {
-              fr: "It is important that one well with-one-another out-comes.",
+              fr: "Il est important qu'on bien ensemble dehors-vienne [auskommt].",
               en: "It is important that one well with-one-another out-comes.",
             },
           },
@@ -664,15 +834,16 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "be-",
         verb: "bekommen",
         syllables: "be·kom·men",
+        syllablesWithLength: "be·kom·men",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "kam",
         partizipII: "bekommen",
-        cefr: "B1",
-        frequencyRank: 57,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A1",
+        frequencyRank: 28,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "bEU-kom-mène",
           en: "be-KOM-men",
@@ -682,12 +853,16 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To receive / get",
         },
         literal: {
-          fr: "be- (recevoir) + venir",
+          fr: "be- (cible directe (Acc.)) + se déplacer vers ici",
           en: "To come-by / receive",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) & Präsens (Present Tense) (auxiliaire hat, participe bekommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe bekommen).",
           en: "In conversational German, past receiving is Perfekt (Present Perfect): 'Ich habe ein Paket bekommen' ('I received a package').",
+        },
+        falseFriendAlert: {
+          fr: "Faux-ami majeur : bekommen = recevoir / obtenir, jamais 'devenir' (werden).",
+          en: "Major false friend: bekommen means 'to receive/get', never 'to become' (werden).",
         },
         clauses: {
           hauptsatz: {
@@ -695,11 +870,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "bekommt",
             closingToken: "",
             natural: {
-              fr: "He will receive an important letter tomorrow.",
+              fr: "Il reçoit demain une lettre importante.",
               en: "He will receive an important letter tomorrow.",
             },
             literal: {
-              fr: "He receives tomorrow an important letter.",
+              fr: "Il reçoit [cible directe be-] demain une lettre importante.",
               en: "He receives tomorrow an important letter.",
             },
           },
@@ -708,11 +883,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "habe",
             closingToken: "bekommen",
             natural: {
-              fr: "I received great news.",
+              fr: "J'ai reçu une excellente nouvelle.",
               en: "I received great news.",
             },
             literal: {
-              fr: "I have a great message received.",
+              fr: "J'ai une superbe nouvelle reçu [bekommen, sans ge-].",
               en: "I have a great message received.",
             },
           },
@@ -721,18 +896,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "bekommt",
             closingToken: "",
             natural: {
-              fr: "He is happy because he is getting a gift.",
+              fr: "Il est content parce qu'il reçoit un cadeau.",
               en: "He is happy because he is getting a gift.",
             },
             literal: {
-              fr: "He rejoices himself because he a gift receives.",
+              fr: "Il se réjouit parce qu'il un cadeau reçoit [bekommt].",
               en: "He rejoices himself because he a gift receives.",
             },
           },
-        },
-        falseFriendAlert: {
-          fr: "Faux-ami majeur : bekommen = recevoir / obtenir, jamais 'devenir' (werden).",
-          en: "Major false friend: bekommen means 'to receive/get', never 'to become' (werden).",
         },
       },
       {
@@ -742,6 +913,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "vor-",
         verb: "vorkommen",
         syllables: "vor·kom·men",
+        syllablesWithLength: "vōr·kom·men",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "ist",
@@ -749,22 +921,22 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         praeteritumRoot: "kam",
         partizipII: "vorgekommen",
         cefr: "B1",
-        frequencyRank: 64,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        frequencyRank: 178,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "FOR-kom-mène",
           en: "FOHR-kom-men",
         },
         natural: {
-          fr: "se produire, arriver",
+          fr: "se produire, sembler",
           en: "To happen / seem to someone",
         },
         literal: {
-          fr: "vor- (se produire) + venir",
+          fr: "vor- (devant / à l'avance) + se déplacer vers ici",
           en: "To come forward / occur",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire ist, participe vorgekommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire ist, participe vorgekommen).",
           en: "Used in Präsens (Present Tense) for impressions ('Das kommt mir bekannt vor' : 'That seems familiar to me') and Perfekt (Present Perfect) for past occurrences ('Das ist vorgekommen' : 'That occurred / happened').",
         },
         clauses: {
@@ -773,11 +945,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "kommt",
             closingToken: "vor",
             natural: {
-              fr: "That seems very familiar to me.",
+              fr: "Cela me semble très familier.",
               en: "That seems very familiar to me.",
             },
             literal: {
-              fr: "That comes to-me very known forward.",
+              fr: "Cela vient à-moi très connu devant [vor].",
               en: "That comes to-me very known forward.",
             },
           },
@@ -786,11 +958,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "ist",
             closingToken: "vorgekommen",
             natural: {
-              fr: "Such a thing has never happened before.",
+              fr: "Une telle chose ne s'est encore jamais produite.",
               en: "Such a thing has never happened before.",
             },
             literal: {
-              fr: "Such a thing is yet never forward-come.",
+              fr: "Pareille chose n'est encore jamais devant-venue [vor-ge-kommen].",
               en: "Such a thing is yet never forward-come.",
             },
           },
@@ -799,11 +971,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "vorkommen",
             closingToken: "",
             natural: {
-              fr: "It is possible that mistakes occur.",
+              fr: "Il se peut que des erreurs surviennent.",
               en: "It is possible that mistakes occur.",
             },
             literal: {
-              fr: "It can be that mistakes forward-come.",
+              fr: "Il peut être que des erreurs devant-viennent [vorkommen].",
               en: "It can be that mistakes forward-come.",
             },
           },
@@ -816,6 +988,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     categoryId: "cat_motion",
     root: "fahren",
     syllables: "fah·ren",
+    syllablesWithLength: "fāh·ren",
     vowelLengthHint: "LONG",
     cefr: "A1",
     frequencyRank: 24,
@@ -833,12 +1006,12 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
       en: "To drive / travel by vehicle",
     },
     literal: {
-      fr: "se déplacer sur roues/rails",
+      fr: "se déplacer sur roues ou rails",
       en: "To move with a vehicle / drive",
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Perfekt (Present Perfect) (auxiliaire ist, participe gefahren).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire ist, participe gefahren).",
       en: "Driven movement in the past almost strictly uses Perfekt (Present Perfect): 'Ich bin gefahren' ('I drove / travelled').",
     },
     derivatives: [
@@ -849,14 +1022,15 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "ab-",
         verb: "abfahren",
         syllables: "ab·fah·ren",
+        syllablesWithLength: "ab·fāh·ren",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "ist",
         valency: "von + Dat",
         praeteritumRoot: "fuhr",
         partizipII: "abgefahren",
-        cefr: "B1",
-        frequencyRank: 71,
+        cefr: "A1",
+        frequencyRank: 105,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "ABE-far-ène",
@@ -867,11 +1041,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To depart / leave",
         },
         literal: {
-          fr: "ab- (partir) + rouler",
+          fr: "ab- (détachement / retrait) + se déplacer sur roues ou rails",
           en: "To drive off / depart",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire ist, participe abgefahren).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe abgefahren).",
           en: "Past departures use Perfekt (Present Perfect): 'Der Zug ist abgefahren' ('The train departed / left').",
         },
         clauses: {
@@ -880,11 +1054,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "fährt",
             closingToken: "ab",
             natural: {
-              fr: "The train departs on time at 09:15.",
+              fr: "L'ICE part à l'heure à 9 h 15.",
               en: "The train departs on time at 09:15.",
             },
             literal: {
-              fr: "The ICE train drives on-time at 09:15 off.",
+              fr: "L'ICE roule ponctuellement à 09:15 au-départ [ab].",
               en: "The ICE train drives on-time at 09:15 off.",
             },
           },
@@ -893,11 +1067,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "ist",
             closingToken: "abgefahren",
             natural: {
-              fr: "The bus departed five minutes ago.",
+              fr: "Le bus est parti il y a cinq minutes.",
               en: "The bus departed five minutes ago.",
             },
             literal: {
-              fr: "The bus is ago five minutes off-driven.",
+              fr: "Le bus est il y a cinq minutes au-départ-roulé [ab-ge-fahren].",
               en: "The bus is ago five minutes off-driven.",
             },
           },
@@ -906,11 +1080,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "abfährt",
             closingToken: "",
             natural: {
-              fr: "Hurry up before the train departs!",
+              fr: "Dépêche-toi avant que le train ne parte !",
               en: "Hurry up before the train departs!",
             },
             literal: {
-              fr: "Hurry yourself before the train off-drives!",
+              fr: "Hâte-toi avant que le train au-départ-roule [abfährt] !",
               en: "Hurry yourself before the train off-drives!",
             },
           },
@@ -923,14 +1097,15 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "los-",
         verb: "losfahren",
         syllables: "los·fah·ren",
+        syllablesWithLength: "lōs·fāh·ren",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "ist",
-        valency: "-",
+        valency: "intransitiv",
         praeteritumRoot: "fuhr",
         partizipII: "losgefahren",
-        cefr: "A1",
-        frequencyRank: 78,
+        cefr: "A2",
+        frequencyRank: 230,
         cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "LOSS-far-ène",
@@ -941,11 +1116,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To start driving / set off",
         },
         literal: {
-          fr: "los- (démarrer) + rouler",
+          fr: "los- (départ brusque / élan) + se déplacer sur roues ou rails",
           en: "To drive loose / set off",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire ist, participe losgefahren).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe losgefahren).",
           en: "Setting off in a car is spoken in Perfekt (Present Perfect): 'Wir sind losgefahren' ('We set off / drove off').",
         },
         clauses: {
@@ -954,11 +1129,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "fahren",
             closingToken: "los",
             natural: {
-              fr: "We are setting off in the car right now.",
+              fr: "Nous démarrons tout de suite en voiture.",
               en: "We are setting off in the car right now.",
             },
             literal: {
-              fr: "We drive now immediately with the car loose.",
+              fr: "Nous roulons maintenant aussitôt avec l'auto en-élan [los].",
               en: "We drive now immediately with the car loose.",
             },
           },
@@ -967,11 +1142,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "sind",
             closingToken: "losgefahren",
             natural: {
-              fr: "They set off early in the morning.",
+              fr: "Ils ont pris la route tôt ce matin.",
               en: "They set off early in the morning.",
             },
             literal: {
-              fr: "They are already early in-the morning loose-driven.",
+              fr: "Ils sont déjà tôt au matin en-élan-roulés [los-ge-fahren].",
               en: "They are already early in-the morning loose-driven.",
             },
           },
@@ -980,11 +1155,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "losfährst",
             closingToken: "",
             natural: {
-              fr: "Call me when you start driving.",
+              fr: "Appelle-moi quand tu démarres.",
               en: "Call me when you start driving.",
             },
             literal: {
-              fr: "Call me up when you loose-drive.",
+              fr: "Appelle-moi quand tu en-élan-roules [losfährst].",
               en: "Call me up when you loose-drive.",
             },
           },
@@ -997,6 +1172,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "er-",
         verb: "erfahren",
         syllables: "er·fah·ren",
+        syllablesWithLength: "er·fāh·ren",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
@@ -1004,8 +1180,8 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         praeteritumRoot: "fuhr",
         partizipII: "erfahren",
         cefr: "B1",
-        frequencyRank: 85,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        frequencyRank: 142,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "air-FAR-ène",
           en: "ehr-FAH-ren",
@@ -1015,11 +1191,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To learn / find out / experience",
         },
         literal: {
-          fr: "er- (apprendre une nouvelle) + rouler",
+          fr: "er- (aboutissement / conquête) + se déplacer sur roues ou rails",
           en: "To out-drive / acquire by experience",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe erfahren).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe erfahren).",
           en: "Finding out news in spoken German uses Perfekt (Present Perfect): 'Ich habe es gestern erfahren' ('I found out about it yesterday').",
         },
         clauses: {
@@ -1028,11 +1204,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "erfahre",
             closingToken: "",
             natural: {
-              fr: "I will find out the exam result today.",
+              fr: "J'apprends aujourd'hui le résultat de l'examen.",
               en: "I will find out the exam result today.",
             },
             literal: {
-              fr: "I experience today the result of-the exam.",
+              fr: "Je découvre [er-] aujourd'hui le résultat de l'examen.",
               en: "I experience today the result of-the exam.",
             },
           },
@@ -1041,11 +1217,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "erfahren",
             natural: {
-              fr: "He only learned the truth yesterday.",
+              fr: "Il n'a appris la vérité qu'hier.",
               en: "He only learned the truth yesterday.",
             },
             literal: {
-              fr: "He has only yesterday the truth experienced.",
+              fr: "Il a seulement hier la vérité appris [erfahren, sans ge-].",
               en: "He has only yesterday the truth experienced.",
             },
           },
@@ -1054,11 +1230,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "erfahre",
             closingToken: "",
             natural: {
-              fr: "As soon as I find out more, I will let you know.",
+              fr: "Dès que j'en apprends davantage, je fais signe.",
               en: "As soon as I find out more, I will let you know.",
             },
             literal: {
-              fr: "As-soon-as I more learn, give I notice.",
+              fr: "Dès que je plus apprends [erfahre], donne-je avis.",
               en: "As-soon-as I more learn, give I notice.",
             },
           },
@@ -1070,15 +1246,16 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefixId: "pfx_zurueck_sep",
         prefix: "zurück-",
         verb: "zurückfahren",
-        syllables: "zurück·fah·ren",
+        syllables: "zu·rück·fah·ren",
+        syllablesWithLength: "zu·rück·fāh·ren",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "ist",
         valency: "nach + Dat",
         praeteritumRoot: "fuhr",
         partizipII: "zurückgefahren",
-        cefr: "B1",
-        frequencyRank: 92,
+        cefr: "A2",
+        frequencyRank: 265,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "tsou-RUKE-far-ène",
@@ -1089,11 +1266,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To drive back / return by vehicle",
         },
         literal: {
-          fr: "zurück- (rentrer en véhicule) + rouler",
+          fr: "zurück- (retour en arrière) + se déplacer sur roues ou rails",
           en: "To drive back",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire ist, participe zurückgefahren).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe zurückgefahren).",
           en: "Returning home by vehicle uses Perfekt (Present Perfect): 'Wir sind zurückgefahren' ('We drove back / returned').",
         },
         clauses: {
@@ -1102,11 +1279,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "fahren",
             closingToken: "zurück",
             natural: {
-              fr: "On Sunday we are driving back to Munich.",
+              fr: "Dimanche, nous rentrons à Munich en voiture.",
               en: "On Sunday we are driving back to Munich.",
             },
             literal: {
-              fr: "On Sunday drive we to Munich back.",
+              fr: "Dimanche roulons-nous vers Munich en-retour [zurück].",
               en: "On Sunday drive we to Munich back.",
             },
           },
@@ -1115,11 +1292,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "sind",
             closingToken: "zurückgefahren",
             natural: {
-              fr: "We drove back late at night.",
+              fr: "Nous sommes rentrés tard dans la nuit.",
               en: "We drove back late at night.",
             },
             literal: {
-              fr: "We are late at-night back-driven.",
+              fr: "Nous sommes tard la nuit en-retour-roulés [zurück-ge-fahren].",
               en: "We are late at-night back-driven.",
             },
           },
@@ -1128,11 +1305,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "zurückfuhren",
             closingToken: "",
             natural: {
-              fr: "It was exhausting when we drove back.",
+              fr: "C'était épuisant quand nous sommes rentrés.",
               en: "It was exhausting when we drove back.",
             },
             literal: {
-              fr: "It was tiring when we back-drove.",
+              fr: "C'était fatigant lorsque nous en-retour-roulions [zurückfuhren].",
               en: "It was tiring when we back-drove.",
             },
           },
@@ -1145,14 +1322,15 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "mit-",
         verb: "mitfahren",
         syllables: "mit·fah·ren",
+        syllablesWithLength: "mit·fāh·ren",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "ist",
         valency: "bei + Dat",
         praeteritumRoot: "fuhr",
         partizipII: "mitgefahren",
-        cefr: "B1",
-        frequencyRank: 99,
+        cefr: "A1",
+        frequencyRank: 195,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "MIT-far-ène",
@@ -1163,11 +1341,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To ride along / go with",
         },
         literal: {
-          fr: "mit- (faire route avec) + rouler",
+          fr: "mit- (avec / conjointement) + se déplacer sur roues ou rails",
           en: "To drive with",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire ist, participe mitgefahren).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe mitgefahren).",
           en: "Riding along uses Perfekt (Present Perfect): 'Er ist im Auto mitgefahren' ('He rode along in the car').",
         },
         clauses: {
@@ -1176,11 +1354,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "fährt",
             closingToken: "mit",
             natural: {
-              fr: "He rides along with us.",
+              fr: "Il fait la route avec nous.",
               en: "He rides along with us.",
             },
             literal: {
-              fr: "He drives with us with.",
+              fr: "Il roule avec nous ensemble [mit].",
               en: "He drives with us with.",
             },
           },
@@ -1189,11 +1367,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "ist",
             closingToken: "mitgefahren",
             natural: {
-              fr: "She rode along.",
+              fr: "Elle a voyagé avec nous.",
               en: "She rode along.",
             },
             literal: {
-              fr: "She is with-driven.",
+              fr: "Elle est avec-roulée [mit-ge-fahren].",
               en: "She is with-driven.",
             },
           },
@@ -1202,11 +1380,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "mitfahren",
             closingToken: "",
             natural: {
-              fr: "Ask if you can ride along.",
+              fr: "Demande si tu peux monter avec nous.",
               en: "Ask if you can ride along.",
             },
             literal: {
-              fr: "Ask if you with-drive can.",
+              fr: "Demande si tu avec-rouler [mitfahren] peux.",
               en: "Ask if you with-drive can.",
             },
           },
@@ -1218,13 +1396,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefixId: "pfx_um_dual",
         prefix: "um-",
         verb: "umfahren",
-        syllables: "ÚM·fah·ren",
+        syllables: "um·fah·ren",
+        syllablesWithLength: "um·fāh·ren",
         stressedSyllableIndex: 0,
         separability: "DUAL_STRESS",
         pairLexemeId: "lex_v_umfahren_insep_01",
         stressVariantNote: {
-          fr: "Accent sur ÚM- (séparable) : percuter et renverser physiquement.",
-          en: "Stress on ÚM- (separable): hit and knock down with a vehicle.",
+          fr: "Accent sur um- (séparable, avec -ge-) : percuter et renverser.",
+          en: "Stress on um- (separable, takes -ge-): hit and knock down.",
         },
         auxiliary: "hat",
         valency: "+ Akk",
@@ -1242,7 +1421,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To run over / knock down",
         },
         literal: {
-          fr: "rouler de façon à faire basculer (ÚM)",
+          fr: "um- (bascule) + rouler pour faire tomber",
           en: "Drive so as to topple over",
         },
         spokenRegisterNote: {
@@ -1255,11 +1434,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "fährt",
             closingToken: "um",
             natural: {
-              fr: "La camionnette renverse le panneau.",
+              fr: "La camionnette renverse le panneau de signalisation.",
               en: "The delivery van knocks over the road sign.",
             },
             literal: {
-              fr: "La camionnette roule le panneau à terre.",
+              fr: "La camionnette roule le panneau à-terre [um].",
               en: "The van drives the sign over.",
             },
           },
@@ -1272,21 +1451,21 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
               en: "The delivery van knocked over the sign.",
             },
             literal: {
-              fr: "A le panneau renversé (um-ge-fahren).",
-              en: "Has knocked-over the sign.",
+              fr: "La camionnette a le panneau renversé [um-ge-fahren].",
+              en: "The van has knocked-over the sign.",
             },
           },
           nebensatz: {
-            germanPlain: "Ich sah, weil der Lieferwagen das Schild umfuhr.",
-            v2Token: "weil",
+            germanPlain: "Ich sah genau, wie der Lieferwagen das Schild umfuhr.",
+            v2Token: "wie",
             closingToken: "umfuhr",
             natural: {
-              fr: "J'ai vu quand la camionnette a renversé le panneau.",
-              en: "I saw as the van knocked over the sign.",
+              fr: "J'ai vu exactement comment la camionnette a renversé le panneau.",
+              en: "I saw exactly how the delivery van knocked over the sign.",
             },
             literal: {
-              fr: "...parce que la camionnette le panneau renversa.",
-              en: "...because the van toppled the sign.",
+              fr: "Je vis comment la camionnette le panneau renversa [umfuhr].",
+              en: "I saw how the van toppled the sign.",
             },
           },
         },
@@ -1297,13 +1476,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefixId: "pfx_um_dual",
         prefix: "um-",
         verb: "umfahren",
-        syllables: "um·FÁH·ren",
+        syllables: "um·fah·ren",
+        syllablesWithLength: "um·fāh·ren",
         stressedSyllableIndex: 1,
         separability: "DUAL_STRESS",
         pairLexemeId: "lex_v_umfahren_sep_01",
         stressVariantNote: {
-          fr: "Accent sur -FÁH- (inséparable, sans -ge-) : contourner l'obstacle.",
-          en: "Stress on -FÁH- (inseparable, no -ge-): drive around the obstacle.",
+          fr: "Accent sur -fah- (inséparable, sans -ge-) : contourner l'obstacle.",
+          en: "Stress on -fah- (inseparable, no -ge-): drive around the obstacle.",
         },
         auxiliary: "hat",
         valency: "+ Akk",
@@ -1321,7 +1501,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To bypass / drive around",
         },
         literal: {
-          fr: "rouler autour d'une zone (um-)",
+          fr: "um- (autour) + rouler en contournant",
           en: "Drive around an area",
         },
         spokenRegisterNote: {
@@ -1338,7 +1518,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
               en: "Today we bypass the roadworks on the A100.",
             },
             literal: {
-              fr: "Nous contournons-roulons le chantier.",
+              fr: "Nous contournons-en-roulant [umfahren] le chantier.",
               en: "We around-drive the roadworks.",
             },
           },
@@ -1351,21 +1531,21 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
               en: "We cleverly drove around the traffic jam in Mitte.",
             },
             literal: {
-              fr: "Nous avons le bouchon contourné (sans -ge-).",
+              fr: "Nous avons le bouchon contourné [umfahren, sans ge-].",
               en: "We have bypassed the jam (no -ge-).",
             },
           },
           nebensatz: {
             germanPlain: "Es ging schneller, weil wir den Stau umfahren haben.",
             v2Token: "weil",
-            closingToken: "umfahren haben",
+            closingToken: "haben",
             natural: {
-              fr: "Ça a été plus vite parce que nous avons contourné le bouchon.",
+              fr: "Cela a été plus rapide parce que nous avons contourné le bouchon.",
               en: "It went faster because we bypassed the jam.",
             },
             literal: {
-              fr: "...parce que nous le bouchon contourné avons.",
-              en: "...because we bypassed the jam.",
+              fr: "Parce que nous le bouchon contourné avons [umfahren haben].",
+              en: "Because we the jam bypassed have.",
             },
           },
         },
@@ -1377,6 +1557,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     categoryId: "cat_motion",
     root: "bringen",
     syllables: "brin·gen",
+    syllablesWithLength: "brin·gen",
     vowelLengthHint: "SHORT",
     cefr: "A1",
     frequencyRank: 31,
@@ -1399,7 +1580,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens (Present Tense) & Perfekt (Present Perfect) (auxiliaire hat, participe gebracht).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gebracht).",
       en: "Spoken in Präsens (Present Tense) for bringing right now ('Bringst du Wasser mit?' : 'Are you bringing water along?') and Perfekt (Present Perfect) for past actions ('Er hat Blumen gebracht' : 'He brought flowers').",
     },
     derivatives: [
@@ -1410,15 +1591,16 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "mit-",
         verb: "mitbringen",
         syllables: "mit·brin·gen",
+        syllablesWithLength: "mit·brin·gen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "brachte",
         partizipII: "mitgebracht",
-        cefr: "B1",
-        frequencyRank: 316,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A1",
+        frequencyRank: 82,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "MIT-bring-gène",
           en: "MIT-bring-en",
@@ -1428,11 +1610,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To bring along",
         },
         literal: {
-          fr: "mit- (apporter avec soi) + apporter",
+          fr: "mit- (avec / conjointement) + porter vers une cible",
           en: "To bring with",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe mitgebracht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe mitgebracht).",
           en: "Bringing something along is spoken in Perfekt (Present Perfect): 'Ich habe Kuchen mitgebracht' ('I brought cake along').",
         },
         clauses: {
@@ -1441,11 +1623,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "bringt",
             closingToken: "mit",
             natural: {
-              fr: "He brings a friend along.",
+              fr: "Il amène un ami avec lui.",
               en: "He brings a friend along.",
             },
             literal: {
-              fr: "He brings a friend with.",
+              fr: "Il apporte un ami avec [mit].",
               en: "He brings a friend with.",
             },
           },
@@ -1454,11 +1636,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "mitgebracht",
             natural: {
-              fr: "She brought pizza along.",
+              fr: "Elle a apporté de la pizza.",
               en: "She brought pizza along.",
             },
             literal: {
-              fr: "She has pizza with-brought.",
+              fr: "Elle a de la pizza avec-apportée [mit-ge-bracht].",
               en: "She has pizza with-brought.",
             },
           },
@@ -1467,11 +1649,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "mitbringst",
             closingToken: "",
             natural: {
-              fr: "Good that you bring drinks along.",
+              fr: "C'est bien que tu apportes des boissons.",
               en: "Good that you bring drinks along.",
             },
             literal: {
-              fr: "Good that you drinks with-bring.",
+              fr: "Bien que tu des boissons avec-apportes [mitbringst].",
               en: "Good that you drinks with-bring.",
             },
           },
@@ -1484,6 +1666,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "an-",
         verb: "anbringen",
         syllables: "an·brin·gen",
+        syllablesWithLength: "an·brin·gen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
@@ -1491,7 +1674,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         praeteritumRoot: "brachte",
         partizipII: "angebracht",
         cefr: "B1",
-        frequencyRank: 323,
+        frequencyRank: 348,
         cornelsenTopicId: "corn_a1b1_verben_praep",
         phonetics: {
           fr: "ANE-bring-gène",
@@ -1502,11 +1685,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To attach / install",
         },
         literal: {
-          fr: "an- (fixer) + apporter",
+          fr: "an- (contact / mise en marche) + porter vers une cible",
           en: "To bring at / onto",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe angebracht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angebracht).",
           en: "Installing items uses Perfekt (Present Perfect): 'Er hat das Schild angebracht' ('He attached the sign').",
         },
         clauses: {
@@ -1515,11 +1698,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "bringt",
             closingToken: "an",
             natural: {
-              fr: "He mounts the picture.",
+              fr: "Il fixe le tableau au mur.",
               en: "He mounts the picture.",
             },
             literal: {
-              fr: "He brings the picture at.",
+              fr: "Il apporte le tableau au-contact [an].",
               en: "He brings the picture at.",
             },
           },
@@ -1528,11 +1711,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "angebracht",
             natural: {
-              fr: "We installed the lamp.",
+              fr: "Nous avons installé la lampe.",
               en: "We installed the lamp.",
             },
             literal: {
-              fr: "We have the lamp at-brought.",
+              fr: "Nous avons la lampe au-contact-posée [an-ge-bracht].",
               en: "We have the lamp at-brought.",
             },
           },
@@ -1541,11 +1724,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "anbringt",
             closingToken: "",
             natural: {
-              fr: "He asks how to attach the sign.",
+              fr: "Il demande comment poser la plaque.",
               en: "He asks how to attach the sign.",
             },
             literal: {
-              fr: "He asks how one the sign at-brings.",
+              fr: "Il demande comment on le panneau au-contact-pose [anbringt].",
               en: "He asks how one the sign at-brings.",
             },
           },
@@ -1558,6 +1741,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "bei-",
         verb: "beibringen",
         syllables: "bei·brin·gen",
+        syllablesWithLength: "bei·brin·gen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
@@ -1565,8 +1749,8 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         praeteritumRoot: "brachte",
         partizipII: "beigebracht",
         cefr: "B1",
-        frequencyRank: 330,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        frequencyRank: 262,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "BAÏE-bring-gène",
           en: "BYE-bring-en",
@@ -1576,11 +1760,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To teach / impart a skill",
         },
         literal: {
-          fr: "bei- (enseigner) + apporter",
+          fr: "bei- (apport à côté) + porter vers une cible",
           en: "To bring by / to side",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe beigebracht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe beigebracht).",
           en: "Teaching skills uses Perfekt (Present Perfect): 'Er hat mir Deutsch beigebracht' ('He taught me German').",
         },
         clauses: {
@@ -1589,11 +1773,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "bringt",
             closingToken: "bei",
             natural: {
-              fr: "She teaches him guitar.",
+              fr: "Elle lui apprend la guitare.",
               en: "She teaches him guitar.",
             },
             literal: {
-              fr: "She brings to-him guitar by.",
+              fr: "Elle apporte à-lui la guitare à-côté [bei].",
               en: "She brings to-him guitar by.",
             },
           },
@@ -1602,11 +1786,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "beigebracht",
             natural: {
-              fr: "He taught me that.",
+              fr: "Il m'a enseigné cela.",
               en: "He taught me that.",
             },
             literal: {
-              fr: "He has to-me that by-brought.",
+              fr: "Il a à-moi cela transmis [bei-ge-bracht].",
               en: "He has to-me that by-brought.",
             },
           },
@@ -1615,11 +1799,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "beibringt",
             closingToken: "",
             natural: {
-              fr: "I thank him for teaching me that.",
+              fr: "Je le remercie de m'apprendre cela.",
               en: "I thank him for teaching me that.",
             },
             literal: {
-              fr: "I thank him that he to-me that by-brings.",
+              fr: "Je le remercie qu'il à-moi cela transmette [beibringt].",
               en: "I thank him that he to-me that by-brings.",
             },
           },
@@ -1632,15 +1816,16 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "ver-",
         verb: "verbringen",
         syllables: "ver·brin·gen",
+        syllablesWithLength: "ver·brin·gen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk",
         praeteritumRoot: "brachte",
         partizipII: "verbracht",
-        cefr: "B1",
-        frequencyRank: 337,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A2",
+        frequencyRank: 128,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "fair-BRING-gène",
           en: "fehr-BRING-en",
@@ -1650,11 +1835,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To spend time",
         },
         literal: {
-          fr: "ver- (passer) + apporter",
+          fr: "ver- (mutation / écart / épuisement) + porter vers une cible",
           en: "To pass time completely",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe verbracht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe verbracht).",
           en: "Spending time uses Perfekt (Present Perfect): 'Wir haben den Urlaub in Spanien verbracht' ('We spent the vacation in Spain').",
         },
         clauses: {
@@ -1663,11 +1848,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "verbringt",
             closingToken: "",
             natural: {
-              fr: "She spends time in the park.",
+              fr: "Elle passe du temps au parc.",
               en: "She spends time in the park.",
             },
             literal: {
-              fr: "She spends time in-the park.",
+              fr: "Elle consacre [verbringt] du temps dans le parc.",
               en: "She spends time in-the park.",
             },
           },
@@ -1676,11 +1861,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "verbracht",
             natural: {
-              fr: "We spent the day there.",
+              fr: "Nous avons passé la journée là-bas.",
               en: "We spent the day there.",
             },
             literal: {
-              fr: "We have the day there spent.",
+              fr: "Nous avons la journée là-bas passé [verbracht, sans ge-].",
               en: "We have the day there spent.",
             },
           },
@@ -1689,11 +1874,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "verbringt",
             closingToken: "",
             natural: {
-              fr: "He tells how he spends the weekend.",
+              fr: "Il raconte comment il passe la fin de semaine.",
               en: "He tells how he spends the weekend.",
             },
             literal: {
-              fr: "He tells how he the weekend spends.",
+              fr: "Il raconte comment il le week-end passe [verbringt].",
               en: "He tells how he the weekend spends.",
             },
           },
@@ -1706,6 +1891,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     categoryId: "cat_motion",
     root: "laufen",
     syllables: "lau·fen",
+    syllablesWithLength: "lau·fen",
     vowelLengthHint: "DIPHTHONG",
     cefr: "A1",
     frequencyRank: 46,
@@ -1728,7 +1914,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Präsens & Perfekt (auxiliaire ist, participe gelaufen).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire ist, participe gelaufen).",
       en: 'Running right now is Präsens ("Er läuft schnell"); completed motion uses Perfekt ("Er ist gelaufen").',
     },
     derivatives: [
@@ -1739,14 +1925,15 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "ab-",
         verb: "ablaufen",
         syllables: "ab·lau·fen",
+        syllablesWithLength: "ab·lau·fen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "ist",
-        valency: "-",
+        valency: "intransitiv",
         praeteritumRoot: "lief",
         partizipII: "abgelaufen",
-        cefr: "A1",
-        frequencyRank: 757,
+        cefr: "B1",
+        frequencyRank: 222,
         cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "ABE-lou-fène",
@@ -1757,11 +1944,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To expire / run out / proceed",
         },
         literal: {
-          fr: "ab- (expirer) + courir",
+          fr: "ab- (détachement / retrait) + filer en continu",
           en: "To run off to completion",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (auxiliaire ist, participe abgelaufen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe abgelaufen).",
           en: 'Expired passports/deadlines use Perfekt: "Mein Pass ist abgelaufen" ("My passport expired").',
         },
         clauses: {
@@ -1770,11 +1957,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "läuft",
             closingToken: "ab",
             natural: {
-              fr: "The contract expires at the end of the month.",
+              fr: "Le contrat arrive à échéance à la fin du mois.",
               en: "The contract expires at the end of the month.",
             },
             literal: {
-              fr: "The contract runs end of-the month off.",
+              fr: "Le contrat court fin du mois à-terme [ab].",
               en: "The contract runs end of-the month off.",
             },
           },
@@ -1783,11 +1970,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "ist",
             closingToken: "abgelaufen",
             natural: {
-              fr: "My visa expired yesterday.",
+              fr: "Mon visa a expiré hier.",
               en: "My visa expired yesterday.",
             },
             literal: {
-              fr: "My visa is yesterday off-run.",
+              fr: "Mon visa est hier à-terme-couru [ab-ge-laufen].",
               en: "My visa is yesterday off-run.",
             },
           },
@@ -1796,11 +1983,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "abläuft",
             closingToken: "",
             natural: {
-              fr: "He reminds me before the deadline expires.",
+              fr: "Il me le rappelle avant que le délai n'expire.",
               en: "He reminds me before the deadline expires.",
             },
             literal: {
-              fr: "He reminds me before the deadline off-runs.",
+              fr: "Il me rappelle avant que le délai n'expire [abläuft].",
               en: "He reminds me before the deadline off-runs.",
             },
           },
@@ -1813,14 +2000,15 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "ver-",
         verb: "verlaufen",
         syllables: "ver·lau·fen",
+        syllablesWithLength: "ver·lau·fen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat/ist",
         valency: "sich",
         praeteritumRoot: "lief",
         partizipII: "verlaufen",
-        cefr: "A1",
-        frequencyRank: 764,
+        cefr: "B1",
+        frequencyRank: 244,
         cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "fair-LOU-fène",
@@ -1831,11 +2019,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To get lost / proceed",
         },
         literal: {
-          fr: "ver- (se perdre) + courir",
+          fr: "ver- (mutation / écart / épuisement) + filer en continu",
           en: "To run astray into mistake",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (auxiliaire hat/ist, participe verlaufen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat/ist, participe verlaufen).",
           en: 'Getting lost on foot uses Perfekt: "Wir haben uns im Wald verlaufen" ("We got lost in the forest").',
         },
         clauses: {
@@ -1844,11 +2032,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "verläuft",
             closingToken: "",
             natural: {
-              fr: "The meeting is going very well.",
+              fr: "La réunion se déroule très bien.",
               en: "The meeting is going very well.",
             },
             literal: {
-              fr: "The meeting proceeds very positively.",
+              fr: "La rencontre s'écoule [verläuft] très positivement.",
               en: "The meeting proceeds very positively.",
             },
           },
@@ -1857,11 +2045,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "verlaufen",
             natural: {
-              fr: "We got lost in the city.",
+              fr: "Nous nous sommes perdus en ville.",
               en: "We got lost in the city.",
             },
             literal: {
-              fr: "We have ourselves in the city astray-run.",
+              fr: "Nous nous sommes en ville égarés [verlaufen, sans ge-].",
               en: "We have ourselves in the city astray-run.",
             },
           },
@@ -1870,11 +2058,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "verläuft",
             closingToken: "",
             natural: {
-              fr: "I hope that everything goes well.",
+              fr: "J'espère que tout se passera bien.",
               en: "I hope that everything goes well.",
             },
             literal: {
-              fr: "I hope that all well proceeds.",
+              fr: "J'espère que tout bien se déroule [verläuft].",
               en: "I hope that all well proceeds.",
             },
           },
@@ -1887,6 +2075,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     categoryId: "cat_motion",
     root: "ziehen",
     syllables: "zie·hen",
+    syllablesWithLength: "zīe·hen",
     vowelLengthHint: "LONG",
     cefr: "A2",
     frequencyRank: 68,
@@ -1904,12 +2093,12 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
       en: "To pull / move (house)",
     },
     literal: {
-      fr: "exercer une traction / migrer",
+      fr: "exercer une traction ou migrer",
       en: "To pull / drag / change location",
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on privilégie Perfekt (Present Perfect) (auxiliaire hat, participe gezogen).",
+      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gezogen).",
       en: "Moving house or pulling something in past uses Perfekt (Present Perfect): 'Wir sind umgezogen' ('We moved house').",
     },
     derivatives: [
@@ -1920,15 +2109,16 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "an-",
         verb: "anziehen",
         syllables: "an·zie·hen",
+        syllablesWithLength: "an·zīe·hen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat",
         valency: "+ Akk (sich Dat)",
         praeteritumRoot: "zog",
         partizipII: "angezogen",
-        cefr: "B1",
-        frequencyRank: 197,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        cefr: "A1",
+        frequencyRank: 108,
+        cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "ANE-tsi-ène",
           en: "AHN-tsee-en",
@@ -1938,11 +2128,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To put on clothes / attract",
         },
         literal: {
-          fr: "an- (s'habiller) + tirer",
+          fr: "an- (contact / mise en marche) + exercer une traction ou migrer",
           en: "To pull on",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe angezogen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angezogen).",
           en: "Dressing up in past uses Perfekt (Present Perfect): 'Sie hat sich einen Mantel angezogen' ('She put on a coat').",
         },
         clauses: {
@@ -1951,11 +2141,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "zieht",
             closingToken: "an",
             natural: {
-              fr: "She is putting on a coat.",
+              fr: "Elle met un manteau.",
               en: "She is putting on a coat.",
             },
             literal: {
-              fr: "She pulls to-herself a coat on.",
+              fr: "Elle tire sur-soi un manteau au-contact [an].",
               en: "She pulls to-herself a coat on.",
             },
           },
@@ -1964,11 +2154,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "angezogen",
             natural: {
-              fr: "He put on a red shirt.",
+              fr: "Il a enfilé une chemise rouge.",
               en: "He put on a red shirt.",
             },
             literal: {
-              fr: "He has a red shirt on-pulled.",
+              fr: "Il a une chemise rouge sur-soi-tirée [an-ge-zogen].",
               en: "He has a red shirt on-pulled.",
             },
           },
@@ -1977,11 +2167,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "anzieht",
             closingToken: "",
             natural: {
-              fr: "It is cold, which is why she puts on her jacket.",
+              fr: "Il fait froid, c'est pourquoi elle met sa veste.",
               en: "It is cold, which is why she puts on her jacket.",
             },
             literal: {
-              fr: "It is cold which-is-why she the jacket on-pulls.",
+              fr: "Il fait froid, pourquoi elle la veste sur-soi-tire [anzieht].",
               en: "It is cold which-is-why she the jacket on-pulls.",
             },
           },
@@ -1994,6 +2184,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "um-",
         verb: "umziehen",
         syllables: "um·zie·hen",
+        syllablesWithLength: "um·zīe·hen",
         stressedSyllableIndex: 0,
         separability: "SEPARABLE",
         auxiliary: "hat/ist",
@@ -2001,7 +2192,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         praeteritumRoot: "zog",
         partizipII: "umgezogen",
         cefr: "A2",
-        frequencyRank: 204,
+        frequencyRank: 132,
         cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: {
           fr: "OUME-tsi-ène",
@@ -2012,12 +2203,16 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To move house / change clothes",
         },
         literal: {
-          fr: "um- (déménager) + tirer",
+          fr: "um- (bascule (accent préfixe) vs contour (accent radical)) + exercer une traction ou migrer",
           en: "To pull around / move around",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat/ist, participe umgezogen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat/ist, participe umgezogen).",
           en: "Moving house in spoken German uses Perfekt (Present Perfect): 'Sie sind nach Berlin umgezogen' ('They moved to Berlin').",
+        },
+        falseFriendAlert: {
+          fr: "L'auxiliaire change le sens : ist umgezogen = a déménagé ; hat sich umgezogen = a changé de vêtements.",
+          en: "Auxiliary switch: 'ist umgezogen' = moved house; 'hat sich umgezogen' = changed clothes.",
         },
         clauses: {
           hauptsatz: {
@@ -2025,11 +2220,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "zieht",
             closingToken: "um",
             natural: {
-              fr: "The Müller family is moving to Berlin.",
+              fr: "La famille Müller déménage à Berlin.",
               en: "The Müller family is moving to Berlin.",
             },
             literal: {
-              fr: "Müller family pulls to Berlin around.",
+              fr: "Famille Müller migre vers Berlin en-changement [um].",
               en: "Müller family pulls to Berlin around.",
             },
           },
@@ -2038,11 +2233,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "sind",
             closingToken: "umgezogen",
             natural: {
-              fr: "They moved into a new apartment.",
+              fr: "Ils ont emménagé dans un nouvel appartement.",
               en: "They moved into a new apartment.",
             },
             literal: {
-              fr: "They are into a new apartment around-pulled.",
+              fr: "Ils sont dans un nouvel appartement déménagés [um-ge-zogen].",
               en: "They are into a new apartment around-pulled.",
             },
           },
@@ -2051,11 +2246,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "umzieht",
             closingToken: "",
             natural: {
-              fr: "I will help him when he moves.",
+              fr: "Je l'aiderai quand il déménagera.",
               en: "I will help him when he moves.",
             },
             literal: {
-              fr: "I help him when he around-pulls.",
+              fr: "Je l'aide quand il déménage [umzieht].",
               en: "I help him when he around-pulls.",
             },
           },
@@ -2068,6 +2263,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         prefix: "er-",
         verb: "erziehen",
         syllables: "er·zie·hen",
+        syllablesWithLength: "er·zīe·hen",
         stressedSyllableIndex: 1,
         separability: "INSEPARABLE",
         auxiliary: "hat",
@@ -2075,8 +2271,8 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         praeteritumRoot: "zog",
         partizipII: "erzogen",
         cefr: "B1",
-        frequencyRank: 211,
-        cornelsenTopicId: "corn_a1b1_verben_praep",
+        frequencyRank: 360,
+        cornelsenTopicId: "corn_a1b1_perfekt",
         phonetics: {
           fr: "air-TSI-ène",
           en: "ehr-TSEE-en",
@@ -2086,11 +2282,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To raise / educate a child",
         },
         literal: {
-          fr: "er- (élever) + tirer",
+          fr: "er- (aboutissement / conquête) + exercer une traction ou migrer",
           en: "To out-pull / raise up",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, privilégie le Perfekt (Present Perfect) (auxiliaire hat, participe erzogen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe erzogen).",
           en: "Raising children in past uses Perfekt (Present Perfect): 'Sie hat drei Kinder erzogen' ('She raised three children').",
         },
         clauses: {
@@ -2099,11 +2295,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "erziehen",
             closingToken: "",
             natural: {
-              fr: "Parents raise their children with love.",
+              fr: "Les parents élèvent leurs enfants avec amour.",
               en: "Parents raise their children with love.",
             },
             literal: {
-              fr: "Parents out-pull their children with love.",
+              fr: "Les parents éduquent [erziehen] leurs enfants avec amour.",
               en: "Parents out-pull their children with love.",
             },
           },
@@ -2112,11 +2308,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "hat",
             closingToken: "erzogen",
             natural: {
-              fr: "She raised three children on her own.",
+              fr: "Elle a élevé trois enfants toute seule.",
               en: "She raised three children on her own.",
             },
             literal: {
-              fr: "She has three children alone out-pulled.",
+              fr: "Elle a trois enfants seule élevé [erzogen, sans ge-].",
               en: "She has three children alone out-pulled.",
             },
           },
@@ -2125,11 +2321,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
             v2Token: "erziehen",
             closingToken: "",
             natural: {
-              fr: "It is important to raise children well.",
+              fr: "Il est important de bien éduquer les enfants.",
               en: "It is important to raise children well.",
             },
             literal: {
-              fr: "It is important children well to out-pull.",
+              fr: "Il est important les enfants bien d'éduquer [zu erziehen].",
               en: "It is important children well to out-pull.",
             },
           },
