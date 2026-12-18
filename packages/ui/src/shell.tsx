@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   CEFR_LEVELS,
   CORNELSEN_TOPICS,
+  COURSE_UNITS,
+  GRAMMAR_THEORY_MODULES,
   searchCorpus,
   VERB_CATEGORIES,
   VERB_ROOTS,
@@ -10,9 +12,11 @@ import {
   type CorpusSearchResult,
 } from "@helle/corpus";
 import {
+  LEARNING_STRAND_ORDER,
+  LOCALE_BADGE_CODE,
   MORPHOLOGY_VIEW_ORDER,
+  REFERENCE_STRAND_ORDER,
   STRAND_IDS,
-  STRAND_ORDER,
   translate,
   type MorphologyViewId,
   type StrandId,
@@ -22,10 +26,13 @@ import { resolveCategoryIconName, SfIcon, type SfIconName } from "./icons";
 import { MacSegmentedControl, MacSwitch } from "./primitives";
 
 const STRAND_ICONS: Readonly<Record<StrandId, SfIconName>> = {
+  STRAND_COURSE: "safari.compass",
+  STRAND_GRAMMAR: "book.closed",
   STRAND_MORPHOLOGY: "point.3.connected.trianglepath",
   STRAND_BERLIN: "tram",
   STRAND_PRACTICE: "checkmark.seal",
   STRAND_FLUENCY: "waveform",
+  STRAND_SETTINGS: "gearshape",
 };
 
 export interface HelleShellSettingsView {
@@ -35,6 +42,7 @@ export interface HelleShellSettingsView {
   germanFontFloorPx: number;
   showSyllableDots: boolean;
   showVowelLength: boolean;
+  zeroTranslationMode: boolean;
   audioSpeed: 0.8 | 1.0;
   activeCefrFilter: CefrLevel | "ALL";
   activeCornelsenTopicId: string | "ALL";
@@ -48,6 +56,9 @@ export function HelleWindowShell({
   inspectorOpen,
   activeStrand,
   morphView,
+  activeUnitId = "unit_01_sounds_greetings",
+  activeGrammarModuleId = "mod_msl_sounds",
+  completedUnitIds = [],
   activeCategoryId,
   activeCefrFilter,
   activeCornelsenTopicId,
@@ -59,6 +70,8 @@ export function HelleWindowShell({
   onToggleInspector,
   onSelectStrand,
   onSelectMorphView,
+  onSelectUnit,
+  onSelectGrammarModule,
   onSelectCategory,
   onSelectCefr,
   onSelectCornelsen,
@@ -76,6 +89,9 @@ export function HelleWindowShell({
   inspectorOpen: boolean;
   activeStrand: StrandId;
   morphView: MorphologyViewId;
+  activeUnitId?: string;
+  activeGrammarModuleId?: string;
+  completedUnitIds?: readonly string[];
   activeCategoryId: string | "ALL";
   activeCefrFilter: CefrLevel | "ALL";
   activeCornelsenTopicId: string | "ALL";
@@ -87,6 +103,8 @@ export function HelleWindowShell({
   onToggleInspector: () => void;
   onSelectStrand: (strand: StrandId) => void;
   onSelectMorphView: (view: MorphologyViewId) => void;
+  onSelectUnit?: (unitId: string) => void;
+  onSelectGrammarModule?: (moduleId: string) => void;
   onSelectCategory: (categoryId: string | "ALL", firstRootId?: string) => void;
   onSelectCefr: (level: CefrLevel | "ALL") => void;
   onSelectCornelsen: (topic: CornelsenTopic | null) => void;
@@ -127,98 +145,209 @@ export function HelleWindowShell({
           <span className="helle-sidebar-brand-cov">{spokenCoveragePercent} %</span>
         </div>
 
-        <div className="helle-sidebar-group-title">{translate(locale, "nav.section.strands")}</div>
-        {STRAND_ORDER.map((strandId) => (
+        <div className="helle-sidebar-scroll">
+          <div className="helle-sidebar-group-title">
+            {translate(locale, "nav.section.strands")}
+          </div>
+          {LEARNING_STRAND_ORDER.map((strandId) => (
+            <button
+              key={strandId}
+              type="button"
+              className="helle-nav-item"
+              data-primary-strand="true"
+              data-active={activeStrand === strandId}
+              aria-current={activeStrand === strandId ? "page" : undefined}
+              onClick={() => onSelectStrand(strandId)}
+            >
+              <span className="helle-nav-icon">
+                <SfIcon name={STRAND_ICONS[strandId]} />
+              </span>
+              <span className="helle-nav-label">{translate(locale, strandId)}</span>
+            </button>
+          ))}
+
+          <div className="helle-sidebar-group-title">
+            {translate(locale, "nav.section.reference")}
+          </div>
+          {REFERENCE_STRAND_ORDER.map((strandId) => (
+            <button
+              key={strandId}
+              type="button"
+              className="helle-nav-item"
+              data-primary-strand="true"
+              data-active={activeStrand === strandId}
+              aria-current={activeStrand === strandId ? "page" : undefined}
+              onClick={() => onSelectStrand(strandId)}
+            >
+              <span className="helle-nav-icon">
+                <SfIcon name={STRAND_ICONS[strandId]} />
+              </span>
+              <span className="helle-nav-label">{translate(locale, strandId)}</span>
+            </button>
+          ))}
+
+          {activeStrand === STRAND_IDS.COURSE ? (
+            <>
+              <div className="helle-sidebar-group-title">
+                {translate(locale, "nav.section.courseA1A2")}
+              </div>
+              {COURSE_UNITS.filter((u) => u.track === "FOUNDATION_A1_A2").map((u) => {
+                const done = completedUnitIds.includes(u.id);
+                return (
+                  <button
+                    key={u.id}
+                    type="button"
+                    className="helle-nav-item"
+                    data-active={activeUnitId === u.id}
+                    onClick={() => onSelectUnit?.(u.id)}
+                  >
+                    <span className="helle-nav-count">{done ? "✓" : `U${u.unitNumber}`}</span>
+                    <span className="helle-nav-label">{u.title[locale]}</span>
+                  </button>
+                );
+              })}
+
+              <div className="helle-sidebar-group-title">
+                {translate(locale, "nav.section.courseB1B2")}
+              </div>
+              {COURSE_UNITS.filter((u) => u.track === "EXTENSION_B1_B2").map((u) => {
+                const done = completedUnitIds.includes(u.id);
+                return (
+                  <button
+                    key={u.id}
+                    type="button"
+                    className="helle-nav-item"
+                    data-active={activeUnitId === u.id}
+                    onClick={() => onSelectUnit?.(u.id)}
+                  >
+                    <span className="helle-nav-count">{done ? "✓" : `U${u.unitNumber}`}</span>
+                    <span className="helle-nav-label">{u.title[locale]}</span>
+                  </button>
+                );
+              })}
+            </>
+          ) : activeStrand === STRAND_IDS.GRAMMAR ? (
+            <>
+              <div className="helle-sidebar-group-title">
+                {translate(locale, "nav.section.grammarModules")}
+              </div>
+              {GRAMMAR_THEORY_MODULES.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  className="helle-nav-item"
+                  data-active={activeGrammarModuleId === m.id}
+                  onClick={() => onSelectGrammarModule?.(m.id)}
+                >
+                  <span className="helle-nav-count">{m.cefr}</span>
+                  <span className="helle-nav-label">{m.title[locale]}</span>
+                </button>
+              ))}
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="helle-sidebar-group-header"
+                aria-expanded={categoriesOpen}
+                onClick={() => setCategoriesOpen((v) => !v)}
+              >
+                <span>{translate(locale, "nav.section.categories")}</span>
+                <SfIcon name={categoriesOpen ? "chevron.down" : "chevron.right"} size={12} />
+              </button>
+
+              {categoriesOpen ? (
+                <>
+                  <button
+                    type="button"
+                    className="helle-nav-item"
+                    data-active={
+                      activeStrand === STRAND_IDS.MORPHOLOGY &&
+                      activeCategoryId === "ALL" &&
+                      activeCornelsenTopicId === "ALL"
+                    }
+                    onClick={() => onSelectCategory("ALL")}
+                  >
+                    <span className="helle-nav-icon">
+                      <SfIcon name="square.grid.2x2" />
+                    </span>
+                    <span className="helle-nav-label">
+                      {translate(locale, "nav.allRoots", { count: VERB_ROOTS.length })}
+                    </span>
+                  </button>
+                  {VERB_CATEGORIES.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      className="helle-nav-item"
+                      data-active={activeCategoryId === cat.id}
+                      onClick={() => onSelectCategory(cat.id, cat.rootIds[0])}
+                    >
+                      <span className="helle-nav-icon">
+                        <SfIcon name={resolveCategoryIconName(cat.iconName)} />
+                      </span>
+                      <span className="helle-nav-label">{cat.label[locale]}</span>
+                      <span className="helle-nav-count">{cat.rootIds.length}</span>
+                    </button>
+                  ))}
+                </>
+              ) : null}
+            </>
+          )}
+
+          {activeStrand !== STRAND_IDS.COURSE ? (
+            <>
+              <button
+                type="button"
+                className="helle-sidebar-group-header"
+                aria-expanded={cornelsenOpen}
+                onClick={() => setCornelsenOpen((v) => !v)}
+              >
+                <span>{translate(locale, "nav.section.cornelsen")}</span>
+                <SfIcon name={cornelsenOpen ? "chevron.down" : "chevron.right"} size={12} />
+              </button>
+
+              {cornelsenOpen
+                ? CORNELSEN_TOPICS.map((topic) => (
+                    <button
+                      key={topic.id}
+                      type="button"
+                      className="helle-nav-item"
+                      data-active={activeCornelsenTopicId === topic.id}
+                      onClick={() =>
+                        onSelectCornelsen(activeCornelsenTopicId === topic.id ? null : topic)
+                      }
+                    >
+                      <span className="helle-nav-icon">
+                        <SfIcon name="book.closed" />
+                      </span>
+                      <span className="helle-nav-label-stack">
+                        <span className="helle-nav-label-main">{topic.shortTitle[locale]}</span>
+                        <span className="helle-nav-label-sub">{topic.chapterCode}</span>
+                      </span>
+                    </button>
+                  ))
+                : null}
+            </>
+          ) : null}
+        </div>
+
+        <div className="helle-sidebar-footer">
           <button
-            key={strandId}
             type="button"
             className="helle-nav-item"
             data-primary-strand="true"
-            data-active={activeStrand === strandId}
-            aria-current={activeStrand === strandId ? "page" : undefined}
-            onClick={() => onSelectStrand(strandId)}
+            data-active={activeStrand === STRAND_IDS.SETTINGS}
+            aria-current={activeStrand === STRAND_IDS.SETTINGS ? "page" : undefined}
+            onClick={() => onSelectStrand(STRAND_IDS.SETTINGS)}
           >
             <span className="helle-nav-icon">
-              <SfIcon name={STRAND_ICONS[strandId]} />
+              <SfIcon name="gearshape" />
             </span>
-            <span className="helle-nav-label">{translate(locale, strandId)}</span>
+            <span className="helle-nav-label">{translate(locale, STRAND_IDS.SETTINGS)}</span>
+            <span className="helle-tag-chip">{LOCALE_BADGE_CODE[locale]}</span>
           </button>
-        ))}
-
-        <button
-          type="button"
-          className="helle-sidebar-group-header"
-          aria-expanded={categoriesOpen}
-          onClick={() => setCategoriesOpen((v) => !v)}
-        >
-          <span>{translate(locale, "nav.section.categories")}</span>
-          <SfIcon name={categoriesOpen ? "chevron.down" : "chevron.right"} size={12} />
-        </button>
-
-        {categoriesOpen ? (
-          <>
-            <button
-              type="button"
-              className="helle-nav-item"
-              data-active={activeCategoryId === "ALL" && activeCornelsenTopicId === "ALL"}
-              onClick={() => onSelectCategory("ALL")}
-            >
-              <span className="helle-nav-icon">
-                <SfIcon name="square.grid.2x2" />
-              </span>
-              <span className="helle-nav-label">
-                {translate(locale, "nav.allRoots", { count: VERB_ROOTS.length })}
-              </span>
-            </button>
-            {VERB_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                className="helle-nav-item"
-                data-active={activeCategoryId === cat.id}
-                onClick={() => onSelectCategory(cat.id, cat.rootIds[0])}
-              >
-                <span className="helle-nav-icon">
-                  <SfIcon name={resolveCategoryIconName(cat.iconName)} />
-                </span>
-                <span className="helle-nav-label">{cat.label[locale]}</span>
-                <span className="helle-nav-count">{cat.rootIds.length}</span>
-              </button>
-            ))}
-          </>
-        ) : null}
-
-        <button
-          type="button"
-          className="helle-sidebar-group-header"
-          aria-expanded={cornelsenOpen}
-          onClick={() => setCornelsenOpen((v) => !v)}
-        >
-          <span>{translate(locale, "nav.section.cornelsen")}</span>
-          <SfIcon name={cornelsenOpen ? "chevron.down" : "chevron.right"} size={12} />
-        </button>
-
-        {cornelsenOpen
-          ? CORNELSEN_TOPICS.map((topic) => (
-              <button
-                key={topic.id}
-                type="button"
-                className="helle-nav-item"
-                data-active={activeCornelsenTopicId === topic.id}
-                onClick={() =>
-                  onSelectCornelsen(activeCornelsenTopicId === topic.id ? null : topic)
-                }
-              >
-                <span className="helle-nav-icon">
-                  <SfIcon name="book.closed" />
-                </span>
-                <span className="helle-nav-label-stack">
-                  <span className="helle-nav-label-main">{topic.shortTitle[locale]}</span>
-                  <span className="helle-nav-label-sub">{topic.chapterCode}</span>
-                </span>
-              </button>
-            ))
-          : null}
+        </div>
       </aside>
 
       <div className="helle-stage-column">
@@ -265,6 +394,10 @@ export function HelleWindowShell({
                 </button>
               ))}
             </div>
+          ) : activeStrand === STRAND_IDS.SETTINGS ||
+            activeStrand === STRAND_IDS.COURSE ||
+            activeStrand === STRAND_IDS.GRAMMAR ? (
+            <div />
           ) : (
             <div
               className="helle-glass-capsule"
@@ -313,6 +446,7 @@ export function HelleWindowShell({
               <button
                 type="button"
                 className="helle-icon-btn"
+                data-active={activeStrand === STRAND_IDS.SETTINGS}
                 title={translate(locale, "toolbar.settings")}
                 aria-label={translate(locale, "toolbar.settings")}
                 onClick={onOpenSettings}
@@ -392,6 +526,10 @@ export function QuickJumpSpotlight({
   }
 
   function formatBadge(hit: CorpusSearchResult): string {
+    if (hit.kind === "UNIT") return translate(locale, "cmdk.badge.unit", { cefr: hit.cefr });
+    if (hit.kind === "GRAMMAR") return translate(locale, "cmdk.badge.grammar", { cefr: hit.cefr });
+    if (hit.kind === "FOUNDATION")
+      return translate(locale, "cmdk.badge.foundation", { cefr: hit.cefr });
     if (hit.kind === "VERB") return translate(locale, "cmdk.badge.verb", { cefr: hit.cefr });
     if (hit.kind === "NOUN") return translate(locale, "cmdk.badge.noun", { cefr: hit.cefr });
     if (hit.kind === "ADJECTIVE") return translate(locale, "cmdk.badge.adj", { cefr: hit.cefr });
@@ -463,7 +601,7 @@ export function QuickJumpSpotlight({
   );
 }
 
-export function SystemSettingsSheet({
+export function SettingsWorkspace({
   settings,
   limits,
   hasKeychainKey,
@@ -506,212 +644,255 @@ export function SystemSettingsSheet({
   }
 
   return (
-    <div
-      className="helle-modal-backdrop helle-modal-backdrop-center"
-      role="dialog"
-      aria-modal="true"
-      aria-label={translate(locale, "settings.title")}
-      onClick={onClose}
-    >
-      <div className="helle-settings-sheet" onClick={(e) => e.stopPropagation()}>
-        <div className="helle-settings-header">
-          <strong>{translate(locale, "settings.title")}</strong>
-          <button type="button" className="helle-pill-btn" data-primary="true" onClick={onClose}>
-            {translate(locale, "settings.close")}
+    <div className="helle-settings-workspace">
+      <div className="helle-row-between-wrap">
+        <div>
+          <h1 className="helle-page-title">{translate(locale, "settings.title")}</h1>
+          <p className="helle-subtitle">{translate(locale, "settings.subtitle")}</p>
+        </div>
+        <button type="button" className="helle-pill-btn" data-primary="true" onClick={onClose}>
+          {translate(locale, "settings.close")}
+        </button>
+      </div>
+
+      {/* Group 1: Source-Language Learning Profile (FR-QC vs EN-US) */}
+      <section className="helle-stack-xs">
+        <div className="helle-settings-group-title">
+          {translate(locale, "settings.group.l1Profile")}
+        </div>
+        <div
+          className="helle-l1-profile-grid"
+          role="radiogroup"
+          aria-label={translate(locale, "settings.group.l1Profile")}
+        >
+          <button
+            type="button"
+            role="radio"
+            aria-checked={settings.uiLocale === "fr"}
+            className="helle-l1-profile-card"
+            onClick={() => onUpdate({ uiLocale: "fr" })}
+          >
+            <div className="helle-row-between">
+              <strong className="helle-section-title">
+                {translate(locale, "settings.l1.frTitle")}
+              </strong>
+              <span className="helle-tag-chip">{LOCALE_BADGE_CODE.fr}</span>
+            </div>
+            <span className="helle-secondary-text">{translate(locale, "settings.l1.frDesc")}</span>
+          </button>
+
+          <button
+            type="button"
+            role="radio"
+            aria-checked={settings.uiLocale === "en"}
+            className="helle-l1-profile-card"
+            onClick={() => onUpdate({ uiLocale: "en" })}
+          >
+            <div className="helle-row-between">
+              <strong className="helle-section-title">
+                {translate(locale, "settings.l1.enTitle")}
+              </strong>
+              <span className="helle-tag-chip">{LOCALE_BADGE_CODE.en}</span>
+            </div>
+            <span className="helle-secondary-text">{translate(locale, "settings.l1.enDesc")}</span>
           </button>
         </div>
+      </section>
 
-        <div className="helle-settings-body">
-          <div>
-            <div className="helle-settings-group-title">
-              {translate(locale, "settings.group.appearance")}
-            </div>
-            <div className="helle-settings-group">
-              <div className="helle-settings-row">
-                <span>{translate(locale, "settings.language")}</span>
-                <MacSegmentedControl
-                  ariaLabel={translate(locale, "settings.language")}
-                  value={settings.uiLocale}
-                  options={[
-                    { value: "fr", label: translate(locale, "settings.language.fr") },
-                    { value: "en", label: translate(locale, "settings.language.en") },
-                  ]}
-                  onChange={(next) => onUpdate({ uiLocale: next })}
-                />
-              </div>
-
-              <div className="helle-settings-row">
-                <span>{translate(locale, "settings.theme")}</span>
-                <MacSegmentedControl
-                  ariaLabel={translate(locale, "settings.theme")}
-                  value={settings.theme}
-                  options={[
-                    { value: "paper-light", label: translate(locale, "settings.theme.light") },
-                    { value: "slate-dark", label: translate(locale, "settings.theme.dark") },
-                  ]}
-                  onChange={(next) => onUpdate({ theme: next })}
-                />
-              </div>
-
-              <div className="helle-settings-row">
-                <span>{translate(locale, "settings.syllableDots")}</span>
-                <MacSwitch
-                  checked={settings.showSyllableDots}
-                  ariaLabel={translate(locale, "settings.syllableDots")}
-                  onChange={(next) => onUpdate({ showSyllableDots: next })}
-                />
-              </div>
-
-              <div className="helle-settings-row">
-                <span>{translate(locale, "settings.vowelLength")}</span>
-                <MacSwitch
-                  checked={settings.showVowelLength}
-                  ariaLabel={translate(locale, "settings.vowelLength")}
-                  onChange={(next) => onUpdate({ showVowelLength: next })}
-                />
-              </div>
-
-              <div className="helle-settings-row-stack">
-                <div className="helle-row-between">
-                  <span>{translate(locale, "settings.glassOpacity")}</span>
-                  <span className="helle-meta-caption">{settings.glassOpacityPercent} %</span>
-                </div>
-                <input
-                  type="range"
-                  className="helle-mac-slider"
-                  aria-label={translate(locale, "settings.glassOpacity")}
-                  min={limits.GLASS_OPACITY_MIN}
-                  max={limits.GLASS_OPACITY_MAX}
-                  value={settings.glassOpacityPercent}
-                  onChange={(e) => onUpdate({ glassOpacityPercent: Number(e.target.value) })}
-                />
-              </div>
-
-              <div className="helle-settings-row-stack">
-                <div className="helle-row-between">
-                  <span>{translate(locale, "settings.fontScale")}</span>
-                  <span className="helle-meta-caption">{settings.germanFontFloorPx} px</span>
-                </div>
-                <input
-                  type="range"
-                  className="helle-mac-slider"
-                  aria-label={translate(locale, "settings.fontScale")}
-                  min={limits.GERMAN_FONT_MIN_PX}
-                  max={limits.GERMAN_FONT_MAX_PX}
-                  value={settings.germanFontFloorPx}
-                  onChange={(e) => onUpdate({ germanFontFloorPx: Number(e.target.value) })}
-                />
-              </div>
-            </div>
+      {/* Group 2: Appearance, Dyslexia Reading Surface, and Voice */}
+      <section className="helle-stack-xs">
+        <div className="helle-settings-group-title">
+          {translate(locale, "settings.group.appearance")}
+        </div>
+        <div className="helle-settings-group">
+          <div className="helle-settings-row">
+            <span>{translate(locale, "settings.theme")}</span>
+            <MacSegmentedControl
+              ariaLabel={translate(locale, "settings.theme")}
+              value={settings.theme}
+              options={[
+                { value: "paper-light", label: translate(locale, "settings.theme.light") },
+                { value: "slate-dark", label: translate(locale, "settings.theme.dark") },
+              ]}
+              onChange={(next) => onUpdate({ theme: next })}
+            />
           </div>
 
-          <div>
-            <div className="helle-settings-group-title">
-              {translate(locale, "settings.group.ai")}
-            </div>
-            <div className="helle-settings-group">
-              <div className="helle-settings-row">
-                <span>{translate(locale, "settings.aiProvider")}</span>
-                <select
-                  className="helle-mac-select"
-                  aria-label={translate(locale, "settings.aiProvider")}
-                  value={settings.aiMode}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    if (
-                      val === "OFFLINE_COMPOSER" ||
-                      val === "LOCAL_OLLAMA" ||
-                      val === "MACOS_KEYCHAIN"
-                    ) {
-                      onUpdate({ aiMode: val });
-                    }
-                  }}
-                >
-                  <option value="OFFLINE_COMPOSER">
-                    {translate(locale, "settings.ai.offline")}
-                  </option>
-                  <option value="LOCAL_OLLAMA">{translate(locale, "settings.ai.ollama")}</option>
-                  <option value="MACOS_KEYCHAIN">
-                    {translate(locale, "settings.ai.keychain")}
-                  </option>
-                </select>
-              </div>
-
-              {settings.aiMode === "MACOS_KEYCHAIN" ? (
-                <div className="helle-settings-row-stack">
-                  <div className="helle-row-wrap">
-                    <SfIcon name="key" size={14} />
-                    <input
-                      type="password"
-                      className="helle-mac-input"
-                      value={apiKeyDraft}
-                      onChange={(e) => setApiKeyDraft(e.target.value)}
-                      placeholder={
-                        hasKeychainKey
-                          ? translate(locale, "settings.keychain.saved")
-                          : translate(locale, "settings.keychain.placeholder")
-                      }
-                    />
-                    <button
-                      type="button"
-                      className="helle-pill-btn"
-                      data-primary="true"
-                      onClick={() => {
-                        onSaveKeychainKey(apiKeyDraft);
-                        setApiKeyDraft("");
-                      }}
-                    >
-                      {translate(locale, "settings.keychain.save")}
-                    </button>
-                    {hasKeychainKey ? (
-                      <button type="button" className="helle-pill-btn" onClick={onClearKeychainKey}>
-                        {translate(locale, "settings.keychain.clear")}
-                      </button>
-                    ) : null}
-                  </div>
-                </div>
-              ) : null}
-            </div>
+          <div className="helle-settings-row">
+            <span>{translate(locale, "settings.zeroTranslation")}</span>
+            <MacSwitch
+              checked={settings.zeroTranslationMode}
+              ariaLabel={translate(locale, "settings.zeroTranslation")}
+              onChange={(next) => onUpdate({ zeroTranslationMode: next })}
+            />
           </div>
 
-          <div>
-            <div className="helle-settings-group-title">
-              {translate(locale, "settings.group.data")}
-            </div>
-            <div className="helle-settings-group">
-              <div className="helle-settings-row-stack">
-                <span>{translate(locale, "settings.apkg.importLabel")}</span>
-                <input
-                  type="file"
-                  className="helle-file-input"
-                  accept=".apkg,.zip"
-                  onChange={(e) => void handleFileSelect(e)}
-                />
-                {apkgSummaryText ? (
-                  <div className="helle-banner-ok helle-secondary-text">{apkgSummaryText}</div>
-                ) : null}
-              </div>
+          <div className="helle-settings-row">
+            <span>{translate(locale, "settings.syllableDots")}</span>
+            <MacSwitch
+              checked={settings.showSyllableDots}
+              ariaLabel={translate(locale, "settings.syllableDots")}
+              onChange={(next) => onUpdate({ showSyllableDots: next })}
+            />
+          </div>
 
-              <div className="helle-settings-row">
-                <div className="helle-row-wrap">
-                  <button type="button" className="helle-pill-btn" onClick={onExportCsv}>
-                    <SfIcon name="tray.and.arrow.down" size={14} />
-                    <span>{translate(locale, "settings.exportCsv")}</span>
-                  </button>
-                  <button type="button" className="helle-pill-btn" onClick={onExportAnki}>
-                    <SfIcon name="tray.and.arrow.down" size={14} />
-                    <span>{translate(locale, "settings.exportAnki")}</span>
-                  </button>
-                </div>
-                <button type="button" className="helle-pill-btn" onClick={onOpenVoicePrefs}>
-                  <SfIcon name="speaker.wave.2" size={14} />
-                  <span>{translate(locale, "settings.openVoicePrefs")}</span>
-                </button>
-              </div>
+          <div className="helle-settings-row">
+            <span>{translate(locale, "settings.vowelLength")}</span>
+            <MacSwitch
+              checked={settings.showVowelLength}
+              ariaLabel={translate(locale, "settings.vowelLength")}
+              onChange={(next) => onUpdate({ showVowelLength: next })}
+            />
+          </div>
+
+          <div className="helle-settings-row">
+            <span>{translate(locale, "settings.audioSpeed")}</span>
+            <MacSegmentedControl
+              ariaLabel={translate(locale, "settings.audioSpeed")}
+              value={settings.audioSpeed === 1.0 ? "1.0" : "0.8"}
+              options={[
+                { value: "1.0", label: translate(locale, "toolbar.audio.normal") },
+                { value: "0.8", label: translate(locale, "toolbar.audio.slow") },
+              ]}
+              onChange={(next) => onUpdate({ audioSpeed: next === "0.8" ? 0.8 : 1.0 })}
+            />
+          </div>
+
+          <div className="helle-settings-row-stack">
+            <div className="helle-row-between">
+              <span>{translate(locale, "settings.glassOpacity")}</span>
+              <span className="helle-meta-caption">{settings.glassOpacityPercent} %</span>
             </div>
+            <input
+              type="range"
+              className="helle-mac-slider"
+              aria-label={translate(locale, "settings.glassOpacity")}
+              min={limits.GLASS_OPACITY_MIN}
+              max={limits.GLASS_OPACITY_MAX}
+              value={settings.glassOpacityPercent}
+              onChange={(e) => onUpdate({ glassOpacityPercent: Number(e.target.value) })}
+            />
+          </div>
+
+          <div className="helle-settings-row-stack">
+            <div className="helle-row-between">
+              <span>{translate(locale, "settings.fontScale")}</span>
+              <span className="helle-meta-caption">{settings.germanFontFloorPx} px</span>
+            </div>
+            <input
+              type="range"
+              className="helle-mac-slider"
+              aria-label={translate(locale, "settings.fontScale")}
+              min={limits.GERMAN_FONT_MIN_PX}
+              max={limits.GERMAN_FONT_MAX_PX}
+              value={settings.germanFontFloorPx}
+              onChange={(e) => onUpdate({ germanFontFloorPx: Number(e.target.value) })}
+            />
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Group 3: i+1 AI Engine and macOS Keychain */}
+      <section className="helle-stack-xs">
+        <div className="helle-settings-group-title">{translate(locale, "settings.group.ai")}</div>
+        <div className="helle-settings-group">
+          <div className="helle-settings-row">
+            <span>{translate(locale, "settings.aiProvider")}</span>
+            <select
+              className="helle-mac-select"
+              aria-label={translate(locale, "settings.aiProvider")}
+              value={settings.aiMode}
+              onChange={(e) => {
+                const val = e.target.value;
+                if (
+                  val === "OFFLINE_COMPOSER" ||
+                  val === "LOCAL_OLLAMA" ||
+                  val === "MACOS_KEYCHAIN"
+                ) {
+                  onUpdate({ aiMode: val });
+                }
+              }}
+            >
+              <option value="OFFLINE_COMPOSER">{translate(locale, "settings.ai.offline")}</option>
+              <option value="LOCAL_OLLAMA">{translate(locale, "settings.ai.ollama")}</option>
+              <option value="MACOS_KEYCHAIN">{translate(locale, "settings.ai.keychain")}</option>
+            </select>
+          </div>
+
+          {settings.aiMode === "MACOS_KEYCHAIN" ? (
+            <div className="helle-settings-row-stack">
+              <div className="helle-row-wrap">
+                <SfIcon name="key" size={14} />
+                <input
+                  type="password"
+                  className="helle-mac-input"
+                  value={apiKeyDraft}
+                  onChange={(e) => setApiKeyDraft(e.target.value)}
+                  placeholder={
+                    hasKeychainKey
+                      ? translate(locale, "settings.keychain.saved")
+                      : translate(locale, "settings.keychain.placeholder")
+                  }
+                />
+                <button
+                  type="button"
+                  className="helle-pill-btn"
+                  data-primary="true"
+                  onClick={() => {
+                    onSaveKeychainKey(apiKeyDraft);
+                    setApiKeyDraft("");
+                  }}
+                >
+                  {translate(locale, "settings.keychain.save")}
+                </button>
+                {hasKeychainKey ? (
+                  <button type="button" className="helle-pill-btn" onClick={onClearKeychainKey}>
+                    {translate(locale, "settings.keychain.clear")}
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      {/* Group 4: Local .apkg Import and CSV / Anki Export */}
+      <section className="helle-stack-xs">
+        <div className="helle-settings-group-title">{translate(locale, "settings.group.data")}</div>
+        <div className="helle-settings-group">
+          <div className="helle-settings-row-stack">
+            <span>{translate(locale, "settings.apkg.importLabel")}</span>
+            <input
+              type="file"
+              className="helle-file-input"
+              accept=".apkg,.zip"
+              onChange={(e) => void handleFileSelect(e)}
+            />
+            {apkgSummaryText ? (
+              <div className="helle-banner-ok helle-secondary-text">{apkgSummaryText}</div>
+            ) : null}
+          </div>
+
+          <div className="helle-settings-row">
+            <div className="helle-row-wrap">
+              <button type="button" className="helle-pill-btn" onClick={onExportCsv}>
+                <SfIcon name="tray.and.arrow.down" size={14} />
+                <span>{translate(locale, "settings.exportCsv")}</span>
+              </button>
+              <button type="button" className="helle-pill-btn" onClick={onExportAnki}>
+                <SfIcon name="tray.and.arrow.down" size={14} />
+                <span>{translate(locale, "settings.exportAnki")}</span>
+              </button>
+            </div>
+            <button type="button" className="helle-pill-btn" onClick={onOpenVoicePrefs}>
+              <SfIcon name="speaker.wave.2" size={14} />
+              <span>{translate(locale, "settings.openVoicePrefs")}</span>
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
+
+export { SettingsWorkspace as SystemSettingsSheet };

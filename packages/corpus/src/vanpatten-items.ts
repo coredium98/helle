@@ -177,8 +177,8 @@ export const VANPATTEN_ITEMS: VanPattenItem[] = [
       },
     ],
     explanation: {
-      fr: "Piège classique : 'bekommen' signifie toujours 'recevoir / obtenir', jamais 'devenir' (qui se dit 'werden').",
-      en: "Classic false friend: 'bekommen' always means 'to receive/get', never 'to become' ('werden').",
+      fr: "Mécanique des briques : 'be-' transitif + 'kommen' (ce qui vient jusqu'à toi) signifie toujours 'recevoir / obtenir', tandis que 'devenir' se dit 'werden'.",
+      en: "Classic US English false friend: 'bekommen' always means 'to receive/get', never 'to become' ('werden').",
     },
     cornelsenTopicId: "corn_a1b1_perfekt",
   },

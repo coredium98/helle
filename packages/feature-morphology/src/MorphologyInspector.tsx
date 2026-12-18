@@ -8,6 +8,7 @@ import {
   VERB_ROOT_BY_ID,
   type AdjectiveEntry,
   type DerivedVerb,
+  type FoundationLexeme,
   type NounEntry,
 } from "@helle/corpus";
 import { translate, type UiLocale } from "@helle/i18n";
@@ -25,6 +26,7 @@ export function MorphologyInspector({
   selectedVerb,
   selectedNoun,
   selectedAdjective,
+  selectedFoundation = null,
   locale,
   showDots,
   showVowelLength = false,
@@ -34,6 +36,7 @@ export function MorphologyInspector({
   selectedVerb: DerivedVerb | null;
   selectedNoun: NounEntry | null;
   selectedAdjective?: AdjectiveEntry | null;
+  selectedFoundation?: FoundationLexeme | null;
   locale: UiLocale;
   showDots: boolean;
   showVowelLength?: boolean;
@@ -41,6 +44,61 @@ export function MorphologyInspector({
   onPlayAudio: (text: string, syllables?: string) => void;
 }): React.ReactElement {
   const [clauseTab, setClauseTab] = useState<"hauptsatz" | "perfekt" | "nebensatz">("hauptsatz");
+
+  if (selectedFoundation && !selectedVerb && !selectedNoun && !selectedAdjective) {
+    return (
+      <div className="helle-stack-md">
+        <div className="helle-row-between">
+          <span className="helle-tag-chip">
+            {translate(locale, "inspector.foundationBadge", { cefr: selectedFoundation.cefr })}
+          </span>
+          <AudioIconButton
+            germanText={selectedFoundation.exampleDe}
+            locale={locale}
+            label={translate(locale, "inspector.listen")}
+            primary
+            onPlay={() => onPlayAudio(selectedFoundation.exampleDe, selectedFoundation.syllables)}
+          />
+        </div>
+
+        <div className="helle-stack-xs">
+          <div className="helle-german-hero" lang="de">
+            {formatSyllableDisplay(selectedFoundation.german, showDots)}
+          </div>
+          <div className="helle-meta-caption">
+            {translate(locale, "inspector.phonetics.guide")} :{" "}
+            {selectedFoundation.phonetics[locale]}
+          </div>
+        </div>
+
+        <InspectorSection title={translate(locale, "inspector.meaning.natural")}>
+          <div className="helle-primary-meaning">{selectedFoundation.meaning[locale]}</div>
+        </InspectorSection>
+
+        <InspectorSection title={translate(locale, "inspector.l1BridgeTitle")}>
+          <div className="helle-l1-bridge-box">
+            <span className="helle-secondary-text">{selectedFoundation.l1Bridge[locale]}</span>
+          </div>
+        </InspectorSection>
+
+        <InspectorSection title={translate(locale, "inspector.spokenTense")}>
+          <div className="helle-inset-well helle-stack-xs">
+            <div className="helle-row-between">
+              <strong lang="de">{selectedFoundation.exampleDe}</strong>
+              <AudioIconButton
+                germanText={selectedFoundation.exampleDe}
+                locale={locale}
+                onPlay={() => onPlayAudio(selectedFoundation.exampleDe)}
+              />
+            </div>
+            <div className="helle-secondary-text">
+              {selectedFoundation.exampleTranslation[locale]}
+            </div>
+          </div>
+        </InspectorSection>
+      </div>
+    );
+  }
 
   if (selectedAdjective && !selectedVerb && !selectedNoun) {
     return (
@@ -64,8 +122,16 @@ export function MorphologyInspector({
           <div className="helle-primary-meaning">{selectedAdjective.meaning[locale]}</div>
         </InspectorSection>
 
-        {selectedAdjective.falseFriendAlert ? (
+        {selectedAdjective.falseFriendAlert?.[locale] ? (
           <div className="helle-banner-warn">{selectedAdjective.falseFriendAlert[locale]}</div>
+        ) : null}
+
+        {selectedAdjective.l1Bridge ? (
+          <InspectorSection title={translate(locale, "inspector.l1BridgeTitle")}>
+            <div className="helle-l1-bridge-box">
+              <span className="helle-secondary-text">{selectedAdjective.l1Bridge[locale]}</span>
+            </div>
+          </InspectorSection>
         ) : null}
 
         <InspectorSection title={translate(locale, "inspector.spokenTense")}>
@@ -123,8 +189,16 @@ export function MorphologyInspector({
           </div>
         </InspectorSection>
 
-        {selectedNoun.falseFriendAlert ? (
+        {selectedNoun.falseFriendAlert?.[locale] ? (
           <div className="helle-banner-warn">{selectedNoun.falseFriendAlert[locale]}</div>
+        ) : null}
+
+        {selectedNoun.l1Bridge ? (
+          <InspectorSection title={translate(locale, "inspector.l1BridgeTitle")}>
+            <div className="helle-l1-bridge-box">
+              <span className="helle-secondary-text">{selectedNoun.l1Bridge[locale]}</span>
+            </div>
+          </InspectorSection>
         ) : null}
 
         <InspectorSection title={translate(locale, "inspector.spokenTense")}>
@@ -231,9 +305,19 @@ export function MorphologyInspector({
         </button>
       ) : null}
 
-      {selectedVerb.falseFriendAlert ? (
+      {selectedVerb.falseFriendAlert?.[locale] ? (
         <div className="helle-banner-warn">{selectedVerb.falseFriendAlert[locale]}</div>
       ) : null}
+
+      <InspectorSection title={translate(locale, "inspector.l1BridgeTitle")}>
+        <div className="helle-l1-bridge-box">
+          <span className="helle-secondary-text">{selectedVerb.l1Bridge[locale]}</span>
+        </div>
+        <div className="helle-inspector-section-title">
+          {translate(locale, "inspector.l1PhoneticsTitle")}
+        </div>
+        <div className="helle-secondary-text">{selectedVerb.l1PhoneticsTip[locale]}</div>
+      </InspectorSection>
 
       <InspectorSection title={translate(locale, "inspector.meaning.natural")}>
         <div className="helle-primary-meaning">{selectedVerb.natural[locale]}</div>

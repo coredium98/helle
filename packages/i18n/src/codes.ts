@@ -1,18 +1,39 @@
 export const STRAND_IDS = {
+  COURSE: "STRAND_COURSE",
+  GRAMMAR: "STRAND_GRAMMAR",
   MORPHOLOGY: "STRAND_MORPHOLOGY",
   BERLIN: "STRAND_BERLIN",
   PRACTICE: "STRAND_PRACTICE",
   FLUENCY: "STRAND_FLUENCY",
+  SETTINGS: "STRAND_SETTINGS",
 } as const;
 
 export type StrandId = (typeof STRAND_IDS)[keyof typeof STRAND_IDS];
 
-export const STRAND_ORDER: readonly StrandId[] = [
-  STRAND_IDS.MORPHOLOGY,
-  STRAND_IDS.BERLIN,
+export const LEARNING_STRAND_ORDER: readonly StrandId[] = [
+  STRAND_IDS.COURSE,
+  STRAND_IDS.GRAMMAR,
   STRAND_IDS.PRACTICE,
+  STRAND_IDS.BERLIN,
   STRAND_IDS.FLUENCY,
 ];
+
+export const REFERENCE_STRAND_ORDER: readonly StrandId[] = [STRAND_IDS.MORPHOLOGY];
+
+export const STRAND_ORDER: readonly StrandId[] = [
+  ...LEARNING_STRAND_ORDER,
+  ...REFERENCE_STRAND_ORDER,
+];
+
+export const LOCALE_BCP47 = {
+  fr: "fr-CA",
+  en: "en-US",
+} as const;
+
+export const LOCALE_BADGE_CODE = {
+  fr: "FR-QC",
+  en: "EN-US",
+} as const;
 
 export const MORPHOLOGY_VIEWS = {
   TREE: "VIEW_MAGNETIC_TREE",
@@ -26,7 +47,6 @@ export type MorphologyViewId = (typeof MORPHOLOGY_VIEWS)[keyof typeof MORPHOLOGY
 
 export const MORPHOLOGY_VIEW_ORDER: readonly MorphologyViewId[] = [
   MORPHOLOGY_VIEWS.TREE,
-  MORPHOLOGY_VIEWS.COMPASS,
   MORPHOLOGY_VIEWS.MATRIX,
   MORPHOLOGY_VIEWS.NOUNS,
   MORPHOLOGY_VIEWS.CASES,
@@ -89,6 +109,8 @@ export const NATIVE_MENU_COMMANDS = {
   STRAND_2: "strand2",
   STRAND_3: "strand3",
   STRAND_4: "strand4",
+  STRAND_5: "strand5",
+  STRAND_6: "strand6",
   RUN_CALIBRATION: "runCalibration",
   PLAY_SELECTION: "playSelection",
   ZOOM_IN: "zoomIn",

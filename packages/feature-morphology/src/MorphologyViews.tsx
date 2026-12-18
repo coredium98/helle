@@ -118,6 +118,8 @@ export function MorphologyWorkspace({
           onSelectRoot={onSelectRoot}
         />
         <PrefixMatrixView
+          activeRoot={activeRoot}
+          selectedVerbId={selectedVerbId}
           roots={filteredRoots}
           showDots={showDots}
           showVowelLength={showVowelLength}

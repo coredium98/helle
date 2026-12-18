@@ -213,10 +213,14 @@ export const NOUN_ENTRIES: NounEntry[] = [
         genderIfNoun: "DER",
       },
     ],
-    meaning: { fr: "le rendez-vous, l'échéance officielle", en: "appointment / deadline" },
+    meaning: { fr: "le rendez-vous, l'échéance à l'agenda", en: "appointment / deadline" },
+    l1Bridge: {
+      fr: "Mot de survie n° 1 à Berlin : couvre autant un rendez-vous médical ou au Bürgeramt qu'une date d'échéance au bureau.",
+      en: "Berlin survival word #1: covers doctor/government appointments, calendar meetings, and project deadlines.",
+    },
     falseFriendAlert: {
-      fr: "Faux-ami : der Termin signifie 'rendez-vous' ou 'échéance', pas un trimestre universitaire.",
-      en: "False friend: der Termin means a scheduled appointment or deadline, not an academic 'term'.",
+      fr: "Faux-ami : un rendez-vous ou une date limite, jamais un terminus d'autobus ou de métro (« die Endstation »).",
+      en: "US false friend: a scheduled appointment or deadline, never an airport/bus 'terminal' (= das Terminal) or college 'term' (= das Semester).",
     },
     berlinExample: {
       de: "Ohne Termin wartet man im Bürgeramt oft mehrere Stunden.",
@@ -334,7 +338,14 @@ export const NOUN_ENTRIES: NounEntry[] = [
       },
       { segment: "Karte", gloss: { fr: "carte", en: "card" }, genderIfNoun: "DIE" },
     ],
-    meaning: { fr: "la carte d'assurance maladie", en: "health insurance card" },
+    meaning: {
+      fr: "la carte d'assurance maladie (équivalent allemand de ta carte RAMQ)",
+      en: "statutory health insurance chip card",
+    },
+    l1Bridge: {
+      fr: "Repère Québec -> Berlin : délivrée par ta caisse publique (ex. TK, AOK), tu la présentes à chaque clinique comme ta carte soleil au Québec.",
+      en: "Issued by your German statutory health fund ('Krankenkasse' such as TK or AOK) and swiped at every clinic visit.",
+    },
     berlinExample: {
       de: "Bringen Sie bitte Ihre Krankenversicherungskarte in die Praxis mit.",
       translation: {
@@ -385,12 +396,15 @@ export const NOUN_ENTRIES: NounEntry[] = [
       },
     ],
     meaning: {
-      fr: "le dépôt de garantie du logement (jusqu'à 3 loyers hors charges à Berlin)",
-      en: "rental security deposit",
+      fr: "le dépôt de garantie du bail (jusqu'à 3 mois de loyer de base à Berlin)",
+      en: "apartment security deposit",
+    },
+    l1Bridge: {
+      fr: "Repère Québec -> Berlin : interdit au Québec par le TAL, le dépôt de garantie (« Kaution », max. 3 mois de loyer hors charges, payable en 3 versements) est légal et standard à Berlin.",
+      en: "Capped by German law at 3 months' base rent ('Kaltmiete') and legally payable in three monthly installments.",
     },
     falseFriendAlert: {
-      fr: "Faux-ami avec l'anglais 'caution' (prudence). Désigne uniquement la garantie financière.",
-      en: "False friend: means financial security deposit, never 'warning/carefulness' (die Vorsicht).",
+      en: "US false friend: means financial security deposit, NEVER English 'caution / warning' (= die Vorsicht).",
     },
     berlinExample: {
       de: "Man darf die Kaution in drei monatlichen Raten überweisen.",
@@ -449,11 +463,14 @@ export const NOUN_ENTRIES: NounEntry[] = [
       { segment: "Finanz", gloss: { fr: "finances", en: "finance" }, genderIfNoun: "DIE" },
       { segment: "Amt", gloss: { fr: "office public", en: "office" }, genderIfNoun: "DAS" },
     ],
-    meaning: { fr: "le centre des impôts", en: "tax office" },
+    meaning: {
+      fr: "le bureau de l'impôt (équivalent local de Revenu Québec / ARC)",
+      en: "local tax office (German IRS equivalent)",
+    },
     berlinExample: {
       de: "Das Finanzamt teilt dir automatisch deine Steueridentifikationsnummer mit.",
       translation: {
-        fr: "Le centre des impôts te communique automatiquement ton numéro d'identification fiscale.",
+        fr: "Le bureau de l'impôt t'envoie automatiquement ton numéro d'identification fiscale.",
         en: "The tax office automatically sends you your tax identification number.",
       },
     },
@@ -476,11 +493,11 @@ export const NOUN_ENTRIES: NounEntry[] = [
         genderIfNoun: "DER",
       },
     ],
-    meaning: { fr: "le relevé bancaire", en: "bank account statement" },
+    meaning: { fr: "le relevé de compte bancaire", en: "checking account statement" },
     berlinExample: {
       de: "Für die Wohnungssuche in Berlin braucht man aktuelle Kontoauszüge.",
       translation: {
-        fr: "Pour chercher un appartement à Berlin, il faut des relevés bancaires récents.",
+        fr: "Pour chercher un appart à Berlin, il faut des relevés de compte récents.",
         en: "For apartment hunting in Berlin, you need recent bank statements.",
       },
     },
@@ -746,9 +763,12 @@ export const NOUN_ENTRIES: NounEntry[] = [
       { segment: "Gift", gloss: { fr: "poison / toxine", en: "poison" }, genderIfNoun: "DAS" },
     ],
     meaning: { fr: "le poison, la substance toxique", en: "poison / toxin" },
+    l1Bridge: {
+      fr: "Vient historiquement de « geben » (la « dose donnée », comme le mot « potion »). Un cadeau se dit « das Geschenk ».",
+      en: "Historically derived from 'geben' ('a given dose', compare 'potion'); a birthday gift in German is 'das Geschenk'.",
+    },
     falseFriendAlert: {
-      fr: "Faux-ami redoutable avec l'anglais 'gift' ! En allemand, das Gift = le poison ; un cadeau se dit das Geschenk.",
-      en: "Major false friend: das Gift means 'poison', never 'present' (which is das Geschenk)!",
+      en: "Major US false friend: 'das Gift' means 'poison', NEVER 'present / gift' (= das Geschenk)!",
     },
     berlinExample: {
       de: "Zucker im Übermaß ist Gift für die Konzentration.",
@@ -785,8 +805,8 @@ export const NOUN_ENTRIES: NounEntry[] = [
       en: "application folder / dossier",
     },
     falseFriendAlert: {
-      fr: "Faux-ami : die Mappe = une chemise / un dossier cartonné ; une carte géographique se dit der Stadtplan ou die Karte.",
-      en: "False friend: die Mappe means a document folder, never a geographic 'map' (der Stadtplan / die Landkarte).",
+      fr: "Attention à l'anglicisme parlé « la map » : « die Mappe » est une chemise ou un cartable de documents, jamais une carte de la ville (« der Stadtplan »).",
+      en: "US false friend: 'die Mappe' means a document folder/binder, NEVER a geographic 'map' (= der Stadtplan / die Landkarte).",
     },
     berlinExample: {
       de: "Zur Wohnungsbesichtigung bringe ich meine digitale Bewerbungsmappe mit.",
@@ -813,16 +833,92 @@ export const NOUN_ENTRIES: NounEntry[] = [
         genderIfNoun: "DER",
       },
     ],
-    meaning: { fr: "le patron, le supérieur hiérarchique", en: "boss / manager" },
+    meaning: { fr: "le patron, le gestionnaire", en: "boss / manager" },
+    l1Bridge: {
+      fr: "Allié direct emprunté au français « chef » : désigne ton patron ou supérieur au bureau (au féminin : « die Chefin »).",
+      en: "Borrowed from French 'head/leader': refers to your office boss or manager (feminine: 'die Chefin').",
+    },
     falseFriendAlert: {
-      fr: "Faux-ami avec l'anglais 'chef' (cuisinier) : der Chef désigne le patron au bureau ; un chef cuisinier est der Küchenchef ou der Koch.",
-      en: "False friend: der Chef means your boss at work; a restaurant chef is der Koch or der Küchenchef.",
+      en: "US false friend: 'der Chef' means your boss at work; a restaurant chef is 'der Koch' or 'der Küchenchef'.",
     },
     berlinExample: {
       de: "Mein Chef hat den Urlaub für August sofort genehmigt.",
       translation: {
-        fr: "Mon patron a tout de suite approuvé les congés d'août.",
-        en: "My manager immediately approved the August vacation.",
+        fr: "Mon patron a tout de suite approuvé mes vacances d'août.",
+        en: "My manager immediately approved my August vacation.",
+      },
+    },
+  },
+  {
+    id: "lex_n_schluessel_01",
+    article: "der",
+    gender: "DER",
+    noun: "Schlüssel",
+    syllables: "Schlüs·sel",
+    syllablesWithLength: "Schlüs·sel",
+    plural: "die Schlüssel",
+    cefr: "A1",
+    frequencyRank: 185,
+    bricks: [
+      {
+        segment: "Schlüss",
+        gloss: { fr: "fermer (schließen)", en: "lock / close (schließen)" },
+      },
+      {
+        segment: "el",
+        gloss: { fr: "outil masculin (-el)", en: "tool suffix (-el)" },
+        genderIfNoun: "DER",
+      },
+    ],
+    meaning: { fr: "la clé", en: "key" },
+    l1Bridge: {
+      fr: "Genre inversé FR -> DE : « la clé » est féminin en français, mais les outils en « -el » dérivés d'un verbe (« schließen -> der Schlüssel », « der Löffel ») sont masculins !",
+      en: "Morphological hook: built from 'schließen' (lock/close) + tool suffix '-el' (like 'shovel / chisel'), typically masculine 'der'.",
+    },
+    falseFriendAlert: {
+      fr: "Piège de genre francophone : masculin (« der Schlüssel », carré bleu), jamais féminin comme « la clé » !",
+    },
+    berlinExample: {
+      de: "Ich habe meinen Wohnungsschlüssel auf dem Schreibtisch liegen lassen.",
+      translation: {
+        fr: "J'ai laissé ma clé d'appart sur le bureau.",
+        en: "I left my apartment key lying on the desk.",
+      },
+    },
+  },
+  {
+    id: "lex_n_buero_01",
+    article: "das",
+    gender: "DAS",
+    noun: "Büro",
+    syllables: "Bü·ro",
+    syllablesWithLength: "Bü·rō",
+    plural: "die Büros",
+    cefr: "A1",
+    frequencyRank: 120,
+    bricks: [
+      {
+        segment: "Büro",
+        gloss: { fr: "local de travail", en: "office space" },
+        genderIfNoun: "DAS",
+      },
+    ],
+    meaning: {
+      fr: "le bureau (la pièce ou l'entreprise, jamais le meuble)",
+      en: "office (room or workplace)",
+    },
+    l1Bridge: {
+      fr: "Emprunté au français, mais neutre (« das Büro ») et restreint au lieu de travail ; le meuble sur lequel tu poses ton portable s'appelle « der Schreibtisch » (table à écrire).",
+      en: "Refers to the workplace or office room ('im Büro'); the physical desk furniture is 'der Schreibtisch' ('writing-table').",
+    },
+    falseFriendAlert: {
+      fr: "Nuance franco-québécoise : « das Büro » désigne uniquement le lieu de travail ; le meuble bureau se dit « der Schreibtisch » !",
+    },
+    berlinExample: {
+      de: "Freitags arbeite ich von zu Hause statt im Büro.",
+      translation: {
+        fr: "Le vendredi, je fais du télétravail plutôt que d'aller au bureau.",
+        en: "On Fridays I work from home instead of at the office.",
       },
     },
   },

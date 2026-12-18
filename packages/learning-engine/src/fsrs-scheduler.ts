@@ -4,11 +4,13 @@ import {
   ALL_DERIVED_VERBS,
   CALIBRATION_BANDS,
   DERIVED_VERB_BY_ID,
+  FOUNDATION_LEXEMES,
   getLexemeCefrById,
   NOUN_ENTRIES,
   VANPATTEN_ITEMS,
   type CefrLevel,
   type DerivedVerb,
+  type FoundationLexeme,
   type NounEntry,
   type VanPattenItem,
 } from "@helle/corpus";
@@ -192,6 +194,11 @@ export function seedCalibrationPriors(
           imputedIds.add(adj.id);
         }
       }
+      for (const fnd of FOUNDATION_LEXEMES) {
+        if (fnd.cefr === band.cefr && fnd.frequencyRank <= band.imputedMaxFrequencyRank) {
+          imputedIds.add(fnd.id);
+        }
+      }
     }
   }
 
@@ -232,6 +239,8 @@ export interface GraduatedProductionSpec {
   tier: ProductionTierCode;
   lexemeId: string;
   cefr: CefrLevel;
+  directGermanStimulus: string;
+  visualConceptCues: string[];
   promptMeaning: string;
   morphHint: string;
   morphMeta: string;
@@ -264,12 +273,41 @@ function deterministicShuffle(tokens: string[], seedKey: string): string[] {
   return sorted;
 }
 
+export type PracticeProductionLexeme = DerivedVerb | NounEntry | FoundationLexeme;
+
 export function buildGraduatedProductionPrompt(
-  lexeme: DerivedVerb | NounEntry,
+  lexeme: PracticeProductionLexeme,
   card: FsrsCardRecord | undefined,
   locale: UiLocale,
 ): GraduatedProductionSpec {
   const tier = determineProductionTier(card);
+
+  if ("german" in lexeme) {
+    const rawWords = lexeme.exampleDe.split(/\s+/).filter(Boolean);
+    const clozeIdx = rawWords.length > 1 ? 1 : 0;
+    const clozeWord = (rawWords[clozeIdx] ?? lexeme.german).replace(/[.,!?]/g, "");
+    const contextPreview =
+      `${rawWords.slice(0, clozeIdx).join(" ")} [ ___ ] ${rawWords.slice(clozeIdx + 1).join(" ")}`.trim();
+    return {
+      tier,
+      lexemeId: lexeme.id,
+      cefr: lexeme.cefr,
+      directGermanStimulus: `Baustein im Kontext: ${lexeme.german}`,
+      visualConceptCues: [`[${lexeme.category}]`, `[Muster : ${contextPreview}]`],
+      promptMeaning:
+        tier === PRODUCTION_TIER_CODES.MORPHEME_CLOZE
+          ? `${lexeme.meaning[locale]} : ${lexeme.exampleTranslation[locale]}`
+          : lexeme.exampleTranslation[locale],
+      morphHint: lexeme.l1Bridge[locale],
+      morphMeta: `${lexeme.german} · ${lexeme.cefr}`,
+      fullGermanSentence: lexeme.exampleDe,
+      expectedTargetText:
+        tier === PRODUCTION_TIER_CODES.MORPHEME_CLOZE ? clozeWord : lexeme.exampleDe,
+      shuffledBricks: deterministicShuffle(rawWords, lexeme.id),
+      clozeBefore: rawWords.slice(0, clozeIdx).join(" "),
+      clozeAfter: rawWords.slice(clozeIdx + 1).join(" "),
+    };
+  }
 
   if ("verb" in lexeme) {
     const clause = lexeme.clauses.hauptsatz;
@@ -278,6 +316,12 @@ export function buildGraduatedProductionPrompt(
     const targetIdx = rawWords.findIndex((w) => w.replace(/[.,!?]/g, "").toLowerCase() === v2Clean);
     const clozeIdx = targetIdx >= 0 ? targetIdx : 0;
     const clozeWord = (rawWords[clozeIdx] ?? lexeme.verb).replace(/[.,!?]/g, "");
+    const isSep =
+      lexeme.separability === "SEPARABLE" ||
+      (lexeme.separability === "DUAL_STRESS" && lexeme.stressedSyllableIndex === 0);
+    const middleContext = rawWords
+      .filter((_, idx) => idx !== clozeIdx && (!isSep || idx !== rawWords.length - 1))
+      .join(" ");
 
     const expectedTargetText =
       tier === PRODUCTION_TIER_CODES.BRICK_ASSEMBLY
@@ -290,6 +334,12 @@ export function buildGraduatedProductionPrompt(
       tier,
       lexemeId: lexeme.id,
       cefr: lexeme.cefr,
+      directGermanStimulus: `Verb-Baukasten: ${lexeme.prefix} + ${lexeme.syllables.replace(lexeme.prefix.slice(0, -1), "").replace(/^·/, "")} -> ${lexeme.syllables}`,
+      visualConceptCues: [
+        isSep ? "[Trennbar : Pos. 2 ... Präfix Ende]" : "[Fest verbunden in Pos. 2]",
+        `[Perfekt : ${lexeme.auxiliary} ${lexeme.partizipII}]`,
+        `[Satzrahmen : ${middleContext}]`,
+      ],
       promptMeaning:
         tier === PRODUCTION_TIER_CODES.MORPHEME_CLOZE
           ? `${lexeme.natural[locale]} : ${clause.natural[locale]}`
@@ -301,19 +351,25 @@ export function buildGraduatedProductionPrompt(
       shuffledBricks: deterministicShuffle(rawWords, lexeme.id),
       clozeBefore: rawWords.slice(0, clozeIdx).join(" "),
       clozeAfter: rawWords.slice(clozeIdx + 1).join(" "),
-      ...(lexeme.separability === "SEPARABLE" ||
-      (lexeme.separability === "DUAL_STRESS" && lexeme.stressedSyllableIndex === 0)
-        ? { separablePrefixHint: lexeme.prefix }
-        : {}),
+      ...(isSep ? { separablePrefixHint: lexeme.prefix } : {}),
     };
   }
 
   const rawWords = lexeme.berlinExample.de.split(/\s+/).filter(Boolean);
   const fullPhrase = `${lexeme.article} ${lexeme.noun}`;
+  const maskedExample = lexeme.berlinExample.de.replace(
+    new RegExp(lexeme.noun, "i"),
+    `[ ___ ${lexeme.syllables} ]`,
+  );
   return {
     tier,
     lexemeId: lexeme.id,
     cefr: lexeme.cefr,
+    directGermanStimulus: `Nomen im Satz: ${maskedExample}`,
+    visualConceptCues: [
+      `[Bausteine : ${lexeme.bricks.map((b) => b.segment).join(" + ")}]`,
+      `[Plural : ${lexeme.plural}]`,
+    ],
     promptMeaning:
       tier === PRODUCTION_TIER_CODES.BRICK_ASSEMBLY
         ? lexeme.berlinExample.translation[locale]
@@ -336,7 +392,7 @@ export function buildGraduatedProductionPrompt(
 export type PracticeQueueTurn =
   | {
       kind: "PRODUCTION";
-      lexeme: DerivedVerb | NounEntry;
+      lexeme: PracticeProductionLexeme;
       isDue: boolean;
       retrievabilityPercent: number;
     }
@@ -376,6 +432,11 @@ export function buildInterleavedSessionQueue(options: {
   } = options;
   const nowMs = now.getTime();
 
+  const matchingFoundations = FOUNDATION_LEXEMES.filter(
+    (f) =>
+      (activeCefr === "ALL" || f.cefr === activeCefr) &&
+      (activeCornelsenTopicId === "ALL" || f.cornelsenTopicId === activeCornelsenTopicId),
+  );
   const matchingVerbs = ALL_DERIVED_VERBS.filter(
     (v) =>
       (activeCefr === "ALL" || v.cefr === activeCefr) &&
@@ -389,13 +450,17 @@ export function buildInterleavedSessionQueue(options: {
 
   const poolVerbs = matchingVerbs.length > 0 ? matchingVerbs : [...ALL_DERIVED_VERBS];
   const poolNouns = matchingNouns;
-  const allCandidates: Array<DerivedVerb | NounEntry> = [...poolVerbs, ...poolNouns];
+  const allCandidates: PracticeProductionLexeme[] = [
+    ...matchingFoundations,
+    ...poolVerbs,
+    ...poolNouns,
+  ];
 
   const dueItems: Array<{
-    lexeme: DerivedVerb | NounEntry;
+    lexeme: PracticeProductionLexeme;
     retrievability: number;
   }> = [];
-  const freshItems: Array<DerivedVerb | NounEntry> = [];
+  const freshItems: PracticeProductionLexeme[] = [];
 
   for (const lex of allCandidates) {
     const rec = cards[lex.id];
@@ -426,7 +491,7 @@ export function buildInterleavedSessionQueue(options: {
   }
 
   const productionCandidates: Array<{
-    lexeme: DerivedVerb | NounEntry;
+    lexeme: PracticeProductionLexeme;
     isDue: boolean;
     retrievabilityPercent: number;
   }> = [

@@ -9,22 +9,32 @@ import {
   ConnectorMagnetSchema,
   CORNELSEN_TOPICS,
   CornelsenTopicSchema,
+  COURSE_UNITS,
+  CourseUnitSchema,
   conjugateDerivedVerb,
   DERIVED_VERB_BY_ID,
+  DIALOGUE_BY_ID,
   FIXED_CASE_PREPOSITIONS,
   FixedCasePrepositionGroupSchema,
   FLUENCY_STARTER_SEQUENCES,
   FluencySequenceSchema,
   formatPartizipWithGeWedge,
   formatPresentDuForm,
+  FOUNDATION_LEXEMES,
+  FoundationLexemeSchema,
   FUNCTIONAL_COLLOCATIONS,
   FunctionalVerbCollocationSchema,
   GENDER_SUFFIX_RULES,
   GenderSuffixRuleSchema,
+  GRAMMAR_MODULE_BY_ID,
+  GRAMMAR_THEORY_MODULES,
+  GrammarTheoryModuleSchema,
+  LEXEME_KIND_BY_ID,
   NOUN_ENTRIES,
   NounEntrySchema,
   PREFIX_ENTRIES,
   PrefixEntrySchema,
+  searchCorpus,
   SPATIAL_PREPOSITIONS,
   SpatialPrepositionPairSchema,
   VANPATTEN_ITEMS,
@@ -134,5 +144,97 @@ describe("@helle/corpus linguistic integrity, French localization, and schema va
     CORNELSEN_TOPICS.forEach((c) => CornelsenTopicSchema.parse(c));
     VERB_CATEGORIES.forEach((cat) => VerbCategorySchema.parse(cat));
     FLUENCY_STARTER_SEQUENCES.forEach((seq) => FluencySequenceSchema.parse(seq));
+  });
+
+  it("distinguishes Québécois French (fr-CA) vs American English (en-US) pedagogical lenses, false friends, and street registers", () => {
+    for (const root of VERB_ROOTS) {
+      expect(root.l1Bridge.fr).not.toBe(root.l1Bridge.en);
+      expect(root.l1PhoneticsTip.fr).not.toBe(root.l1PhoneticsTip.en);
+    }
+
+    // English-only false friends must NOT trigger false-friend alerts in Québécois French mode
+    const bekommen = DERIVED_VERB_BY_ID.get("lex_v_bekommen_01");
+    expect(bekommen?.falseFriendAlert?.en).toContain("become");
+    expect(bekommen?.falseFriendAlert?.fr).toBeUndefined();
+
+    const aktuell = ADJECTIVE_ENTRIES.find((a) => a.id === "lex_adj_aktuell_01");
+    expect(aktuell?.falseFriendAlert?.en).toContain("actual");
+    expect(aktuell?.falseFriendAlert?.fr).toBeUndefined();
+
+    // Franco-Québécois specific traps must trigger in fr-CA without polluting en-US
+    const anrufen = DERIVED_VERB_BY_ID.get("lex_v_anrufen_01");
+    expect(anrufen?.falseFriendAlert?.fr).toContain("Accusatif");
+    expect(anrufen?.falseFriendAlert?.en).toBeUndefined();
+
+    const schluessel = NOUN_ENTRIES.find((n) => n.id === "lex_n_schluessel_01");
+    expect(schluessel?.falseFriendAlert?.fr).toContain("masculin");
+    expect(schluessel?.falseFriendAlert?.en).toBeUndefined();
+
+    // Spoken Berlin street lines carry distinct spoken Québécois vs casual US English translations
+    for (const dlg of BERLIN_DIALOGUES) {
+      for (const line of dlg.lines) {
+        expect(line.streetTranslation?.fr).toBeDefined();
+        expect(line.streetTranslation?.en).toBeDefined();
+        expect(line.streetTranslation?.fr).not.toBe(line.translation.fr);
+      }
+    }
+  });
+
+  it("validates A1-A2 survival foundations, 7 complete generative concept chapters (20 reference tables), and 12 Zero-Translation guided units", () => {
+    expect(FOUNDATION_LEXEMES.length).toBeGreaterThanOrEqual(28);
+    expect(GRAMMAR_THEORY_MODULES.length).toBe(7);
+    expect(COURSE_UNITS.length).toBe(12);
+
+    const fndIds = new Set<string>();
+    for (const fnd of FOUNDATION_LEXEMES) {
+      const parsed = FoundationLexemeSchema.parse(fnd);
+      expect(fndIds.has(parsed.id)).toBe(false);
+      fndIds.add(parsed.id);
+      expect(parsed.l1Bridge.fr).not.toBe(parsed.l1Bridge.en);
+    }
+
+    let totalReferenceTables = 0;
+    for (const mod of GRAMMAR_THEORY_MODULES) {
+      const parsed = GrammarTheoryModuleSchema.parse(mod);
+      expect(parsed.whyItWorksL1.fr).not.toBe(parsed.whyItWorksL1.en);
+      expect(parsed.nativeLensComparison.germanIntuition.fr).not.toBe(
+        parsed.nativeLensComparison.germanIntuition.en,
+      );
+      expect(parsed.slotGenerator.slotAChoices.length).toBeGreaterThanOrEqual(2);
+      expect(parsed.slotGenerator.slotBChoices.length).toBeGreaterThanOrEqual(2);
+      expect(parsed.referenceTables.length).toBeGreaterThanOrEqual(2);
+      expect(parsed.realExceptions.length).toBeGreaterThanOrEqual(2);
+      expect(parsed.safeToIgnoreNow.length).toBeGreaterThanOrEqual(2);
+      totalReferenceTables += parsed.referenceTables.length;
+    }
+    expect(totalReferenceTables).toBeGreaterThanOrEqual(20);
+    expect(searchCorpus("anrufen", "fr")[0]?.id).toBe("lex_v_anrufen_01");
+    expect(searchCorpus("abschließen", "fr")[0]?.id).toBe("lex_v_abschliessen_01");
+
+    const a1a2Units = COURSE_UNITS.filter((u) => u.track === "FOUNDATION_A1_A2");
+    const b1b2Units = COURSE_UNITS.filter((u) => u.track === "EXTENSION_B1_B2");
+    expect(a1a2Units.length).toBe(8);
+    expect(b1b2Units.length).toBe(4);
+
+    const usedDialogues = new Set<string>();
+    for (const unit of COURSE_UNITS) {
+      const parsed = CourseUnitSchema.parse(unit);
+      expect(GRAMMAR_MODULE_BY_ID.has(parsed.grammarModuleId)).toBe(true);
+      expect(DIALOGUE_BY_ID.has(parsed.dialogueId)).toBe(true);
+      expect(usedDialogues.has(parsed.dialogueId)).toBe(false);
+      usedDialogues.add(parsed.dialogueId);
+
+      if (parsed.recommendedRootId) {
+        expect(VERB_ROOT_BY_ID.has(parsed.recommendedRootId)).toBe(true);
+      }
+      for (const lexId of parsed.essentialLexemeIds) {
+        expect(LEXEME_KIND_BY_ID.has(lexId)).toBe(true);
+      }
+      for (const ex of parsed.practiceExercises) {
+        expect(ex.scrambledBricks.join(" ")).toBe(ex.targetGerman);
+        expect(ex.germanContextPrompt.length).toBeGreaterThan(8);
+        expect(ex.visualSceneCues.length).toBeGreaterThanOrEqual(2);
+      }
+    }
   });
 });

@@ -1,11 +1,12 @@
 import React from "react";
 import { BerlinWorkspace } from "@helle/feature-berlin";
+import { CourseWorkspace, GrammarTheoryWorkspace } from "@helle/feature-course";
 import { FluencyWorkspace } from "@helle/feature-fluency";
 import { MorphologyInspector, MorphologyWorkspace } from "@helle/feature-morphology";
 import { PracticeWorkspace } from "@helle/feature-practice";
 import { STRAND_IDS } from "@helle/i18n";
 import { useHelleWorkspaceController } from "@helle/platform";
-import { HelleWindowShell, QuickJumpSpotlight, SystemSettingsSheet } from "@helle/ui";
+import { HelleWindowShell, QuickJumpSpotlight, SettingsWorkspace } from "@helle/ui";
 
 export function App(): React.ReactElement {
   const ctl = useHelleWorkspaceController();
@@ -20,6 +21,7 @@ export function App(): React.ReactElement {
             selectedVerb={ctl.selectedVerb}
             selectedNoun={ctl.selectedNoun}
             selectedAdjective={ctl.selectedAdjective}
+            selectedFoundation={ctl.selectedFoundation}
             locale={locale}
             showDots={settings.showSyllableDots}
             showVowelLength={settings.showVowelLength}
@@ -28,31 +30,34 @@ export function App(): React.ReactElement {
           />
         }
       >
-        {ctl.activeStrand === STRAND_IDS.MORPHOLOGY ? (
-          <MorphologyWorkspace
-            activeView={ctl.morphView}
-            activeCategoryId={ctl.activeCategoryId}
-            activeCefr={settings.activeCefrFilter}
-            activeCornelsenTopicId={settings.activeCornelsenTopicId}
-            selectedRootId={ctl.selectedRootId}
-            selectedVerbId={ctl.selectedVerbId}
-            selectedNounId={ctl.selectedNounId}
-            selectedAdjectiveId={ctl.selectedAdjectiveId}
-            locale={locale}
+        {ctl.activeStrand === STRAND_IDS.COURSE ? (
+          <CourseWorkspace
+            activeUnitId={settings.activeUnitId}
+            completedUnitIds={settings.completedUnitIds}
             showDots={settings.showSyllableDots}
-            showVowelLength={settings.showVowelLength}
-            zoomStep={ctl.zoomStep}
-            coverage={ctl.coverage}
-            onChangeZoom={ctl.setZoomStep}
-            onSelectRoot={ctl.selectRoot}
-            onSelectVerb={ctl.selectVerb}
-            onSelectNoun={ctl.selectNoun}
-            onSelectAdjective={ctl.selectAdjective}
+            zeroTranslationMode={settings.zeroTranslationMode}
+            locale={locale}
+            onSelectUnit={ctl.selectUnit}
+            onCompleteUnit={ctl.completeUnit}
+            onToggleZeroTranslation={ctl.toggleZeroTranslation}
+            onOpenGrammarModule={ctl.selectGrammarModule}
+            onOpenRootInTree={ctl.openRootInTree}
+            onInspectLexeme={ctl.focusLexemeInInspectorOnly}
             onPlayAudio={ctl.playGerman}
           />
+        ) : ctl.activeStrand === STRAND_IDS.GRAMMAR ? (
+          <GrammarTheoryWorkspace
+            activeModuleId={settings.activeGrammarModuleId}
+            locale={locale}
+            onSelectModule={ctl.selectGrammarModule}
+            onPlayAudio={ctl.playGerman}
+          />
+        ) : ctl.activeStrand === STRAND_IDS.MORPHOLOGY ? (
+          <MorphologyWorkspace {...ctl.morphologyProps} />
         ) : ctl.activeStrand === STRAND_IDS.BERLIN ? (
           <BerlinWorkspace
             locale={locale}
+            zeroTranslationMode={settings.zeroTranslationMode}
             activeCefr={settings.activeCefrFilter}
             activeCornelsenTopicId={settings.activeCornelsenTopicId}
             knownLexemeIds={ctl.knownIds}
@@ -64,6 +69,7 @@ export function App(): React.ReactElement {
           <PracticeWorkspace
             locale={locale}
             calibrationCompleted={settings.calibrationCompleted}
+            zeroTranslationMode={settings.zeroTranslationMode}
             activeCefr={settings.activeCefrFilter}
             activeCornelsenTopicId={settings.activeCornelsenTopicId}
             cards={ctl.snapshot.cards}
@@ -73,6 +79,8 @@ export function App(): React.ReactElement {
             onGradeCard={ctl.gradeCard}
             onPlayAudio={ctl.playGerman}
           />
+        ) : ctl.activeStrand === STRAND_IDS.SETTINGS ? (
+          <SettingsWorkspace {...ctl.settingsProps} />
         ) : (
           <FluencyWorkspace
             locale={locale}
@@ -82,29 +90,11 @@ export function App(): React.ReactElement {
           />
         )}
       </HelleWindowShell>
-
       {ctl.spotlightOpen ? (
         <QuickJumpSpotlight
           locale={locale}
           onClose={() => ctl.setSpotlightOpen(false)}
           onSelectResult={ctl.handleSpotlightResult}
-        />
-      ) : null}
-
-      {ctl.settingsOpen ? (
-        <SystemSettingsSheet
-          settings={settings}
-          limits={ctl.limits}
-          hasKeychainKey={ctl.hasKeychainKey}
-          apkgSummaryText={ctl.apkgSummaryText}
-          onUpdate={ctl.updateSettings}
-          onSaveKeychainKey={ctl.handleSaveKeychainKey}
-          onClearKeychainKey={ctl.handleClearKeychainKey}
-          onImportApkgBytes={ctl.importApkgBytes}
-          onExportCsv={ctl.exportCsv}
-          onExportAnki={ctl.exportAnki}
-          onOpenVoicePrefs={ctl.openVoicePrefs}
-          onClose={() => ctl.setSettingsOpen(false)}
         />
       ) : null}
     </>

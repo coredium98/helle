@@ -19,6 +19,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
       fr: "MAK-ène",
       en: "MAKH-en",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'ch' is a breathy friction (throat after a/o/u; soft palatal 'h' as in 'huge' after e/i/umlauts, never 'k').",
+    },
+    l1Bridge: {
+      fr: "Verbe passe-partout ultra-régulier (« machen / machte / gemacht »). Ses briques séparables remplacent quatre verbes français : « aufmachen » (ouvrir), « zumachen » (fermer), « anmachen » (allumer), « ausmachen » (éteindre).",
+      en: "Direct Germanic cognate: 'make' (Grimm shift: German -ch- = English -k-). Covers both English 'make' and 'do' ('Mach dir keine Sorgen' = 'Don't worry').",
+    },
     natural: {
       fr: "faire, fabriquer",
       en: "To make / do / render",
@@ -29,7 +37,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect) & Präsens (Present Tense)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gemacht).",
+      fr: "Numéro 1 de l'oral berlinois au Perfekt : « Was hast du am Wochenende gemacht? » (« Qu'est-ce que t'as fait en fin de semaine ? »).",
       en: "Doing something in the past is almost 100% Perfekt (Present Perfect) in conversation: 'Was hast du gemacht?' ('What did you do?').",
     },
     derivatives: [
@@ -54,6 +62,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "ANE-mak-ène",
           en: "AHN-makh-en",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'ch' is a breathy friction (throat after a/o/u; soft palatal 'h' as in 'huge' after e/i/umlauts, never 'k').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « an- » (contact / allumage / amorce) : elle porte l'accent tonique et se détache à la toute fin en principale V2.",
+          en: "Separable particle 'an-' <-> English phrasal 'on / at / up' (stressed, splits to the end of V2 main clauses and snaps '-ge-' inside in Perfekt). Direct Germanic cognate: 'make' (Grimm shift: German -ch- = English -k-).",
+        },
         natural: {
           fr: "allumer (lumière, appareil)",
           en: "To turn on / switch on",
@@ -63,7 +79,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To make on",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angemacht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « angemacht »).",
           en: "Turning on a light/appliance is spoken in Perfekt (Present Perfect): 'Wer hat das Licht angemacht?' ('Who turned on the light?').",
         },
         clauses: {
@@ -129,6 +145,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "OUSS-mak-ène",
           en: "OWS-makh-en",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'ch' is a breathy friction (throat after a/o/u; soft palatal 'h' as in 'huge' after e/i/umlauts, never 'k').",
+        },
+        l1Bridge: {
+          fr: "Double sens berlinois essentiel : 1) fermer/éteindre une lumière ou un appareil ; 2) fixer un rendez-vous (« Wollen wir einen Termin ausmachen? ») ; et « Das macht nichts aus » = « Ça ne dérange pas ».",
+          en: "Triple everyday utility: 1) turn off a light/device, 2) set up an appointment ('einen Termin ausmachen'), 3) 'make a difference / matter' ('Macht es dir was aus?' = 'Do you mind?').",
+        },
         natural: {
           fr: "éteindre, convenir de",
           en: "To turn off / switch off / agree on",
@@ -138,12 +162,12 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To make off",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe ausgemacht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « ausgemacht »).",
           en: "Turning off devices uses Perfekt (Present Perfect): 'Hast du den Herd ausgemacht?' ('Did you turn off the stove?').",
         },
         falseFriendAlert: {
-          fr: "Double sens berlinois fréquent : éteindre un appareil OU fixer un rendez-vous ('einen Termin ausmachen').",
-          en: "Key Berlin idiom: turns off an appliance OR schedules an appointment ('einen Termin ausmachen').",
+          fr: "Polysémie clé : éteindre un appareil OU convenir d'un rendez-vous (« einen Termin ausmachen »).",
+          en: "Do not confuse with English 'make out': in Berlin it means 'turn off', 'schedule an appointment', or 'matter/bother'.",
         },
         clauses: {
           hauptsatz: {
@@ -208,6 +232,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "OFF-mak-ène",
           en: "OWF-makh-en",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'ch' is a breathy friction (throat after a/o/u; soft palatal 'h' as in 'huge' after e/i/umlauts, never 'k').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « auf- » (vers le haut / ouverture complète) : remplace plusieurs préfixes français (« ouvrir, lever, noter »).",
+          en: "Separable particle 'auf-' <-> English phrasal 'up / open' (e.g. stand up, write down/up, open up; splits in V2). Direct Germanic cognate: 'make' (Grimm shift: German -ch- = English -k-).",
+        },
         natural: {
           fr: "ouvrir (porte, fenêtre)",
           en: "To open (door, window)",
@@ -217,7 +249,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To make up / open up",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe aufgemacht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « aufgemacht »).",
           en: "Opening a door/window in past uses Perfekt (Present Perfect): 'Er hat das Fenster aufgemacht' ('He opened the window').",
         },
         clauses: {
@@ -283,6 +315,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "TSOU-mak-ène",
           en: "TSOO-makh-en",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « zu- » (fermeture ou direction ciblée, entraîne très souvent le Datif !).",
+          en: "Separable particle 'zu-' <-> English 'shut / toward' (close something or direct attention toward a Dative recipient). Direct Germanic cognate: 'make' (Grimm shift: German -ch- = English -k-).",
+        },
         natural: {
           fr: "fermer",
           en: "To close / shut",
@@ -292,7 +332,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To make to / close up",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe zugemacht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « zugemacht »).",
           en: "Closing doors/stores uses Perfekt (Present Perfect): 'Die Geschäfte haben zugemacht' ('The shops closed / have closed').",
         },
         clauses: {
@@ -357,6 +397,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
       fr: "LAS-sène",
       en: "LAHS-sen",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+    },
+    l1Bridge: {
+      fr: "Allié direct du français québécois « laisser » ET « faire faire » : « Ich lasse mein Rad reparieren » = « Je fais réparer mon vélo » ; « Ich habe den Schlüssel zu Hause gelassen » = « J'ai laissé ma clé à la maison ».",
+      en: "Direct Germanic cognate: 'let' (Grimm shift: German -ss- = English -t-). Covers both 'let/leave behind' AND causative 'have something done' ('Ich lasse es prüfen' = 'I'm having it audited').",
+    },
     natural: {
       fr: "laisser, faire faire",
       en: "To let / allow / leave",
@@ -367,7 +415,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect) & Präsens (Present Tense)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gelassen).",
+      fr: "Au Perfekt parlé : « Ich habe meine Tasche im Büro gelassen » (« J'ai laissé mon sac au bureau »).",
       en: "Leaving things behind in past uses Perfekt (Present Perfect): 'Ich habe die Schlüssel gelassen' ('I left the keys').",
     },
     derivatives: [
@@ -392,6 +440,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "fair-LAS-sène",
           en: "fehr-LAHS-sen",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. In native prefixes 'vor- / ver-', German 'v' is unvoiced 'f' ('for- / fer-').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « ver- » (soudé, zéro « -ge- ») : marque une transformation complète, l'écoulement du temps ou un écart.",
+          en: "Inseparable prefix 'ver-' (cognate with English 'for-' in 'forbid, forget, forgive'): welded monobloc, ZERO '-ge-' in Perfekt. Direct Germanic cognate: 'let' (Grimm shift: German -ss- = English -t-). Watch government: '+ Akk / auf + Akk (sich)'.",
+        },
         natural: {
           fr: "quitter, compter sur",
           en: "To leave / abandon / rely on",
@@ -401,7 +457,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To for-let / leave behind",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe verlassen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « verlassen »).",
           en: "Leaving a place in spoken German uses Perfekt (Present Perfect): 'Er hat das Büro verlassen' ('He left the office').",
         },
         clauses: {
@@ -467,6 +523,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "TSOU-las-sène",
           en: "TSOO-lahs-sen",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « zu- » (fermeture ou direction ciblée, entraîne très souvent le Datif !).",
+          en: "Separable particle 'zu-' <-> English 'shut / toward' (close something or direct attention toward a Dative recipient). Direct Germanic cognate: 'let' (Grimm shift: German -ss- = English -t-).",
+        },
         natural: {
           fr: "autoriser, immatriculer",
           en: "To allow / admit / permit",
@@ -476,7 +540,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To let to / allow access",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe zugelassen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire « hat », participe « zugelassen »).",
           en: "Allowing an exception is Präsens (Present Tense): 'Das lässt keine Ausnahme zu' ('That permits no exception').",
         },
         clauses: {
@@ -541,6 +605,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
       fr: "AR-baïe-tène",
       en: "AHR-by-ten",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+    },
+    l1Bridge: {
+      fr: "Le radical se termine par « -t », donc on insère un « -e- » de confort phonétique : « du arbeitest, er arbeitet, gearbeitet ».",
+      en: "Stem ends in '-t', so German inserts a cushion '-e-' before endings: 'du arbeitest, er arbeitet, gearbeitet' (just like English adds a syllable in 'waited').",
+    },
     natural: {
       fr: "travailler",
       en: "To work",
@@ -551,7 +623,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gearbeitet).",
+      fr: "S'emploie au Perfekt pour le passé, mais au présent avec « seit » si tu y travailles encore : « Ich arbeite seit Mai in Berlin » (« Je travaille à Berlin depuis mai »).",
       en: "Current employment is spoken in Präsens (Present Tense) ('Ich arbeite bei Siemens' : 'I work at Siemens'); past work uses Perfekt (Present Perfect) ('Er hat viel gearbeitet' : 'He worked a lot').",
     },
     derivatives: [
@@ -576,6 +648,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "OUSS-ar-baïe-tène",
           en: "OWS-ahr-by-ten",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « aus- » (sortie / extinction / exécution jusqu'au bout) : ferme le sens en fin de proposition V2.",
+          en: "Separable particle 'aus-' <-> English phrasal 'out / off' (go out, print out, turn off, finish completely; splits in V2). Stem ends in '-t', so German inserts a cushion '-e-' before endings: 'du arbeitest, er arbeitet, gearbeitet' (just like English adds a syllable in 'waited').",
+        },
         natural: {
           fr: "élaborer, rédiger en détail",
           en: "To draft / elaborate",
@@ -585,7 +665,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To work out completely",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe ausgearbeitet).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « ausgearbeitet »).",
           en: "Drafting plans uses Perfekt (Present Perfect): 'Das Team hat ein Konzept ausgearbeitet' ('The team worked out a concept').",
         },
         clauses: {
@@ -651,6 +731,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "fair-AR-baïe-tène",
           en: "fehr-AHR-by-ten",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. In native prefixes 'vor- / ver-', German 'v' is unvoiced 'f' ('for- / fer-').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « ver- » (soudé, zéro « -ge- ») : marque une transformation complète, l'écoulement du temps ou un écart.",
+          en: "Inseparable prefix 'ver-' (cognate with English 'for-' in 'forbid, forget, forgive'): welded monobloc, ZERO '-ge-' in Perfekt. Stem ends in '-t', so German inserts a cushion '-e-' before endings: 'du arbeitest, er arbeitet, gearbeitet' (just like English adds a syllable in 'waited').",
+        },
         natural: {
           fr: "traiter, assimiler",
           en: "To process / digest",
@@ -660,7 +748,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To work material into finished state",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe verarbeitet).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « verarbeitet »).",
           en: "Processing data or emotions uses Perfekt (Present Perfect): 'Er hat die Nachricht verarbeitet' ('He processed the news').",
         },
         clauses: {
@@ -726,6 +814,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "MIT-ar-baïe-tène",
           en: "MIT-ahr-by-ten",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « mit- » (accompagnement / participation) : transforme n'importe quelle action en « faire avec les autres ».",
+          en: "Separable particle 'mit-' <-> English phrasal 'along / co-' (come along, bring along, collaborate; splits in V2). Stem ends in '-t', so German inserts a cushion '-e-' before endings: 'du arbeitest, er arbeitet, gearbeitet' (just like English adds a syllable in 'waited'). Watch government: 'bei/an + Dat'.",
+        },
         natural: {
           fr: "collaborer",
           en: "To collaborate / assist",
@@ -735,7 +831,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To work with",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe mitgearbeitet).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire « hat », participe « mitgearbeitet »).",
           en: "Collaborating is spoken in Präsens (Present Tense) or Perfekt (Present Perfect) ('Er arbeitet am Projekt mit' : 'He is collaborating on the project').",
         },
         clauses: {
@@ -800,6 +896,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
       fr: "TREF-fène",
       en: "TREF-fen",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+    },
+    l1Bridge: {
+      fr: "Changement vocalique fort (« du triffst -> traf -> getroffen »). « Jdn. treffen » = rencontrer qqn ; « eine Entscheidung treffen » = prendre une décision.",
+      en: "Strong Ablaut verb ('triffst / traf / getroffen'). Means both 'meet up with someone' and 'make a decision' ('eine Entscheidung treffen').",
+    },
     natural: {
       fr: "rencontrer, atteindre",
       en: "To meet / hit",
@@ -810,7 +914,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe getroffen).",
+      fr: "Au Perfekt dans la vie sociale : « Ich habe gestern Freunde in Neukölln getroffen » (« J'ai vu des amis à Neukölln hier »).",
       en: "Meeting friends in past strictly uses Perfekt (Present Perfect): 'Ich habe gestern Freunde getroffen' ('I met friends yesterday').",
     },
     derivatives: [
@@ -835,6 +939,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "bEU-tref-fène",
           en: "be-TREF-fen",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « be- » (jamais détaché, jamais de « -ge- » au Perfekt !) : rend le verbe directement transitif (+ Accusatif, sans préposition).",
+          en: "Inseparable transitivizer 'be-' (cognate with English 'be-hold, be-speak'): welded in V2, ZERO '-ge-' in Perfekt, turns prepositional objects into direct Accusative objects. Strong Ablaut verb ('triffst / traf / getroffen').",
+        },
         natural: {
           fr: "concerner, affecter",
           en: "To concern / affect",
@@ -844,7 +956,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To hit upon / concern",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat, participe betroffen).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire « hat », participe « betroffen »).",
           en: "Concerning a topic uses Präsens (Present Tense): 'Das betrifft uns alle' ('That concerns us all').",
         },
         clauses: {
@@ -910,6 +1022,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "AÏNE-tref-fène",
           en: "EYEN-tref-fen",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « ein- » (entrée dans un espace ou mise en service) : le jumeau directionnel de la préposition « in ». Prend l'auxiliaire « ist » au Perfekt (déplacement ou changement d'état, contrairement à « avoir » en français).",
+          en: "Separable particle 'ein-' <-> English phrasal 'in / into' (board, move in, set up, switch on; splits in V2). Strong Ablaut verb ('triffst / traf / getroffen'). Uses 'ist' (not 'hat') in Perfekt because it encodes motion or a change of state.",
+        },
         natural: {
           fr: "arriver sur place",
           en: "To arrive / come in",
@@ -919,7 +1039,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To hit into destination",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe eingetroffen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « ist », participe « eingetroffen »).",
           en: "Arrivals of guests or shipments use Perfekt (Present Perfect): 'Das Paket ist eingetroffen' ('The package arrived').",
         },
         clauses: {
@@ -984,6 +1104,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
       fr: "FU-rène",
       en: "FYUE-ren",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. For 'ü / ö', round your lips as for 'oo / oh' while keeping your tongue forward for 'ee / ay'.",
+    },
+    l1Bridge: {
+      fr: "Régulier faible avec « ü » long (« führte / geführt »). Forme « das Gespräch führen » (mener l'entrevue) et « die Buchführung » (la comptabilité).",
+      en: "Causative of 'fahren' ('make something travel -> lead / conduct / keep books'). Regular weak verb ('führte / geführt').",
+    },
     natural: {
       fr: "mener, diriger",
       en: "To lead / guide",
@@ -994,7 +1122,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe geführt).",
+      fr: "Très courant au bureau au Perfekt : « Wir haben ein gutes Gespräch geführt » (« On a eu un bon échange »).",
       en: "Leading a company/team uses Präsens (Present Tense) ('Er führt das Team' : 'He leads the team'); past guidance uses Perfekt (Present Perfect).",
     },
     derivatives: [
@@ -1019,6 +1147,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "OUSS-fu-rène",
           en: "OWS-fyue-ren",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. For 'ü / ö', round your lips as for 'oo / oh' while keeping your tongue forward for 'ee / ay'.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « aus- » (sortie / extinction / exécution jusqu'au bout) : ferme le sens en fin de proposition V2.",
+          en: "Separable particle 'aus-' <-> English phrasal 'out / off' (go out, print out, turn off, finish completely; splits in V2). Causative of 'fahren' ('make something travel -> lead / conduct / keep books').",
+        },
         natural: {
           fr: "exécuter, réaliser",
           en: "To execute / carry out",
@@ -1028,7 +1164,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To lead out to completion",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe ausgeführt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « ausgeführt »).",
           en: "Executing orders or code uses Perfekt (Present Perfect): 'Der Computer hat das Programm ausgeführt' ('The computer executed the program').",
         },
         clauses: {
@@ -1094,6 +1230,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "AÏNE-fu-rène",
           en: "EYEN-fyue-ren",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. For 'ü / ö', round your lips as for 'oo / oh' while keeping your tongue forward for 'ee / ay'.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « ein- » (entrée dans un espace ou mise en service) : le jumeau directionnel de la préposition « in ».",
+          en: "Separable particle 'ein-' <-> English phrasal 'in / into' (board, move in, set up, switch on; splits in V2). Causative of 'fahren' ('make something travel -> lead / conduct / keep books').",
+        },
         natural: {
           fr: "introduire, importer",
           en: "To introduce / import",
@@ -1103,7 +1247,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To lead inside",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe eingeführt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « eingeführt »).",
           en: "Introducing new rules or importing products uses Perfekt (Present Perfect): 'Die Firma hat ein neues System eingeführt' ('The company introduced a new system').",
         },
         clauses: {
@@ -1168,6 +1312,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
       fr: "BOU-ène",
       en: "BOW-en",
     },
+    l1PhoneticsTip: {
+      fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'.",
+    },
+    l1Bridge: {
+      fr: "Régulier faible (« bauen / baute / gebaut ») ; très productif au figuré avec ses préfixes : « aufbauen » (bâtir un réseau/projet), « abbauen » (réduire du stress ou des postes).",
+      en: "Germanic cognate: 'booth / bower' (and related to 'build'). Regular weak verb ('baute / gebaut').",
+    },
     natural: {
       fr: "construire",
       en: "To build",
@@ -1178,7 +1330,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gebaut).",
+      fr: "Toujours au Perfekt à l'oral : « Sie haben dort neue Wohnungen gebaut » (« Ils ont construit de nouveaux logements là-bas »).",
       en: "Constructing something in past uses Perfekt (Present Perfect): 'Sie haben ein neues Haus gebaut' ('They built a new house').",
     },
     derivatives: [
@@ -1203,6 +1355,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "OFF-bou-ène",
           en: "OWF-bow-en",
         },
+        l1PhoneticsTip: {
+          fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « auf- » (vers le haut / ouverture complète) : remplace plusieurs préfixes français (« ouvrir, lever, noter »).",
+          en: "Separable particle 'auf-' <-> English phrasal 'up / open' (e.g. stand up, write down/up, open up; splits in V2). Germanic cognate: 'booth / bower' (and related to 'build').",
+        },
         natural: {
           fr: "bâtir, monter",
           en: "To build up / assemble",
@@ -1212,7 +1372,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To build up",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe aufgebaut).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « aufgebaut »).",
           en: "Setting up furniture or a business uses Perfekt (Present Perfect): 'Wir haben die Möbel aufgebaut' ('We assembled the furniture').",
         },
         clauses: {
@@ -1278,6 +1438,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "ABE-bou-ène",
           en: "AHP-bow-en",
         },
+        l1PhoneticsTip: {
+          fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « ab- » (départ / retrait / détachement) : s'envoie en fin de phrase principale V2 pour fermer la tenaille.",
+          en: "Separable particle 'ab-' <-> English 'off / away' (departing from a point or detaching; splits to sentence-end in V2). Germanic cognate: 'booth / bower' (and related to 'build').",
+        },
         natural: {
           fr: "démonter, réduire",
           en: "To dismantle / reduce",
@@ -1287,7 +1455,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To build off / dismantle",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe abgebaut).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « abgebaut »).",
           en: "Dismantling stands or reducing stress uses Perfekt (Present Perfect): 'Sie haben die Stände abgebaut' ('They dismantled the booths').",
         },
         clauses: {
@@ -1352,6 +1520,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
       fr: "CHLA-gène",
       en: "SHLAH-gen",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+    },
+    l1Bridge: {
+      fr: "Verbe fort (« du schlägst -> schlug -> geschlagen »). Dans la vie pro, ses dérivés sont pacifiques et très fréquents : « vorschlagen » (proposer), « nachschlagen » (vérifier dans un ouvrage).",
+      en: "Germanic cognate: 'slay / slew / slain' (German -g- softened to English -y-). Everyday derivatives are constructive: 'vorschlagen' (suggest), 'nachschlagen' (look up).",
+    },
     natural: {
       fr: "frapper, battre",
       en: "To hit / beat",
@@ -1362,7 +1538,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe geschlagen).",
+      fr: "Surtout utilisé via « vorschlagen » au Perfekt : « Wer hat diesen Termin vorgeschlagen? » (« Qui a proposé ce rendez-vous ? »).",
       en: "Striking or winning in conversation uses Perfekt (Present Perfect): 'Er hat den Ball geschlagen' ('He hit the ball').",
     },
     derivatives: [
@@ -1387,6 +1563,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "FOR-chla-gène",
           en: "FOHR-shlah-gen",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. In native prefixes 'vor- / ver-', German 'v' is unvoiced 'f' ('for- / fer-').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « vor- » (devant un public ou d'avance) : accentuée sur « vor- » et détachable en V2. Attention au cas : gouverne « + Dat + Akk » en allemand.",
+          en: "Separable particle 'vor-' <-> English 'forward / ahead / pre-' (present before others or plan ahead; splits in V2). Germanic cognate: 'slay / slew / slain' (German -g- softened to English -y-). Watch government: '+ Dat + Akk'.",
+        },
         natural: {
           fr: "proposer, suggérer",
           en: "To suggest / propose",
@@ -1396,7 +1580,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To strike forward an option",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe vorgeschlagen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « vorgeschlagen »).",
           en: "Proposing ideas uses Perfekt (Present Perfect): 'Er hat eine Pause vorgeschlagen' ('He suggested a break').",
         },
         clauses: {
@@ -1462,6 +1646,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "NAK-chla-gène",
           en: "NAKH-shlah-gen",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « nach- » (après coup / vérification / approfondissement) : détachable en fin de phrase V2. Attention au cas : gouverne « in + Dat » en allemand.",
+          en: "Separable particle 'nach-' <-> English 'after / double-check' (follow up, reflect deeply, look up; splits in V2). Germanic cognate: 'slay / slew / slain' (German -g- softened to English -y-). Watch government: 'in + Dat'.",
+        },
         natural: {
           fr: "chercher dans un dictionnaire",
           en: "To look up in a dictionary",
@@ -1471,7 +1663,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To strike after in reference",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe nachgeschlagen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « nachgeschlagen »).",
           en: "Looking up words in a dictionary uses Perfekt (Present Perfect): 'Ich habe das Wort im Wörterbuch nachgeschlagen' ('I looked up the word in the dictionary').",
         },
         clauses: {
@@ -1536,6 +1728,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
       fr: "DRUK-kène",
       en: "DRUEK-ken",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster. For 'ü / ö', round your lips as for 'oo / oh' while keeping your tongue forward for 'ee / ay'.",
+    },
+    l1Bridge: {
+      fr: "Paire minimale cruciale avec tréma « ü » : « drücken » = appuyer physiquement sur un bouton ou serrer qqn dans ses bras (alors que « drucken » sans tréma = imprimer un document !).",
+      en: " German cognate with 'thrust / press'. Crucial umlaut pair: 'drücken' (with ü) = physical push/hug ('Push' on Berlin doors = 'Drücken'!), whereas 'drucken' (plain u) = print.",
+    },
     natural: {
       fr: "appuyer, presser",
       en: "To press / push",
@@ -1546,7 +1746,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gedrückt).",
+      fr: "Sur toutes les portes de commerce à Berlin, « Drücken » veut dire « Pousser » (et « Ziehen » = « Tirer ») !",
       en: 'Pressing buttons is Präsens ("Drück den Knopf!"), expressing oneself uses Perfekt.',
     },
     derivatives: [
@@ -1571,6 +1771,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "OUSS-druk-kène",
           en: "OWS-druek-ken",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. For 'ü / ö', round your lips as for 'oo / oh' while keeping your tongue forward for 'ee / ay'.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « aus- » (sortie / extinction / exécution jusqu'au bout) : ferme le sens en fin de proposition V2.",
+          en: "Separable particle 'aus-' <-> English phrasal 'out / off' (go out, print out, turn off, finish completely; splits in V2).  German cognate with 'thrust / press'. Watch government: '+ Akk (sich)'.",
+        },
         natural: {
           fr: "exprimer (une idée)",
           en: "To express (oneself)",
@@ -1580,7 +1788,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To press out inner thoughts",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe ausgedrückt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « ausgedrückt »).",
           en: 'Expressing thoughts uses Perfekt: "Er hat sich klar ausgedrückt" ("He expressed himself clearly").',
         },
         clauses: {
@@ -1645,6 +1853,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
       fr: "RIK-tène",
       en: "RIKH-ten",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'ch' is a breathy friction (throat after a/o/u; soft palatal 'h' as in 'huge' after e/i/umlauts, never 'k').",
+    },
+    l1Bridge: {
+      fr: "Lié à « richtig » (juste / droit) et « die Richtung » (la direction). Sert à configurer un compte ou meubler un appart (« einrichten ») et à faire un rapport (« berichten »).",
+      en: "Direct Germanic cognate: 'right' (set right / align / direct; compare 'recht / richtig'). Stem '-t' takes cushion '-e-' ('richtete / gerichtet').",
+    },
     natural: {
       fr: "orienter, aménager",
       en: "To set up / direct",
@@ -1655,7 +1871,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gerichtet).",
+      fr: "Très utilisé au Perfekt : « Ich habe mein neues Konto eingerichtet » (« J'ai configuré mon nouveau compte »).",
       en: "Aligning things is Präsens; past setup/reports use Perfekt.",
     },
     derivatives: [
@@ -1680,6 +1896,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "AÏNE-rik-tène",
           en: "EYEN-rikh-ten",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'ch' is a breathy friction (throat after a/o/u; soft palatal 'h' as in 'huge' after e/i/umlauts, never 'k').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « ein- » (entrée dans un espace ou mise en service) : le jumeau directionnel de la préposition « in ».",
+          en: "Separable particle 'ein-' <-> English phrasal 'in / into' (board, move in, set up, switch on; splits in V2). Direct Germanic cognate: 'right' (set right / align / direct; compare 'recht / richtig').",
+        },
         natural: {
           fr: "aménager, configurer un compte",
           en: "To furnish / set up (account/room)",
@@ -1689,7 +1913,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To direct into place / set up",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe eingerichtet).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « eingerichtet »).",
           en: 'Furnishing rooms or setting up IT accounts uses Perfekt: "Ich habe das Wlan eingerichtet" ("I set up the Wi-Fi").',
         },
         clauses: {
@@ -1755,6 +1979,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "bEU-rik-tène",
           en: "be-RIKH-ten",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'ch' is a breathy friction (throat after a/o/u; soft palatal 'h' as in 'huge' after e/i/umlauts, never 'k').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « be- » (jamais détaché, jamais de « -ge- » au Perfekt !) : rend le verbe directement transitif (+ Accusatif, sans préposition).",
+          en: "Inseparable transitivizer 'be-' (cognate with English 'be-hold, be-speak'): welded in V2, ZERO '-ge-' in Perfekt, turns prepositional objects into direct Accusative objects. Direct Germanic cognate: 'right' (set right / align / direct; compare 'recht / richtig'). Watch government: 'über + Akk / von + Dat'.",
+        },
         natural: {
           fr: "faire un rapport, relater",
           en: "To report / give account of",
@@ -1764,7 +1996,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To direct report onto object",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe berichtet).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « berichtet »).",
           en: 'Reporting news uses Perfekt: "Er hat vom Unfall berichtet" ("He reported on the accident").',
         },
         clauses: {
@@ -1829,6 +2061,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
       fr: "CHAL-tène",
       en: "SHAHL-ten",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+    },
+    l1Bridge: {
+      fr: "Racine technique régulière (« schaltet / geschaltet ») pour tout ce qui commute un circuit, un micro ou une vitesse (« einschalten / ausschalten »).",
+      en: "Cognate with 'shift / switch'. Stem ends in '-t', taking cushion '-e-' ('er schaltet, geschaltet').",
+    },
     natural: {
       fr: "commuter, passer une vitesse",
       en: "To switch / shift",
@@ -1839,7 +2079,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe geschaltet).",
+      fr: "Au quotidien au Perfekt : « Hast du die Heizung ausgeschaltet? » (« As-tu fermé le chauffage ? »).",
       en: 'Switching appliances or gear uses Perfekt: "Ich habe das Gerät eingeschaltet" ("I switched on the device").',
     },
     derivatives: [
@@ -1864,6 +2104,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "AÏNE-chal-tène",
           en: "EYEN-shahl-ten",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « ein- » (entrée dans un espace ou mise en service) : le jumeau directionnel de la préposition « in ».",
+          en: "Separable particle 'ein-' <-> English phrasal 'in / into' (board, move in, set up, switch on; splits in V2). Cognate with 'shift / switch'.",
+        },
         natural: {
           fr: "allumer, mettre sous tension",
           en: "To switch on / turn on",
@@ -1873,7 +2121,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To switch into ON state",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe eingeschaltet).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « eingeschaltet »).",
           en: 'Turning on tech uses Perfekt: "Hast du das Radio eingeschaltet?" ("Did you turn on the radio?").',
         },
         clauses: {
@@ -1939,6 +2187,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "OUSS-chal-tène",
           en: "OWS-shahl-ten",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « aus- » (sortie / extinction / exécution jusqu'au bout) : ferme le sens en fin de proposition V2.",
+          en: "Separable particle 'aus-' <-> English phrasal 'out / off' (go out, print out, turn off, finish completely; splits in V2). Cognate with 'shift / switch'.",
+        },
         natural: {
           fr: "éteindre, couper",
           en: "To switch off / turn off",
@@ -1948,7 +2204,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To switch out into OFF state",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe ausgeschaltet).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « ausgeschaltet »).",
           en: 'Turning off tech uses Perfekt: "Ich habe den Motor ausgeschaltet" ("I turned off the engine").',
         },
         clauses: {
@@ -2013,6 +2269,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
       fr: "DROU-keun",
       en: "DROO-ken",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+    },
+    l1Bridge: {
+      fr: "Sans tréma (« u » comme dans « toute ») : concerne uniquement l'impression papier ou numérique (« drucken / ausdrucken »), né des presses de Gutenberg.",
+      en: "Plain 'u' (no umlaut): always means 'print' on paper ('ausdrucken' = 'print out'), historically split from 'drücken' (press type onto paper).",
+    },
     natural: {
       fr: "imprimer (sans tréma)",
       en: "To print",
@@ -2023,7 +2287,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gedruckt).",
+      fr: "Indispensable pour l'administration berlinoise : « Ich habe das Formular zweimal ausgedruckt » (« J'ai imprimé le formulaire en deux copies »).",
       en: "Spoken German uses Perfekt: 'Ich habe das Formular ausgedruckt' ('I printed out the form').",
     },
     derivatives: [
@@ -2048,6 +2312,14 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           fr: "OUSS-drouk-kène",
           en: "OWS-drook-ken",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « aus- » (sortie / extinction / exécution jusqu'au bout) : ferme le sens en fin de proposition V2.",
+          en: "Separable particle 'aus-' <-> English phrasal 'out / off' (go out, print out, turn off, finish completely; splits in V2). Plain 'u' (no umlaut): always means 'print' on paper ('ausdrucken' = 'print out'), historically split from 'drücken' (press type onto paper).",
+        },
         natural: {
           fr: "imprimer sur papier",
           en: "To print out",
@@ -2057,7 +2329,7 @@ export const VERB_ROOTS_ACTION: VerbRoot[] = [
           en: "To print out onto paper",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe ausgedruckt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « ausgedruckt »).",
           en: 'Printing documents uses Perfekt: "Ich habe das Ticket ausgedruckt" ("I printed the ticket").',
         },
         clauses: {

@@ -8,5 +8,8 @@ export * from "./adjectives";
 export * from "./grammar-spatial";
 export * from "./berlin-dialogues";
 export * from "./vanpatten-items";
+export * from "./foundation-lexicon";
+export * from "./grammar-theory";
+export * from "./guided-course";
 export * from "./domain-constants";
 export * from "./selectors";

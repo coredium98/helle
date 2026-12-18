@@ -1,15 +1,23 @@
 import { ADJECTIVE_ENTRIES } from "./adjectives";
+import { BERLIN_DIALOGUES } from "./berlin-dialogues";
 import { stripPrefixHyphen } from "./conjugation";
 import { CORNELSEN_TOPICS } from "./cornelsen-index";
+import { FOUNDATION_LEXEMES } from "./foundation-lexicon";
 import { FUNCTIONAL_COLLOCATIONS, SPATIAL_PREPOSITIONS } from "./grammar-spatial";
+import { GRAMMAR_THEORY_MODULES } from "./grammar-theory";
+import { COURSE_UNITS } from "./guided-course";
 import { NOUN_ENTRIES } from "./nouns";
 import { PREFIX_ENTRIES } from "./prefixes";
 import type {
   AdjectiveEntry,
+  BerlinDialogue,
   CefrLevel,
   CompassSector,
   CornelsenTopic,
+  CourseUnit,
   DerivedVerb,
+  FoundationLexeme,
+  GrammarTheoryModule,
   NounEntry,
   PrefixEntry,
   Separability,
@@ -17,7 +25,7 @@ import type {
 } from "./schemas";
 import { VERB_ROOTS } from "./verbs/index";
 
-export type LexemeEntityKind = "VERB" | "NOUN" | "ADJECTIVE";
+export type LexemeEntityKind = "VERB" | "NOUN" | "ADJECTIVE" | "FOUNDATION";
 
 export const ALL_DERIVED_VERBS: readonly DerivedVerb[] = VERB_ROOTS.flatMap((r) => r.derivatives);
 
@@ -77,14 +85,32 @@ export const CORNELSEN_TOPIC_BY_ID: ReadonlyMap<string, CornelsenTopic> = new Ma
   CORNELSEN_TOPICS.map((c) => [c.id, c]),
 );
 
+export const FOUNDATION_BY_ID: ReadonlyMap<string, FoundationLexeme> = new Map(
+  FOUNDATION_LEXEMES.map((f) => [f.id, f]),
+);
+
+export const GRAMMAR_MODULE_BY_ID: ReadonlyMap<string, GrammarTheoryModule> = new Map(
+  GRAMMAR_THEORY_MODULES.map((m) => [m.id, m]),
+);
+
+export const COURSE_UNIT_BY_ID: ReadonlyMap<string, CourseUnit> = new Map(
+  COURSE_UNITS.map((u) => [u.id, u]),
+);
+
+export const DIALOGUE_BY_ID: ReadonlyMap<string, BerlinDialogue> = new Map(
+  BERLIN_DIALOGUES.map((d) => [d.id, d]),
+);
+
 const kindMap = new Map<string, LexemeEntityKind>();
 for (const d of ALL_DERIVED_VERBS) kindMap.set(d.id, "VERB");
 for (const n of NOUN_ENTRIES) kindMap.set(n.id, "NOUN");
 for (const a of ADJECTIVE_ENTRIES) kindMap.set(a.id, "ADJECTIVE");
+for (const f of FOUNDATION_LEXEMES) kindMap.set(f.id, "FOUNDATION");
 export const LEXEME_KIND_BY_ID: ReadonlyMap<string, LexemeEntityKind> = kindMap;
 
 export function getLexemeCefrById(id: string): CefrLevel {
   return (
+    FOUNDATION_BY_ID.get(id)?.cefr ??
     DERIVED_VERB_BY_ID.get(id)?.cefr ??
     NOUN_BY_ID.get(id)?.cefr ??
     ADJECTIVE_BY_ID.get(id)?.cefr ??
@@ -93,6 +119,7 @@ export function getLexemeCefrById(id: string): CefrLevel {
 }
 
 export const TOTAL_OPEN_CORPUS_ITEMS: number =
+  FOUNDATION_LEXEMES.length +
   VERB_ROOTS.length +
   ALL_DERIVED_VERBS.length +
   NOUN_ENTRIES.length +
@@ -171,12 +198,21 @@ export function formatPartizipWithGeWedge(
 
 export interface CorpusSearchResult {
   id: string;
-  kind: "VERB" | "NOUN" | "ADJECTIVE" | "CORNELSEN";
+  kind: "UNIT" | "GRAMMAR" | "FOUNDATION" | "VERB" | "NOUN" | "ADJECTIVE" | "CORNELSEN";
   cefr: CefrLevel;
   titleDe: string;
   subtitle: string;
   rootId?: string;
   volume?: "A1-B1" | "B2-C1";
+}
+
+function computeSearchRank(q: string, headword: string, titleText: string): number {
+  const hw = headword.toLowerCase();
+  const tt = titleText.toLowerCase();
+  if (hw === q || tt === q) return 0;
+  if (hw.startsWith(q) || tt.startsWith(q)) return 1;
+  if (hw.includes(q) || tt.includes(q)) return 2;
+  return 3;
 }
 
 export function searchCorpus(
@@ -185,7 +221,65 @@ export function searchCorpus(
   limit = 16,
 ): CorpusSearchResult[] {
   const q = rawQuery.trim().toLowerCase();
-  const hits: CorpusSearchResult[] = [];
+  const hits: Array<{ rank: number; order: number; item: CorpusSearchResult }> = [];
+  const pushHit = (headword: string, item: CorpusSearchResult): void => {
+    const rank = q ? computeSearchRank(q, headword, item.titleDe.replaceAll("·", "")) : 0;
+    hits.push({ rank, order: hits.length, item });
+  };
+
+  for (const u of COURSE_UNITS) {
+    const unitCode = `U${u.unitNumber}`;
+    if (
+      !q ||
+      unitCode.toLowerCase().includes(q) ||
+      u.title.fr.toLowerCase().includes(q) ||
+      u.title.en.toLowerCase().includes(q) ||
+      u.goal.fr.toLowerCase().includes(q) ||
+      u.goal.en.toLowerCase().includes(q)
+    ) {
+      pushHit(unitCode, {
+        id: u.id,
+        kind: "UNIT",
+        cefr: u.cefr,
+        titleDe: `${unitCode} · ${u.title[locale]}`,
+        subtitle: u.goal[locale],
+      });
+    }
+  }
+
+  for (const m of GRAMMAR_THEORY_MODULES) {
+    if (
+      !q ||
+      m.title.fr.toLowerCase().includes(q) ||
+      m.title.en.toLowerCase().includes(q) ||
+      m.cornelsenRef.toLowerCase().includes(q)
+    ) {
+      pushHit(m.title[locale], {
+        id: m.id,
+        kind: "GRAMMAR",
+        cefr: m.cefr,
+        titleDe: m.title[locale],
+        subtitle: m.cornelsenRef,
+      });
+    }
+  }
+
+  for (const f of FOUNDATION_LEXEMES) {
+    if (
+      !q ||
+      f.german.toLowerCase().includes(q) ||
+      f.meaning.fr.toLowerCase().includes(q) ||
+      f.meaning.en.toLowerCase().includes(q)
+    ) {
+      pushHit(f.german, {
+        id: f.id,
+        kind: "FOUNDATION",
+        cefr: f.cefr,
+        titleDe: f.german,
+        subtitle: f.meaning[locale],
+      });
+    }
+  }
 
   for (const d of ALL_DERIVED_VERBS) {
     if (
@@ -195,7 +289,7 @@ export function searchCorpus(
       d.natural.en.toLowerCase().includes(q) ||
       d.prefix.toLowerCase().includes(q)
     ) {
-      hits.push({
+      pushHit(d.verb, {
         id: d.id,
         kind: "VERB",
         cefr: d.cefr,
@@ -213,7 +307,7 @@ export function searchCorpus(
       n.meaning.fr.toLowerCase().includes(q) ||
       n.meaning.en.toLowerCase().includes(q)
     ) {
-      hits.push({
+      pushHit(n.noun, {
         id: n.id,
         kind: "NOUN",
         cefr: n.cefr,
@@ -230,7 +324,7 @@ export function searchCorpus(
       a.meaning.fr.toLowerCase().includes(q) ||
       a.meaning.en.toLowerCase().includes(q)
     ) {
-      hits.push({
+      pushHit(a.lemma, {
         id: a.id,
         kind: "ADJECTIVE",
         cefr: a.cefr,
@@ -248,7 +342,7 @@ export function searchCorpus(
       c.label.fr.toLowerCase().includes(q) ||
       c.label.en.toLowerCase().includes(q)
     ) {
-      hits.push({
+      pushHit(c.chapterCode, {
         id: c.id,
         kind: "CORNELSEN",
         cefr: c.cefr,
@@ -259,5 +353,8 @@ export function searchCorpus(
     }
   }
 
-  return hits.slice(0, limit);
+  if (q) {
+    hits.sort((a, b) => a.rank - b.rank || a.order - b.order);
+  }
+  return hits.slice(0, limit).map((h) => h.item);
 }

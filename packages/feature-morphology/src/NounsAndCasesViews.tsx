@@ -114,6 +114,12 @@ export function NounsKompositaView({
         <p className="helle-subtitle">{translate(locale, "nouns.rulePrinciple")}</p>
       </div>
 
+      {/* L1-Specific Gender Contrast Card (FR-QC gender-flip guard vs EN-US genderless L1 hooks) */}
+      <div className="helle-l1-bridge-box">
+        <strong>{translate(locale, "nouns.l1GenderNote.title")}</strong>
+        <span className="helle-secondary-text">{translate(locale, "nouns.l1GenderNote.body")}</span>
+      </div>
+
       {/* Interactive Komposita Last-Brick Assembler */}
       <section className="helle-card helle-stack-sm">
         <div className="helle-row-between-wrap">
@@ -223,7 +229,7 @@ export function NounsKompositaView({
                 <div className="helle-row-between">
                   <GenderBadge gender={noun.gender} article={noun.article} />
                   <div className="helle-row-wrap">
-                    {noun.falseFriendAlert ? (
+                    {noun.falseFriendAlert?.[locale] ? (
                       <span className="helle-tag-warn">
                         {translate(locale, "inspector.falseFriend")}
                       </span>
@@ -287,7 +293,7 @@ export function NounsKompositaView({
                       {formatSyllableDisplay(adj.syllables, showDots)}
                     </strong>
                     <div className="helle-row-wrap">
-                      {adj.falseFriendAlert ? (
+                      {adj.falseFriendAlert?.[locale] ? (
                         <span className="helle-tag-warn">
                           {translate(locale, "inspector.falseFriend")}
                         </span>
@@ -338,7 +344,7 @@ export function CasesSpaceView({
                 <span className="helle-row-wrap helle-meta-caption">
                   <SpatialVectorBadge mode="WOHIN" />
                   <span>
-                    {translate(locale, "cases.wohin")} · {sp.wohinExample.verb}
+                    {translate(locale, "cases.wohin")} · {sp.wohinExample.verb[locale]}
                   </span>
                 </span>
                 <AudioIconButton
@@ -358,7 +364,7 @@ export function CasesSpaceView({
                 <span className="helle-row-wrap helle-meta-caption">
                   <SpatialVectorBadge mode="WO" />
                   <span>
-                    {translate(locale, "cases.wo")} · {sp.woExample.verb}
+                    {translate(locale, "cases.wo")} · {sp.woExample.verb[locale]}
                   </span>
                 </span>
                 <AudioIconButton
@@ -413,7 +419,7 @@ export function CasesSpaceView({
                 <strong>{cm.groupName[locale]}</strong>
                 <span className="helle-meta-caption">{cm.cefr}</span>
               </div>
-              <div className="helle-formula-code">{cm.visualFormula}</div>
+              <div className="helle-formula-code">{cm.visualFormula[locale]}</div>
               <div lang="de">
                 <strong>{cm.connectors.join(" · ")}</strong>
               </div>

@@ -14,7 +14,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
       en: "On top of (horizontal surface contact)",
     },
     wohinExample: {
-      verb: "legen (poser à plat)",
+      verb: { fr: "legen (poser à plat)", en: "legen (lay flat, transitive)" },
       de: "Ich lege den Schlüssel auf den Tisch.",
       casePin: "AKK (-n / das / die)",
       translation: {
@@ -23,7 +23,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
       },
     },
     woExample: {
-      verb: "liegen (être posé)",
+      verb: { fr: "liegen (être posé à plat)", en: "liegen (lie flat, static)" },
       de: "Der Schlüssel liegt auf dem Tisch.",
       casePin: "DAT (-m / -r)",
       translation: {
@@ -37,7 +37,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
     preposition: "an",
     spatialLabel: { fr: "Contre / Au bord vertical", en: "Against vertical surface / at edge" },
     wohinExample: {
-      verb: "hängen (accrocher)",
+      verb: { fr: "hängen (accrocher, faible)", en: "hängen (hang up, weak)" },
       de: "Wir hängen den Plan an die Wand.",
       casePin: "AKK (-n / das / die)",
       translation: {
@@ -46,7 +46,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
       },
     },
     woExample: {
-      verb: "hängen (être accroché)",
+      verb: { fr: "hängen (être accroché, fort)", en: "hängen (be hanging, strong)" },
       de: "Der Plan hängt an der Wand.",
       casePin: "DAT (-m / -r)",
       translation: {
@@ -60,7 +60,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
     preposition: "in",
     spatialLabel: { fr: "Dans (espace fermé)", en: "Inside (enclosed volume)" },
     wohinExample: {
-      verb: "gehen / stellen",
+      verb: { fr: "gehen (entrer à pied)", en: "gehen (walk into)" },
       de: "Ich gehe kurz in den Späti.",
       casePin: "AKK (-n / das / die)",
       translation: {
@@ -69,7 +69,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
       },
     },
     woExample: {
-      verb: "sein / stehen",
+      verb: { fr: "stehen (être à l'intérieur)", en: "stehen (stand inside)" },
       de: "Ich stehe schon im Späti.",
       casePin: "DAT (-m / -r)",
       translation: {
@@ -83,7 +83,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
     preposition: "unter",
     spatialLabel: { fr: "Sous", en: "Underneath" },
     wohinExample: {
-      verb: "stellen (placer debout)",
+      verb: { fr: "stellen (placer debout)", en: "stellen (place upright)" },
       de: "Er stellt die Tasche unter den Stuhl.",
       casePin: "AKK (-n / das / die)",
       translation: {
@@ -92,7 +92,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
       },
     },
     woExample: {
-      verb: "stehen (être posé)",
+      verb: { fr: "stehen (être posé debout)", en: "stehen (stand upright)" },
       de: "Die Tasche steht unter dem Stuhl.",
       casePin: "DAT (-m / -r)",
       translation: {
@@ -106,7 +106,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
     preposition: "über",
     spatialLabel: { fr: "Au-dessus de (sans contact)", en: "Above / over (without contact)" },
     wohinExample: {
-      verb: "hängen (suspendre)",
+      verb: { fr: "hängen (suspendre)", en: "hängen (suspend above)" },
       de: "Sie hängt die Lampe über den Esstisch.",
       casePin: "AKK (-n / das / die)",
       translation: {
@@ -115,7 +115,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
       },
     },
     woExample: {
-      verb: "hängen (être suspendu)",
+      verb: { fr: "hängen (être suspendu)", en: "hängen (hang static)" },
       de: "Die Lampe hängt über dem Esstisch.",
       casePin: "DAT (-m / -r)",
       translation: {
@@ -129,7 +129,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
     preposition: "vor",
     spatialLabel: { fr: "Devant", en: "In front of" },
     wohinExample: {
-      verb: "fahren / stellen",
+      verb: { fr: "fahren (avancer vers)", en: "fahren (pull up to)" },
       de: "Das Taxi fährt direkt vor den Eingang.",
       casePin: "AKK (-n / das / die)",
       translation: {
@@ -138,7 +138,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
       },
     },
     woExample: {
-      verb: "warten / stehen",
+      verb: { fr: "warten (attendre sur place)", en: "warten (wait stationary)" },
       de: "Das Taxi wartet schon vor dem Eingang.",
       casePin: "DAT (-m / -r)",
       translation: {
@@ -152,7 +152,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
     preposition: "hinter",
     spatialLabel: { fr: "Derrière", en: "Behind" },
     wohinExample: {
-      verb: "stellen",
+      verb: { fr: "stellen (ranger debout)", en: "stellen (park upright)" },
       de: "Ich stelle das Fahrrad hinter den Hofeingang.",
       casePin: "AKK (-n / das / die)",
       translation: {
@@ -161,7 +161,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
       },
     },
     woExample: {
-      verb: "stehen",
+      verb: { fr: "stehen (être rangé)", en: "stehen (stand parked)" },
       de: "Das Fahrrad steht sicher hinter dem Hofeingang.",
       casePin: "DAT (-m / -r)",
       translation: {
@@ -175,7 +175,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
     preposition: "neben",
     spatialLabel: { fr: "À côté de", en: "Next to / beside" },
     wohinExample: {
-      verb: "setzen (s'asseoir)",
+      verb: { fr: "sich setzen (s'asseoir)", en: "sich setzen (sit down)" },
       de: "Ich setze mich neben den Kollegen.",
       casePin: "AKK (-n / das / die)",
       translation: {
@@ -184,7 +184,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
       },
     },
     woExample: {
-      verb: "sitzen (être assis)",
+      verb: { fr: "sitzen (être assis)", en: "sitzen (be seated)" },
       de: "Ich sitze neben dem Kollegen.",
       casePin: "DAT (-m / -r)",
       translation: {
@@ -198,7 +198,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
     preposition: "zwischen",
     spatialLabel: { fr: "Entre deux repères", en: "Between two landmarks" },
     wohinExample: {
-      verb: "legen",
+      verb: { fr: "legen (poser à plat)", en: "legen (place flat)" },
       de: "Leg den Vertrag bitte zwischen den Brief und den Pass.",
       casePin: "AKK (-n / das / die)",
       translation: {
@@ -207,7 +207,7 @@ export const SPATIAL_PREPOSITIONS: SpatialPrepositionPair[] = [
       },
     },
     woExample: {
-      verb: "liegen",
+      verb: { fr: "liegen (se trouver à plat)", en: "liegen (lie flat)" },
       de: "Der Vertrag liegt zwischen dem Brief und dem Pass.",
       casePin: "DAT (-m / -r)",
       translation: {
@@ -276,7 +276,10 @@ export const CONNECTOR_MAGNETS: ConnectorMagnet[] = [
     positionRule: "POS_0_PASS",
     cefr: "A1",
     connectors: ["und", "aber", "oder", "denn", "sondern"],
-    visualFormula: "[0: denn] + [1: Sujet] + [2: VERBE] + ...",
+    visualFormula: {
+      fr: "[0: denn] + [1: Sujet] + [2: VERBE] + ...",
+      en: "[0: denn] + [1: Subject] + [2: VERB] + ...",
+    },
     exampleDe: "Ich ziehe nach Berlin, denn ich fange dort ein neues Mandat an.",
     translation: {
       fr: "Je déménage à Berlin, car j'y commence un nouveau mandat.",
@@ -293,7 +296,10 @@ export const CONNECTOR_MAGNETS: ConnectorMagnet[] = [
     positionRule: "END_VERB_MAGNET",
     cefr: "B1",
     connectors: ["weil", "dass", "obwohl", "wenn", "während", "bevor", "falls", "sobald"],
-    visualFormula: "..., [weil] + [Sujet] + ... + [PRÉFIXE·VERBE]",
+    visualFormula: {
+      fr: "..., [weil] + [Sujet] + ... + [PRÉFIXE·VERBE]",
+      en: "..., [weil] + [Subject] + ... + [PREFIX·VERB]",
+    },
     exampleDe: "Ich bleibe zu Hause, weil die S-Bahn heute nicht fährt.",
     translation: {
       fr: "Je reste à la maison parce que le S-Bahn ne roule pas aujourd'hui.",
@@ -310,7 +316,10 @@ export const CONNECTOR_MAGNETS: ConnectorMagnet[] = [
     positionRule: "POS_1_INVERTER",
     cefr: "B2",
     connectors: ["deshalb", "trotzdem", "jedoch", "außerdem", "allerdings", "folglich"],
-    visualFormula: "[1: trotzdem] + [2: VERBE] + [3: Sujet] + ...",
+    visualFormula: {
+      fr: "[1: trotzdem] + [2: VERBE] + [3: Sujet] + ...",
+      en: "[1: trotzdem] + [2: VERB] + [3: Subject] + ...",
+    },
     exampleDe: "Es regnet stark, trotzdem fahre ich mit dem Fahrrad ins Büro.",
     translation: {
       fr: "Il pleut fort ; malgré cela, je vais au bureau à vélo.",

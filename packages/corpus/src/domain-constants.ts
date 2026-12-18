@@ -165,8 +165,8 @@ export const FLUENCY_STARTER_SEQUENCES: readonly FluencySequence[] = [
     syllableWords: ["Wir", "kau·fen", "sams·tags", "auf", "dem", "Markt", "ein."],
     plain: "Wir kaufen samstags auf dem Markt ein.",
     translation: {
-      fr: "Nous faisons les courses au marché le samedi.",
-      en: "We do our shopping at the market on Saturdays.",
+      fr: "Nous faisons l'épicerie au marché le samedi.",
+      en: "We do our grocery shopping at the market on Saturdays.",
     },
   },
   {

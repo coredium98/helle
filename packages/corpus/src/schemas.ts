@@ -10,6 +10,12 @@ export const LocalizedTextSchema = z.object({
 });
 export type LocalizedText = z.infer<typeof LocalizedTextSchema>;
 
+export const PartialLocalizedTextSchema = z.object({
+  fr: z.string().min(1).optional(),
+  en: z.string().min(1).optional(),
+});
+export type PartialLocalizedText = z.infer<typeof PartialLocalizedTextSchema>;
+
 export const SeparabilitySchema = z.enum(["SEPARABLE", "INSEPARABLE", "DUAL_STRESS"]);
 export type Separability = z.infer<typeof SeparabilitySchema>;
 
@@ -72,10 +78,12 @@ export const DerivedVerbSchema = z.object({
   frequencyRank: z.number().int().min(1),
   cornelsenTopicId: z.string().regex(/^corn_[a-z0-9_]+$/),
   phonetics: LocalizedTextSchema,
+  l1PhoneticsTip: LocalizedTextSchema,
+  l1Bridge: LocalizedTextSchema,
   natural: LocalizedTextSchema,
   literal: LocalizedTextSchema,
   spokenRegisterNote: LocalizedTextSchema,
-  falseFriendAlert: LocalizedTextSchema.optional(),
+  falseFriendAlert: PartialLocalizedTextSchema.optional(),
   clauses: z.object({
     hauptsatz: ClauseSentenceSchema,
     perfekt: ClauseSentenceSchema,
@@ -100,6 +108,8 @@ export const VerbRootSchema = z.object({
   partizipII: z.string().min(3),
   auxiliary: z.enum(["hat", "ist"]),
   phonetics: LocalizedTextSchema,
+  l1PhoneticsTip: LocalizedTextSchema,
+  l1Bridge: LocalizedTextSchema,
   natural: LocalizedTextSchema,
   literal: LocalizedTextSchema,
   spokenTense: z.string().min(3),
@@ -151,7 +161,8 @@ export const NounEntrySchema = z.object({
   suffixRuleId: z.string().optional(),
   bricks: z.array(NounBrickSchema).min(1),
   meaning: LocalizedTextSchema,
-  falseFriendAlert: LocalizedTextSchema.optional(),
+  l1Bridge: LocalizedTextSchema.optional(),
+  falseFriendAlert: PartialLocalizedTextSchema.optional(),
   berlinExample: z.object({
     de: z.string().min(5),
     translation: LocalizedTextSchema,
@@ -167,7 +178,8 @@ export const AdjectiveEntrySchema = z.object({
   frequencyRank: z.number().int().min(1),
   meaning: LocalizedTextSchema,
   antonym: z.string().optional(),
-  falseFriendAlert: LocalizedTextSchema.optional(),
+  l1Bridge: LocalizedTextSchema.optional(),
+  falseFriendAlert: PartialLocalizedTextSchema.optional(),
   berlinExample: z.object({
     de: z.string().min(5),
     translation: LocalizedTextSchema,
@@ -193,6 +205,7 @@ export const BerlinDialogueLineSchema = z.object({
   streetDe: z.string().min(3),
   streetNote: LocalizedTextSchema.optional(),
   translation: LocalizedTextSchema,
+  streetTranslation: LocalizedTextSchema.optional(),
   v2Token: z.string().optional(),
   closingToken: z.string().optional(),
 });
@@ -213,13 +226,13 @@ export const SpatialPrepositionPairSchema = z.object({
   preposition: z.string().min(2),
   spatialLabel: LocalizedTextSchema,
   wohinExample: z.object({
-    verb: z.string().min(2),
+    verb: LocalizedTextSchema,
     de: z.string().min(5),
     casePin: z.literal("AKK (-n / das / die)"),
     translation: LocalizedTextSchema,
   }),
   woExample: z.object({
-    verb: z.string().min(2),
+    verb: LocalizedTextSchema,
     de: z.string().min(5),
     casePin: z.literal("DAT (-m / -r)"),
     translation: LocalizedTextSchema,
@@ -244,7 +257,7 @@ export const ConnectorMagnetSchema = z.object({
   positionRule: z.enum(["POS_0_PASS", "END_VERB_MAGNET", "POS_1_INVERTER"]),
   cefr: CefrLevelSchema,
   connectors: z.array(z.string().min(2)).min(3),
-  visualFormula: z.string().min(3),
+  visualFormula: LocalizedTextSchema,
   exampleDe: z.string().min(5),
   translation: LocalizedTextSchema,
   cornelsenTopicId: z.string(),
@@ -287,3 +300,144 @@ export const FluencySequenceSchema = z.object({
   translation: LocalizedTextSchema,
 });
 export type FluencySequence = z.infer<typeof FluencySequenceSchema>;
+
+export const FoundationCategorySchema = z.enum([
+  "PRONOUNS",
+  "CORE_VERBS",
+  "MODAL_VERBS",
+  "QUESTIONS",
+  "NEGATION_GLUE",
+  "TIME_NUMBERS",
+  "DAILY_SURVIVAL",
+]);
+export type FoundationCategory = z.infer<typeof FoundationCategorySchema>;
+
+export const FoundationLexemeSchema = z.object({
+  id: z.string().regex(/^fnd_[a-z0-9_]+$/),
+  category: FoundationCategorySchema,
+  cefr: CefrLevelSchema,
+  frequencyRank: z.number().int().min(1),
+  german: z.string().min(1),
+  syllables: z.string().min(1),
+  phonetics: LocalizedTextSchema,
+  meaning: LocalizedTextSchema,
+  l1Bridge: LocalizedTextSchema,
+  exampleDe: z.string().min(4),
+  exampleTranslation: LocalizedTextSchema,
+  cornelsenTopicId: z.string(),
+});
+export type FoundationLexeme = z.infer<typeof FoundationLexemeSchema>;
+
+export const ScobaWidgetKindSchema = z.enum([
+  "SOUND_BOARD",
+  "POSTURE_PROPULSION",
+  "SVO_GENDER_NEGATION",
+  "SATZKLAMMER_4WAY",
+  "CASE_ROLES_SPACE",
+  "V2_SLOT_MOVER",
+  "MONOFLEXION_RELAY",
+  "CONNECTOR_MAGNETS",
+]);
+export type ScobaWidgetKind = z.infer<typeof ScobaWidgetKindSchema>;
+
+export const GrammarTableRowSchema = z.object({
+  cells: z.array(LocalizedTextSchema).min(2).max(5),
+  audioDe: z.string().min(1).optional(),
+});
+export type GrammarTableRow = z.infer<typeof GrammarTableRowSchema>;
+
+export const GrammarReferenceTableSchema = z.object({
+  id: z.string().regex(/^tbl_[a-z0-9_]+$/),
+  title: LocalizedTextSchema,
+  caption: LocalizedTextSchema.optional(),
+  headers: z.array(LocalizedTextSchema).min(2).max(5),
+  rows: z.array(GrammarTableRowSchema).min(3),
+});
+export type GrammarReferenceTable = z.infer<typeof GrammarReferenceTableSchema>;
+
+export const SlotChoiceSchema = z.object({
+  id: z.string().min(1),
+  visualCue: z.string().min(1),
+  germanChunk: z.string().min(1),
+  roleNote: LocalizedTextSchema,
+});
+export type SlotChoice = z.infer<typeof SlotChoiceSchema>;
+
+export const SlotFrameGeneratorSchema = z.object({
+  title: LocalizedTextSchema,
+  instruction: LocalizedTextSchema,
+  slotALabel: LocalizedTextSchema,
+  slotAChoices: z.array(SlotChoiceSchema).min(2),
+  slotBLabel: LocalizedTextSchema,
+  slotBChoices: z.array(SlotChoiceSchema).min(2),
+  slotCLabel: LocalizedTextSchema,
+  slotCChoices: z.array(SlotChoiceSchema).min(2),
+});
+export type SlotFrameGenerator = z.infer<typeof SlotFrameGeneratorSchema>;
+
+export const GrammarMicroCheckSchema = z.object({
+  id: z.string().regex(/^chk_[a-z0-9_]+$/),
+  prompt: LocalizedTextSchema,
+  sentenceBefore: z.string(),
+  sentenceAfter: z.string(),
+  options: z.tuple([z.string().min(1), z.string().min(1)]),
+  correctOptionIndex: z.union([z.literal(0), z.literal(1)]),
+  explanation: LocalizedTextSchema,
+});
+export type GrammarMicroCheck = z.infer<typeof GrammarMicroCheckSchema>;
+
+export const GrammarTheoryModuleSchema = z.object({
+  id: z.string().regex(/^mod_[a-z0-9_]+$/),
+  order: z.number().int().min(1),
+  track: z.enum(["FOUNDATION_A1_A2", "EXTENSION_B1_C1"]),
+  cefr: CefrLevelSchema,
+  scienceTag: LocalizedTextSchema,
+  cornelsenRef: z.string().min(3),
+  linkedCornelsenTopicIds: z.array(z.string()).min(1),
+  title: LocalizedTextSchema,
+  subtitle: LocalizedTextSchema,
+  nativeLensComparison: z.object({
+    l1Habit: LocalizedTextSchema,
+    germanIntuition: LocalizedTextSchema,
+  }),
+  whyItWorksL1: LocalizedTextSchema,
+  keyTakeaways: z.array(LocalizedTextSchema).min(3),
+  scobaKind: ScobaWidgetKindSchema,
+  slotGenerator: SlotFrameGeneratorSchema,
+  referenceTables: z.array(GrammarReferenceTableSchema).min(2),
+  realExceptions: z.array(LocalizedTextSchema).min(2),
+  safeToIgnoreNow: z.array(LocalizedTextSchema).min(2),
+  microChecks: z.array(GrammarMicroCheckSchema).min(3),
+});
+export type GrammarTheoryModule = z.infer<typeof GrammarTheoryModuleSchema>;
+
+export const CourseUnitPracticeItemSchema = z.object({
+  id: z.string().regex(/^uex_[a-z0-9_]+$/),
+  germanContextPrompt: z.string().min(4),
+  visualSceneCues: z.array(z.string().min(2)).min(2),
+  promptTranslation: LocalizedTextSchema,
+  targetGerman: z.string().min(3),
+  scrambledBricks: z.array(z.string().min(1)).min(3),
+  coachingHint: LocalizedTextSchema,
+});
+export type CourseUnitPracticeItem = z.infer<typeof CourseUnitPracticeItemSchema>;
+
+export const CourseUnitSchema = z.object({
+  id: z.string().regex(/^unit_[0-9]{2}_[a-z0-9_]+$/),
+  unitNumber: z.number().int().min(1).max(12),
+  track: z.enum(["FOUNDATION_A1_A2", "EXTENSION_B1_B2"]),
+  cefr: CefrLevelSchema,
+  estimatedMinutes: z.number().int().min(8).max(25),
+  title: LocalizedTextSchema,
+  goal: LocalizedTextSchema,
+  grammarModuleId: z.string().regex(/^mod_[a-z0-9_]+$/),
+  unitCoachTip: LocalizedTextSchema,
+  essentialLexemeIds: z.array(z.string()).min(5),
+  dialogueId: z.string().regex(/^dlg_berlin_[a-z0-9_]+$/),
+  recommendedRootId: z
+    .string()
+    .regex(/^root_v_[a-z0-9_]+$/)
+    .optional(),
+  practiceExercises: z.array(CourseUnitPracticeItemSchema).min(3),
+});
+export type CourseUnit = z.infer<typeof CourseUnitSchema>;

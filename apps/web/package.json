@@ -14,6 +14,7 @@
     "@helle/corpus": "workspace:*",
     "@helle/db": "workspace:*",
     "@helle/feature-berlin": "workspace:*",
+    "@helle/feature-course": "workspace:*",
     "@helle/feature-fluency": "workspace:*",
     "@helle/feature-morphology": "workspace:*",
     "@helle/feature-practice": "workspace:*",

@@ -2,8 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ADJECTIVE_BY_ID,
   CORNELSEN_TOPIC_BY_ID,
+  COURSE_UNIT_BY_ID,
   DEFAULT_CORPUS_SELECTION,
   DERIVED_VERB_BY_ID,
+  FOUNDATION_BY_ID,
+  GRAMMAR_THEORY_MODULES,
   LEXEME_KIND_BY_ID,
   NOUN_BY_ID,
   VERB_ROOT_BY_ID,
@@ -21,6 +24,7 @@ import {
   type LearnerSettings,
 } from "@helle/db";
 import {
+  LOCALE_BCP47,
   MORPHOLOGY_VIEWS,
   NATIVE_MENU_COMMANDS,
   STRAND_IDS,
@@ -57,25 +61,26 @@ export function useHelleWorkspaceController() {
   const [snapshot, setSnapshot] = useState<HelleDatabaseSnapshot>(
     () => driver.load() ?? createDefaultSnapshot(),
   );
-  const [activeStrand, setActiveStrand] = useState<StrandId>(STRAND_IDS.MORPHOLOGY);
+  const [activeStrand, setActiveStrand] = useState<StrandId>(STRAND_IDS.COURSE);
   const [morphView, setMorphView] = useState<MorphologyViewId>(MORPHOLOGY_VIEWS.TREE);
   const [activeCategoryId, setActiveCategoryId] = useState<string | "ALL">("ALL");
   const [selectedRootId, setSelectedRootId] = useState<string>(DEFAULT_CORPUS_SELECTION.ROOT_ID);
-  const [selectedVerbId, setSelectedVerbId] = useState<string | null>(
-    DEFAULT_CORPUS_SELECTION.VERB_ID,
-  );
+  const [selectedVerbId, setSelectedVerbId] = useState<string | null>(null);
   const [selectedNounId, setSelectedNounId] = useState<string | null>(null);
   const [selectedAdjectiveId, setSelectedAdjectiveId] = useState<string | null>(null);
+  const [selectedFoundationId, setSelectedFoundationId] = useState<string | null>(
+    "fnd_surv_greetings",
+  );
   const [zoomStep, setZoomStep] = useState<TreeCanvasZoomStep>(100);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [inspectorOpen, setInspectorOpen] = useState(true);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [hasKeychainKey, setHasKeychainKey] = useState(
     () => detectGermanVoiceStatus().hasKeychainApiKey,
   );
   const [apkgSummaryText, setApkgSummaryText] = useState<string | null>(null);
 
+  const lastLearningStrandRef = useRef<StrandId>(STRAND_IDS.COURSE);
   const canvasRef = useRef<HTMLElement | null>(null);
   const stopAudioRef = useRef<(() => void) | null>(null);
 
@@ -106,7 +111,7 @@ export function useHelleWorkspaceController() {
     root.setAttribute("data-theme", settings.theme);
     root.style.setProperty("--helle-glass-alpha", String(settings.glassOpacityPercent / 100));
     root.style.setProperty("--german-font-floor", `${settings.germanFontFloorPx}px`);
-    root.lang = settings.uiLocale;
+    root.lang = LOCALE_BCP47[settings.uiLocale];
     syncNativeWindowChrome({ theme: settings.theme, locale: settings.uiLocale });
   }, [settings.theme, settings.glassOpacityPercent, settings.germanFontFloorPx, settings.uiLocale]);
 
@@ -133,6 +138,13 @@ export function useHelleWorkspaceController() {
   );
 
   const playActiveSelection = useCallback(() => {
+    if (selectedFoundationId) {
+      const fnd = FOUNDATION_BY_ID.get(selectedFoundationId);
+      if (fnd) {
+        playGerman(fnd.exampleDe, fnd.syllables);
+        return;
+      }
+    }
     if (selectedVerbId) {
       const verb = DERIVED_VERB_BY_ID.get(selectedVerbId);
       if (verb) {
@@ -156,7 +168,14 @@ export function useHelleWorkspaceController() {
     }
     const root = VERB_ROOT_BY_ID.get(selectedRootId);
     if (root) playGerman(root.root, root.syllables);
-  }, [playGerman, selectedAdjectiveId, selectedNounId, selectedRootId, selectedVerbId]);
+  }, [
+    playGerman,
+    selectedAdjectiveId,
+    selectedFoundationId,
+    selectedNounId,
+    selectedRootId,
+    selectedVerbId,
+  ]);
 
   const selectRoot = useCallback((rootId: string) => {
     setSelectedRootId(rootId);
@@ -164,6 +183,7 @@ export function useHelleWorkspaceController() {
     setSelectedVerbId(root?.derivatives[0]?.id ?? null);
     setSelectedNounId(null);
     setSelectedAdjectiveId(null);
+    setSelectedFoundationId(null);
   }, []);
 
   const selectVerb = useCallback((verbId: string) => {
@@ -174,6 +194,7 @@ export function useHelleWorkspaceController() {
     setSelectedVerbId(verbId);
     setSelectedNounId(null);
     setSelectedAdjectiveId(null);
+    setSelectedFoundationId(null);
     setInspectorOpen(true);
   }, []);
 
@@ -181,6 +202,7 @@ export function useHelleWorkspaceController() {
     setSelectedNounId(nounId);
     setSelectedVerbId(null);
     setSelectedAdjectiveId(null);
+    setSelectedFoundationId(null);
     setInspectorOpen(true);
   }, []);
 
@@ -188,14 +210,116 @@ export function useHelleWorkspaceController() {
     setSelectedAdjectiveId(adjId);
     setSelectedVerbId(null);
     setSelectedNounId(null);
+    setSelectedFoundationId(null);
     setInspectorOpen(true);
   }, []);
+
+  const selectFoundation = useCallback((fndId: string) => {
+    setSelectedFoundationId(fndId);
+    setSelectedVerbId(null);
+    setSelectedNounId(null);
+    setSelectedAdjectiveId(null);
+    setInspectorOpen(true);
+  }, []);
+
+  const focusLexemeInInspectorOnly = useCallback(
+    (lexemeId: string) => {
+      const kind = LEXEME_KIND_BY_ID.get(lexemeId);
+      if (kind === "FOUNDATION") selectFoundation(lexemeId);
+      else if (kind === "VERB") selectVerb(lexemeId);
+      else if (kind === "NOUN") selectNoun(lexemeId);
+      else if (kind === "ADJECTIVE") selectAdjective(lexemeId);
+    },
+    [selectAdjective, selectFoundation, selectNoun, selectVerb],
+  );
+
+  const selectUnit = useCallback(
+    (unitId: string) => {
+      updateSettings({ activeUnitId: unitId });
+      setActiveStrand(STRAND_IDS.COURSE);
+      lastLearningStrandRef.current = STRAND_IDS.COURSE;
+      const unit = COURSE_UNIT_BY_ID.get(unitId);
+      const firstId = unit?.essentialLexemeIds[0];
+      if (firstId) {
+        focusLexemeInInspectorOnly(firstId);
+      }
+    },
+    [focusLexemeInInspectorOnly, updateSettings],
+  );
+
+  const selectGrammarModule = useCallback(
+    (moduleId: string) => {
+      updateSettings({ activeGrammarModuleId: moduleId });
+      setActiveStrand(STRAND_IDS.GRAMMAR);
+      lastLearningStrandRef.current = STRAND_IDS.GRAMMAR;
+    },
+    [updateSettings],
+  );
+
+  const openRootInTree = useCallback(
+    (rootId: string) => {
+      selectRoot(rootId);
+      setMorphView(MORPHOLOGY_VIEWS.TREE);
+      setActiveStrand(STRAND_IDS.MORPHOLOGY);
+      lastLearningStrandRef.current = STRAND_IDS.MORPHOLOGY;
+    },
+    [selectRoot],
+  );
+
+  const completeUnit = useCallback(
+    (unitId: string, nextUnitId?: string) => {
+      const unit = COURSE_UNIT_BY_ID.get(unitId);
+      setSnapshot((prev) => {
+        const done = prev.settings.completedUnitIds.includes(unitId)
+          ? prev.settings.completedUnitIds
+          : [...prev.settings.completedUnitIds, unitId];
+        const nextCards = { ...prev.cards };
+        if (unit) {
+          for (const lexId of unit.essentialLexemeIds) {
+            const existing = nextCards[lexId] ?? createInitialFsrsRecord(lexId);
+            if (existing.reps === 0) {
+              nextCards[lexId] = reviewFsrsRecord(existing, 3, 2400, 14);
+            }
+          }
+        }
+        return {
+          ...prev,
+          cards: nextCards,
+          settings: {
+            ...prev.settings,
+            completedUnitIds: done,
+            activeUnitId: nextUnitId ?? prev.settings.activeUnitId,
+          },
+        };
+      });
+      if (nextUnitId) {
+        const nextUnit = COURSE_UNIT_BY_ID.get(nextUnitId);
+        const firstId = nextUnit?.essentialLexemeIds[0];
+        if (firstId) {
+          focusLexemeInInspectorOnly(firstId);
+        }
+      }
+    },
+    [focusLexemeInInspectorOnly],
+  );
 
   const selectCornelsen = useCallback(
     (topic: CornelsenTopic | null) => {
       if (!topic) {
         updateSettings({ activeCornelsenTopicId: "ALL" });
         return;
+      }
+      if (activeStrand === STRAND_IDS.GRAMMAR) {
+        const linkedMod = GRAMMAR_THEORY_MODULES.find((m) =>
+          m.linkedCornelsenTopicIds.includes(topic.id),
+        );
+        if (linkedMod) {
+          updateSettings({
+            activeCornelsenTopicId: topic.id,
+            activeGrammarModuleId: linkedMod.id,
+          });
+          return;
+        }
       }
       updateSettings({ activeCornelsenTopicId: topic.id });
       setActiveCategoryId("ALL");
@@ -214,12 +338,16 @@ export function useHelleWorkspaceController() {
         }
       }
     },
-    [selectRoot, updateSettings],
+    [activeStrand, selectRoot, updateSettings],
   );
 
   const inspectLexemeById = useCallback(
     (lexemeId: string) => {
       const kind = LEXEME_KIND_BY_ID.get(lexemeId);
+      if (kind === "FOUNDATION") {
+        selectFoundation(lexemeId);
+        return;
+      }
       setActiveStrand(STRAND_IDS.MORPHOLOGY);
       if (kind === "NOUN") {
         setMorphView(MORPHOLOGY_VIEWS.NOUNS);
@@ -232,11 +360,23 @@ export function useHelleWorkspaceController() {
         selectVerb(lexemeId);
       }
     },
-    [selectAdjective, selectNoun, selectVerb],
+    [selectAdjective, selectFoundation, selectNoun, selectVerb],
   );
 
   const handleSpotlightResult = useCallback(
     (hit: CorpusSearchResult) => {
+      if (hit.kind === "UNIT") {
+        selectUnit(hit.id);
+        return;
+      }
+      if (hit.kind === "GRAMMAR") {
+        selectGrammarModule(hit.id);
+        return;
+      }
+      if (hit.kind === "FOUNDATION") {
+        selectFoundation(hit.id);
+        return;
+      }
       if (hit.kind === "CORNELSEN") {
         const topic = CORNELSEN_TOPIC_BY_ID.get(hit.id) ?? null;
         selectCornelsen(topic);
@@ -244,7 +384,7 @@ export function useHelleWorkspaceController() {
       }
       inspectLexemeById(hit.id);
     },
-    [inspectLexemeById, selectCornelsen],
+    [inspectLexemeById, selectCornelsen, selectFoundation, selectGrammarModule, selectUnit],
   );
 
   const selectCategory = useCallback(
@@ -340,6 +480,42 @@ export function useHelleWorkspaceController() {
     });
   }, []);
 
+  const selectStrand = useCallback(
+    (next: StrandId) => {
+      if (
+        next === STRAND_IDS.MORPHOLOGY &&
+        !selectedVerbId &&
+        !selectedNounId &&
+        !selectedAdjectiveId
+      ) {
+        const root = VERB_ROOT_BY_ID.get(selectedRootId);
+        setSelectedVerbId(root?.derivatives[0]?.id ?? DEFAULT_CORPUS_SELECTION.VERB_ID);
+        setSelectedFoundationId(null);
+      }
+      setActiveStrand((prev) => {
+        if (prev !== STRAND_IDS.SETTINGS) {
+          lastLearningStrandRef.current = prev;
+        }
+        return next;
+      });
+    },
+    [selectedAdjectiveId, selectedNounId, selectedRootId, selectedVerbId],
+  );
+
+  const toggleSettingsStrand = useCallback(() => {
+    setActiveStrand((prev) => {
+      if (prev === STRAND_IDS.SETTINGS) {
+        return lastLearningStrandRef.current;
+      }
+      lastLearningStrandRef.current = prev;
+      return STRAND_IDS.SETTINGS;
+    });
+  }, []);
+
+  const closeSettingsStrand = useCallback(() => {
+    setActiveStrand(lastLearningStrandRef.current);
+  }, []);
+
   useEffect(() => {
     const onKeyDown = (ev: KeyboardEvent): void => {
       if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") {
@@ -347,7 +523,7 @@ export function useHelleWorkspaceController() {
         setSpotlightOpen((v) => !v);
       } else if ((ev.metaKey || ev.ctrlKey) && ev.key === ",") {
         ev.preventDefault();
-        setSettingsOpen((v) => !v);
+        toggleSettingsStrand();
       } else if ((ev.metaKey || ev.ctrlKey) && (ev.key === "=" || ev.key === "+")) {
         ev.preventDefault();
         stepZoom("in");
@@ -359,25 +535,28 @@ export function useHelleWorkspaceController() {
         stepZoom("reset");
       } else if (ev.key === "Escape") {
         setSpotlightOpen(false);
-        setSettingsOpen(false);
       }
     };
 
     const onMenuCommand = (ev: Event): void => {
-      const cmd = (ev as CustomEvent<{ command?: NativeMenuCommand }>).detail?.command;
+      const detail = (ev as CustomEvent<{ command?: NativeMenuCommand } | NativeMenuCommand>)
+        .detail;
+      const cmd = typeof detail === "string" ? detail : detail?.command;
       if (cmd === NATIVE_MENU_COMMANDS.TOGGLE_SIDEBAR) setSidebarOpen((v) => !v);
       else if (cmd === NATIVE_MENU_COMMANDS.TOGGLE_INSPECTOR) setInspectorOpen((v) => !v);
-      else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SETTINGS) setSettingsOpen(true);
+      else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SETTINGS) selectStrand(STRAND_IDS.SETTINGS);
       else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SEARCH) setSpotlightOpen(true);
       else if (cmd === NATIVE_MENU_COMMANDS.EXPORT_CSV) exportCsv();
       else if (cmd === NATIVE_MENU_COMMANDS.EXPORT_ANKI) exportAnki();
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_1) setActiveStrand(STRAND_IDS.MORPHOLOGY);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_2) setActiveStrand(STRAND_IDS.BERLIN);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_3) setActiveStrand(STRAND_IDS.PRACTICE);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_4) setActiveStrand(STRAND_IDS.FLUENCY);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_1) selectStrand(STRAND_IDS.COURSE);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_2) selectStrand(STRAND_IDS.GRAMMAR);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_3) selectStrand(STRAND_IDS.PRACTICE);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_4) selectStrand(STRAND_IDS.BERLIN);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_5) selectStrand(STRAND_IDS.FLUENCY);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_6) selectStrand(STRAND_IDS.MORPHOLOGY);
       else if (cmd === NATIVE_MENU_COMMANDS.RUN_CALIBRATION) {
         updateSettings({ calibrationCompleted: false });
-        setActiveStrand(STRAND_IDS.PRACTICE);
+        selectStrand(STRAND_IDS.PRACTICE);
       } else if (cmd === NATIVE_MENU_COMMANDS.PLAY_SELECTION) playActiveSelection();
       else if (cmd === NATIVE_MENU_COMMANDS.ZOOM_IN) stepZoom("in");
       else if (cmd === NATIVE_MENU_COMMANDS.ZOOM_OUT) stepZoom("out");
@@ -386,11 +565,21 @@ export function useHelleWorkspaceController() {
 
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("helle:menuCommand", onMenuCommand);
+    window.addEventListener("helle:command", onMenuCommand);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("helle:menuCommand", onMenuCommand);
+      window.removeEventListener("helle:command", onMenuCommand);
     };
-  }, [exportAnki, exportCsv, playActiveSelection, stepZoom, updateSettings]);
+  }, [
+    exportAnki,
+    exportCsv,
+    playActiveSelection,
+    selectStrand,
+    stepZoom,
+    toggleSettingsStrand,
+    updateSettings,
+  ]);
 
   const knownIds = useMemo(
     () =>
@@ -411,6 +600,9 @@ export function useHelleWorkspaceController() {
     inspectorOpen,
     activeStrand,
     morphView,
+    activeUnitId: settings.activeUnitId,
+    activeGrammarModuleId: settings.activeGrammarModuleId,
+    completedUnitIds: settings.completedUnitIds,
     activeCategoryId,
     activeCefrFilter: settings.activeCefrFilter,
     activeCornelsenTopicId: settings.activeCornelsenTopicId,
@@ -420,8 +612,10 @@ export function useHelleWorkspaceController() {
     targetFamilies: coverage.targetFamilies,
     onToggleSidebar: () => setSidebarOpen((v) => !v),
     onToggleInspector: () => setInspectorOpen((v) => !v),
-    onSelectStrand: setActiveStrand,
+    onSelectStrand: selectStrand,
     onSelectMorphView: setMorphView,
+    onSelectUnit: selectUnit,
+    onSelectGrammarModule: selectGrammarModule,
     onSelectCategory: selectCategory,
     onSelectCefr: (lvl: LearnerSettings["activeCefrFilter"]) =>
       updateSettings({ activeCefrFilter: lvl }),
@@ -429,9 +623,46 @@ export function useHelleWorkspaceController() {
     onToggleAudioSpeed: () =>
       updateSettings({ audioSpeed: settings.audioSpeed === 1.0 ? 0.8 : 1.0 }),
     onOpenSearch: () => setSpotlightOpen(true),
-    onOpenSettings: () => setSettingsOpen(true),
+    onOpenSettings: toggleSettingsStrand,
     onNativeWindowDrag: triggerNativeWindowDrag,
     canvasRef,
+  };
+
+  const morphologyProps = {
+    activeView: morphView,
+    activeCategoryId,
+    activeCefr: settings.activeCefrFilter,
+    activeCornelsenTopicId: settings.activeCornelsenTopicId,
+    selectedRootId,
+    selectedVerbId,
+    selectedNounId,
+    selectedAdjectiveId,
+    locale,
+    showDots: settings.showSyllableDots,
+    showVowelLength: settings.showVowelLength,
+    zoomStep,
+    coverage,
+    onChangeZoom: setZoomStep,
+    onSelectRoot: selectRoot,
+    onSelectVerb: selectVerb,
+    onSelectNoun: selectNoun,
+    onSelectAdjective: selectAdjective,
+    onPlayAudio: playGerman,
+  };
+
+  const settingsProps = {
+    settings,
+    limits: SETTINGS_LIMITS,
+    hasKeychainKey,
+    apkgSummaryText,
+    onUpdate: updateSettings,
+    onSaveKeychainKey: handleSaveKeychainKey,
+    onClearKeychainKey: handleClearKeychainKey,
+    onImportApkgBytes: importApkgBytes,
+    onExportCsv: exportCsv,
+    onExportAnki: exportAnki,
+    onOpenVoicePrefs: openMacVoiceSettings,
+    onClose: closeSettingsStrand,
   };
 
   return {
@@ -439,6 +670,8 @@ export function useHelleWorkspaceController() {
     settings,
     locale,
     shellProps,
+    morphologyProps,
+    settingsProps,
     nativeHost,
     activeStrand,
     morphView,
@@ -452,30 +685,40 @@ export function useHelleWorkspaceController() {
     selectedAdjective: selectedAdjectiveId
       ? (ADJECTIVE_BY_ID.get(selectedAdjectiveId) ?? null)
       : null,
+    selectedFoundation: selectedFoundationId
+      ? (FOUNDATION_BY_ID.get(selectedFoundationId) ?? null)
+      : null,
     zoomStep,
     sidebarOpen,
     inspectorOpen,
     spotlightOpen,
-    settingsOpen,
     hasKeychainKey,
     apkgSummaryText,
     knownIds,
     coverage,
     canvasRef,
     limits: SETTINGS_LIMITS,
-    setActiveStrand,
+    setActiveStrand: selectStrand,
+    closeSettingsStrand,
     setMorphView,
     setZoomStep,
     setSidebarOpen,
     setInspectorOpen,
     setSpotlightOpen,
-    setSettingsOpen,
     updateSettings,
+    toggleZeroTranslation: () =>
+      updateSettings({ zeroTranslationMode: !settings.zeroTranslationMode }),
     playGerman,
     selectRoot,
     selectVerb,
     selectNoun,
     selectAdjective,
+    selectFoundation,
+    focusLexemeInInspectorOnly,
+    selectUnit,
+    completeUnit,
+    selectGrammarModule,
+    openRootInTree,
     selectCategory,
     selectCornelsen,
     inspectLexemeById,

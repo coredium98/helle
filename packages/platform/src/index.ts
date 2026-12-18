@@ -429,7 +429,9 @@ function buildConstrainedPrompt(
     `Mandatory i+1 target verb: ${targetVerb.verb} (meaning: ${targetVerb.natural.en}, auxiliary: ${targetVerb.auxiliary}, participle: ${targetVerb.partizipII}).`,
     vocabConstraint,
     "Keep each line under 12 words. Never use em-dashes or en-dashes.",
-    `Translate each line into ${locale === "fr" ? "French" : "English"}.`,
+    locale === "fr"
+      ? "Translate each line into natural Québécois French (fr-CA: courriel, épicerie, fin de semaine, appart, cellulaire)."
+      : "Translate each line into natural American English (en-US: apartment, lease, cell phone, subway, checking account).",
     'Return strict JSON: {"title": string, "lines": [{"speaker": string, "de": string, "translation": string}]}',
   ].join("\n");
 }

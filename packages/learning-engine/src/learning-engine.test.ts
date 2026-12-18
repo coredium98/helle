@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ANSWER_OUTCOME_CODES, BRACKET_KIND_CODES, PRODUCTION_TIER_CODES } from "@helle/i18n";
-import { DERIVED_VERB_BY_ID } from "@helle/corpus";
+import { DERIVED_VERB_BY_ID, FOUNDATION_BY_ID } from "@helle/corpus";
 import {
   analyzeGermanSentence,
   buildFluencyShadowingPool,
@@ -40,6 +40,25 @@ describe("@helle/learning-engine cognitive, FSRS v5, and dyslexia invariants", (
     });
     expect(queue.turns.length).toBe(24);
     expect(queue.freshCount).toBeGreaterThan(20);
+
+    // A brand-new learner's session queue begins with #1 A1 survival foundations (ich/du, sein)
+    const zeroQueue = buildInterleavedSessionQueue({
+      cards: {},
+      confusions: [],
+      maxTurns: 10,
+    });
+    const firstTurn = zeroQueue.turns[0];
+    expect(firstTurn?.kind).toBe("PRODUCTION");
+    if (firstTurn?.kind === "PRODUCTION") {
+      expect(firstTurn.lexeme.id).toBe("fnd_pron_ich_du");
+    }
+    const seinLex = FOUNDATION_BY_ID.get("fnd_verb_sein");
+    expect(seinLex).toBeDefined();
+    if (seinLex) {
+      const fndPrompt = buildGraduatedProductionPrompt(seinLex, undefined, "fr");
+      expect(fndPrompt.shuffledBricks.length).toBeGreaterThanOrEqual(4);
+      expect(fndPrompt.morphHint).toContain("âge");
+    }
   });
 
   it("progresses through the 3-step graduated output ladder based on FSRS stability", () => {

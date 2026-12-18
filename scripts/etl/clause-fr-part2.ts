@@ -550,7 +550,7 @@ export const CLAUSE_FR_PART_2: Record<string, FrenchClauseTriple> = {
   ausschlafen: {
     h: {
       nat: "La fin de semaine, il fait la grasse matinée.",
-      lit: "Le week-end dort-il jusqu'au-bout [aus].",
+      lit: "La fin de semaine dort-il jusqu'au-bout [aus].",
     },
     p: {
       nat: "J'ai fait une grasse matinée aujourd'hui.",
@@ -777,8 +777,8 @@ export const CLAUSE_FR_PART_2: Record<string, FrenchClauseTriple> = {
       lit: "Cela pend de la météo en-dépendance [ab].",
     },
     p: {
-      nat: "Nous avons traîné tranquillement la fin de semaine.",
-      lit: "Nous avons le week-end décompressé [ab-ge-hangen].",
+      nat: "Nous avons relaxé tranquillement en fin de semaine.",
+      lit: "Nous avons la fin de semaine décompressé [ab-ge-hangen].",
     },
     n: {
       nat: "Nous trancherons dès que cela en dépendra.",

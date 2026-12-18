@@ -4,6 +4,7 @@ import {
   CALIBRATION_BANDS,
   DEFAULT_PRECHECKED_CALIBRATION_IDS,
   DERIVED_VERB_BY_ID,
+  FOUNDATION_BY_ID,
   NOUN_BY_ID,
   PREFIX_BY_RAW,
   type CefrLevel,
@@ -39,12 +40,17 @@ function resolveCalibrationItemDisplay(
   if (adj) {
     return { syllables: adj.syllables, meaning: adj.meaning[locale] };
   }
+  const fnd = FOUNDATION_BY_ID.get(lexemeId);
+  if (fnd) {
+    return { syllables: fnd.syllables, meaning: fnd.meaning[locale] };
+  }
   return null;
 }
 
 export function PracticeWorkspace({
   locale,
   calibrationCompleted,
+  zeroTranslationMode = true,
   activeCefr,
   activeCornelsenTopicId,
   cards,
@@ -56,6 +62,7 @@ export function PracticeWorkspace({
 }: {
   locale: UiLocale;
   calibrationCompleted: boolean;
+  zeroTranslationMode?: boolean;
   activeCefr: CefrLevel | "ALL";
   activeCornelsenTopicId: string | "ALL";
   cards: Record<string, FsrsCardRecord>;
@@ -85,6 +92,7 @@ export function PracticeWorkspace({
   const [selectedChoice, setSelectedChoice] = useState<0 | 1 | null>(null);
   const [selectedContrastId, setSelectedContrastId] = useState<string | null>(null);
   const [isListeningDictation, setIsListeningDictation] = useState(false);
+  const [peekMeaning, setPeekMeaning] = useState(false);
 
   const sttSessionRef = useRef<SpeechRecognitionSession | null>(null);
   const promptShownAtRef = useRef<number>(Date.now());
@@ -123,6 +131,7 @@ export function PracticeWorkspace({
     setEvaluation(null);
     setSelectedChoice(null);
     setSelectedContrastId(null);
+    setPeekMeaning(false);
     promptShownAtRef.current = Date.now();
     setTurnStep((s) => s + 1);
   }
@@ -135,6 +144,7 @@ export function PracticeWorkspace({
     setEvaluation(null);
     setSelectedChoice(null);
     setSelectedContrastId(null);
+    setPeekMeaning(false);
     promptShownAtRef.current = Date.now();
   }, [activeCefr, activeCornelsenTopicId]);
 
@@ -485,15 +495,49 @@ export function PracticeWorkspace({
           </span>
         </div>
 
-        <div className="helle-stack-xs">
-          <div className="helle-german-hero">{spec.promptMeaning}</div>
-          <div className="helle-secondary-text">
-            {translate(locale, "practice.brickHint", {
-              hint: spec.morphHint,
-              meta: spec.morphMeta,
-            })}
+        {zeroTranslationMode ? (
+          <div className="helle-stack-xs">
+            <div className="helle-row-between-wrap">
+              <div className="helle-german-hero" lang="de">
+                {spec.directGermanStimulus}
+              </div>
+              <button
+                type="button"
+                className="helle-pill-btn"
+                data-testid="practice-peek-meaning"
+                onClick={() => setPeekMeaning((v) => !v)}
+              >
+                {translate(locale, peekMeaning ? "course.zeroTrans.hide" : "course.zeroTrans.peek")}
+              </button>
+            </div>
+            <div className="helle-row-wrap" lang="de">
+              {spec.visualConceptCues.map((cue, cueIdx) => (
+                <span key={`${cue}-${cueIdx}`} className="helle-tag-chip">
+                  {cue}
+                </span>
+              ))}
+            </div>
+            {peekMeaning ? (
+              <div className="helle-secondary-text">
+                <strong>{spec.promptMeaning}</strong> ·{" "}
+                {translate(locale, "practice.brickHint", {
+                  hint: spec.morphHint,
+                  meta: spec.morphMeta,
+                })}
+              </div>
+            ) : null}
           </div>
-        </div>
+        ) : (
+          <div className="helle-stack-xs">
+            <div className="helle-german-hero">{spec.promptMeaning}</div>
+            <div className="helle-secondary-text">
+              {translate(locale, "practice.brickHint", {
+                hint: spec.morphHint,
+                meta: spec.morphMeta,
+              })}
+            </div>
+          </div>
+        )}
 
         {spec.tier === PRODUCTION_TIER_CODES.BRICK_ASSEMBLY ? (
           <div className="helle-stack-sm">
