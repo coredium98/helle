@@ -19,6 +19,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
       fr: "GUÉ-ène",
       en: "GAY-en",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+    },
+    l1Bridge: {
+      fr: "Contraste québécois : « gehen » veut dire marcher à pied (ou fonctionner : « Ça marche ! » = « Es geht! »). Ne l'utilise jamais pour un voyage en auto ou en avion (« fahren / fliegen »).",
+      en: "Germanic cognate: 'go'. Unlike American 'go to Berlin by train', German restricts literal 'gehen' to walking on foot (plus 'Wie geht es?' = 'How's it going?').",
+    },
     natural: {
       fr: "aller, marcher",
       en: "To go / walk",
@@ -29,7 +37,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect) & Präsens (Present Tense)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire ist, participe gegangen).",
+      fr: "À l'oral, tout déplacement passé se dit au Perfekt avec « ist » : « Ich bin zu Fuß nach Hause gegangen » (« Je suis rentré à pied »).",
       en: "Going somewhere in the past uses Perfekt (Present Perfect): 'Er ist nach Hause gegangen' ('He went home').",
     },
     derivatives: [
@@ -54,6 +62,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "OUSS-gué-ène",
           en: "OWS-gay-en",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « aus- » (sortie / extinction / exécution jusqu'au bout) : ferme le sens en fin de proposition V2. Prend l'auxiliaire « ist » au Perfekt (déplacement ou changement d'état, contrairement à « avoir » en français).",
+          en: "Separable particle 'aus-' <-> English phrasal 'out / off' (go out, print out, turn off, finish completely; splits in V2). Germanic cognate: 'go'. Uses 'ist' (not 'hat') in Perfekt because it encodes motion or a change of state.",
+        },
         natural: {
           fr: "sortir, s'éteindre",
           en: "To go out / turn off / extinguish",
@@ -63,7 +79,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To go out",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe ausgegangen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « ist », participe « ausgegangen »).",
           en: "Going out socially in past uses Perfekt (Present Perfect): 'Wir sind gestern ausgegangen' ('We went out yesterday').",
         },
         clauses: {
@@ -129,6 +145,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "fair-GUÉ-ène",
           en: "fehr-GAY-en",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. In native prefixes 'vor- / ver-', German 'v' is unvoiced 'f' ('for- / fer-').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « ver- » (soudé, zéro « -ge- ») : marque une transformation complète, l'écoulement du temps ou un écart. Prend l'auxiliaire « ist » au Perfekt (déplacement ou changement d'état, contrairement à « avoir » en français).",
+          en: "Inseparable prefix 'ver-' (cognate with English 'for-' in 'forbid, forget, forgive'): welded monobloc, ZERO '-ge-' in Perfekt. Germanic cognate: 'go'. Uses 'ist' (not 'hat') in Perfekt because it encodes motion or a change of state.",
+        },
         natural: {
           fr: "s'écouler (le temps)",
           en: "To pass / elapse (time)",
@@ -138,7 +162,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To for-go / pass away",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire ist, participe vergangen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire « ist », participe « vergangen »).",
           en: "Idioms use Präsens (Present Tense) ('Die Zeit vergeht schnell' : 'Time passes quickly') while past elapsed time uses Perfekt (Present Perfect) ('Ein Jahr ist vergangen' : 'A year has passed').",
         },
         clauses: {
@@ -204,6 +228,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "ANE-gué-ène",
           en: "AHN-gay-en",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « an- » (contact / allumage / amorce) : elle porte l'accent tonique et se détache à la toute fin en principale V2.",
+          en: "Separable particle 'an-' <-> English phrasal 'on / at / up' (stressed, splits to the end of V2 main clauses and snaps '-ge-' inside in Perfekt). Germanic cognate: 'go'.",
+        },
         natural: {
           fr: "concerner, s'allumer",
           en: "To concern / turn on",
@@ -213,7 +245,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To go at / touch upon",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat/ist, participe angegangen).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire « hat/ist », participe « angegangen »).",
           en: "The common idiom is overwhelmingly spoken in Präsens (Present Tense): 'Das geht dich nichts an' ('That is none of your business').",
         },
         clauses: {
@@ -283,6 +315,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         phonetics: {
           fr: "OUM-gué-ène",
           en: "OOM-gay-en",
+        },
+        l1PhoneticsTip: {
+          fr: "Frappe clairement le préfixe en 1re syllabe (c'est cet accent qui rend le verbe séparable). Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure).",
+          en: "Hit the opening prefix hard: prefix stress physically unlocks the separable V2 split. Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Accent sur « um- » + « mit + Datif » + auxiliaire « ist » : gérer une situation délicate ou composer avec quelqu'un.",
+          en: "Stressed 'UM·gehen mit + Dative' = 'deal with / handle' (separable, takes 'ist umgegangen').",
         },
         natural: {
           fr: "gérer, composer avec (mit + Dat)",
@@ -364,6 +404,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "oum-GUÉ-ène",
           en: "oom-GAY-en",
         },
+        l1PhoneticsTip: {
+          fr: "Glisse vite sur le préfixe et appuie sur le radical : le verbe reste soudé sans « -ge- ». Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure).",
+          en: "Glide lightly over the prefix and punch the root stem (just like English 'overLOOK' or 'upHOLD'). Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Accent sur « -ge- » + Accusatif direct + auxiliaire « hat » : contourner un règlement ou un contrôle (« hat die Regel umgangen »).",
+          en: "Unstressed 'um·GEhen + Accusative' = 'circumvent / bypass' (welded monobloc, takes 'hat umgangen' with zero '-ge-').",
+        },
         natural: {
           fr: "contourner (une règle, un problème)",
           en: "To circumvent / bypass",
@@ -438,6 +486,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
       fr: "KOM-mène",
       en: "KOM-men",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+    },
+    l1Bridge: {
+      fr: "Contraste québécois : au lieu d'employer « avoir » ou des verbes latins distincts (arriver, revenir, accompagner), l'allemand conjugue « kommen » avec « sein » (« ich bin gekommen » = je suis venu) et y greffe une brique spatiale.",
+      en: "Germanic cognate: 'come' (kommen / kam / gekommen <-> come / came / come). Watch Perfekt auxiliary: German says 'ich bin gekommen' ('I am come'), never 'have'.",
+    },
     natural: {
       fr: "venir, arriver",
       en: "To come / arrive",
@@ -448,7 +504,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire ist, participe gekommen).",
+      fr: "À l'oral à Berlin, on utilise toujours le Perfekt avec l'auxiliaire « ist » : « Er ist pünktlich gekommen » (« Il est arrivé à l'heure »).",
       en: "Native speakers use Präsens (Present Tense) for present/future coming ('Er kommt' : 'He is coming') and Perfekt (Present Perfect) for past arrival ('Er ist gekommen' : 'He has come').",
     },
     derivatives: [
@@ -473,6 +529,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "ANE-kom-mène",
           en: "AHN-kom-men",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Piège de cas : « arriver à Berlin / à la gare » est perçu comme un point d'ancrage statique (Wo -> Datif : « am Bahnhof ankommen », « in der Stadt ankommen ») et prend « ist » au Perfekt !",
+          en: "Arrive at destination ('ist angekommen'). Watch two expressions: 'ankommen in/am + Dative' = arrive at; 'Es kommt darauf an' = 'It depends'!",
+        },
         natural: {
           fr: "arriver à destination",
           en: "To arrive",
@@ -482,7 +546,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To come at [destination]",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe angekommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « ist », participe « angekommen »).",
           en: "Native speakers use Perfekt (Present Perfect) ~90% of the time in conversation: 'Der Zug ist angekommen' ('The train arrived / has arrived') rather than 'Der Zug kam an' ('The train arrived').",
         },
         clauses: {
@@ -548,6 +612,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "ABE-kom-mène",
           en: "AHP-kom-men",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « ab- » (départ / retrait / détachement) : s'envoie en fin de phrase principale V2 pour fermer la tenaille. Prend l'auxiliaire « ist » au Perfekt (déplacement ou changement d'état, contrairement à « avoir » en français).",
+          en: "Separable particle 'ab-' <-> English 'off / away' (departing from a point or detaching; splits to sentence-end in V2). Germanic cognate: 'come' (kommen / kam / gekommen <-> come / came / come). Uses 'ist' (not 'hat') in Perfekt because it encodes motion or a change of state.",
+        },
         natural: {
           fr: "dévier, s'écarter du sujet",
           en: "To deviate / stray off course",
@@ -557,7 +629,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To come off [path]",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe abgekommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « ist », participe « abgekommen »).",
           en: "In spoken German, Perfekt (Present Perfect) is used to describe completed events: 'Das Auto ist abgekommen' ('The car strayed off / ran off').",
         },
         clauses: {
@@ -623,6 +695,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "MIT-kom-mène",
           en: "MIT-kom-men",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « mit- » (accompagnement / participation) : transforme n'importe quelle action en « faire avec les autres ». Prend l'auxiliaire « ist » au Perfekt (déplacement ou changement d'état, contrairement à « avoir » en français).",
+          en: "Separable particle 'mit-' <-> English phrasal 'along / co-' (come along, bring along, collaborate; splits in V2). Germanic cognate: 'come' (kommen / kam / gekommen <-> come / came / come). Uses 'ist' (not 'hat') in Perfekt because it encodes motion or a change of state.",
+        },
         natural: {
           fr: "venir avec, accompagner",
           en: "To come along / accompany",
@@ -632,7 +712,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To come with",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire ist, participe mitgekommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire « ist », participe « mitgekommen »).",
           en: "Extremely common in Präsens (Present Tense) invitations ('Kommst du mit?' : 'Are you coming along?') and Perfekt (Present Perfect) for completed actions ('Er ist mitgekommen' : 'He came along').",
         },
         clauses: {
@@ -698,6 +778,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "tsou-RUKE-kom-mène",
           en: "tsoo-RUEK-kom-men",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « zurück- » (retour au point d'origine, équivalent du « re- » français mais détaché en fin de phrase !). Prend l'auxiliaire « ist » au Perfekt (déplacement ou changement d'état, contrairement à « avoir » en français).",
+          en: "Separable particle 'zurück-' <-> English phrasal 'back' (come back, drive back; splits cleanly in V2). Germanic cognate: 'come' (kommen / kam / gekommen <-> come / came / come). Uses 'ist' (not 'hat') in Perfekt because it encodes motion or a change of state.",
+        },
         natural: {
           fr: "revenir",
           en: "To return / come back",
@@ -707,7 +795,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To come back",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe zurückgekommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « ist », participe « zurückgekommen »).",
           en: "Native speakers prefer Perfekt (Present Perfect) in daily conversation: 'Er ist gestern zurückgekommen' ('He returned yesterday').",
         },
         clauses: {
@@ -773,6 +861,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "OUSS-kom-mène",
           en: "OWS-kom-men",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « aus- » (sortie / extinction / exécution jusqu'au bout) : ferme le sens en fin de proposition V2. Prend l'auxiliaire « ist » au Perfekt (déplacement ou changement d'état, contrairement à « avoir » en français).",
+          en: "Separable particle 'aus-' <-> English phrasal 'out / off' (go out, print out, turn off, finish completely; splits in V2). Germanic cognate: 'come' (kommen / kam / gekommen <-> come / came / come). Uses 'ist' (not 'hat') in Perfekt because it encodes motion or a change of state.",
+        },
         natural: {
           fr: "s'en sortir, bien s'entendre",
           en: "To get along / manage with",
@@ -782,7 +878,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To come out [with/manage]",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire ist, participe ausgekommen).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire « ist », participe « ausgekommen »).",
           en: "Most commonly spoken in Präsens (Present Tense) to state current living states: 'Er kommt gut mit dem Geld aus' ('He gets by well with the money').",
         },
         clauses: {
@@ -848,6 +944,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "bEU-kom-mène",
           en: "be-KOM-men",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Racine « kommen » + « be- » transitif : quelque chose « vient jusqu'à toi », d'où « recevoir / obtenir » (à l'oral berlinois on entend aussi très souvent « kriegen »).",
+          en: "Think of English 'come by' something ('How did you come by tickets?'), NEVER 'become'! 'To become' in German is 'werden'.",
+        },
         natural: {
           fr: "recevoir, obtenir",
           en: "To receive / get",
@@ -857,12 +961,11 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To come-by / receive",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe bekommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire « hat », participe « bekommen »).",
           en: "In conversational German, past receiving is Perfekt (Present Perfect): 'Ich habe ein Paket bekommen' ('I received a package').",
         },
         falseFriendAlert: {
-          fr: "Faux-ami majeur : bekommen = recevoir / obtenir, jamais 'devenir' (werden).",
-          en: "Major false friend: bekommen means 'to receive/get', never 'to become' (werden).",
+          en: "Major US English false friend: 'bekommen' means 'to get / receive', NEVER 'to become' (= werden).",
         },
         clauses: {
           hauptsatz: {
@@ -927,6 +1030,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "FOR-kom-mène",
           en: "FOHR-kom-men",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. In native prefixes 'vor- / ver-', German 'v' is unvoiced 'f' ('for- / fer-').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « vor- » (devant un public ou d'avance) : accentuée sur « vor- » et détachable en V2. Prend l'auxiliaire « ist » au Perfekt (déplacement ou changement d'état, contrairement à « avoir » en français).",
+          en: "Separable particle 'vor-' <-> English 'forward / ahead / pre-' (present before others or plan ahead; splits in V2). Germanic cognate: 'come' (kommen / kam / gekommen <-> come / came / come). Uses 'ist' (not 'hat') in Perfekt because it encodes motion or a change of state.",
+        },
         natural: {
           fr: "se produire, sembler",
           en: "To happen / seem to someone",
@@ -936,7 +1047,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To come forward / occur",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire ist, participe vorgekommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire « ist », participe « vorgekommen »).",
           en: "Used in Präsens (Present Tense) for impressions ('Das kommt mir bekannt vor' : 'That seems familiar to me') and Perfekt (Present Perfect) for past occurrences ('Das ist vorgekommen' : 'That occurred / happened').",
         },
         clauses: {
@@ -1001,8 +1112,16 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
       fr: "FAR-ène",
       en: "FAH-ren",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+    },
+    l1Bridge: {
+      fr: "Contraste québécois : au Québec on dit « aller à Québec » peu importe le transport ; l'allemand réserve « gehen » à la marche et exige « fahren » dès qu'il y a des roues ou des rails, avec l'auxiliaire « sein » (« ich bin gefahren »).",
+      en: "Germanic cognate: 'fare' (as in wayfarer, airfare, thoroughfare). Single present 'ich fahre' covers both 'I drive/ride' and 'I am driving'; Perfekt takes 'ist' ('ich bin gefahren').",
+    },
     natural: {
-      fr: "rouler, aller en véhicule",
+      fr: "rouler, aller en auto, train ou métro",
       en: "To drive / travel by vehicle",
     },
     literal: {
@@ -1011,7 +1130,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire ist, participe gefahren).",
+      fr: "Au passé parlé, on emploie le Perfekt avec « ist » : « Wir sind mit der U-Bahn gefahren » (« On y est allés en métro »).",
       en: "Driven movement in the past almost strictly uses Perfekt (Present Perfect): 'Ich bin gefahren' ('I drove / travelled').",
     },
     derivatives: [
@@ -1036,8 +1155,16 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "ABE-far-ène",
           en: "AHP-fah-ren",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Contraste québécois : s'emploie pour le départ d'un train, d'un autobus ou d'une auto (avec l'auxiliaire « ist » : « Der Bus ist gerade abgefahren »).",
+          en: "Phrasal match: 'drive/pull off' (depart by vehicle or train; takes 'ist' in Perfekt: 'Der Zug ist abgefahren').",
+        },
         natural: {
-          fr: "partir (train, bus)",
+          fr: "partir (train, autobus, métro)",
           en: "To depart / leave",
         },
         literal: {
@@ -1045,7 +1172,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To drive off / depart",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe abgefahren).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « ist », participe « abgefahren »).",
           en: "Past departures use Perfekt (Present Perfect): 'Der Zug ist abgefahren' ('The train departed / left').",
         },
         clauses: {
@@ -1111,6 +1238,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "LOSS-far-ène",
           en: "LOHS-fah-ren",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « los- » (déclenchement / départ immédiat : « Es geht los! » = « C'est parti ! »). Prend l'auxiliaire « ist » au Perfekt (déplacement ou changement d'état, contrairement à « avoir » en français).",
+          en: "Separable particle 'los-' <-> English 'off / get going' (signals the sudden start of motion). Germanic cognate: 'fare' (as in wayfarer, airfare, thoroughfare). Uses 'ist' (not 'hat') in Perfekt because it encodes motion or a change of state.",
+        },
         natural: {
           fr: "démarrer, prendre la route",
           en: "To start driving / set off",
@@ -1120,7 +1255,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To drive loose / set off",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe losgefahren).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « ist », participe « losgefahren »).",
           en: "Setting off in a car is spoken in Perfekt (Present Perfect): 'Wir sind losgefahren' ('We set off / drove off').",
         },
         clauses: {
@@ -1186,6 +1321,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "air-FAR-ène",
           en: "ehr-FAH-ren",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « er- » (soudé, zéro « -ge- ») : marque l'aboutissement concret ou la conquête d'un résultat.",
+          en: "Inseparable achievement prefix 'er-': signals reaching an outcome or breakthrough; welded in V2, ZERO '-ge-' in Perfekt. Germanic cognate: 'fare' (as in wayfarer, airfare, thoroughfare).",
+        },
         natural: {
           fr: "apprendre une nouvelle, découvrir",
           en: "To learn / find out / experience",
@@ -1195,7 +1338,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To out-drive / acquire by experience",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe erfahren).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « erfahren »).",
           en: "Finding out news in spoken German uses Perfekt (Present Perfect): 'Ich habe es gestern erfahren' ('I found out about it yesterday').",
         },
         clauses: {
@@ -1261,6 +1404,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "tsou-RUKE-far-ène",
           en: "tsoo-RUEK-fah-ren",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « zurück- » (retour au point d'origine, équivalent du « re- » français mais détaché en fin de phrase !). Prend l'auxiliaire « ist » au Perfekt (déplacement ou changement d'état, contrairement à « avoir » en français).",
+          en: "Separable particle 'zurück-' <-> English phrasal 'back' (come back, drive back; splits cleanly in V2). Germanic cognate: 'fare' (as in wayfarer, airfare, thoroughfare). Uses 'ist' (not 'hat') in Perfekt because it encodes motion or a change of state.",
+        },
         natural: {
           fr: "rentrer en véhicule",
           en: "To drive back / return by vehicle",
@@ -1270,7 +1421,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To drive back",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe zurückgefahren).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « ist », participe « zurückgefahren »).",
           en: "Returning home by vehicle uses Perfekt (Present Perfect): 'Wir sind zurückgefahren' ('We drove back / returned').",
         },
         clauses: {
@@ -1336,6 +1487,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "MIT-far-ène",
           en: "MIT-fah-ren",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « mit- » (accompagnement / participation) : transforme n'importe quelle action en « faire avec les autres ». Prend l'auxiliaire « ist » au Perfekt (déplacement ou changement d'état, contrairement à « avoir » en français).",
+          en: "Separable particle 'mit-' <-> English phrasal 'along / co-' (come along, bring along, collaborate; splits in V2). Germanic cognate: 'fare' (as in wayfarer, airfare, thoroughfare). Uses 'ist' (not 'hat') in Perfekt because it encodes motion or a change of state.",
+        },
         natural: {
           fr: "faire route avec",
           en: "To ride along / go with",
@@ -1345,7 +1504,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To drive with",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe mitgefahren).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « ist », participe « mitgefahren »).",
           en: "Riding along uses Perfekt (Present Perfect): 'Er ist im Auto mitgefahren' ('He rode along in the car').",
         },
         clauses: {
@@ -1415,6 +1574,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
         phonetics: {
           fr: "OUM-fa-reun",
           en: "OOM-fah-ren",
+        },
+        l1PhoneticsTip: {
+          fr: "Frappe clairement le préfixe en 1re syllabe (c'est cet accent qui rend le verbe séparable). Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure).",
+          en: "Hit the opening prefix hard: prefix stress physically unlocks the separable V2 split. Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Contraste d'accent : « UM·fahren » (accent sur um-, séparable avec -ge-) = percuter et renverser ; l'accent change physiquement la syntaxe !",
+          en: "Phrasal contrast: stressed 'UM·fahren' = 'run OVER' (separable, takes '-ge-'), whereas unstressed 'um·FAHren' = 'drive AROUND / bypass'.",
         },
         natural: {
           fr: "renverser (en roulant)",
@@ -1496,8 +1663,16 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "oum-FA-reun",
           en: "oom-FAH-ren",
         },
+        l1PhoneticsTip: {
+          fr: "Glisse vite sur le préfixe et appuie sur le radical : le verbe reste soudé sans « -ge- ». Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure).",
+          en: "Glide lightly over the prefix and punch the root stem (just like English 'overLOOK' or 'upHOLD'). Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Accent sur le radical « -fah- » : le verbe devient inséparable (« wir umfahren den Stau ») et refuse le « -ge- » au Perfekt.",
+          en: "Compare English 'byPASS / outRUN' (stress on stem, inseparable): 'wir haben den Stau umfahren' (zero '-ge-').",
+        },
         natural: {
-          fr: "contourner en véhicule",
+          fr: "contourner en auto ou camion",
           en: "To bypass / drive around",
         },
         literal: {
@@ -1570,6 +1745,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
       fr: "BRING-gène",
       en: "BRING-en",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+    },
+    l1Bridge: {
+      fr: "Contraste québécois : verbe mixte régulier-fort (« bringen / brachte / gebracht ») qui couvre à la fois « apporter » un objet et « reconduire » quelqu'un.",
+      en: "Direct Germanic cognate: 'bring / brought / brought' <-> 'bringen / brachte / gebracht' (identical irregular consonant-vowel shift!).",
+    },
     natural: {
       fr: "apporter, amener",
       en: "To bring / take",
@@ -1580,7 +1763,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gebracht).",
+      fr: "À l'oral, on privilégie le Perfekt : « Ich habe Kaffee mitgebracht » (« J'ai apporté du café »).",
       en: "Spoken in Präsens (Present Tense) for bringing right now ('Bringst du Wasser mit?' : 'Are you bringing water along?') and Perfekt (Present Perfect) for past actions ('Er hat Blumen gebracht' : 'He brought flowers').",
     },
     derivatives: [
@@ -1605,6 +1788,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "MIT-bring-gène",
           en: "MIT-bring-en",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « mit- » (accompagnement / participation) : transforme n'importe quelle action en « faire avec les autres ».",
+          en: "Separable particle 'mit-' <-> English phrasal 'along / co-' (come along, bring along, collaborate; splits in V2). Direct Germanic cognate: 'bring / brought / brought' <-> 'bringen / brachte / gebracht' (identical irregular consonant-vowel shift!).",
+        },
         natural: {
           fr: "apporter avec soi",
           en: "To bring along",
@@ -1614,7 +1805,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To bring with",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe mitgebracht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « mitgebracht »).",
           en: "Bringing something along is spoken in Perfekt (Present Perfect): 'Ich habe Kuchen mitgebracht' ('I brought cake along').",
         },
         clauses: {
@@ -1680,6 +1871,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "ANE-bring-gène",
           en: "AHN-bring-en",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « an- » (contact / allumage / amorce) : elle porte l'accent tonique et se détache à la toute fin en principale V2.",
+          en: "Separable particle 'an-' <-> English phrasal 'on / at / up' (stressed, splits to the end of V2 main clauses and snaps '-ge-' inside in Perfekt). Direct Germanic cognate: 'bring / brought / brought' <-> 'bringen / brachte / gebracht' (identical irregular consonant-vowel shift!). Watch government: 'an + Dat / + Akk'.",
+        },
         natural: {
           fr: "fixer, poser au mur",
           en: "To attach / install",
@@ -1689,7 +1888,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To bring at / onto",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angebracht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « angebracht »).",
           en: "Installing items uses Perfekt (Present Perfect): 'Er hat das Schild angebracht' ('He attached the sign').",
         },
         clauses: {
@@ -1755,6 +1954,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "BAÏE-bring-gène",
           en: "BYE-bring-en",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « bei- » (apporter sa part ou transmettre un savoir de proche en proche). Attention au cas : gouverne « + Dat + Akk » en allemand.",
+          en: "Separable particle 'bei-' (contribute alongside or impart a skill). Direct Germanic cognate: 'bring / brought / brought' <-> 'bringen / brachte / gebracht' (identical irregular consonant-vowel shift!). Watch government: '+ Dat + Akk'.",
+        },
         natural: {
           fr: "enseigner, apprendre à qqn",
           en: "To teach / impart a skill",
@@ -1764,7 +1971,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To bring by / to side",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe beigebracht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « beigebracht »).",
           en: "Teaching skills uses Perfekt (Present Perfect): 'Er hat mir Deutsch beigebracht' ('He taught me German').",
         },
         clauses: {
@@ -1830,6 +2037,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "fair-BRING-gène",
           en: "fehr-BRING-en",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. In native prefixes 'vor- / ver-', German 'v' is unvoiced 'f' ('for- / fer-').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « ver- » (soudé, zéro « -ge- ») : marque une transformation complète, l'écoulement du temps ou un écart.",
+          en: "Inseparable prefix 'ver-' (cognate with English 'for-' in 'forbid, forget, forgive'): welded monobloc, ZERO '-ge-' in Perfekt. Direct Germanic cognate: 'bring / brought / brought' <-> 'bringen / brachte / gebracht' (identical irregular consonant-vowel shift!).",
+        },
         natural: {
           fr: "passer (du temps)",
           en: "To spend time",
@@ -1839,7 +2054,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To pass time completely",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe verbracht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « verbracht »).",
           en: "Spending time uses Perfekt (Present Perfect): 'Wir haben den Urlaub in Spanien verbracht' ('We spent the vacation in Spain').",
         },
         clauses: {
@@ -1878,7 +2093,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
               en: "He tells how he spends the weekend.",
             },
             literal: {
-              fr: "Il raconte comment il le week-end passe [verbringt].",
+              fr: "Il raconte comment il la fin de semaine passe [verbringt].",
               en: "He tells how he the weekend spends.",
             },
           },
@@ -1904,6 +2119,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
       fr: "LOU-fène",
       en: "LOW-fen",
     },
+    l1PhoneticsTip: {
+      fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'.",
+    },
+    l1Bridge: {
+      fr: "Piège franco-québécois : « j'ai couru / j'ai marché » prend « avoir » en français, mais « laufen » prend « sein » au Perfekt (« ich bin gelaufen »). À Berlin, « laufen » veut très souvent simplement dire « marcher à pied » ou « bien se dérouler ».",
+      en: "Germanic cognate: 'leap' (German au = Old English ea, f = p). In everyday Berlin German, 'laufen' usually means 'walk on foot' or 'run smoothly' ('Es läuft!' = 'It's going great!').",
+    },
     natural: {
       fr: "courir, marcher, se dérouler",
       en: "To run / walk / progress",
@@ -1914,7 +2137,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire ist, participe gelaufen).",
+      fr: "Très fréquent à Berlin pour dire « marcher » ou « bien rouler » : « Alles ist super gelaufen » (« Tout s'est super bien passé »).",
       en: 'Running right now is Präsens ("Er läuft schnell"); completed motion uses Perfekt ("Er ist gelaufen").',
     },
     derivatives: [
@@ -1939,6 +2162,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "ABE-lou-fène",
           en: "AHP-low-fen",
         },
+        l1PhoneticsTip: {
+          fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « ab- » (départ / retrait / détachement) : s'envoie en fin de phrase principale V2 pour fermer la tenaille. Prend l'auxiliaire « ist » au Perfekt (déplacement ou changement d'état, contrairement à « avoir » en français).",
+          en: "Separable particle 'ab-' <-> English 'off / away' (departing from a point or detaching; splits to sentence-end in V2). Germanic cognate: 'leap' (German au = Old English ea, f = p). Uses 'ist' (not 'hat') in Perfekt because it encodes motion or a change of state.",
+        },
         natural: {
           fr: "expirer, se dérouler",
           en: "To expire / run out / proceed",
@@ -1948,7 +2179,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To run off to completion",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe abgelaufen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « ist », participe « abgelaufen »).",
           en: 'Expired passports/deadlines use Perfekt: "Mein Pass ist abgelaufen" ("My passport expired").',
         },
         clauses: {
@@ -2014,6 +2245,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "fair-LOU-fène",
           en: "fehr-LOW-fen",
         },
+        l1PhoneticsTip: {
+          fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'. In native prefixes 'vor- / ver-', German 'v' is unvoiced 'f' ('for- / fer-').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « ver- » (soudé, zéro « -ge- ») : marque une transformation complète, l'écoulement du temps ou un écart.",
+          en: "Inseparable prefix 'ver-' (cognate with English 'for-' in 'forbid, forget, forgive'): welded monobloc, ZERO '-ge-' in Perfekt. Germanic cognate: 'leap' (German au = Old English ea, f = p). Watch government: 'sich'.",
+        },
         natural: {
           fr: "se perdre, se passer",
           en: "To get lost / proceed",
@@ -2023,7 +2262,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To run astray into mistake",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat/ist, participe verlaufen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat/ist », participe « verlaufen »).",
           en: 'Getting lost on foot uses Perfekt: "Wir haben uns im Wald verlaufen" ("We got lost in the forest").',
         },
         clauses: {
@@ -2088,6 +2327,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
       fr: "TSI-ène",
       en: "TSEE-en",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+    },
+    l1Bridge: {
+      fr: "Contraste québécois : une seule racine couvre « tirer » (avec « hat » : « tirer la porte ») et « déménager / migrer » (intransitif avec « ist » : « Wir sind nach Berlin gezogen »).",
+      en: "Germanic cognate: 'tug / tow' (Grimm shift: German z- = English t-, -h- = -g-). Transitive 'pull' takes 'hat'; intransitive 'move house' takes 'ist'.",
+    },
     natural: {
       fr: "tirer, déménager",
       en: "To pull / move (house)",
@@ -2098,7 +2345,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gezogen).",
+      fr: "À Berlin, tu l'entendras constamment pour les déménagements au Perfekt : « Wann bist du nach Kreuzberg gezogen? » (« Quand as-tu déménagé à Kreuzberg ? »).",
       en: "Moving house or pulling something in past uses Perfekt (Present Perfect): 'Wir sind umgezogen' ('We moved house').",
     },
     derivatives: [
@@ -2123,6 +2370,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "ANE-tsi-ène",
           en: "AHN-tsee-en",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « an- » (contact / allumage / amorce) : elle porte l'accent tonique et se détache à la toute fin en principale V2.",
+          en: "Separable particle 'an-' <-> English phrasal 'on / at / up' (stressed, splits to the end of V2 main clauses and snaps '-ge-' inside in Perfekt). Germanic cognate: 'tug / tow' (Grimm shift: German z- = English t-, -h- = -g-). Watch government: '+ Akk (sich Dat)'.",
+        },
         natural: {
           fr: "s'habiller, attirer",
           en: "To put on clothes / attract",
@@ -2132,7 +2387,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To pull on",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angezogen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « angezogen »).",
           en: "Dressing up in past uses Perfekt (Present Perfect): 'Sie hat sich einen Mantel angezogen' ('She put on a coat').",
         },
         clauses: {
@@ -2198,6 +2453,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "OUME-tsi-ène",
           en: "OOM-tsee-en",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+        },
+        l1Bridge: {
+          fr: "Sans pronom + « ist » = déménager d'appartement (« Wir sind nach Mitte umgezogen ») ; réfléchi + « hat » = changer de vêtements (« Ich habe mich schnell umgezogen »).",
+          en: "Intransitive + 'ist' = move apartments ('Wir sind umgezogen'); reflexive + 'hat' = change clothes ('Ich habe mich umgezogen').",
+        },
         natural: {
           fr: "déménager, se changer",
           en: "To move house / change clothes",
@@ -2207,12 +2470,12 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To pull around / move around",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat/ist, participe umgezogen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat/ist », participe « umgezogen »).",
           en: "Moving house in spoken German uses Perfekt (Present Perfect): 'Sie sind nach Berlin umgezogen' ('They moved to Berlin').",
         },
         falseFriendAlert: {
-          fr: "L'auxiliaire change le sens : ist umgezogen = a déménagé ; hat sich umgezogen = a changé de vêtements.",
-          en: "Auxiliary switch: 'ist umgezogen' = moved house; 'hat sich umgezogen' = changed clothes.",
+          fr: "L'auxiliaire tranche le sens : « ist umgezogen » = a déménagé ; « hat sich umgezogen » = s'est changé.",
+          en: "Auxiliary + reflexive split: 'ist umgezogen' = moved house; 'hat sich umgezogen' = changed outfits.",
         },
         clauses: {
           hauptsatz: {
@@ -2277,6 +2540,14 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           fr: "air-TSI-ène",
           en: "ehr-TSEE-en",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « er- » (soudé, zéro « -ge- ») : marque l'aboutissement concret ou la conquête d'un résultat.",
+          en: "Inseparable achievement prefix 'er-': signals reaching an outcome or breakthrough; welded in V2, ZERO '-ge-' in Perfekt. Germanic cognate: 'tug / tow' (Grimm shift: German z- = English t-, -h- = -g-).",
+        },
         natural: {
           fr: "élever, éduquer",
           en: "To raise / educate a child",
@@ -2286,7 +2557,7 @@ export const VERB_ROOTS_MOTION: VerbRoot[] = [
           en: "To out-pull / raise up",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe erzogen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « erzogen »).",
           en: "Raising children in past uses Perfekt (Present Perfect): 'Sie hat drei Kinder erzogen' ('She raised three children').",
         },
         clauses: {

@@ -19,6 +19,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
       fr: "CHTÉ-ène",
       en: "SHTAY-en",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+    },
+    l1Bridge: {
+      fr: "Contraste québécois : là où le français dit « c'est écrit dans le bail » ou « l'auto est devant », l'allemand dit « steht im Mietvertrag » (imprimé noir sur blanc) ou « steht vor der Tür » (posé debout sur ses roues).",
+      en: "Direct Germanic cognate: 'stand / stood' <-> 'stehen / stand / gestanden'. German also uses 'stehen' for printed text ('Es steht im Vertrag' = 'It says in the lease').",
+    },
     natural: {
       fr: "être debout, se trouver",
       en: "To stand / be located",
@@ -29,7 +37,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gestanden).",
+      fr: "Au passé parlé à Berlin, « stehen » accepte le Präteritum court (« es stand da ») autant que le Perfekt (« ich habe lange gestanden »).",
       en: "Standing in place is spoken in Präsens (Present Tense): 'Er steht dort' ('He is standing there').",
     },
     derivatives: [
@@ -54,6 +62,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "OFF-chté-ène",
           en: "OWF-shtay-en",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Changement de position (« se lever du lit ou de sa chaise ») -> prend l'auxiliaire « ist » au Perfekt (« Ich bin um 7 Uhr aufgestanden ») !",
+          en: "Exact phrasal cognate: 'stand up / get up out of bed'. Because your body changes state/position, Perfekt takes 'ist' ('Ich bin früh aufgestanden').",
+        },
         natural: {
           fr: "se lever (du lit)",
           en: "To get up (from bed)",
@@ -63,7 +79,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To stand up",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe aufgestanden).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « ist », participe « aufgestanden »).",
           en: "Getting up out of bed in daily talk is Perfekt (Present Perfect): 'Ich bin um 6 Uhr aufgestanden' ('I got up at 6 o'clock').",
         },
         clauses: {
@@ -129,6 +145,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "fair-CHTÉ-ène",
           en: "fehr-SHTAY-en",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. In native prefixes 'vor- / ver-', German 'v' is unvoiced 'f' ('for- / fer-').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « ver- » (soudé, zéro « -ge- ») : marque une transformation complète, l'écoulement du temps ou un écart.",
+          en: "Inseparable prefix 'ver-' (cognate with English 'for-' in 'forbid, forget, forgive'): welded monobloc, ZERO '-ge-' in Perfekt. Direct Germanic cognate: 'stand / stood' <-> 'stehen / stand / gestanden'.",
+        },
         natural: {
           fr: "comprendre",
           en: "To understand",
@@ -138,7 +162,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To for-stand / comprehend fully",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe verstanden).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire « hat », participe « verstanden »).",
           en: "Understanding right now is Präsens (Present Tense) ('Ich verstehe' : 'I understand'); past comprehension is Perfekt (Present Perfect) ('Ich habe verstanden' : 'I understood').",
         },
         clauses: {
@@ -204,6 +228,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "enn-CHTÉ-ène",
           en: "ent-SHTAY-en",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « ent- » (soudé, zéro « -ge- ») : marque l'émergence hors de ou le retrait. Prend l'auxiliaire « ist » au Perfekt (déplacement ou changement d'état, contrairement à « avoir » en français).",
+          en: "Inseparable prefix 'ent-' (emergence or removal): welded in V2, ZERO '-ge-' in Perfekt. Direct Germanic cognate: 'stand / stood' <-> 'stehen / stand / gestanden'. Uses 'ist' (not 'hat') in Perfekt because it encodes motion or a change of state.",
+        },
         natural: {
           fr: "naître, résulter de",
           en: "To originate / emerge / arise from",
@@ -213,7 +245,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To off-stand / emerge",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire ist, participe entstanden).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « ist », participe « entstanden »).",
           en: "Emergence of ideas/projects in past uses Perfekt (Present Perfect): 'Aus der Idee ist ein Projekt entstanden' ('A project emerged from the idea').",
         },
         clauses: {
@@ -278,6 +310,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
       fr: "CHTEL-lène",
       en: "SHTEL-len",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+    },
+    l1Bridge: {
+      fr: "Paire géométrique causale : « stellen » = poser debout (mouvement Wohin -> Accusatif, régulier « stellte »), jumeau actif de « stehen » (être debout, statique Wo -> Datif).",
+      en: "Germanic cognate: 'stall / place upright' (causative twin of 'stehen = stand', just as English 'set' is causative of 'sit'). Takes Accusative destination.",
+    },
     natural: {
       fr: "placer debout, régler",
       en: "To place upright / put / set",
@@ -288,7 +328,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gestellt).",
+      fr: "Toujours au Perfekt à l'oral : « Ich habe das Fahrrad in den Hof gestellt » (« J'ai mis le vélo dans la cour »).",
       en: "Placing an object in the past uses Perfekt (Present Perfect): 'Ich habe die Tasse auf den Tisch gestellt' ('I put the cup on the table').",
     },
     derivatives: [
@@ -313,6 +353,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "FOR-chtel-lène",
           en: "FOHR-shtel-len",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. In native prefixes 'vor- / ver-', German 'v' is unvoiced 'f' ('for- / fer-').",
+        },
+        l1Bridge: {
+          fr: "Le cas change tout : « Ich stelle mich (Acc.) vor » = je me présente ; « Ich stelle mir (Dat.) das vor » = je m'imagine ça !",
+          en: "Case switch changes meaning: 'Ich stelle mich (Acc.) vor' = I introduce myself; 'Stell dir (Dat.) vor!' = 'Imagine that!'",
+        },
         natural: {
           fr: "présenter, s'imaginer",
           en: "To introduce / imagine",
@@ -322,12 +370,12 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To place before",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe vorgestellt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « vorgestellt »).",
           en: "Introducing someone or imagining something in past uses Perfekt (Present Perfect): 'Sie hat sich das vorgestellt' ('She imagined that / introduced herself').",
         },
         falseFriendAlert: {
-          fr: "Attention au pronom : jdn. vorstellen (Acc.) = présenter qqn ; sich (Dat.) etw. vorstellen = s'imaginer qqch.",
-          en: "Watch the case: vorstellen + Acc = introduce; sich (Dat) vorstellen = imagine.",
+          fr: "Vérifie le pronom : Accusatif (mich/dich) = présenter qqn ; Datif (mir/dir) = s'imaginer qqch.",
+          en: "Reflexive case trap: Accusative 'mich' = introduce myself; Dative 'mir' = picture/imagine.",
         },
         clauses: {
           hauptsatz: {
@@ -392,6 +440,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "AÏNE-chtel-lène",
           en: "EYEN-shtel-len",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Trois contextes fréquents : embaucher (« neue Leute einstellen »), ajuster un réglage technique, ou classer/arrêter une enquête.",
+          en: "Three high-frequency meanings by object: hire staff ('Personal einstellen'), adjust settings ('die Sprache einstellen'), or halt/suspend ('das Verfahren einstellen').",
+        },
         natural: {
           fr: "embaucher, régler, cesser",
           en: "To hire / adjust / discontinue",
@@ -401,12 +457,12 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To place in",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe eingestellt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « eingestellt »).",
           en: "Hiring staff or adjusting settings in past uses Perfekt (Present Perfect): 'Die Firma hat zwei Entwickler eingestellt' ('The company hired two developers').",
         },
         falseFriendAlert: {
-          fr: "Polysémie administrative : embaucher du personnel, régler un appareil, OU suspendre une procédure.",
-          en: "Watch context: einstellen can mean 'hire staff', 'configure settings', OR 'discontinue proceedings'.",
+          fr: "Polysémie pro : embaucher du monde, ajuster un réglage, OU suspendre une procédure.",
+          en: "Context-sensitive verb: hire employees, configure settings, OR discontinue proceedings.",
         },
         clauses: {
           hauptsatz: {
@@ -471,6 +527,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "bEU-chtel-lène",
           en: "be-SHTEL-len",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « be- » (jamais détaché, jamais de « -ge- » au Perfekt !) : rend le verbe directement transitif (+ Accusatif, sans préposition).",
+          en: "Inseparable transitivizer 'be-' (cognate with English 'be-hold, be-speak'): welded in V2, ZERO '-ge-' in Perfekt, turns prepositional objects into direct Accusative objects. Germanic cognate: 'stall / place upright' (causative twin of 'stehen = stand', just as English 'set' is causative of 'sit').",
+        },
         natural: {
           fr: "commander, réserver",
           en: "To order / reserve",
@@ -480,7 +544,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To be-place / order directly",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe bestellt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « bestellt »).",
           en: "Ordering food or products in past uses Perfekt (Present Perfect): 'Hast du Pizza bestellt?' ('Did you order pizza?').",
         },
         clauses: {
@@ -545,6 +609,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
       fr: "RAL-tène",
       en: "HAHL-ten",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Expire franchement le « h » du radical (comme de la buée l'hiver, jamais muet).",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+    },
+    l1Bridge: {
+      fr: "Racine forte à tréma au présent (« du hältst, er hält ») qui veut dire à la fois « tenir dans sa main » et « s'arrêter » (pour un train ou un autobus : « Hält der Bus hier? »).",
+      en: "Direct Germanic cognate: 'hold / held' <-> 'halten / hielt / gehalten' (German t = English d). Also used when transit stops: 'Dieser Zug hält am Ostkreuz.'",
+    },
     natural: {
       fr: "tenir, s'arrêter",
       en: "To hold / stop",
@@ -555,7 +627,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gehalten).",
+      fr: "Omniprésent dans les transports berlinois au présent et au Perfekt : « Die S-Bahn hat nicht gehalten » (« Le train ne s'est pas arrêté »).",
       en: "Holding/stopping in past uses Perfekt (Present Perfect): 'Der Bus hat angehalten' ('The bus stopped').",
     },
     derivatives: [
@@ -580,6 +652,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "ANE-ral-tène",
           en: "AHN-hahl-ten",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Expire franchement le « h » du radical (comme de la buée l'hiver, jamais muet).",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « an- » (contact / allumage / amorce) : elle porte l'accent tonique et se détache à la toute fin en principale V2. Attention au cas : gouverne « vor + Dat » en allemand.",
+          en: "Separable particle 'an-' <-> English phrasal 'on / at / up' (stressed, splits to the end of V2 main clauses and snaps '-ge-' inside in Perfekt). Direct Germanic cognate: 'hold / held' <-> 'halten / hielt / gehalten' (German t = English d). Watch government: 'vor + Dat'.",
+        },
         natural: {
           fr: "s'arrêter, stopper",
           en: "To stop (vehicle)",
@@ -589,7 +669,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To hold on / stop motion",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat/ist, participe angehalten).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat/ist », participe « angehalten »).",
           en: "Vehicles stopping in past uses Perfekt (Present Perfect): 'Der Bus hat angehalten' ('The bus stopped').",
         },
         clauses: {
@@ -655,6 +735,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "bEU-ral-tène",
           en: "be-HAHL-ten",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « be- » (jamais détaché, jamais de « -ge- » au Perfekt !) : rend le verbe directement transitif (+ Accusatif, sans préposition).",
+          en: "Inseparable transitivizer 'be-' (cognate with English 'be-hold, be-speak'): welded in V2, ZERO '-ge-' in Perfekt, turns prepositional objects into direct Accusative objects. Direct Germanic cognate: 'hold / held' <-> 'halten / hielt / gehalten' (German t = English d).",
+        },
         natural: {
           fr: "garder, retenir",
           en: "To keep / retain",
@@ -664,7 +752,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To be-hold / retain",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe behalten).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire « hat », participe « behalten »).",
           en: "Keeping an item is Präsens (Present Tense) ('Du kannst es behalten' : 'You can keep it') or Perfekt (Present Perfect) ('Er hat es behalten' : 'He kept it').",
         },
         clauses: {
@@ -730,8 +818,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "ounn-tair-RAL-tène",
           en: "oon-ter-HAHL-ten",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Expire franchement le « h » du radical (comme de la buée l'hiver, jamais muet).",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Toujours inséparable (accent sur « -hal- », zéro « -ge- ») : « sich unterhalten (mit + Dat, über + Acc) » = jaser / converser.",
+          en: "Inseparable (stress on '-hal-', no '-ge-'): reflexive 'sich unterhalten' = have a conversation/chat; non-reflexive = entertain or maintain.",
+        },
         natural: {
-          fr: "discuter, divertir",
+          fr: "jaser, discuter, divertir",
           en: "To converse / chat / entertain",
         },
         literal: {
@@ -739,12 +835,12 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To under-hold / converse",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe unterhalten).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « unterhalten »).",
           en: "Conversing in past uses Perfekt (Present Perfect): 'Wir haben uns gut unterhalten' ('We had a good conversation').",
         },
         falseFriendAlert: {
-          fr: "sich unterhalten = converser / discuter (et non 'subvenir' seul sans complément).",
-          en: "sich unterhalten means 'to chat / converse', whereas transitive unterhalten means 'entertain / maintain'.",
+          fr: "« sich unterhalten » signifie discuter / jaser (inséparable : « wir haben uns gut unterhalten »).",
+          en: "Do not translate literally as 'hold under': 'sich unterhalten' is the standard verb for chatting / conversing.",
         },
         clauses: {
           hauptsatz: {
@@ -808,6 +904,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
       fr: "ZET-tsène",
       en: "ZET-zen",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+    },
+    l1Bridge: {
+      fr: "Paire géométrique assise : « setzen » = asseoir ou fixer une limite/un texte (régulier « setzte », Wohin -> Accusatif) ; « sich setzen » = s'asseoir.",
+      en: "Direct Germanic cognate: transitive 'set' (causative of 'sitzen = sit': German tz = English t). 'Setzen Sie sich!' = 'Have a seat!'",
+    },
     natural: {
       fr: "asseoir, poser, fixer",
       en: "To set / put",
@@ -818,7 +922,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gesetzt).",
+      fr: "On utilise le Perfekt à l'oral : « Wir haben uns draußen hingesetzt » (« On s'est assis dehors »).",
       en: "Sitting down uses Perfekt (Present Perfect): 'Er hat sich auf den Stuhl gesetzt' ('He sat down on the chair').",
     },
     derivatives: [
@@ -843,6 +947,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "OUME-zet-tsène",
           en: "OOM-zet-zen",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+        },
+        l1Bridge: {
+          fr: "Préfixe à bascule « um- » : accentué (séparable, avec « -ge- ») = changement / renversement ; non accentué (inséparable, sans « -ge- ») = contourner tout autour.",
+          en: "Dual-stress Wechselpräfix 'um-': stressed 'UM-' (separable, takes '-ge-') = switch/knock over; unstressed 'um-STEM' (inseparable, no '-ge-') = around/bypass. Direct Germanic cognate: transitive 'set' (causative of 'sitzen = sit': German tz = English t).",
+        },
         natural: {
           fr: "mettre en œuvre, concrétiser",
           en: "To implement / execute",
@@ -852,7 +964,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To set around into action",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe umgesetzt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « umgesetzt »).",
           en: "Implementing plans uses Perfekt (Present Perfect): 'Wir haben die Idee umgesetzt' ('We implemented the idea').",
         },
         clauses: {
@@ -918,6 +1030,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "DORCHE-zet-tsène",
           en: "DOORCH-zet-zen",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Piège québécois : prononce un « t » ou « d » sec contre les dents, sans affrication « ts / dz ».",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+        },
+        l1Bridge: {
+          fr: "Préfixe à bascule « durch- » : accentué (séparable, « durchgeschaut ») = parcourir de bout en bout ; non accentué (inséparable, « durchschaut ») = percer à jour.",
+          en: "Dual-stress Wechselpräfix 'durch-' (<-> English 'through'): stressed = go/look all the way through; unstressed = see right through. Direct Germanic cognate: transitive 'set' (causative of 'sitzen = sit': German tz = English t).",
+        },
         natural: {
           fr: "faire appliquer, s'imposer",
           en: "To enforce / assert oneself",
@@ -927,7 +1047,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To set through obstacle",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe durchgesetzt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « durchgesetzt »).",
           en: "Enforcing rules uses Perfekt (Present Perfect): 'Er hat seine Meinung durchgesetzt' ('He enforced his opinion').",
         },
         clauses: {
@@ -984,7 +1104,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         separability: "DUAL_STRESS",
         pairLexemeId: "lex_v_uebersetzen_insep_01",
         stressVariantNote: {
-          fr: "Accent sur über- (séparable, übergesetzt) : faire passer sur l'autre rive (ferry).",
+          fr: "Accent sur über- (séparable, übergesetzt) : faire passer sur l'autre rive (traversier).",
           en: "Stress on über- (separable, übergesetzt): ferry physically across water.",
         },
         auxiliary: "ist",
@@ -998,8 +1118,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "U-beur-zet-seun",
           en: "OO-ber-zet-sen",
         },
+        l1PhoneticsTip: {
+          fr: "Frappe clairement le préfixe en 1re syllabe (c'est cet accent qui rend le verbe séparable). Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec).",
+          en: "Hit the opening prefix hard: prefix stress physically unlocks the separable V2 split. Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Repère québécois : sens physique spatial (prendre le traversier d'une rive à l'autre) -> accent sur « über- », séparable avec « ist übergesetzt ».",
+          en: "Literal spatial movement ('set OVER water' by ferry) -> stressed 'ÜBER·setzen', separable ('setzt ... über').",
+        },
         natural: {
-          fr: "traverser en bac ou bateau",
+          fr: "traverser en traversier ou bateau",
           en: "To ferry across",
         },
         literal: {
@@ -1016,11 +1144,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "setzt",
             closingToken: "über",
             natural: {
-              fr: "Le ferry traverse vers Kladow toutes les heures.",
+              fr: "Le traversier passe vers Kladow toutes les heures.",
               en: "The ferry crosses to Kladow every hour.",
             },
             literal: {
-              fr: "Le ferry pose chaque heure vers Kladow par-dessus [über].",
+              fr: "Le traversier pose chaque heure vers Kladow par-dessus [über].",
               en: "The ferry sets hourly to Kladow across.",
             },
           },
@@ -1029,11 +1157,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "sind",
             closingToken: "übergesetzt",
             natural: {
-              fr: "Nous avons traversé le Wannsee en ferry.",
+              fr: "Nous avons traversé le Wannsee en traversier.",
               en: "We ferried across Lake Wannsee.",
             },
             literal: {
-              fr: "Nous sommes en ferry traversés [über-ge-setzt].",
+              fr: "Nous sommes en traversier traversés [über-ge-setzt].",
               en: "We are by ferry across-set.",
             },
           },
@@ -1042,11 +1170,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "bis",
             closingToken: "übersetzt",
             natural: {
-              fr: "Nous attendons au ponton jusqu'à ce que le ferry traverse.",
+              fr: "Nous attendons au quai jusqu'à ce que le traversier passe.",
               en: "We wait at the pier until the ferry crosses.",
             },
             literal: {
-              fr: "Jusqu'à ce que le ferry par-dessus-pose [übersetzt].",
+              fr: "Jusqu'à ce que le traversier par-dessus-pose [übersetzt].",
               en: "Until the ferry across-sets.",
             },
           },
@@ -1077,6 +1205,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         phonetics: {
           fr: "u-beur-ZET-seun",
           en: "oo-ber-ZET-sen",
+        },
+        l1PhoneticsTip: {
+          fr: "Glisse vite sur le préfixe et appuie sur le radical : le verbe reste soudé sans « -ge- ». Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec).",
+          en: "Glide lightly over the prefix and punch the root stem (just like English 'overLOOK' or 'upHOLD'). Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Sens abstrait (« transposer d'une langue à l'autre = traduire ») -> accent sur « -set- », toujours soudé et sans « -ge- » (« ich habe den Text übersetzt »).",
+          en: "Exact cognate parallel to Latin 'trans-late' ('carry across' -> 'über-SETzen'): stem-stressed, welded in V2, ZERO '-ge-' in Perfekt.",
         },
         natural: {
           fr: "traduire (une langue)",
@@ -1152,6 +1288,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
       fr: "ZIT-tsène",
       en: "ZIT-zen",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+    },
+    l1Bridge: {
+      fr: "Position statique (Wo -> Datif) : « être assis » se dit en un seul verbe fort (« sitzen / saß / gesessen »), sans pronom réfléchi contrairement à « s'asseoir » (« sich setzen »).",
+      en: "Direct Germanic cognate: intransitive 'sit / sat' <-> 'sitzen / saß / gesessen' (Grimm shift: German tz/ß = English t). Static location takes Dative ('auf dem Stuhl').",
+    },
     natural: {
       fr: "être assis",
       en: "To sit",
@@ -1162,7 +1306,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gesessen).",
+      fr: "En Allemagne du Nord et à Berlin, « sitzen » forme son Perfekt avec « haben » : « Wir haben im Café gesessen » (« On était assis au café »).",
       en: 'Sitting is spoken in Präsens ("Er sitzt am Tisch" : "He is sitting at the table"); possessing uses Präsens/Perfekt.',
     },
     derivatives: [
@@ -1187,6 +1331,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "bEU-zit-tsène",
           en: "be-ZIT-zen",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « be- » (jamais détaché, jamais de « -ge- » au Perfekt !) : rend le verbe directement transitif (+ Accusatif, sans préposition).",
+          en: "Inseparable transitivizer 'be-' (cognate with English 'be-hold, be-speak'): welded in V2, ZERO '-ge-' in Perfekt, turns prepositional objects into direct Accusative objects. Direct Germanic cognate: intransitive 'sit / sat' <-> 'sitzen / saß / gesessen' (Grimm shift: German tz/ß = English t).",
+        },
         natural: {
           fr: "posséder, détenir",
           en: "To possess / own",
@@ -1196,7 +1348,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To sit upon property / own",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat, participe besessen).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire « hat », participe « besessen »).",
           en: 'Ownership is predominantly spoken in Präsens: "Er besitzt zwei Häuser" ("He owns two houses").',
         },
         clauses: {
@@ -1261,6 +1413,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
       fr: "LÉ-gène",
       en: "LAY-gen",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+    },
+    l1Bridge: {
+      fr: "Paire géométrique à plat : « legen » = coucher / déposer à plat (régulier « legte », Wohin -> Accusatif), à distinguer de « liegen » = être étendu à plat (statique Wo -> Datif).",
+      en: "Direct Germanic cognate: American English transitive 'lay' ('lay the book down' = 'leg das Buch hin'), paired with intransitive 'liegen' ('lie').",
+    },
     natural: {
       fr: "poser à plat",
       en: "To lay / put flat",
@@ -1271,7 +1431,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gelegt).",
+      fr: "À l'oral on emploie le Perfekt : « Ich habe den Schlüssel auf den Tisch gelegt » (« J'ai posé la clé sur la table »).",
       en: "Placing objects in past uses Perfekt (Present Perfect): 'Ich habe das Buch auf den Tisch gelegt' ('I laid the book on the table').",
     },
     derivatives: [
@@ -1296,6 +1456,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "ABE-lé-gène",
           en: "AHP-lay-gen",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Au sens propre « enlever son manteau », et en allemand formel « eine Prüfung ablegen » (passer un examen) ou « Rechenschaft ablegen » (rendre des comptes).",
+          en: "Literally 'lay off' (take off your coat), and formally 'eine Prüfung ablegen' (take/sit an official exam) or file documents away.",
+        },
         natural: {
           fr: "ôter un manteau, passer un examen",
           en: "To take off coat / pass exam",
@@ -1305,12 +1473,12 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To lay off / deposit",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe abgelegt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « abgelegt »).",
           en: "Taking off coats or taking exams uses Perfekt (Present Perfect): 'Er hat die Prüfung erfolgreich abgelegt' ('He passed/took the exam successfully').",
         },
         falseFriendAlert: {
-          fr: "Sens administratif : eine Prüfung ablegen = passer un examen ; Rechenschaft ablegen = rendre des comptes.",
-          en: "Idiomatic formal usage: 'eine Prüfung ablegen' = sit an exam; 'Rechenschaft ablegen' = render account.",
+          fr: "Collocation officielle : « eine Prüfung ablegen » = passer un examen ; « Rechenschaft ablegen » = rendre des comptes.",
+          en: "Key formal collocations: 'eine Prüfung ablegen' = sit an exam; 'Rechenschaft ablegen' = render account.",
         },
         clauses: {
           hauptsatz: {
@@ -1375,6 +1543,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "u-bair-LÉ-gène",
           en: "ue-ber-LAY-gen",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. For 'ü / ö', round your lips as for 'oo / oh' while keeping your tongue forward for 'ee / ay'.",
+        },
+        l1Bridge: {
+          fr: "Préfixe à bascule « über- » : accentué (séparable) = franchir physiquement ; non accentué (inséparable, sans « -ge- ») = sens abstrait (traduire, virer, omettre).",
+          en: "Dual-stress Wechselpräfix 'über-' (<-> English 'over-'): stressed = literal physical crossing; unstressed = abstract (translate, wire funds, overlook: just like English 'overlook'!). Direct Germanic cognate: American English transitive 'lay' ('lay the book down' = 'leg das Buch hin'), paired with intransitive 'liegen' ('lie').",
+        },
         natural: {
           fr: "réfléchir, peser le pour et le contre",
           en: "To consider / ponder",
@@ -1384,7 +1560,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To lay over in mind",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe überlegt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « überlegt »).",
           en: "Pondering options uses Perfekt (Present Perfect): 'Ich habe mir das gut überlegt' ('I thought it through carefully').",
         },
         clauses: {
@@ -1449,6 +1625,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
         phonetics: {
           fr: "vi-deur-LÉ-gueun",
           en: "vee-der-LAY-gen",
+        },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. German 'w' is pronounced like English 'v' (upper teeth lightly touching lower lip).",
+        },
+        l1Bridge: {
+          fr: "Vocabulaire d'audit et d'argumentation : « wider- » (contre, sans e) + « legen » (déposer une preuve) = réfuter une thèse par les faits.",
+          en: "Germanic 'wider-' (cognate with English 'with-' in 'withstand' = against) + 'legen' ('lay evidence against' = refute/disprove).",
         },
         natural: {
           fr: "réfuter, infirmer par des preuves",
@@ -1528,6 +1712,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
       fr: "RENG-gène",
       en: "HENG-en",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Expire franchement le « h » du radical (comme de la buée l'hiver, jamais muet).",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+    },
+    l1Bridge: {
+      fr: "Double mécanique : intransitif fort (« das Bild hing / hat gehangen » = le cadre était accroché, Datif) mais transitif régulier faible quand on accroche qqch (« ich hängte / habe gehängt », Accusatif).",
+      en: "Direct Germanic cognate: 'hang / hung' (intransitive state: 'hing / gehangen' + Dative; transitive action of hanging an object or email attachment: 'hängte / gehängt' + Accusative).",
+    },
     natural: {
       fr: "pendre, être accroché",
       en: "To hang / depend",
@@ -1538,7 +1730,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gehangen).",
+      fr: "Au bureau, son dérivé « anhängen » sert tous les jours pour les pièces jointes d'un courriel : « Ich habe die Datei angehängt ».",
       en: 'Dependency is spoken in Präsens: "Es hängt vom Wetter ab" ("It depends on the weather").',
     },
     derivatives: [
@@ -1563,6 +1755,14 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "ABE-reng-gène",
           en: "AHP-heng-en",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Expire franchement le « h » du radical (comme de la buée l'hiver, jamais muet).",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Signifie « dépendre de » avec « von + Datif » (« Das hängt vom Wetter ab »). En argot berlinois, « abhängen » tout seul veut aussi dire « chiller / flâner » !",
+          en: "Exact structural match to English 'depend' (Latin de-pendere = 'hang from' -> 'abhängen von + Dative'!). In casual slang, 'abhängen' also means 'hang out / chill'!",
+        },
         natural: {
           fr: "dépendre de",
           en: "To depend on / hang out",
@@ -1572,7 +1772,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To hang down from condition",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat, participe abgehangen).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire « hat », participe « abgehangen »).",
           en: 'The idiom is spoken 90%+ in Präsens: "Das hängt davon ab" ("That depends on it").',
         },
         clauses: {
@@ -1594,11 +1794,11 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
             v2Token: "haben",
             closingToken: "abgehangen",
             natural: {
-              fr: "Nous avons traîné tranquillement la fin de semaine.",
+              fr: "Nous avons relaxé tranquillement en fin de semaine.",
               en: "We hung out over the weekend.",
             },
             literal: {
-              fr: "Nous avons le week-end décompressé [ab-ge-hangen].",
+              fr: "Nous avons la fin de semaine décompressé [ab-ge-hangen].",
               en: "We have on-the weekend off-hung.",
             },
           },
@@ -1638,8 +1838,16 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           fr: "ANE-reng-gène",
           en: "AHN-heng-en",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Expire franchement le « h » du radical (comme de la buée l'hiver, jamais muet).",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Action transitive régulière faible (« hängte an / hat angehängt ») : le verbe standard pour mettre une pièce jointe dans un courriel (« der Anhang »).",
+          en: "Transitive weak conjugation ('hängte an / hat angehängt'): standard office verb for attaching a file to an email ('im Anhang' = attached).",
+        },
         natural: {
-          fr: "joindre un fichier, accrocher",
+          fr: "joindre un fichier (courriel), accrocher",
           en: "To attach (file) / append",
         },
         literal: {
@@ -1647,7 +1855,7 @@ export const VERB_ROOTS_POSITION: VerbRoot[] = [
           en: "To hang onto object",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angehängt).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « angehängt »).",
           en: 'Attaching email files uses Perfekt: "Ich habe die Datei angehängt" ("I attached the file").',
         },
         clauses: {

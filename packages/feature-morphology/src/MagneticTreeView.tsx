@@ -56,7 +56,10 @@ export function MagneticTreeView({
   return (
     <div className="helle-stack-md">
       <div className="helle-row-between">
-        <span className="helle-meta-caption">{activeRoot.spokenExplanation[locale]}</span>
+        <div className="helle-stack-xs">
+          <span className="helle-secondary-text">{activeRoot.l1Bridge[locale]}</span>
+          <span className="helle-meta-caption">{activeRoot.spokenExplanation[locale]}</span>
+        </div>
         <div
           className="helle-mac-segmented"
           role="group"
@@ -282,7 +285,7 @@ function VerbSeparabilityRail({
                 </div>
 
                 <div className="helle-row-wrap">
-                  {v.falseFriendAlert ? (
+                  {v.falseFriendAlert?.[locale] ? (
                     <span className="helle-tag-warn">
                       {translate(locale, "inspector.falseFriend")}
                     </span>

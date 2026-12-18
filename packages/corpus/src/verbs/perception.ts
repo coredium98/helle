@@ -19,6 +19,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
       fr: "ZÉ-ène",
       en: "ZAY-en",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+    },
+    l1Bridge: {
+      fr: "Mutation longue « e -> ie » au singulier (« du siehst, er sieht » ; passé « sah / gesehen »). Ses préfixes distinguent « ansehen » (regarder) et « aussehen » (avoir l'air).",
+      en: "Direct Germanic cognate: 'see / saw / seen' <-> 'sehen / sah / gesehen' (note long 'ie' in 'du siehst, er sieht').",
+    },
     natural: {
       fr: "voir, regarder",
       en: "To see / watch / look",
@@ -29,7 +37,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect) & Präsens (Present Tense)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gesehen).",
+      fr: "Au Perfekt à l'oral : « Hast du die neue Serie gesehen? » (« As-tu vu la nouvelle série ? »).",
       en: "Seeing something live is Präsens (Present Tense); past seeing is spoken in Perfekt (Present Perfect): 'Hast du das gesehen?' ('Have you seen that?').",
     },
     derivatives: [
@@ -54,6 +62,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           fr: "ANE-zé-ène",
           en: "AHN-zay-en",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « an- » (contact / allumage / amorce) : elle porte l'accent tonique et se détache à la toute fin en principale V2.",
+          en: "Separable particle 'an-' <-> English phrasal 'on / at / up' (stressed, splits to the end of V2 main clauses and snaps '-ge-' inside in Perfekt). Direct Germanic cognate: 'see / saw / seen' <-> 'sehen / sah / gesehen' (note long 'ie' in 'du siehst, er sieht'). Watch government: '+ Akk (sich Dat)'.",
+        },
         natural: {
           fr: "regarder attentivement",
           en: "To watch / inspect / look at",
@@ -63,7 +79,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To look at / gaze upon",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angesehen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « angesehen »).",
           en: "Watching a film/picture in the past uses Perfekt (Present Perfect): 'Ich habe mir den Film angesehen' ('I watched the movie').",
         },
         clauses: {
@@ -129,6 +145,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           fr: "OUSS-zé-ène",
           en: "OWS-zay-en",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « aus- » (sortie / extinction / exécution jusqu'au bout) : ferme le sens en fin de proposition V2.",
+          en: "Separable particle 'aus-' <-> English phrasal 'out / off' (go out, print out, turn off, finish completely; splits in V2). Direct Germanic cognate: 'see / saw / seen' <-> 'sehen / sah / gesehen' (note long 'ie' in 'du siehst, er sieht'). Watch government: 'wie / nach'.",
+        },
         natural: {
           fr: "avoir l'air, paraître",
           en: "To look like / appear",
@@ -138,7 +162,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To look out / project appearance",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat, participe ausgesehen).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire « hat », participe « ausgesehen »).",
           en: "Describing current appearance is predominantly spoken in Präsens (Present Tense): 'Das sieht super aus' ('That looks great').",
         },
         clauses: {
@@ -204,6 +228,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           fr: "u-bair-ZÉ-ène",
           en: "ue-ber-ZAY-en",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. For 'ü / ö', round your lips as for 'oo / oh' while keeping your tongue forward for 'ee / ay'.",
+        },
+        l1Bridge: {
+          fr: "Le regard passe « par-dessus » (« über- » non accentué) sans s'arrêter : d'où « ne pas remarquer / laisser échapper une erreur » (sans « -ge- » : « ich habe das übersehen »).",
+          en: "Exact structural twin of English 'overlook' (your gaze passes over a detail and misses it), NOT 'oversee' (= überwachen / leiten)!",
+        },
         natural: {
           fr: "ne pas remarquer, omettre",
           en: "To overlook / miss / fail to notice",
@@ -213,12 +245,11 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To over-see / look past",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe übersehen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « übersehen »).",
           en: "Overlooking a detail in the past uses Perfekt (Present Perfect): 'Ich habe das Schild übersehen' ('I overlooked the sign').",
         },
         falseFriendAlert: {
-          fr: "Faux-ami avec l'anglais 'oversee' (superviser = überwachen) : übersehen signifie manquer / laisser échapper un détail.",
-          en: "False friend: übersehen means 'to overlook / miss', never 'to supervise' (überwachen / leiten).",
+          en: "US English false friend: 'übersehen' means 'to overlook / miss a detail', NEVER 'to oversee / supervise' (= überwachen).",
         },
         clauses: {
           hauptsatz: {
@@ -282,6 +313,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
       fr: "FINN-dène",
       en: "FIN-den",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+    },
+    l1Bridge: {
+      fr: "Comme au Québec (« Je trouve ça bon ! »), « finden » exprime autant le fait de retrouver un objet que de donner son opinion (« Ich finde Berlin toll ») !",
+      en: "Direct Germanic cognate: 'find / found' <-> 'finden / fand / gefunden'. Also used constantly to express opinions: 'Ich finde das sinnvoll' ('I think that makes sense').",
+    },
     natural: {
       fr: "trouver",
       en: "To find",
@@ -292,7 +331,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gefunden).",
+      fr: "Toujours au Perfekt au passé : « Habt ihr schnell eine Wohnung gefunden? » (« Avez-vous trouvé un appart rapidement ? »).",
       en: "Opinions are spoken in Präsens (Present Tense) ('Ich finde das gut' : 'I find that good'); discovering things uses Perfekt (Present Perfect) ('Er hat den Schlüssel gefunden' : 'He found the key').",
     },
     derivatives: [
@@ -317,6 +356,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           fr: "air-FINN-dène",
           en: "ehr-FIN-den",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « er- » (soudé, zéro « -ge- ») : marque l'aboutissement concret ou la conquête d'un résultat.",
+          en: "Inseparable achievement prefix 'er-': signals reaching an outcome or breakthrough; welded in V2, ZERO '-ge-' in Perfekt. Direct Germanic cognate: 'find / found' <-> 'finden / fand / gefunden'.",
+        },
         natural: {
           fr: "inventer",
           en: "To invent / fabricate",
@@ -326,7 +373,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To find out of nothing",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe erfunden).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « erfunden »).",
           en: "Inventing technology in past uses Perfekt (Present Perfect): 'Edison hat die Glühbirne erfunden' ('Edison invented the lightbulb').",
         },
         clauses: {
@@ -392,6 +439,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           fr: "CHTAT-finn-dène",
           en: "SHTAT-fin-den",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster.",
+        },
+        l1Bridge: {
+          fr: "Brique nominale séparable « statt- » (du vieux nom « die Statt » = le lieu -> « avoir lieu »). Attention au cas : gouverne « in + Dat » en allemand.",
+          en: "Separable noun-origin particle 'statt-' ('take place': 'Das Treffen findet morgen statt'). Direct Germanic cognate: 'find / found' <-> 'finden / fand / gefunden'. Watch government: 'in + Dat'.",
+        },
         natural: {
           fr: "avoir lieu",
           en: "To take place / occur",
@@ -401,7 +456,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To find place/location",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe stattgefunden).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé et le présent (Präsens) (auxiliaire « hat », participe « stattgefunden »).",
           en: "Events taking place use Präsens (Present Tense) ('Das Konzert findet heute statt' : 'The concert takes place today') or Perfekt (Present Perfect).",
         },
         clauses: {
@@ -466,6 +521,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
       fr: "ZOU-kène",
       en: "ZOO-khen",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. German 'ch' is a breathy friction (throat after a/o/u; soft palatal 'h' as in 'huge' after e/i/umlauts, never 'k').",
+    },
+    l1Bridge: {
+      fr: "Contraste québécois : comme « chercher un appart » en français, « suchen » prend directement l'Accusatif (« Ich suche eine Wohnung », sans « für » !) ou « suchen nach + Datif ».",
+      en: "Germanic cognate: 'seek / sought' <-> 'suchen' (Grimm shift: German -ch- = English -k-). Note: 'look for X' is direct 'X suchen' (never 'suchen für'!).",
+    },
     natural: {
       fr: "chercher",
       en: "To search / look for",
@@ -476,7 +539,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gesucht).",
+      fr: "Au présent ou au Perfekt : « Ich habe überall meinen Schlüssel gesucht » (« J'ai cherché ma clé partout »).",
       en: "Searching right now is Präsens (Present Tense) ('Ich suche den Schlüssel' : 'I am looking for the key'); completed search uses Perfekt (Present Perfect).",
     },
     derivatives: [
@@ -501,6 +564,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           fr: "bEU-zou-kène",
           en: "be-ZOO-khen",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. German 'ch' is a breathy friction (throat after a/o/u; soft palatal 'h' as in 'huge' after e/i/umlauts, never 'k').",
+        },
+        l1Bridge: {
+          fr: "Grâce à « be- », « rendre visite à quelqu'un » se construit sans aucune préposition : « Ich besuche meine Schwester » (et jamais « versuchen » qui veut dire essayer !).",
+          en: "Transitivizer 'be-' + 'seek' -> 'visit' people, cities, or courses directly ('Ich besuche einen Kurs'). Never mix up with 'versuchen' ('try').",
+        },
         natural: {
           fr: "rendre visite, fréquenter",
           en: "To visit",
@@ -510,12 +581,12 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To search out person / place",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe besucht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « besucht »).",
           en: "Visiting friends in past uses Perfekt (Present Perfect): 'Wir haben Oma besucht' ('We visited grandma').",
         },
         falseFriendAlert: {
-          fr: "Ne confonds jamais besuchen (rendre visite / fréquenter un cours) et versuchen (essayer).",
-          en: "Never confuse besuchen ('visit') with versuchen ('try / attempt').",
+          fr: "Paire souvent confondue : « besuchen » = rendre visite / suivre un cours ; « versuchen » = essayer.",
+          en: "High-confusion pair: 'besuchen' = visit; 'versuchen' = try / attempt.",
         },
         clauses: {
           hauptsatz: {
@@ -580,6 +651,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           fr: "fair-zou-kène",
           en: "fehr-ZOO-khen",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. In native prefixes 'vor- / ver-', German 'v' is unvoiced 'f' ('for- / fer-').",
+        },
+        l1Bridge: {
+          fr: "Signifie « essayer / tenter » une action (« Ich versuche, auf Deutsch zu antworten » ; pour goûter un plat ou essayer un manteau, utilise « probieren / anprobieren »).",
+          en: "Means 'try / attempt' an action ('es versuchen'); for tasting food or trying on clothes, German uses 'probieren / anprobieren' instead.",
+        },
         natural: {
           fr: "essayer, tenter",
           en: "To try / attempt",
@@ -589,12 +668,12 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To test through searching",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe versucht).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « versucht »).",
           en: "Attempting something in past uses Perfekt (Present Perfect): 'Ich habe es versucht' ('I tried it').",
         },
         falseFriendAlert: {
-          fr: "versuchen = essayer / tenter (tandis que besuchen = rendre visite).",
-          en: "versuchen means 'to try / attempt' (distinct from besuchen = 'to visit').",
+          fr: "« versuchen » = tenter une action (pour goûter un plat ou essayer un vêtement : « probieren / anprobieren »).",
+          en: "Use 'versuchen' for attempting an action, not tasting food ('probieren') or visiting ('besuchen').",
         },
         clauses: {
           hauptsatz: {
@@ -658,6 +737,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
       fr: "CHOU-ène",
       en: "SHOW-en",
     },
+    l1PhoneticsTip: {
+      fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'.",
+    },
+    l1Bridge: {
+      fr: "Synonyme chaleureux et très courant de « regarder / jeter un coup d'œil » (« Schau mal! » = « Regarde donc ! »), parfaitement régulier (« schaute / geschaut »).",
+      en: "Cognate with English 'show' (originally 'gaze / look closely': 'Schau mal!' = 'Take a look!'). Regular weak verb ('schaute / geschaut').",
+    },
     natural: {
       fr: "regarder, jeter un œil",
       en: "To look / watch",
@@ -668,7 +755,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe geschaut).",
+      fr: "À l'oral à Berlin : « Ich schaue mir die Wohnung morgen an » (« Je visite l'appart demain »).",
       en: 'Looking is spoken in Präsens ("Schau mal!" : "Look!"); past watching uses Perfekt.',
     },
     derivatives: [
@@ -693,6 +780,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           fr: "ANE-chou-ène",
           en: "AHN-show-en",
         },
+        l1PhoneticsTip: {
+          fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « an- » (contact / allumage / amorce) : elle porte l'accent tonique et se détache à la toute fin en principale V2.",
+          en: "Separable particle 'an-' <-> English phrasal 'on / at / up' (stressed, splits to the end of V2 main clauses and snaps '-ge-' inside in Perfekt). Cognate with English 'show' (originally 'gaze / look closely': 'Schau mal!' = 'Take a look!'). Watch government: '+ Akk (sich Dat)'.",
+        },
         natural: {
           fr: "regarder",
           en: "To look at / watch",
@@ -702,7 +797,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To look at / watch closely",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angeschaut).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « angeschaut »).",
           en: 'Watching a video/picture uses Perfekt: "Ich habe mir das Video angeschaut" ("I watched the video").',
         },
         clauses: {
@@ -768,6 +863,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           fr: "for-BAÏ-chou-ène",
           en: "for-BYE-show-en",
         },
+        l1PhoneticsTip: {
+          fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'. In native prefixes 'vor- / ver-', German 'v' is unvoiced 'f' ('for- / fer-').",
+        },
+        l1Bridge: {
+          fr: "Tournure conviviale berlinoise pour « passer faire un saut chez qqn / au bureau » (prend « hat » au Perfekt : « Schau gern kurz vorbei! »).",
+          en: "Exact match for American phrasal 'drop by / swing by' ('Er hat kurz im Büro vorbeigeschaut').",
+        },
         natural: {
           fr: "passer faire un tour",
           en: "To drop by / pop in",
@@ -777,7 +880,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To look past / drop by",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe vorbeigeschaut).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « vorbeigeschaut »).",
           en: "Spoken Berlin German uses Perfekt with haben: 'Er hat gestern vorbeigeschaut' ('He dropped by yesterday').",
         },
         clauses: {
@@ -847,6 +950,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
         phonetics: {
           fr: "DOURH-chaou-eun",
           en: "DOORCH-shou-en",
+        },
+        l1PhoneticsTip: {
+          fr: "Frappe clairement le préfixe en 1re syllabe (c'est cet accent qui rend le verbe séparable). Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï).",
+          en: "Hit the opening prefix hard: prefix stress physically unlocks the separable V2 split. Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'.",
+        },
+        l1Bridge: {
+          fr: "Accent sur « durch- » (séparable, « durchgeschaut ») : passer concrètement un document ou des chiffres en revue page par page.",
+          en: "Exact match for American phrasal 'look THROUGH' a folder or contract (prefix-stressed, separable: 'Ich schaue den Entwurf durch').",
         },
         natural: {
           fr: "parcourir, passer en revue (un dossier)",
@@ -928,6 +1039,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           fr: "dourh-CHAOU-eun",
           en: "doorch-SHOU-en",
         },
+        l1PhoneticsTip: {
+          fr: "Glisse vite sur le préfixe et appuie sur le radical : le verbe reste soudé sans « -ge- ». Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï).",
+          en: "Glide lightly over the prefix and punch the root stem (just like English 'overLOOK' or 'upHOLD'). Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'.",
+        },
+        l1Bridge: {
+          fr: "Accent sur « -schau- » (inséparable, « durchschaut ») : voir clair derrière une excuse ou démasquer une erreur comptable.",
+          en: "Stem-stressed 'durch·SCHAUen' = 'see right through a bluff or error' (welded in V2, zero '-ge-' in Perfekt).",
+        },
         natural: {
           fr: "percer à jour, démasquer",
           en: "To see right through / fathom",
@@ -1002,6 +1121,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
       fr: "GRAÏE-fène",
       en: "GRYE-fen",
     },
+    l1PhoneticsTip: {
+      fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+    },
+    l1Bridge: {
+      fr: "Ablaut fort de classe I avec consonne redoublée brève au passé : « greifen (long) -> griff / gegriffen (bref) ». Donne « begreifen » (saisir une idée) et « der Begriff » (la notion).",
+      en: "Germanic cognate: 'grip / gripe' (Grimm shift: German -f- = English -p-). Notice vowel shortening in past: 'greifen -> griff / gegriffen'.",
+    },
     natural: {
       fr: "saisir, attraper",
       en: "To grab / grasp",
@@ -1012,7 +1139,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gegriffen).",
+      fr: "S'emploie au Perfekt à l'oral, souvent au figuré : « Die neuen Maßnahmen haben sofort gegriffen » (« Les nouvelles mesures ont agi tout de suite »).",
       en: "Grabbing an object uses Perfekt (Present Perfect): 'Er hat nach dem Stift gegriffen' ('He reached for the pen').",
     },
     derivatives: [
@@ -1037,6 +1164,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           fr: "bEU-graïe-fène",
           en: "be-GRYE-fen",
         },
+        l1PhoneticsTip: {
+          fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « be- » (jamais détaché, jamais de « -ge- » au Perfekt !) : rend le verbe directement transitif (+ Accusatif, sans préposition).",
+          en: "Inseparable transitivizer 'be-' (cognate with English 'be-hold, be-speak'): welded in V2, ZERO '-ge-' in Perfekt, turns prepositional objects into direct Accusative objects. Germanic cognate: 'grip / gripe' (Grimm shift: German -f- = English -p-).",
+        },
         natural: {
           fr: "saisir intellectuellement",
           en: "To comprehend / grasp",
@@ -1046,7 +1181,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To grasp mentally around",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe begriffen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « begriffen »).",
           en: "Comprehending concepts uses Perfekt (Present Perfect): 'Ich habe das endlich begriffen' ('I finally grasped that').",
         },
         clauses: {
@@ -1112,6 +1247,14 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           fr: "ANE-graïe-fène",
           en: "AHN-grye-fen",
         },
+        l1PhoneticsTip: {
+          fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « an- » (contact / allumage / amorce) : elle porte l'accent tonique et se détache à la toute fin en principale V2.",
+          en: "Separable particle 'an-' <-> English phrasal 'on / at / up' (stressed, splits to the end of V2 main clauses and snaps '-ge-' inside in Perfekt). Germanic cognate: 'grip / gripe' (Grimm shift: German -f- = English -p-).",
+        },
         natural: {
           fr: "attaquer",
           en: "To attack / charge",
@@ -1121,7 +1264,7 @@ export const VERB_ROOTS_PERCEPTION: VerbRoot[] = [
           en: "To reach aggressively at",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angegriffen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « angegriffen »).",
           en: "Attacking in sports or military uses Perfekt (Present Perfect): 'Die Mannschaft hat angegriffen' ('The team attacked').",
         },
         clauses: {

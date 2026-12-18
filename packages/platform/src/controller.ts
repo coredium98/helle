@@ -21,6 +21,7 @@ import {
   type LearnerSettings,
 } from "@helle/db";
 import {
+  LOCALE_BCP47,
   MORPHOLOGY_VIEWS,
   NATIVE_MENU_COMMANDS,
   STRAND_IDS,
@@ -70,12 +71,12 @@ export function useHelleWorkspaceController() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [inspectorOpen, setInspectorOpen] = useState(true);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [hasKeychainKey, setHasKeychainKey] = useState(
     () => detectGermanVoiceStatus().hasKeychainApiKey,
   );
   const [apkgSummaryText, setApkgSummaryText] = useState<string | null>(null);
 
+  const lastLearningStrandRef = useRef<StrandId>(STRAND_IDS.MORPHOLOGY);
   const canvasRef = useRef<HTMLElement | null>(null);
   const stopAudioRef = useRef<(() => void) | null>(null);
 
@@ -106,7 +107,7 @@ export function useHelleWorkspaceController() {
     root.setAttribute("data-theme", settings.theme);
     root.style.setProperty("--helle-glass-alpha", String(settings.glassOpacityPercent / 100));
     root.style.setProperty("--german-font-floor", `${settings.germanFontFloorPx}px`);
-    root.lang = settings.uiLocale;
+    root.lang = LOCALE_BCP47[settings.uiLocale];
     syncNativeWindowChrome({ theme: settings.theme, locale: settings.uiLocale });
   }, [settings.theme, settings.glassOpacityPercent, settings.germanFontFloorPx, settings.uiLocale]);
 
@@ -340,6 +341,29 @@ export function useHelleWorkspaceController() {
     });
   }, []);
 
+  const selectStrand = useCallback((next: StrandId) => {
+    setActiveStrand((prev) => {
+      if (prev !== STRAND_IDS.SETTINGS) {
+        lastLearningStrandRef.current = prev;
+      }
+      return next;
+    });
+  }, []);
+
+  const toggleSettingsStrand = useCallback(() => {
+    setActiveStrand((prev) => {
+      if (prev === STRAND_IDS.SETTINGS) {
+        return lastLearningStrandRef.current;
+      }
+      lastLearningStrandRef.current = prev;
+      return STRAND_IDS.SETTINGS;
+    });
+  }, []);
+
+  const closeSettingsStrand = useCallback(() => {
+    setActiveStrand(lastLearningStrandRef.current);
+  }, []);
+
   useEffect(() => {
     const onKeyDown = (ev: KeyboardEvent): void => {
       if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") {
@@ -347,7 +371,7 @@ export function useHelleWorkspaceController() {
         setSpotlightOpen((v) => !v);
       } else if ((ev.metaKey || ev.ctrlKey) && ev.key === ",") {
         ev.preventDefault();
-        setSettingsOpen((v) => !v);
+        toggleSettingsStrand();
       } else if ((ev.metaKey || ev.ctrlKey) && (ev.key === "=" || ev.key === "+")) {
         ev.preventDefault();
         stepZoom("in");
@@ -359,7 +383,6 @@ export function useHelleWorkspaceController() {
         stepZoom("reset");
       } else if (ev.key === "Escape") {
         setSpotlightOpen(false);
-        setSettingsOpen(false);
       }
     };
 
@@ -367,17 +390,17 @@ export function useHelleWorkspaceController() {
       const cmd = (ev as CustomEvent<{ command?: NativeMenuCommand }>).detail?.command;
       if (cmd === NATIVE_MENU_COMMANDS.TOGGLE_SIDEBAR) setSidebarOpen((v) => !v);
       else if (cmd === NATIVE_MENU_COMMANDS.TOGGLE_INSPECTOR) setInspectorOpen((v) => !v);
-      else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SETTINGS) setSettingsOpen(true);
+      else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SETTINGS) selectStrand(STRAND_IDS.SETTINGS);
       else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SEARCH) setSpotlightOpen(true);
       else if (cmd === NATIVE_MENU_COMMANDS.EXPORT_CSV) exportCsv();
       else if (cmd === NATIVE_MENU_COMMANDS.EXPORT_ANKI) exportAnki();
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_1) setActiveStrand(STRAND_IDS.MORPHOLOGY);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_2) setActiveStrand(STRAND_IDS.BERLIN);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_3) setActiveStrand(STRAND_IDS.PRACTICE);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_4) setActiveStrand(STRAND_IDS.FLUENCY);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_1) selectStrand(STRAND_IDS.MORPHOLOGY);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_2) selectStrand(STRAND_IDS.BERLIN);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_3) selectStrand(STRAND_IDS.PRACTICE);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_4) selectStrand(STRAND_IDS.FLUENCY);
       else if (cmd === NATIVE_MENU_COMMANDS.RUN_CALIBRATION) {
         updateSettings({ calibrationCompleted: false });
-        setActiveStrand(STRAND_IDS.PRACTICE);
+        selectStrand(STRAND_IDS.PRACTICE);
       } else if (cmd === NATIVE_MENU_COMMANDS.PLAY_SELECTION) playActiveSelection();
       else if (cmd === NATIVE_MENU_COMMANDS.ZOOM_IN) stepZoom("in");
       else if (cmd === NATIVE_MENU_COMMANDS.ZOOM_OUT) stepZoom("out");
@@ -390,7 +413,15 @@ export function useHelleWorkspaceController() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("helle:menuCommand", onMenuCommand);
     };
-  }, [exportAnki, exportCsv, playActiveSelection, stepZoom, updateSettings]);
+  }, [
+    exportAnki,
+    exportCsv,
+    playActiveSelection,
+    selectStrand,
+    stepZoom,
+    toggleSettingsStrand,
+    updateSettings,
+  ]);
 
   const knownIds = useMemo(
     () =>
@@ -420,7 +451,7 @@ export function useHelleWorkspaceController() {
     targetFamilies: coverage.targetFamilies,
     onToggleSidebar: () => setSidebarOpen((v) => !v),
     onToggleInspector: () => setInspectorOpen((v) => !v),
-    onSelectStrand: setActiveStrand,
+    onSelectStrand: selectStrand,
     onSelectMorphView: setMorphView,
     onSelectCategory: selectCategory,
     onSelectCefr: (lvl: LearnerSettings["activeCefrFilter"]) =>
@@ -429,7 +460,7 @@ export function useHelleWorkspaceController() {
     onToggleAudioSpeed: () =>
       updateSettings({ audioSpeed: settings.audioSpeed === 1.0 ? 0.8 : 1.0 }),
     onOpenSearch: () => setSpotlightOpen(true),
-    onOpenSettings: () => setSettingsOpen(true),
+    onOpenSettings: toggleSettingsStrand,
     onNativeWindowDrag: triggerNativeWindowDrag,
     canvasRef,
   };
@@ -456,20 +487,19 @@ export function useHelleWorkspaceController() {
     sidebarOpen,
     inspectorOpen,
     spotlightOpen,
-    settingsOpen,
     hasKeychainKey,
     apkgSummaryText,
     knownIds,
     coverage,
     canvasRef,
     limits: SETTINGS_LIMITS,
-    setActiveStrand,
+    setActiveStrand: selectStrand,
+    closeSettingsStrand,
     setMorphView,
     setZoomStep,
     setSidebarOpen,
     setInspectorOpen,
     setSpotlightOpen,
-    setSettingsOpen,
     updateSettings,
     playGerman,
     selectRoot,

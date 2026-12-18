@@ -205,10 +205,25 @@ select:focus-visible {
   border-right: 1px solid var(--divider-hairline);
   display: flex;
   flex-direction: column;
-  padding: 12px 10px 16px;
+  padding: 12px 10px 12px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.helle-sidebar-scroll {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  user-select: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.helle-sidebar-footer {
+  flex-shrink: 0;
+  border-top: 1px solid var(--divider-hairline);
+  padding-top: 8px;
+  margin-top: 6px;
 }
 
 .helle-window[data-sidebar="collapsed"] .helle-sidebar {
@@ -1795,6 +1810,56 @@ select:focus-visible {
   color: var(--ink-tertiary);
 }
 
+.helle-settings-workspace {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.helle-l1-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.helle-l1-profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 15px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border-card);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.helle-l1-profile-card:hover {
+  background: var(--surface-card-hover);
+}
+
+.helle-l1-profile-card[aria-checked="true"] {
+  border-color: var(--accent-macos);
+  background: var(--accent-macos-soft);
+  box-shadow: 0 0 0 1px var(--accent-macos);
+}
+
+.helle-l1-bridge-box {
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: var(--accent-macos-soft);
+  border: 1px solid var(--divider-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
 .helle-settings-sheet {
   width: min(540px, 94vw);
   max-height: 86vh;
@@ -1900,7 +1965,8 @@ select:focus-visible {
   }
   .helle-tree-grid,
   .helle-grid-3,
-  .helle-grid-2 {
+  .helle-grid-2,
+  .helle-l1-profile-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .helle-stem-spine-col {

@@ -646,7 +646,7 @@ export const CLAUSE_FR_PART_1: Record<string, FrenchClauseTriple> = {
     },
     n: {
       nat: "Il raconte comment il passe la fin de semaine.",
-      lit: "Il raconte comment il le week-end passe [verbringt].",
+      lit: "Il raconte comment il la fin de semaine passe [verbringt].",
     },
   },
   ausarbeiten: {
@@ -777,7 +777,7 @@ export const CLAUSE_FR_PART_1: Record<string, FrenchClauseTriple> = {
   },
   einkaufen: {
     h: {
-      nat: "Elle fait les courses le samedi.",
+      nat: "Elle fait l'épicerie le samedi.",
       lit: "Elle achète le samedi en-réserve [ein].",
     },
     p: {
@@ -785,7 +785,7 @@ export const CLAUSE_FR_PART_1: Record<string, FrenchClauseTriple> = {
       lit: "Nous avons du pain en-réserve-acheté [ein-ge-kauft].",
     },
     n: {
-      nat: "Il demande quand nous faisons les courses.",
+      nat: "Il demande quand nous faisons l'épicerie.",
       lit: "Il demande quand nous en-réserve-achetons [einkaufen].",
     },
   },

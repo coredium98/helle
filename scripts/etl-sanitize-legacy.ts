@@ -5,13 +5,19 @@ import type {
   CefrLevel,
   ClauseSentence,
   DerivedVerb,
-  LocalizedText,
+  PartialLocalizedText,
   VerbCategory,
   VerbRoot,
   VowelLength,
 } from "../packages/corpus/src/schemas";
 import { CLAUSE_FR_PART_1, type FrenchClauseTriple } from "./clause-fr-part1";
 import { CLAUSE_FR_PART_2 } from "./clause-fr-part2";
+import {
+  buildDerivedVerbL1Bridge,
+  buildL1PhoneticsTip,
+  DERIVED_VERB_L1_OVERRIDES,
+  ROOT_L1_PROFILES,
+} from "./l1-contrastive-profiles";
 
 const CLAUSE_FR_ALL: Record<string, FrenchClauseTriple> = {
   ...CLAUSE_FR_PART_1,
@@ -991,7 +997,7 @@ interface DerivSpec {
   fr: string;
   cefr: CefrLevel;
   rank: number;
-  falseFriend?: LocalizedText;
+  falseFriend?: PartialLocalizedText;
 }
 
 const DERIV_SPECS: Record<string, DerivSpec> = {
@@ -1510,6 +1516,10 @@ for (const [rootKey, r] of Object.entries(rawData)) {
     const cornelsenTopicId = classifyCornelsenTopic(valency, isSep, hasRootVowelShift, spec.cefr);
     const frTenseLabel = localizeTenseLabelFr(d.mostCommonTense);
     const auxPrimary = auxiliary === "ist" ? "ist" : "hat";
+    const separability = isSep ? "SEPARABLE" : "INSEPARABLE";
+    const stressedIdx = isSep ? 0 : pfxSyl.split("·").length;
+    const derivOverride = DERIVED_VERB_L1_OVERRIDES[d.verb];
+    const effectiveFalseFriend = derivOverride?.falseFriend ?? spec.falseFriend;
 
     const item: DerivedVerb = {
       id: spec.id,
@@ -1519,8 +1529,8 @@ for (const [rootKey, r] of Object.entries(rawData)) {
       verb: d.verb,
       syllables,
       syllablesWithLength,
-      stressedSyllableIndex: isSep ? 0 : pfxSyl.split("·").length,
-      separability: isSep ? "SEPARABLE" : "INSEPARABLE",
+      stressedSyllableIndex: stressedIdx,
+      separability,
       auxiliary,
       valency,
       praeteritumRoot,
@@ -1532,8 +1542,10 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         fr: cleanText(d.pronFr ?? r.pronFr ?? rootKey),
         en: cleanText(d.pronEn ?? r.pronEn ?? rootKey),
       },
+      l1PhoneticsTip: buildL1PhoneticsTip(d.verb, meta.vowel, separability, stressedIdx),
+      l1Bridge: buildDerivedVerbL1Bridge(d.verb, rootKey, pfxClean, auxiliary, valency),
       natural: {
-        fr: spec.fr,
+        fr: derivOverride?.frNatQc ?? spec.fr,
         en: cleanText(d.natural),
       },
       literal: {
@@ -1541,10 +1553,10 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         en: cleanText(d.literal),
       },
       spokenRegisterNote: {
-        fr: `À l'oral à Berlin, on privilégie ${frTenseLabel} (auxiliaire ${auxiliary}, participe ${partizipII}).`,
+        fr: `À l'oral à Berlin, on privilégie ${frTenseLabel} (auxiliaire « ${auxiliary} », participe « ${partizipII} »).`,
         en: spokenEn,
       },
-      ...(spec.falseFriend ? { falseFriendAlert: spec.falseFriend } : {}),
+      ...(effectiveFalseFriend ? { falseFriendAlert: effectiveFalseFriend } : {}),
       clauses: {
         hauptsatz: buildClause(d.examples.hauptsatz, frClauses.h, d.verb),
         perfekt: buildClause(perfektEx, frClauses.p, auxPrimary),
@@ -1580,6 +1592,11 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         frequencyRank: 340,
         cornelsenTopicId: "corn_b2c1_wechselpraefixe",
         phonetics: { fr: "OUM-fa-reun", en: "OOM-fah-ren" },
+        l1PhoneticsTip: buildL1PhoneticsTip("umfahren", "LONG", "DUAL_STRESS", 0),
+        l1Bridge: {
+          fr: "Contraste d'accent : « UM·fahren » (accent sur um-, séparable avec -ge-) = percuter et renverser ; l'accent change physiquement la syntaxe !",
+          en: "Phrasal contrast: stressed 'UM·fahren' = 'run OVER' (separable, takes '-ge-'), whereas unstressed 'um·FAHren' = 'drive AROUND / bypass'.",
+        },
         natural: { fr: "renverser (en roulant)", en: "To run over / knock down" },
         literal: {
           fr: "um- (bascule) + rouler pour faire tomber",
@@ -1654,7 +1671,12 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         frequencyRank: 345,
         cornelsenTopicId: "corn_b2c1_wechselpraefixe",
         phonetics: { fr: "oum-FA-reun", en: "oom-FAH-ren" },
-        natural: { fr: "contourner en véhicule", en: "To bypass / drive around" },
+        l1PhoneticsTip: buildL1PhoneticsTip("umfahren", "LONG", "DUAL_STRESS", 1),
+        l1Bridge: {
+          fr: "Accent sur le radical « -fah- » : le verbe devient inséparable (« wir umfahren den Stau ») et refuse le « -ge- » au Perfekt.",
+          en: "Compare English 'byPASS / outRUN' (stress on stem, inseparable): 'wir haben den Stau umfahren' (zero '-ge-').",
+        },
+        natural: { fr: "contourner en auto ou camion", en: "To bypass / drive around" },
         literal: { fr: "um- (autour) + rouler en contournant", en: "Drive around an area" },
         spokenRegisterNote: {
           fr: "Inséparable : aucun -ge- au Perfekt (Wir haben den Stau umfahren).",
@@ -1730,6 +1752,11 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         frequencyRank: 220,
         cornelsenTopicId: "corn_b2c1_wechselpraefixe",
         phonetics: { fr: "OUM-gué-ène", en: "OOM-gay-en" },
+        l1PhoneticsTip: buildL1PhoneticsTip("umgehen", "LONG", "DUAL_STRESS", 0),
+        l1Bridge: {
+          fr: "Accent sur « um- » + « mit + Datif » + auxiliaire « ist » : gérer une situation délicate ou composer avec quelqu'un.",
+          en: "Stressed 'UM·gehen mit + Dative' = 'deal with / handle' (separable, takes 'ist umgegangen').",
+        },
         natural: { fr: "gérer, composer avec (mit + Dat)", en: "To deal with / handle" },
         literal: { fr: "um- (échange circulaire) + aller avec", en: "Go around with / handle" },
         spokenRegisterNote: {
@@ -1801,6 +1828,11 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         frequencyRank: 430,
         cornelsenTopicId: "corn_b2c1_wechselpraefixe",
         phonetics: { fr: "oum-GUÉ-ène", en: "oom-GAY-en" },
+        l1PhoneticsTip: buildL1PhoneticsTip("umgehen", "LONG", "DUAL_STRESS", 1),
+        l1Bridge: {
+          fr: "Accent sur « -ge- » + Accusatif direct + auxiliaire « hat » : contourner un règlement ou un contrôle (« hat die Regel umgangen »).",
+          en: "Unstressed 'um·GEhen + Accusative' = 'circumvent / bypass' (welded monobloc, takes 'hat umgangen' with zero '-ge-').",
+        },
         natural: { fr: "contourner (une règle, un problème)", en: "To circumvent / bypass" },
         literal: { fr: "um- (autour) + marcher autour pour éviter", en: "Walk around to evade" },
         spokenRegisterNote: {
@@ -1866,7 +1898,7 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         separability: "DUAL_STRESS",
         pairLexemeId: "lex_v_uebersetzen_insep_01",
         stressVariantNote: {
-          fr: "Accent sur über- (séparable, übergesetzt) : faire passer sur l'autre rive (ferry).",
+          fr: "Accent sur über- (séparable, übergesetzt) : faire passer sur l'autre rive (traversier).",
           en: "Stress on über- (separable, übergesetzt): ferry physically across water.",
         },
         auxiliary: "ist",
@@ -1877,7 +1909,12 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         frequencyRank: 610,
         cornelsenTopicId: "corn_b2c1_wechselpraefixe",
         phonetics: { fr: "U-beur-zet-seun", en: "OO-ber-zet-sen" },
-        natural: { fr: "traverser en bac ou bateau", en: "To ferry across" },
+        l1PhoneticsTip: buildL1PhoneticsTip("übersetzen", "SHORT", "DUAL_STRESS", 0),
+        l1Bridge: {
+          fr: "Repère québécois : sens physique spatial (prendre le traversier d'une rive à l'autre) -> accent sur « über- », séparable avec « ist übergesetzt ».",
+          en: "Literal spatial movement ('set OVER water' by ferry) -> stressed 'ÜBER·setzen', separable ('setzt ... über').",
+        },
+        natural: { fr: "traverser en traversier ou bateau", en: "To ferry across" },
         literal: {
           fr: "über- (par-dessus) + poser sur l'autre rive",
           en: "Set across to the other bank",
@@ -1892,11 +1929,11 @@ for (const [rootKey, r] of Object.entries(rawData)) {
             v2Token: "setzt",
             closingToken: "über",
             natural: {
-              fr: "Le ferry traverse vers Kladow toutes les heures.",
+              fr: "Le traversier passe vers Kladow toutes les heures.",
               en: "The ferry crosses to Kladow every hour.",
             },
             literal: {
-              fr: "Le ferry pose chaque heure vers Kladow par-dessus [über].",
+              fr: "Le traversier pose chaque heure vers Kladow par-dessus [über].",
               en: "The ferry sets hourly to Kladow across.",
             },
           },
@@ -1905,11 +1942,11 @@ for (const [rootKey, r] of Object.entries(rawData)) {
             v2Token: "sind",
             closingToken: "übergesetzt",
             natural: {
-              fr: "Nous avons traversé le Wannsee en ferry.",
+              fr: "Nous avons traversé le Wannsee en traversier.",
               en: "We ferried across Lake Wannsee.",
             },
             literal: {
-              fr: "Nous sommes en ferry traversés [über-ge-setzt].",
+              fr: "Nous sommes en traversier traversés [über-ge-setzt].",
               en: "We are by ferry across-set.",
             },
           },
@@ -1918,11 +1955,11 @@ for (const [rootKey, r] of Object.entries(rawData)) {
             v2Token: "bis",
             closingToken: "übersetzt",
             natural: {
-              fr: "Nous attendons au ponton jusqu'à ce que le ferry traverse.",
+              fr: "Nous attendons au quai jusqu'à ce que le traversier passe.",
               en: "We wait at the pier until the ferry crosses.",
             },
             literal: {
-              fr: "Jusqu'à ce que le ferry par-dessus-pose [übersetzt].",
+              fr: "Jusqu'à ce que le traversier par-dessus-pose [übersetzt].",
               en: "Until the ferry across-sets.",
             },
           },
@@ -1951,6 +1988,11 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         frequencyRank: 215,
         cornelsenTopicId: "corn_b2c1_wechselpraefixe",
         phonetics: { fr: "u-beur-ZET-seun", en: "oo-ber-ZET-sen" },
+        l1PhoneticsTip: buildL1PhoneticsTip("übersetzen", "SHORT", "DUAL_STRESS", 2),
+        l1Bridge: {
+          fr: "Sens abstrait (« transposer d'une langue à l'autre = traduire ») -> accent sur « -set- », toujours soudé et sans « -ge- » (« ich habe den Text übersetzt »).",
+          en: "Exact cognate parallel to Latin 'trans-late' ('carry across' -> 'über-SETzen'): stem-stressed, welded in V2, ZERO '-ge-' in Perfekt.",
+        },
         natural: { fr: "traduire (une langue)", en: "To translate" },
         literal: {
           fr: "über- (transfert) + transposer dans une autre langue",
@@ -2030,6 +2072,11 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         frequencyRank: 455,
         cornelsenTopicId: "corn_b2c1_wechselpraefixe",
         phonetics: { fr: "OUM-chraï-beun", en: "OOM-shry-ben" },
+        l1PhoneticsTip: buildL1PhoneticsTip("umschreiben", "DIPHTHONG", "DUAL_STRESS", 0),
+        l1Bridge: {
+          fr: "Accent sur « um- » (séparable) : réécrire un texte à neuf ou faire transférer ton permis de conduire québécois à Berlin (« den Führerschein umschreiben »).",
+          en: "Stressed 'UM·schreiben' = 'rewrite / transfer registration' (e.g., converting an out-of-country driver's license in Berlin; separable with '-ge-').",
+        },
         natural: { fr: "réécrire, transférer à un autre nom", en: "To rewrite / re-register" },
         literal: {
           fr: "um- (changement) + écrire autrement",
@@ -2104,6 +2151,11 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         frequencyRank: 530,
         cornelsenTopicId: "corn_b2c1_wechselpraefixe",
         phonetics: { fr: "oum-CHRAÏ-beun", en: "oom-SHRY-ben" },
+        l1PhoneticsTip: buildL1PhoneticsTip("umschreiben", "DIPHTHONG", "DUAL_STRESS", 1),
+        l1Bridge: {
+          fr: "Accent sur « -schrei- » (inséparable, sans « -ge- ») : « écrire tout autour d'une idée » = paraphraser quand le mot exact t'échappe.",
+          en: "Exact structural twin of Latinate 'circum-scribe' ('write around' = paraphrase; stem-stressed, welded, 'hat umschrieben').",
+        },
         natural: { fr: "paraphraser, décrire autrement", en: "To paraphrase / circumscribe" },
         literal: { fr: "um- (autour) + écrire autour du concept", en: "Write around a concept" },
         spokenRegisterNote: {
@@ -2180,6 +2232,11 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         frequencyRank: 485,
         cornelsenTopicId: "corn_b2c1_wechselpraefixe",
         phonetics: { fr: "DOURH-chaou-eun", en: "DOORCH-shou-en" },
+        l1PhoneticsTip: buildL1PhoneticsTip("durchschauen", "DIPHTHONG", "DUAL_STRESS", 0),
+        l1Bridge: {
+          fr: "Accent sur « durch- » (séparable, « durchgeschaut ») : passer concrètement un document ou des chiffres en revue page par page.",
+          en: "Exact match for American phrasal 'look THROUGH' a folder or contract (prefix-stressed, separable: 'Ich schaue den Entwurf durch').",
+        },
         natural: {
           fr: "parcourir, passer en revue (un dossier)",
           en: "To look over / review pages",
@@ -2257,6 +2314,11 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         frequencyRank: 510,
         cornelsenTopicId: "corn_b2c1_wechselpraefixe",
         phonetics: { fr: "dourh-CHAOU-eun", en: "doorch-SHOU-en" },
+        l1PhoneticsTip: buildL1PhoneticsTip("durchschauen", "DIPHTHONG", "DUAL_STRESS", 1),
+        l1Bridge: {
+          fr: "Accent sur « -schau- » (inséparable, « durchschaut ») : voir clair derrière une excuse ou démasquer une erreur comptable.",
+          en: "Stem-stressed 'durch·SCHAUen' = 'see right through a bluff or error' (welded in V2, zero '-ge-' in Perfekt).",
+        },
         natural: { fr: "percer à jour, démasquer", en: "To see right through / fathom" },
         literal: {
           fr: "durch- (transpercer) + voir derrière la façade",
@@ -2331,7 +2393,12 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         frequencyRank: 85,
         cornelsenTopicId: "corn_a1b1_satzklammer_trennbar",
         phonetics: { fr: "AP-hô-leune", en: "AHP-hoh-len" },
-        natural: { fr: "passer chercher (un colis, qqn à la gare)", en: "To pick up / collect" },
+        l1PhoneticsTip: buildL1PhoneticsTip("abholen", "LONG", "SEPARABLE", 0),
+        l1Bridge: {
+          fr: "Repère québécois : le verbe clé pour « passer ramasser un colis » ou « aller chercher quelqu'un à l'aéroport / à la gare ».",
+          en: "Exact match for American phrasal 'pick up' (a package at a Späti or a friend at the station; separable: 'Ich hole dich ab').",
+        },
+        natural: { fr: "passer ramasser (colis), aller chercher qqn", en: "To pick up / collect" },
         literal: { fr: "ab- (détachement) + aller chercher", en: "Fetch away from a pickup point" },
         spokenRegisterNote: {
           fr: "Indispensable au quotidien : Ich habe das Paket im Späti abgeholt.",
@@ -2402,7 +2469,12 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         frequencyRank: 545,
         cornelsenTopicId: "corn_b2c1_wechselpraefixe",
         phonetics: { fr: "VI-deur-hô-leune", en: "VEE-der-hoh-len" },
-        natural: { fr: "aller rechercher, rapporter un objet", en: "To fetch back physically" },
+        l1PhoneticsTip: buildL1PhoneticsTip("wiederholen", "LONG", "DUAL_STRESS", 0),
+        l1Bridge: {
+          fr: "Accent sur « wie-der- » (séparable, « wiedergeholt ») : uniquement au sens physique de retourner chercher un objet oublié.",
+          en: "Prefix-stressed 'WIEder·holen' = physically 'fetch BACK' a forgotten item (separable, takes '-ge-').",
+        },
+        natural: { fr: "retourner chercher, rapporter un objet", en: "To fetch back physically" },
         literal: { fr: "wieder- (en retour) + ramener l'objet", en: "Fetch back to its origin" },
         spokenRegisterNote: {
           fr: "Séparable uniquement au sens concret physique : Er hat den Ball wiedergeholt.",
@@ -2473,6 +2545,11 @@ for (const [rootKey, r] of Object.entries(rawData)) {
         frequencyRank: 115,
         cornelsenTopicId: "corn_b2c1_wechselpraefixe",
         phonetics: { fr: "vi-deur-HÔ-leune", en: "vee-der-HOH-len" },
+        l1PhoneticsTip: buildL1PhoneticsTip("wiederholen", "LONG", "DUAL_STRESS", 2),
+        l1Bridge: {
+          fr: "Accent sur « -ho- » (inséparable, « wiederholt » sans -ge-) : répéter une phrase à voix haute ou réviser avant un examen.",
+          en: "Stem-stressed 'wieder·HOlen' = 'repeat / review' verbally (inseparable, zero '-ge-': 'Können Sie das bitte wiederholen?').",
+        },
         natural: { fr: "répéter, réviser", en: "To repeat / review" },
         literal: { fr: "wieder- (de nouveau) + refaire ou redire", en: "Say or practice again" },
         spokenRegisterNote: {
@@ -2543,6 +2620,11 @@ for (const [rootKey, r] of Object.entries(rawData)) {
       frequencyRank: 495,
       cornelsenTopicId: "corn_a1b1_perfekt",
       phonetics: { fr: "vi-deur-LÉ-gueun", en: "vee-der-LAY-gen" },
+      l1PhoneticsTip: buildL1PhoneticsTip("widerlegen", "LONG", "INSEPARABLE", 2),
+      l1Bridge: {
+        fr: "Vocabulaire d'audit et d'argumentation : « wider- » (contre, sans e) + « legen » (déposer une preuve) = réfuter une thèse par les faits.",
+        en: "Germanic 'wider-' (cognate with English 'with-' in 'withstand' = against) + 'legen' ('lay evidence against' = refute/disprove).",
+      },
       natural: { fr: "réfuter, infirmer par des preuves", en: "To refute / disprove" },
       literal: {
         fr: "wider- (contre, sans e !) + poser une preuve contraire",
@@ -2619,8 +2701,13 @@ for (const [rootKey, r] of Object.entries(rawData)) {
       frequencyRank: 282,
       cornelsenTopicId: "corn_a1b1_praesens_vokal",
       phonetics: { fr: "vi-deur-CHPRÈ-heun", en: "vee-der-SHPREH-khen" },
+      l1PhoneticsTip: buildL1PhoneticsTip("widersprechen", "SHORT", "INSEPARABLE", 2),
+      l1Bridge: {
+        fr: "Piège franco-québécois : on « contredit quelqu'un » directement en français, mais « widersprechen » exige toujours le Datif (« Ich widerspreche dem Bescheid »).",
+        en: "Exact structural twin of Latinate 'contra-dict' ('speak against'), governing Dative ('der Rechnung widersprechen' = contest an invoice).",
+      },
       natural: {
-        fr: "contredire, s'opposer formellement (+ Dat)",
+        fr: "contredire, contester officiellement (+ Dat)",
         en: "To contradict / object (+ Dat)",
       },
       literal: { fr: "wider- (contre) + parler à l'encontre", en: "Speak against" },
@@ -2676,7 +2763,10 @@ for (const [rootKey, r] of Object.entries(rawData)) {
     });
   }
 
-  const rootFrTense = localizeTenseLabelFr(r.mostCommonTense);
+  const rootProfile = ROOT_L1_PROFILES[rootKey];
+  if (!rootProfile) {
+    throw new Error(`Missing ROOT_L1_PROFILES entry for root ${rootKey}`);
+  }
 
   allRoots.push({
     id: meta.id,
@@ -2697,8 +2787,10 @@ for (const [rootKey, r] of Object.entries(rawData)) {
       fr: cleanText(r.pronFr ?? rootKey),
       en: cleanText(r.pronEn ?? rootKey),
     },
+    l1PhoneticsTip: buildL1PhoneticsTip(rootKey, meta.vowel, "INSEPARABLE", 0),
+    l1Bridge: rootProfile.bridge,
     natural: {
-      fr: meta.frNat,
+      fr: rootProfile.frNatQc ?? meta.frNat,
       en: cleanText(r.meaningNatural),
     },
     literal: {
@@ -2707,7 +2799,7 @@ for (const [rootKey, r] of Object.entries(rawData)) {
     },
     spokenTense: cleanText(r.mostCommonTense),
     spokenExplanation: {
-      fr: `En allemand parlé à Berlin, on emploie surtout ${rootFrTense} (auxiliaire ${meta.aux}, participe ${meta.part}).`,
+      fr: rootProfile.spokenFr,
       en: cleanText(r.mostCommonExplanation),
     },
     derivatives,

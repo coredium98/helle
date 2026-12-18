@@ -64,8 +64,16 @@ export function MorphologyInspector({
           <div className="helle-primary-meaning">{selectedAdjective.meaning[locale]}</div>
         </InspectorSection>
 
-        {selectedAdjective.falseFriendAlert ? (
+        {selectedAdjective.falseFriendAlert?.[locale] ? (
           <div className="helle-banner-warn">{selectedAdjective.falseFriendAlert[locale]}</div>
+        ) : null}
+
+        {selectedAdjective.l1Bridge ? (
+          <InspectorSection title={translate(locale, "inspector.l1BridgeTitle")}>
+            <div className="helle-l1-bridge-box">
+              <span className="helle-secondary-text">{selectedAdjective.l1Bridge[locale]}</span>
+            </div>
+          </InspectorSection>
         ) : null}
 
         <InspectorSection title={translate(locale, "inspector.spokenTense")}>
@@ -123,8 +131,16 @@ export function MorphologyInspector({
           </div>
         </InspectorSection>
 
-        {selectedNoun.falseFriendAlert ? (
+        {selectedNoun.falseFriendAlert?.[locale] ? (
           <div className="helle-banner-warn">{selectedNoun.falseFriendAlert[locale]}</div>
+        ) : null}
+
+        {selectedNoun.l1Bridge ? (
+          <InspectorSection title={translate(locale, "inspector.l1BridgeTitle")}>
+            <div className="helle-l1-bridge-box">
+              <span className="helle-secondary-text">{selectedNoun.l1Bridge[locale]}</span>
+            </div>
+          </InspectorSection>
         ) : null}
 
         <InspectorSection title={translate(locale, "inspector.spokenTense")}>
@@ -231,9 +247,19 @@ export function MorphologyInspector({
         </button>
       ) : null}
 
-      {selectedVerb.falseFriendAlert ? (
+      {selectedVerb.falseFriendAlert?.[locale] ? (
         <div className="helle-banner-warn">{selectedVerb.falseFriendAlert[locale]}</div>
       ) : null}
+
+      <InspectorSection title={translate(locale, "inspector.l1BridgeTitle")}>
+        <div className="helle-l1-bridge-box">
+          <span className="helle-secondary-text">{selectedVerb.l1Bridge[locale]}</span>
+        </div>
+        <div className="helle-inspector-section-title">
+          {translate(locale, "inspector.l1PhoneticsTitle")}
+        </div>
+        <div className="helle-secondary-text">{selectedVerb.l1PhoneticsTip[locale]}</div>
+      </InspectorSection>
 
       <InspectorSection title={translate(locale, "inspector.meaning.natural")}>
         <div className="helle-primary-meaning">{selectedVerb.natural[locale]}</div>

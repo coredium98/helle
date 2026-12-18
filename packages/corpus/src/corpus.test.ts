@@ -135,4 +135,38 @@ describe("@helle/corpus linguistic integrity, French localization, and schema va
     VERB_CATEGORIES.forEach((cat) => VerbCategorySchema.parse(cat));
     FLUENCY_STARTER_SEQUENCES.forEach((seq) => FluencySequenceSchema.parse(seq));
   });
+
+  it("distinguishes Québécois French (fr-CA) vs American English (en-US) pedagogical lenses, false friends, and street registers", () => {
+    for (const root of VERB_ROOTS) {
+      expect(root.l1Bridge.fr).not.toBe(root.l1Bridge.en);
+      expect(root.l1PhoneticsTip.fr).not.toBe(root.l1PhoneticsTip.en);
+    }
+
+    // English-only false friends must NOT trigger false-friend alerts in Québécois French mode
+    const bekommen = DERIVED_VERB_BY_ID.get("lex_v_bekommen_01");
+    expect(bekommen?.falseFriendAlert?.en).toContain("become");
+    expect(bekommen?.falseFriendAlert?.fr).toBeUndefined();
+
+    const aktuell = ADJECTIVE_ENTRIES.find((a) => a.id === "lex_adj_aktuell_01");
+    expect(aktuell?.falseFriendAlert?.en).toContain("actual");
+    expect(aktuell?.falseFriendAlert?.fr).toBeUndefined();
+
+    // Franco-Québécois specific traps must trigger in fr-CA without polluting en-US
+    const anrufen = DERIVED_VERB_BY_ID.get("lex_v_anrufen_01");
+    expect(anrufen?.falseFriendAlert?.fr).toContain("Accusatif");
+    expect(anrufen?.falseFriendAlert?.en).toBeUndefined();
+
+    const schluessel = NOUN_ENTRIES.find((n) => n.id === "lex_n_schluessel_01");
+    expect(schluessel?.falseFriendAlert?.fr).toContain("masculin");
+    expect(schluessel?.falseFriendAlert?.en).toBeUndefined();
+
+    // Spoken Berlin street lines carry distinct spoken Québécois vs casual US English translations
+    for (const dlg of BERLIN_DIALOGUES) {
+      for (const line of dlg.lines) {
+        expect(line.streetTranslation?.fr).toBeDefined();
+        expect(line.streetTranslation?.en).toBeDefined();
+        expect(line.streetTranslation?.fr).not.toBe(line.translation.fr);
+      }
+    }
+  });
 });

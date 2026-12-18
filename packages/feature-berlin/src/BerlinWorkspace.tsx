@@ -275,6 +275,10 @@ export function BerlinWorkspace({
 
             {dlg.lines.map((line, idx) => {
               const deText = speechMode === "clear" ? line.clearDe : line.streetDe;
+              const activeTranslation =
+                speechMode === "street" && line.streetTranslation
+                  ? line.streetTranslation[locale]
+                  : line.translation[locale];
               return (
                 <div key={`${dlg.id}-${idx}`} className="helle-dialogue-line">
                   <div className="helle-row-between">
@@ -288,7 +292,7 @@ export function BerlinWorkspace({
                   <div className="helle-clause-words" lang="de">
                     <span>{renderLineTokens(line, speechMode)}</span>
                   </div>
-                  <div className="helle-secondary-text">{line.translation[locale]}</div>
+                  <div className="helle-secondary-text">{activeTranslation}</div>
                   {speechMode === "street" && line.streetNote ? (
                     <div className="helle-street-note">
                       {translate(locale, "berlin.streetNotePrefix", {

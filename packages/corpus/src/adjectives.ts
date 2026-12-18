@@ -7,16 +7,19 @@ export const ADJECTIVE_ENTRIES: AdjectiveEntry[] = [
     syllables: "ak·tu·ell",
     cefr: "A2",
     frequencyRank: 155,
-    meaning: { fr: "actuel, à jour, récent", en: "current / up-to-date" },
+    meaning: { fr: "actuel, à jour, d'actualité", en: "current / up-to-date" },
     antonym: "veraltet",
+    l1Bridge: {
+      fr: "Allié direct du français québécois : « aktuell » correspond à « actuel / à jour » (et comme adverbe à « présentement »).",
+      en: "Think of news 'actualities / current affairs': 'aktuell' as an adverb means 'currently / right now'.",
+    },
     falseFriendAlert: {
-      fr: "Comme en français 'actuel' (à jour), mais faux-ami avec l'anglais 'actual' (réel = eigentlich / tatsächlich).",
-      en: "False friend: aktuell means 'current / up-to-date', never 'actual / real' (tatsächlich / eigentlich).",
+      en: "Major US false friend: 'aktuell' means 'current / up-to-date', NEVER English 'actual / real' (= eigentlich / tatsächlich).",
     },
     berlinExample: {
       de: "Bitte laden Sie die aktuelle Version des Formulars herunter.",
       translation: {
-        fr: "Veuillez télécharger la version actuelle du formulaire.",
+        fr: "Veuillez télécharger la version à jour du formulaire.",
         en: "Please download the current version of the form.",
       },
     },
@@ -27,11 +30,15 @@ export const ADJECTIVE_ENTRIES: AdjectiveEntry[] = [
     syllables: "e·ven·tu·ell",
     cefr: "B1",
     frequencyRank: 245,
-    meaning: { fr: "éventuellement, peut-être", en: "possibly / perhaps" },
+    meaning: { fr: "peut-être, le cas échéant", en: "possibly / perhaps" },
     antonym: "sicher",
+    l1Bridge: {
+      fr: "Exprime uniquement une hypothèse (« peut-être »), comme « une dépense éventuelle » en français soigné.",
+      en: "Expresses uncertainty ('possibly / might'), shortened on German forms and emails to 'evtl.'",
+    },
     falseFriendAlert: {
-      fr: "Sens identique au français 'éventuellement' (peut-être), jamais l'anglais 'eventually' (finalement = schließlich).",
-      en: "False friend: eventuell means 'possibly / maybe', never 'in the end' (schließlich).",
+      fr: "Piège québécois fréquent : « eventuell » veut dire « peut-être », jamais « finalement / à la longue » comme l'anglicisme québécois « éventuellement ça a marché » (= schließlich).",
+      en: "Major US false friend: 'eventuell' means 'possibly / maybe', NEVER 'eventually / in the end' (= schließlich / am Ende).",
     },
     berlinExample: {
       de: "Ich komme heute Abend eventuell zehn Minuten später.",
@@ -47,10 +54,13 @@ export const ADJECTIVE_ENTRIES: AdjectiveEntry[] = [
     syllables: "sen·si·bel",
     cefr: "B2",
     frequencyRank: 470,
-    meaning: { fr: "sensible, confidentiel (données)", en: "sensitive / confidential" },
+    meaning: { fr: "sensible, délicat, confidentiel (données)", en: "sensitive / confidential" },
+    l1Bridge: {
+      fr: "Allié direct du français : même sens que « une personne sensible » ou « des données sensibles » (« sensible Daten »).",
+      en: "Matches Latinate 'sensitive' ('sensible Daten' = confidential/sensitive data), whereas 'reasonable / sensible' is 'vernünftig'.",
+    },
     falseFriendAlert: {
-      fr: "Désigne ce qui est sensible ou confidentiel (sensible Daten), pas l'anglais 'sensible' (raisonnable = vernünftig).",
-      en: "False friend: sensibel means 'sensitive', never 'reasonable' (which is vernünftig).",
+      en: "US false friend: 'sensibel' means 'sensitive', NEVER English 'sensible / practical' (= vernünftig).",
     },
     berlinExample: {
       de: "Im Prüfungsbericht behandeln wir hochgradig sensible Finanzdaten.",
@@ -67,14 +77,18 @@ export const ADJECTIVE_ENTRIES: AdjectiveEntry[] = [
     cefr: "B1",
     frequencyRank: 315,
     meaning: {
-      fr: "compétent, responsable (service ou personne)",
-      en: "in charge / responsible (for)",
+      fr: "attitré, responsable d'un dossier ou secteur",
+      en: "in charge / having jurisdiction (for)",
+    },
+    l1Bridge: {
+      fr: "Dérivé de « zu + stehen » : désigne le bureau ou la personne officiellement attitrée à ton dossier (« zuständig für + Accusatif »).",
+      en: "Built on 'stand toward': identifies which agency or officer has official jurisdiction ('zuständig für + Accusative').",
     },
     berlinExample: {
       de: "Welches Finanzamt ist in Berlin für meinen Bezirk zuständig?",
       translation: {
-        fr: "Quel centre des impôts est compétent pour mon arrondissement à Berlin ?",
-        en: "Which tax office in Berlin is responsible for my district?",
+        fr: "Quel bureau de l'impôt est attitré à mon arrondissement à Berlin ?",
+        en: "Which tax office in Berlin has jurisdiction over my district?",
       },
     },
   },
@@ -86,6 +100,10 @@ export const ADJECTIVE_ENTRIES: AdjectiveEntry[] = [
     frequencyRank: 290,
     meaning: { fr: "disponible", en: "available" },
     antonym: "belegt",
+    l1Bridge: {
+      fr: "Suffixe « -bar » = « -able / -ible » en français : ce dont on peut disposer (« zur Verfügung stehen »).",
+      en: "Suffix '-bar' equals English '-able' ('at your disposal / available').",
+    },
     berlinExample: {
       de: "Die Wohnung in Prenzlauer Berg ist ab dem ersten Oktober verfügbar.",
       translation: {
@@ -100,13 +118,17 @@ export const ADJECTIVE_ENTRIES: AdjectiveEntry[] = [
     syllables: "pünkt·lich",
     cefr: "A1",
     frequencyRank: 190,
-    meaning: { fr: "ponctuel, à l'heure", en: "on time / punctual" },
+    meaning: { fr: "à l'heure, ponctuel", en: "on time / punctual" },
     antonym: "verspätet",
+    l1Bridge: {
+      fr: "De « der Punkt » (le point précis sur l'horloge) + « -lich » : arriver pile à l'heure.",
+      en: "From 'der Punkt' (the exact point on the clock) + '-lich' ('-ly'): right on the dot.",
+    },
     berlinExample: {
       de: "Die U-Bahn fährt heute überraschend pünktlich.",
       translation: {
-        fr: "Le métro roule étonnamment à l'heure aujourd'hui.",
-        en: "The U-Bahn is running surprisingly on time today.",
+        fr: "Le métro passe étonnamment à l'heure aujourd'hui.",
+        en: "The subway is running surprisingly on time today.",
       },
     },
   },
@@ -116,12 +138,16 @@ export const ADJECTIVE_ENTRIES: AdjectiveEntry[] = [
     syllables: "ver·bind·lich",
     cefr: "B2",
     frequencyRank: 520,
-    meaning: { fr: "ferme, contraignant, officiel", en: "legally binding / firm" },
+    meaning: { fr: "ferme, officiel, qui lie juridiquement", en: "legally binding / firm" },
     antonym: "unverbindlich",
+    l1Bridge: {
+      fr: "Racine « binden » (lier) : une offre « verbindlich » t'engage contractuellement ; « Vielen verbindlichen Dank » = merci infiniment.",
+      en: "Direct cognate with English 'binding' (from 'binden' = bind): legally enforceable or firm commitment.",
+    },
     berlinExample: {
       de: "Bitte bestätigen Sie die Zusage bis Mittwoch verbindlich.",
       translation: {
-        fr: "Veuillez confirmer fermement votre accord d'ici mercredi.",
+        fr: "Veuillez confirmer fermement votre acceptation d'ici mercredi.",
         en: "Please confirm your acceptance as binding by Wednesday.",
       },
     },
@@ -132,12 +158,16 @@ export const ADJECTIVE_ENTRIES: AdjectiveEntry[] = [
     syllables: "er·for·der·lich",
     cefr: "B2",
     frequencyRank: 365,
-    meaning: { fr: "requis, nécessaire", en: "required / necessary" },
+    meaning: { fr: "requis, exigé", en: "required / necessary" },
+    l1Bridge: {
+      fr: "De « erfordern » (exiger) : le mot standard sur tous les formulaires berlinois pour indiquer un champ ou document obligatoire.",
+      en: "Built on 'fordern' (demand/require): standard German label for mandatory fields and required documents.",
+    },
     berlinExample: {
       de: "Für die Anmeldung sind nur zwei Unterlagen erforderlich.",
       translation: {
-        fr: "Seules deux pièces sont requises pour l'inscription.",
-        en: "Only two documents are required for registration.",
+        fr: "Seulement deux documents sont requis pour l'inscription d'adresse.",
+        en: "Only two documents are required for address registration.",
       },
     },
   },
@@ -148,15 +178,19 @@ export const ADJECTIVE_ENTRIES: AdjectiveEntry[] = [
     cefr: "C1",
     frequencyRank: 275,
     meaning: {
-      fr: "significatif, essentiel (seuil de matérialité en audit)",
-      en: "material / essential",
+      fr: "significatif, essentiel (seuil d'importance relative CPA)",
+      en: "material / essential (CPA audit materiality)",
     },
     antonym: "unwesentlich",
+    l1Bridge: {
+      fr: "Repère CPA Québec : en audit financier allemand (IDW / ISA), « wesentlich » traduit exactement « significatif » et « die Wesentlichkeit » = l'importance relative !",
+      en: "US CPA / GAAP bridge: in financial auditing, 'wesentlich' is the exact term for 'material' ('die Wesentlichkeit' = audit materiality).",
+    },
     berlinExample: {
       de: "Die Abweichung im Abschluss ist nach unserer Einschätzung nicht wesentlich.",
       translation: {
-        fr: "L'écart dans les états financiers n'est pas significatif selon notre évaluation.",
-        en: "The variance in the financial statements is not material in our judgment.",
+        fr: "L'écart aux états financiers n'est pas significatif selon notre jugement professionnel.",
+        en: "The misstatement in the financial statements is not material in our judgment.",
       },
     },
   },
@@ -166,12 +200,16 @@ export const ADJECTIVE_ENTRIES: AdjectiveEntry[] = [
     syllables: "frist·ge·recht",
     cefr: "C1",
     frequencyRank: 690,
-    meaning: { fr: "dans les délais impartis", en: "within the statutory deadline" },
+    meaning: { fr: "dans les délais prescrits", en: "on time / within the statutory deadline" },
+    l1Bridge: {
+      fr: "Composé de « die Frist » (l'échéance légale) + « gerecht » (conforme) : soumis avant la date limite officielle.",
+      en: "Compound of 'die Frist' (deadline / notice period) + 'gerecht' (compliant): filed before the statutory cutoff.",
+    },
     berlinExample: {
       de: "Wir haben alle Steuererklärungen fristgerecht eingereicht.",
       translation: {
-        fr: "Nous avons déposé toutes les déclarations fiscales dans les délais.",
-        en: "We filed all tax returns within the deadline.",
+        fr: "Nous avons transmis toutes les déclarations de revenus dans les délais.",
+        en: "We filed all tax returns within the statutory deadline.",
       },
     },
   },

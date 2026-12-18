@@ -3,6 +3,7 @@ export const STRAND_IDS = {
   BERLIN: "STRAND_BERLIN",
   PRACTICE: "STRAND_PRACTICE",
   FLUENCY: "STRAND_FLUENCY",
+  SETTINGS: "STRAND_SETTINGS",
 } as const;
 
 export type StrandId = (typeof STRAND_IDS)[keyof typeof STRAND_IDS];
@@ -13,6 +14,16 @@ export const STRAND_ORDER: readonly StrandId[] = [
   STRAND_IDS.PRACTICE,
   STRAND_IDS.FLUENCY,
 ];
+
+export const LOCALE_BCP47 = {
+  fr: "fr-CA",
+  en: "en-US",
+} as const;
+
+export const LOCALE_BADGE_CODE = {
+  fr: "FR-QC",
+  en: "EN-US",
+} as const;
 
 export const MORPHOLOGY_VIEWS = {
   TREE: "VIEW_MAGNETIC_TREE",

@@ -19,6 +19,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
       fr: "GUÉ-bène",
       en: "GAY-ben",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+    },
+    l1Bridge: {
+      fr: "Mutation « e -> i » au singulier (« du gibst, er gibt »). Attention à l'expression « es gibt + Accusatif » = « il y a » (« Es gibt einen neuen Späti »).",
+      en: "Direct Germanic cognate: 'give / gave / given' <-> 'geben / gab / gegeben' (Grimm shift: German -b- = English -v-). Also 'es gibt + Acc' = 'there is / there are'.",
+    },
     natural: {
       fr: "donner",
       en: "To give / hand",
@@ -29,7 +37,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gegeben).",
+      fr: "Au Perfekt pour « donner », mais souvent au Präteritum court pour « il y avait » : « Es gab kein Problem » (« Il n'y a eu aucun problème »).",
       en: "Giving something in past uses Perfekt (Present Perfect): 'Er hat mir das Buch gegeben' ('He gave me the book').",
     },
     derivatives: [
@@ -54,6 +62,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "ABE-gué-bène",
           en: "AHP-gay-ben",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « ab- » (départ / retrait / détachement) : s'envoie en fin de phrase principale V2 pour fermer la tenaille.",
+          en: "Separable particle 'ab-' <-> English 'off / away' (departing from a point or detaching; splits to sentence-end in V2). Direct Germanic cognate: 'give / gave / given' <-> 'geben / gab / gegeben' (Grimm shift: German -b- = English -v-). Watch government: '+ Akk / bei + Dat'.",
+        },
         natural: {
           fr: "remettre, déposer un dossier",
           en: "To hand in / submit",
@@ -63,7 +79,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To give off / hand away",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe abgegeben).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « abgegeben »).",
           en: "Handing in forms/assignments uses Perfekt (Present Perfect): 'Hast du das Formular abgegeben?' ('Did you hand in the form?').",
         },
         clauses: {
@@ -129,6 +145,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "OUSS-gué-bène",
           en: "OWS-gay-ben",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « aus- » (sortie / extinction / exécution jusqu'au bout) : ferme le sens en fin de proposition V2.",
+          en: "Separable particle 'aus-' <-> English phrasal 'out / off' (go out, print out, turn off, finish completely; splits in V2). Direct Germanic cognate: 'give / gave / given' <-> 'geben / gab / gegeben' (Grimm shift: German -b- = English -v-). Watch government: 'für + Akk'.",
+        },
         natural: {
           fr: "dépenser (de l'argent)",
           en: "To spend (money) / issue",
@@ -138,7 +162,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To give out",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe ausgegeben).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « ausgegeben »).",
           en: "Spending money in past uses Perfekt (Present Perfect): 'Wir haben viel Geld ausgegeben' ('We spent a lot of money').",
         },
         clauses: {
@@ -204,6 +228,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "air-GUÉ-bène",
           en: "ehr-GAY-ben",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « er- » (soudé, zéro « -ge- ») : marque l'aboutissement concret ou la conquête d'un résultat.",
+          en: "Inseparable achievement prefix 'er-': signals reaching an outcome or breakthrough; welded in V2, ZERO '-ge-' in Perfekt. Direct Germanic cognate: 'give / gave / given' <-> 'geben / gab / gegeben' (Grimm shift: German -b- = English -v-). Watch government: '+ Akk / sich'.",
+        },
         natural: {
           fr: "donner comme résultat",
           en: "To result in / yield / show",
@@ -213,7 +245,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To out-give / yield",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat, participe ergeben).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire « hat », participe « ergeben »).",
           en: "The phrase 'Das ergibt Sinn' ('That makes sense') is predominantly spoken in Präsens (Present Tense).",
         },
         clauses: {
@@ -278,6 +310,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
       fr: "NÉ-mène",
       en: "NAY-men",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+    },
+    l1Bridge: {
+      fr: "Mutation courte au singulier (« ich nehme -> du nimmst, er nimmt » ; passé « nahm / genommen »). Le verbe n° 1 au restaurant, à la boulangerie et pour les transports (« den Bus nehmen »).",
+      en: "Germanic root preserved in English 'nimble' (quick to grasp). Watch the short doubled '-mm-' in 'du nimmst, er nimmt' and past 'nahm / genommen'.",
+    },
     natural: {
       fr: "prendre",
       en: "To take / seize",
@@ -288,7 +328,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe genommen).",
+      fr: "Au comptoir à Berlin : « Ich nehme einen Filterkaffee » (« Je vais prendre un café filtre »).",
       en: "Taking an item in past uses Perfekt (Present Perfect): 'Ich habe das Geld genommen' ('I took the money').",
     },
     derivatives: [
@@ -313,6 +353,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "ANE-né-mène",
           en: "AHN-nay-men",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « an- » (contact / allumage / amorce) : elle porte l'accent tonique et se détache à la toute fin en principale V2.",
+          en: "Separable particle 'an-' <-> English phrasal 'on / at / up' (stressed, splits to the end of V2 main clauses and snaps '-ge-' inside in Perfekt). Germanic root preserved in English 'nimble' (quick to grasp).",
+        },
         natural: {
           fr: "accepter, supposer",
           en: "To accept / assume",
@@ -322,7 +370,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To take on",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angenommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « angenommen »).",
           en: "Accepting an offer in past uses Perfekt (Present Perfect): 'Er hat die Stelle angenommen' ('He accepted the job offer').",
         },
         clauses: {
@@ -388,6 +436,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "ABE-né-mène",
           en: "AHP-nay-men",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « ab- » (départ / retrait / détachement) : s'envoie en fin de phrase principale V2 pour fermer la tenaille.",
+          en: "Separable particle 'ab-' <-> English 'off / away' (departing from a point or detaching; splits to sentence-end in V2). Germanic root preserved in English 'nimble' (quick to grasp). Watch government: '+ Akk / an + Dat'.",
+        },
         natural: {
           fr: "maigrir, décrocher, diminuer",
           en: "To lose weight / decrease / answer phone",
@@ -397,7 +453,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To take off",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe abgenommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « abgenommen »).",
           en: "Losing weight in past uses Perfekt (Present Perfect): 'Sie hat drei Kilo abgenommen' ('She lost three kilos').",
         },
         clauses: {
@@ -463,6 +519,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "TSOU-né-mène",
           en: "TSOO-nay-men",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. German 'z' is always a sharp 'ts' (as in 'cats'), never a buzzing English '/z/'.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « zu- » (fermeture ou direction ciblée, entraîne très souvent le Datif !). Attention au cas : gouverne « an + Dat » en allemand.",
+          en: "Separable particle 'zu-' <-> English 'shut / toward' (close something or direct attention toward a Dative recipient). Germanic root preserved in English 'nimble' (quick to grasp). Watch government: 'an + Dat'.",
+        },
         natural: {
           fr: "grossir, augmenter",
           en: "To gain weight / increase",
@@ -472,7 +536,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To take to / add on",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe zugenommen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « zugenommen »).",
           en: "Gaining weight in past uses Perfekt (Present Perfect): 'Ich habe im Winter zugenommen' ('I gained weight in winter').",
         },
         clauses: {
@@ -537,6 +601,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
       fr: "KOFF-ène",
       en: "KOW-fen",
     },
+    l1PhoneticsTip: {
+      fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'.",
+    },
+    l1Bridge: {
+      fr: "Régulier faible (« kaufte / gekauft »). Avec « ein- », « einkaufen » signifie spécifiquement « faire l'épicerie / magasiner ».",
+      en: "Old Germanic trade cognate (related to English 'cheap / chapman' = merchant). Completely regular ('kaufte / gekauft').",
+    },
     natural: {
       fr: "acheter",
       en: "To buy",
@@ -547,7 +619,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe gekauft).",
+      fr: "Toujours au Perfekt à l'oral : « Ich habe fürs Abendessen eingekauft » (« J'ai fait l'épicerie pour le souper »).",
       en: "Purchases in spoken German use Perfekt (Present Perfect): 'Ich habe ein Buch gekauft' ('I bought a book').",
     },
     derivatives: [
@@ -572,8 +644,16 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "AÏNE-koff-ène",
           en: "EYEN-kow-fen",
         },
+        l1PhoneticsTip: {
+          fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'.",
+        },
+        l1Bridge: {
+          fr: "Repère québécois : « einkaufen (gehen) » correspond exactement à « faire l'épicerie » (pour le magasinage de vêtements ou flâner dans les boutiques, Berlin dit plutôt « shoppen / bummeln »).",
+          en: "Separable 'ein·kaufen' ('buy in' provisions) is the everyday verb for grocery shopping ('Wir kaufen fürs Wochenende ein').",
+        },
         natural: {
-          fr: "faire les courses",
+          fr: "faire l'épicerie, magasiner",
           en: "To shop / buy groceries",
         },
         literal: {
@@ -581,7 +661,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To buy into [store]",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe eingekauft).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « eingekauft »).",
           en: "Grocery shopping uses Perfekt (Present Perfect): 'Wir haben im Supermarkt eingekauft' ('We bought groceries').",
         },
         clauses: {
@@ -590,7 +670,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "kauft",
             closingToken: "ein",
             natural: {
-              fr: "Elle fait les courses le samedi.",
+              fr: "Elle fait l'épicerie le samedi.",
               en: "She goes shopping on Saturdays.",
             },
             literal: {
@@ -616,7 +696,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
             v2Token: "einkaufen",
             closingToken: "",
             natural: {
-              fr: "Il demande quand nous faisons les courses.",
+              fr: "Il demande quand nous faisons l'épicerie.",
               en: "He asks when we go shopping.",
             },
             literal: {
@@ -647,6 +727,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "fair-KOFF-ène",
           en: "fehr-KOW-fen",
         },
+        l1PhoneticsTip: {
+          fr: "Fais glisser la diphtongue en une seule syllabe fluide (« ei » = aïe, « au » = aou, « eu/äu » = oï). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Glide cleanly: German 'ei' always sounds like 'eye', 'au' like 'ow' in 'house', 'eu/äu' like 'oy'. In native prefixes 'vor- / ver-', German 'v' is unvoiced 'f' ('for- / fer-').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « ver- » (soudé, zéro « -ge- ») : marque une transformation complète, l'écoulement du temps ou un écart.",
+          en: "Inseparable prefix 'ver-' (cognate with English 'for-' in 'forbid, forget, forgive'): welded monobloc, ZERO '-ge-' in Perfekt. Old Germanic trade cognate (related to English 'cheap / chapman' = merchant). Watch government: '+ Akk + an + Akk'.",
+        },
         natural: {
           fr: "vendre",
           en: "To sell",
@@ -656,7 +744,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To trade away for money",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe verkauft).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « verkauft »).",
           en: "Selling items uses Perfekt (Present Perfect): 'Er hat sein Fahrrad verkauft' ('He sold his bicycle').",
         },
         clauses: {
@@ -721,6 +809,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
       fr: "TRA-gène",
       en: "TRAH-gen",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+    },
+    l1Bridge: {
+      fr: "Couvre à la fois « porter un sac lourd », « porter des vêtements / lunettes » et « assumer des coûts » (« die Kosten tragen »). Tréma au singulier : « du trägst, er trägt ».",
+      en: "Germanic cognate: 'drag / draw' (carry a load, wear clothes, or bear financial costs: 'du trägst -> trug -> getragen').",
+    },
     natural: {
       fr: "porter (vêtement ou charge)",
       en: "To carry / wear",
@@ -731,7 +827,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe getragen).",
+      fr: "Au Perfekt dans le quotidien : « Wer hat die Kosten getragen? » (« Qui a assumé les frais ? »).",
       en: "Wearing clothes is spoken in Präsens (Present Tense) ('Sie trägt eine Jacke' : 'She is wearing a jacket'); past carrying uses Perfekt (Present Perfect).",
     },
     derivatives: [
@@ -756,6 +852,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "BAÏE-tra-gène",
           en: "BYE-trah-gen",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « bei- » (apporter sa part ou transmettre un savoir de proche en proche). Attention au cas : gouverne « zu + Dat » en allemand.",
+          en: "Separable particle 'bei-' (contribute alongside or impart a skill). Germanic cognate: 'drag / draw' (carry a load, wear clothes, or bear financial costs: 'du trägst -> trug -> getragen'). Watch government: 'zu + Dat'.",
+        },
         natural: {
           fr: "contribuer à",
           en: "To contribute to",
@@ -765,7 +869,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To carry to the pile",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe beigetragen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « beigetragen »).",
           en: "Contributing to success uses Perfekt (Present Perfect): 'Er hat viel zum Erfolg beigetragen' ('He contributed a lot to the success').",
         },
         clauses: {
@@ -831,6 +935,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "u-bair-TRA-gène",
           en: "ue-ber-TRAH-gen",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. For 'ü / ö', round your lips as for 'oo / oh' while keeping your tongue forward for 'ee / ay'.",
+        },
+        l1Bridge: {
+          fr: "Préfixe à bascule « über- » : accentué (séparable) = franchir physiquement ; non accentué (inséparable, sans « -ge- ») = sens abstrait (traduire, virer, omettre).",
+          en: "Dual-stress Wechselpräfix 'über-' (<-> English 'over-'): stressed = literal physical crossing; unstressed = abstract (translate, wire funds, overlook: just like English 'overlook'!). Germanic cognate: 'drag / draw' (carry a load, wear clothes, or bear financial costs: 'du trägst -> trug -> getragen'). Watch government: '+ Akk + auf + Akk'.",
+        },
         natural: {
           fr: "transférer, retransmettre",
           en: "To transfer / broadcast",
@@ -840,7 +952,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To carry across",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe übertragen).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « übertragen »).",
           en: "Broadcasting matches or transferring data uses Perfekt (Present Perfect): 'Das Spiel wurde live übertragen' ('The match was broadcast live').",
         },
         clauses: {
@@ -905,8 +1017,16 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
       fr: "HÔ-leune",
       en: "HOH-len",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Expire franchement le « h » du radical (comme de la buée l'hiver, jamais muet).",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+    },
+    l1Bridge: {
+      fr: "Contraste québécois : « bringen » apporte qqch d'où tu es déjà, tandis que « holen » fait l'aller-retour pour « aller chercher / ramasser » (un café, un colis ou qqn à la gare avec « abholen »).",
+      en: "Germanic cognate: 'haul'. Unlike 'bringen' (bring along from here), 'holen' means going somewhere to fetch/grab something and bring it back ('Ich hole uns Kaffee').",
+    },
     natural: {
-      fr: "aller chercher, récupérer",
+      fr: "aller chercher, ramasser",
       en: "To fetch / go get",
     },
     literal: {
@@ -915,7 +1035,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     },
     spokenTense: "Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé (auxiliaire hat, participe geholt).",
+      fr: "Ultra-fréquent à Berlin : « Ich hole schnell Brötchen » (« Je vais vite chercher des petits pains »).",
       en: "Spoken Berlin German uses Perfekt: 'Ich habe Brötchen geholt' ('I picked up bread rolls').",
     },
     derivatives: [
@@ -940,8 +1060,16 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "AP-hô-leune",
           en: "AHP-hoh-len",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Expire franchement le « h » du radical (comme de la buée l'hiver, jamais muet).",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Repère québécois : le verbe clé pour « passer ramasser un colis » ou « aller chercher quelqu'un à l'aéroport / à la gare ».",
+          en: "Exact match for American phrasal 'pick up' (a package at a Späti or a friend at the station; separable: 'Ich hole dich ab').",
+        },
         natural: {
-          fr: "passer chercher (un colis, qqn à la gare)",
+          fr: "passer ramasser (colis), aller chercher qqn",
           en: "To pick up / collect",
         },
         literal: {
@@ -1020,8 +1148,16 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "VI-deur-hô-leune",
           en: "VEE-der-hoh-len",
         },
+        l1PhoneticsTip: {
+          fr: "Frappe clairement le préfixe en 1re syllabe (c'est cet accent qui rend le verbe séparable). Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure).",
+          en: "Hit the opening prefix hard: prefix stress physically unlocks the separable V2 split. Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Accent sur « wie-der- » (séparable, « wiedergeholt ») : uniquement au sens physique de retourner chercher un objet oublié.",
+          en: "Prefix-stressed 'WIEder·holen' = physically 'fetch BACK' a forgotten item (separable, takes '-ge-').",
+        },
         natural: {
-          fr: "aller rechercher, rapporter un objet",
+          fr: "retourner chercher, rapporter un objet",
           en: "To fetch back physically",
         },
         literal: {
@@ -1100,6 +1236,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "vi-deur-HÔ-leune",
           en: "vee-der-HOH-len",
         },
+        l1PhoneticsTip: {
+          fr: "Glisse vite sur le préfixe et appuie sur le radical : le verbe reste soudé sans « -ge- ». Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure).",
+          en: "Glide lightly over the prefix and punch the root stem (just like English 'overLOOK' or 'upHOLD'). Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Accent sur « -ho- » (inséparable, « wiederholt » sans -ge-) : répéter une phrase à voix haute ou réviser avant un examen.",
+          en: "Stem-stressed 'wieder·HOlen' = 'repeat / review' verbally (inseparable, zero '-ge-': 'Können Sie das bitte wiederholen?').",
+        },
         natural: {
           fr: "répéter, réviser",
           en: "To repeat / review",
@@ -1174,6 +1318,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
       fr: "BI-tène",
       en: "BEE-ten",
     },
+    l1PhoneticsTip: {
+      fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+      en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+    },
+    l1Bridge: {
+      fr: "Verbe fort (« bieten / bot / geboten ») pour « offrir / proposer », très courant sous la forme « anbieten » (offrir un café, un poste ou un service).",
+      en: "Direct Germanic cognate: 'bid' (as in 'bid at an auction' or 'offer': German -t- = English -d-, 'bieten / bot / geboten').",
+    },
     natural: {
       fr: "offrir, proposer",
       en: "To offer",
@@ -1184,7 +1336,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     },
     spokenTense: "Präsens (Present Tense) & Perfekt (Present Perfect)",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe geboten).",
+      fr: "S'emploie au Perfekt à l'oral : « Die Firma hat mir einen Vertrag angeboten » (« L'entreprise m'a offert un contrat »).",
       en: "Presenting options uses Präsens (Present Tense) ('Das Hotel bietet guten Service' : 'The hotel offers good service'); past offers use Perfekt (Present Perfect).",
     },
     derivatives: [
@@ -1209,6 +1361,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "ANE-bi-tène",
           en: "AHN-bee-ten",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide.",
+        },
+        l1Bridge: {
+          fr: "Brique séparable « an- » (contact / allumage / amorce) : elle porte l'accent tonique et se détache à la toute fin en principale V2. Attention au cas : gouverne « + Dat + Akk » en allemand.",
+          en: "Separable particle 'an-' <-> English phrasal 'on / at / up' (stressed, splits to the end of V2 main clauses and snaps '-ge-' inside in Perfekt). Direct Germanic cognate: 'bid' (as in 'bid at an auction' or 'offer': German -t- = English -d-, 'bieten / bot / geboten'). Watch government: '+ Dat + Akk'.",
+        },
         natural: {
           fr: "offrir, proposer",
           en: "To offer / provide",
@@ -1218,7 +1378,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To offer towards",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angeboten).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « angeboten »).",
           en: "Offering help or food uses Perfekt (Present Perfect): 'Er hat mir Hilfe angeboten' ('He offered me help').",
         },
         clauses: {
@@ -1284,6 +1444,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "fair-BI-tène",
           en: "fehr-BEE-ten",
         },
+        l1PhoneticsTip: {
+          fr: "Étire la voyelle longue et tendue du radical (le « h » muet ou « ie » allonge le son sans coupure). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Hold a pure, steady long vowel without adding an American English '-ow' or '-ey' off-glide. In native prefixes 'vor- / ver-', German 'v' is unvoiced 'f' ('for- / fer-').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « ver- » (soudé, zéro « -ge- ») : marque une transformation complète, l'écoulement du temps ou un écart. Attention au cas : gouverne « + Dat + Akk » en allemand.",
+          en: "Inseparable prefix 'ver-' (cognate with English 'for-' in 'forbid, forget, forgive'): welded monobloc, ZERO '-ge-' in Perfekt. Direct Germanic cognate: 'bid' (as in 'bid at an auction' or 'offer': German -t- = English -d-, 'bieten / bot / geboten'). Watch government: '+ Dat + Akk'.",
+        },
         natural: {
           fr: "interdire",
           en: "To forbid / ban",
@@ -1293,7 +1461,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To offer away into ban",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe verboten).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « verboten »).",
           en: "Forbidding actions uses Perfekt (Present Perfect): 'Der Arzt hat das Rauchen verboten' ('The doctor forbade smoking').",
         },
         clauses: {
@@ -1358,6 +1526,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
       fr: "FOR-dairne",
       en: "FOR-dern",
     },
+    l1PhoneticsTip: {
+      fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec).",
+      en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+    },
+    l1Bridge: {
+      fr: "Distinction visuelle majeure : « fordern » (sans tréma) = exiger / réclamer ; « fördern » (avec ö) = subventionner / promouvoir.",
+      en: "Germanic cognate: 'further'. Watch the umlaut split: 'fordern' (plain o) = demand/require, whereas 'fördern' (with ö) = promote/subsidize.",
+    },
     natural: {
       fr: "exiger, réclamer",
       en: "To demand / require",
@@ -1368,7 +1544,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
     },
     spokenTense: "Präsens & Perfekt",
     spokenExplanation: {
-      fr: "En allemand parlé à Berlin, on emploie surtout le Perfekt parlé et le présent (Präsens) (auxiliaire hat, participe gefordert).",
+      fr: "Fréquent en finance et administration : « Das Amt hat einen Nachweis angefordert » (« Le bureau a réclamé une pièce justificative »).",
       en: "Demanding rights uses Präsens, while past requests use Perfekt.",
     },
     derivatives: [
@@ -1393,6 +1569,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "ANE-for-dairne",
           en: "AHN-for-dern",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec). Zéro voyelle nasale : fais sonner la consonne « n » ou « m » finale nettement.",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Très courant en audit et au Bürgeramt : « Unterlagen anfordern » = demander officiellement l'envoi de pièces justificatives.",
+          en: "Standard professional/audit verb for formally requisitioning documents or records ('Belege anfordern').",
+        },
         natural: {
           fr: "réclamer officiellement (une pièce)",
           en: "To request (documents/files)",
@@ -1402,12 +1586,12 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To demand towards oneself",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire hat, participe angefordert).",
+          fr: "À l'oral à Berlin, on privilégie le Perfekt parlé (auxiliaire « hat », participe « angefordert »).",
           en: 'Requesting documents uses Perfekt: "Ich habe die Unterlagen angefordert" ("I requested the documents").',
         },
         falseFriendAlert: {
-          fr: "Ne confonds pas fordern / anfordern (exiger / réclamer, sans tréma) et fördern (encourager / subventionner, avec ö).",
-          en: "Watch the umlaut: fordern / anfordern (no umlaut) = demand/request; fördern (with ö) = promote/fund.",
+          fr: "Sans tréma : « anfordern » = réclamer un document ; « fördern » (avec ö) = subventionner ou encourager.",
+          en: "No umlaut: 'anfordern' = request/requisition; 'fördern' (with ö) = fund/promote.",
         },
         clauses: {
           hauptsatz: {
@@ -1472,6 +1656,14 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           fr: "air-FOR-dairne",
           en: "ehr-FOR-dern",
         },
+        l1PhoneticsTip: {
+          fr: "Atout québécois : garde la voyelle du radical brève et relâchée (comme dans « vite », « toute » ou « tuque » au Québec).",
+          en: "Keep the stressed root vowel crisp and short before the consonant cluster. Keep your tongue tip down behind your lower teeth to avoid the American retroflex 'r' ('-er' softens to '-uh').",
+        },
+        l1Bridge: {
+          fr: "Préfixe inséparable « er- » (soudé, zéro « -ge- ») : marque l'aboutissement concret ou la conquête d'un résultat.",
+          en: "Inseparable achievement prefix 'er-': signals reaching an outcome or breakthrough; welded in V2, ZERO '-ge-' in Perfekt. Germanic cognate: 'further'.",
+        },
         natural: {
           fr: "exiger, requérir",
           en: "To require / call for",
@@ -1481,7 +1673,7 @@ export const VERB_ROOTS_TRADE: VerbRoot[] = [
           en: "To require out as prerequisite",
         },
         spokenRegisterNote: {
-          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire hat, participe erfordert).",
+          fr: "À l'oral à Berlin, on privilégie le présent (Präsens) (auxiliaire « hat », participe « erfordert »).",
           en: 'Necessity is spoken in Präsens: "Das erfordert viel Geduld" ("That requires a lot of patience").',
         },
         clauses: {

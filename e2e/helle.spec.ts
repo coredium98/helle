@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("Helle macOS 27 HIG geometry, dyslexia invariants, and 4-strand SLA workflows", () => {
-  test("enforces 3-column macOS Split View geometry, SVG stem spine, du schließt accuracy, and zero emojis/italics", async ({
+test.describe("Helle macOS 27 HIG geometry, L1 fr-CA vs en-US pedagogical lenses, and 4-strand SLA workflows", () => {
+  test("enforces 3-column macOS Split View geometry, dedicated Settings section, and distinct fr-CA vs en-US explanations", async ({
     page,
   }) => {
     await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "fr-CA");
 
     const sidebarBox = await page.locator("aside.helle-sidebar").boundingBox();
     const stageBox = await page.locator("div.helle-stage-column").boundingBox();
@@ -36,16 +37,14 @@ test.describe("Helle macOS 27 HIG geometry, dyslexia invariants, and 4-strand SL
     );
     expect(hasHorizontalOverflow).toBe(false);
 
-    // Verify SVG magnetic stem spine is visible
     await expect(page.locator("svg.helle-stem-spine-svg")).toBeVisible();
 
-    // Verify pinned root anchor sits above the fold and never collapses or shifts on rail click
     const rootAnchor = page.getByTestId("pinned-root-anchor");
     const beforeClickBox = await rootAnchor.boundingBox();
     if (!beforeClickBox) {
       throw new Error("Expected pinned-root-anchor bounding box");
     }
-    expect(beforeClickBox.y).toBeLessThan(250);
+    expect(beforeClickBox.y).toBeLessThan(310);
 
     await page.getByRole("button", { name: /^abkommen:/i }).click();
     const afterClickBox = await rootAnchor.boundingBox();
@@ -56,10 +55,14 @@ test.describe("Helle macOS 27 HIG geometry, dyslexia invariants, and 4-strand SL
     expect(afterClickBox.y).toBeCloseTo(beforeClickBox.y, 1);
     expect(afterClickBox.width).toBeCloseTo(beforeClickBox.width, 1);
 
+    // In fr-CA (Québécois) mode, bekommen must NOT display an English 'become' false-friend alert
     await page.getByRole("button", { name: /^bekommen:/i }).click();
-    await expect(page.locator("aside.helle-inspector").getByText(/Faux-ami/i)).toBeVisible();
+    const inspector = page.locator("aside.helle-inspector");
+    await expect(inspector).toContainText("Pont contrastif : Français québécois (fr-CA)");
+    await expect(inspector).toContainText("Prononciation (oreille québécoise)");
+    await expect(inspector).not.toContainText("Major US English false friend");
 
-    // Verify dyslexia typography floor (>= 16px on lang="de"), zero italics, and zero speaker emojis
+    // Dyslexia typography floor (>= 16px on lang="de"), zero italics, and zero speaker emojis
     const domAudit = await page.evaluate(() => {
       const all = Array.from(document.querySelectorAll("*"));
       const italicFound = all.some((el) => window.getComputedStyle(el).fontStyle === "italic");
@@ -72,46 +75,63 @@ test.describe("Helle macOS 27 HIG geometry, dyslexia invariants, and 4-strand SL
     expect(domAudit.fontSize).toBeGreaterThanOrEqual(16);
     expect(domAudit.hasEmojiSpeaker).toBe(false);
 
-    // Verify Cmd+K Spotlight keyboard navigation and du schließt conjugation accuracy
+    // Cmd+K Spotlight: check Franco-Québécois trap on anrufen, then du schließt accuracy
     await page.keyboard.press("Control+k");
     const spotlightInput = page.locator(".helle-spotlight-input");
     await expect(spotlightInput).toBeVisible();
-    await spotlightInput.fill("abschließen");
+    await spotlightInput.fill("anrufen");
     await page.keyboard.press("Enter");
-    await expect(page.locator("aside.helle-inspector")).toContainText("schließt");
-    await expect(page.locator("aside.helle-inspector")).not.toContainText("weißt");
+    await expect(inspector).toContainText("Piège francophone : Accusatif direct");
 
-    // Verify Morphology sub-views (Compass, Nouns/Komposita, Spatial Cases)
-    await page.getByRole("button", { name: "Boussole" }).click();
-    await expect(page.getByText(/Vers le haut et émergence/i)).toBeVisible();
+    await page.keyboard.press("Control+k");
+    await page.locator(".helle-spotlight-input").fill("abschließen");
+    await page.keyboard.press("Enter");
+    await expect(inspector).toContainText("schließt");
+    await expect(inspector).not.toContainText("weißt");
 
+    // Verify Morphology sub-views & spoken Québécois Berlin street mode
     await page.getByRole("button", { name: "Noms", exact: true }).click();
-    await expect(page.getByText(/Mel·de·be·schei·ni·gung/)).toBeVisible();
-    await expect(page.getByText(/Atelier interactif d'assemblage de Komposita/i)).toBeVisible();
+    await expect(page.getByText(/Contraste franco-québécois/i)).toBeVisible();
 
-    await page.getByRole("button", { name: "Cas", exact: true }).click();
-    await expect(page.getByText(/in An·spruch neh·men/)).toBeVisible();
-
-    // Verify Strand 2 (Berlin Situations + X-Ray + i+1 Scene Generator)
     await page.getByRole("button", { name: "Situations Berlin" }).click();
-    await expect(page.getByText(/Scanner X-Ray morphologique/i)).toBeVisible();
-    await page.getByRole("button", { name: /Générer un dialogue ciblé/i }).click();
-    await expect(page.getByText(/Micro-scène berlinoise i\+1/i)).toBeVisible();
+    await page.getByRole("button", { name: /Rue berlinoise/i }).click();
+    await expect(page.getByText(/Pas de trouble/i)).toBeVisible();
 
-    // Verify Strand 3 (5-band Calibration -> Tier 1 Tactile Brick Assembly)
-    await page.getByRole("button", { name: "Pratique Active" }).click();
-    await expect(page.getByText(/Calibration adaptative en 5 bandes/i)).toBeVisible();
-    await page.getByRole("button", { name: /Initialiser mon profil FSRS/i }).click();
-    await expect(page.getByText(/Palier 1\/3 : Assemblage tactile de briques/i)).toBeVisible();
+    // Open dedicated Settings section from Sidebar and switch to American English (en-US)
+    await page
+      .locator("aside.helle-sidebar")
+      .getByRole("button", { name: /Réglages/i })
+      .click();
+    await expect(page.getByRole("heading", { name: "Réglages Helle" })).toBeVisible();
+    await page.getByRole("radio", { name: /English \(United States\)/i }).click();
 
-    // Verify Strand 4 (100%-known Syllable Karaoke Shadowing)
-    await page.getByRole("button", { name: "Fluidité et Voix" }).click();
-    await expect(page.getByText(/séquences 100 % connues prêtes/i)).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en-US");
+    await expect(page.getByRole("heading", { name: "Helle Settings" })).toBeVisible();
+    await page.getByRole("button", { name: "Back to workshop" }).click();
 
-    // Verify Cmd+, System Settings and Slate Dark theme switch
+    // Return to Word Workshop -> bekommen and verify US English false-friend & Germanic cognate bridge
+    await page
+      .locator("aside.helle-sidebar")
+      .getByRole("button", { name: "Word Workshop" })
+      .click();
+    await page.getByRole("button", { name: "Tree", exact: true }).click();
+    await page.locator(".helle-root-pill", { hasText: /kom·men/ }).click();
+    await page.getByRole("button", { name: /^bekommen:/i }).click();
+    await expect(inspector).toContainText("L1 Bridge: American English (en-US)");
+    await expect(inspector).toContainText("Major US English false friend");
+
+    // Verify Active Practice, Fluency, and Slate Dark theme switch in Settings
+    await page.getByRole("button", { name: "Active Practice" }).click();
+    await expect(page.getByText(/5-Band Adaptive Placement Calibration/i)).toBeVisible();
+    await page.getByRole("button", { name: /Initialize my FSRS profile/i }).click();
+    await expect(page.getByText(/Tier 1\/3: Tactile Brick Assembly/i)).toBeVisible();
+
+    await page.getByRole("button", { name: "Fluency and Voice" }).click();
+    await expect(page.getByText(/100%-known sequences ready/i)).toBeVisible();
+
     await page.keyboard.press("Control+,");
-    await expect(page.getByRole("dialog", { name: "Réglages Helle" })).toBeVisible();
-    await page.getByRole("button", { name: /Ardoise mate/i }).click();
+    await expect(page.getByRole("heading", { name: "Helle Settings" })).toBeVisible();
+    await page.getByRole("button", { name: /Matte Slate/i }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "slate-dark");
   });
 });

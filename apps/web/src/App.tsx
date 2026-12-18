@@ -5,7 +5,7 @@ import { MorphologyInspector, MorphologyWorkspace } from "@helle/feature-morphol
 import { PracticeWorkspace } from "@helle/feature-practice";
 import { STRAND_IDS } from "@helle/i18n";
 import { useHelleWorkspaceController } from "@helle/platform";
-import { HelleWindowShell, QuickJumpSpotlight, SystemSettingsSheet } from "@helle/ui";
+import { HelleWindowShell, QuickJumpSpotlight, SettingsWorkspace } from "@helle/ui";
 
 export function App(): React.ReactElement {
   const ctl = useHelleWorkspaceController();
@@ -73,6 +73,21 @@ export function App(): React.ReactElement {
             onGradeCard={ctl.gradeCard}
             onPlayAudio={ctl.playGerman}
           />
+        ) : ctl.activeStrand === STRAND_IDS.SETTINGS ? (
+          <SettingsWorkspace
+            settings={settings}
+            limits={ctl.limits}
+            hasKeychainKey={ctl.hasKeychainKey}
+            apkgSummaryText={ctl.apkgSummaryText}
+            onUpdate={ctl.updateSettings}
+            onSaveKeychainKey={ctl.handleSaveKeychainKey}
+            onClearKeychainKey={ctl.handleClearKeychainKey}
+            onImportApkgBytes={ctl.importApkgBytes}
+            onExportCsv={ctl.exportCsv}
+            onExportAnki={ctl.exportAnki}
+            onOpenVoicePrefs={ctl.openVoicePrefs}
+            onClose={ctl.closeSettingsStrand}
+          />
         ) : (
           <FluencyWorkspace
             locale={locale}
@@ -88,23 +103,6 @@ export function App(): React.ReactElement {
           locale={locale}
           onClose={() => ctl.setSpotlightOpen(false)}
           onSelectResult={ctl.handleSpotlightResult}
-        />
-      ) : null}
-
-      {ctl.settingsOpen ? (
-        <SystemSettingsSheet
-          settings={settings}
-          limits={ctl.limits}
-          hasKeychainKey={ctl.hasKeychainKey}
-          apkgSummaryText={ctl.apkgSummaryText}
-          onUpdate={ctl.updateSettings}
-          onSaveKeychainKey={ctl.handleSaveKeychainKey}
-          onClearKeychainKey={ctl.handleClearKeychainKey}
-          onImportApkgBytes={ctl.importApkgBytes}
-          onExportCsv={ctl.exportCsv}
-          onExportAnki={ctl.exportAnki}
-          onOpenVoicePrefs={ctl.openVoicePrefs}
-          onClose={() => ctl.setSettingsOpen(false)}
         />
       ) : null}
     </>

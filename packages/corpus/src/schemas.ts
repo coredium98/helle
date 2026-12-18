@@ -10,6 +10,12 @@ export const LocalizedTextSchema = z.object({
 });
 export type LocalizedText = z.infer<typeof LocalizedTextSchema>;
 
+export const PartialLocalizedTextSchema = z.object({
+  fr: z.string().min(1).optional(),
+  en: z.string().min(1).optional(),
+});
+export type PartialLocalizedText = z.infer<typeof PartialLocalizedTextSchema>;
+
 export const SeparabilitySchema = z.enum(["SEPARABLE", "INSEPARABLE", "DUAL_STRESS"]);
 export type Separability = z.infer<typeof SeparabilitySchema>;
 
@@ -72,10 +78,12 @@ export const DerivedVerbSchema = z.object({
   frequencyRank: z.number().int().min(1),
   cornelsenTopicId: z.string().regex(/^corn_[a-z0-9_]+$/),
   phonetics: LocalizedTextSchema,
+  l1PhoneticsTip: LocalizedTextSchema,
+  l1Bridge: LocalizedTextSchema,
   natural: LocalizedTextSchema,
   literal: LocalizedTextSchema,
   spokenRegisterNote: LocalizedTextSchema,
-  falseFriendAlert: LocalizedTextSchema.optional(),
+  falseFriendAlert: PartialLocalizedTextSchema.optional(),
   clauses: z.object({
     hauptsatz: ClauseSentenceSchema,
     perfekt: ClauseSentenceSchema,
@@ -100,6 +108,8 @@ export const VerbRootSchema = z.object({
   partizipII: z.string().min(3),
   auxiliary: z.enum(["hat", "ist"]),
   phonetics: LocalizedTextSchema,
+  l1PhoneticsTip: LocalizedTextSchema,
+  l1Bridge: LocalizedTextSchema,
   natural: LocalizedTextSchema,
   literal: LocalizedTextSchema,
   spokenTense: z.string().min(3),
@@ -151,7 +161,8 @@ export const NounEntrySchema = z.object({
   suffixRuleId: z.string().optional(),
   bricks: z.array(NounBrickSchema).min(1),
   meaning: LocalizedTextSchema,
-  falseFriendAlert: LocalizedTextSchema.optional(),
+  l1Bridge: LocalizedTextSchema.optional(),
+  falseFriendAlert: PartialLocalizedTextSchema.optional(),
   berlinExample: z.object({
     de: z.string().min(5),
     translation: LocalizedTextSchema,
@@ -167,7 +178,8 @@ export const AdjectiveEntrySchema = z.object({
   frequencyRank: z.number().int().min(1),
   meaning: LocalizedTextSchema,
   antonym: z.string().optional(),
-  falseFriendAlert: LocalizedTextSchema.optional(),
+  l1Bridge: LocalizedTextSchema.optional(),
+  falseFriendAlert: PartialLocalizedTextSchema.optional(),
   berlinExample: z.object({
     de: z.string().min(5),
     translation: LocalizedTextSchema,
@@ -193,6 +205,7 @@ export const BerlinDialogueLineSchema = z.object({
   streetDe: z.string().min(3),
   streetNote: LocalizedTextSchema.optional(),
   translation: LocalizedTextSchema,
+  streetTranslation: LocalizedTextSchema.optional(),
   v2Token: z.string().optional(),
   closingToken: z.string().optional(),
 });
@@ -213,13 +226,13 @@ export const SpatialPrepositionPairSchema = z.object({
   preposition: z.string().min(2),
   spatialLabel: LocalizedTextSchema,
   wohinExample: z.object({
-    verb: z.string().min(2),
+    verb: LocalizedTextSchema,
     de: z.string().min(5),
     casePin: z.literal("AKK (-n / das / die)"),
     translation: LocalizedTextSchema,
   }),
   woExample: z.object({
-    verb: z.string().min(2),
+    verb: LocalizedTextSchema,
     de: z.string().min(5),
     casePin: z.literal("DAT (-m / -r)"),
     translation: LocalizedTextSchema,
@@ -244,7 +257,7 @@ export const ConnectorMagnetSchema = z.object({
   positionRule: z.enum(["POS_0_PASS", "END_VERB_MAGNET", "POS_1_INVERTER"]),
   cefr: CefrLevelSchema,
   connectors: z.array(z.string().min(2)).min(3),
-  visualFormula: z.string().min(3),
+  visualFormula: LocalizedTextSchema,
   exampleDe: z.string().min(5),
   translation: LocalizedTextSchema,
   cornelsenTopicId: z.string(),
