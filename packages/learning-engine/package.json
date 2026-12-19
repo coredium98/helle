@@ -13,7 +13,7 @@
   "dependencies": {
     "@helle/corpus": "workspace:*",
     "@helle/i18n": "workspace:*",
-    "ts-fsrs": "^4.5.0"
+    "ts-fsrs": "^6.0.1"
   },
   "devDependencies": {
     "@helle/eslint-config": "workspace:*",
