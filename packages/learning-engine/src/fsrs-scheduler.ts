@@ -1,4 +1,4 @@
-import { createEmptyCard, fsrs, Rating, type Card, type Grade } from "ts-fsrs";
+import { createEmptyCard, fsrs, Rating, State, type Card, type Grade } from "ts-fsrs";
 import {
   ADJECTIVE_ENTRIES,
   ALL_DERIVED_VERBS,
@@ -59,6 +59,7 @@ export interface FsrsCardRecord {
   difficulty: number;
   elapsedDays: number;
   scheduledDays: number;
+  learningSteps?: number;
   reps: number;
   lapses: number;
   state: number;
@@ -66,18 +67,25 @@ export interface FsrsCardRecord {
   averageLatencyMs: number;
 }
 
+function normalizeFsrsState(value: number): State {
+  if (value === State.Learning || value === State.Review || value === State.Relearning) {
+    return value;
+  }
+  return State.New;
+}
+
 function toTsFsrsCard(rec: FsrsCardRecord): Card {
-  return {
+  const base: Omit<Card, "last_review"> = {
     due: new Date(rec.dueIso),
     stability: rec.stability,
     difficulty: rec.difficulty,
-    elapsed_days: rec.elapsedDays,
     scheduled_days: rec.scheduledDays,
+    learning_steps: rec.learningSteps ?? 0,
     reps: rec.reps,
     lapses: rec.lapses,
-    state: rec.state,
-    last_review: rec.lastReviewIso ? new Date(rec.lastReviewIso) : undefined,
+    state: normalizeFsrsState(rec.state),
   };
+  return rec.lastReviewIso ? { ...base, last_review: new Date(rec.lastReviewIso) } : base;
 }
 
 export function createInitialFsrsRecord(lexemeId: string, now = new Date()): FsrsCardRecord {
@@ -87,8 +95,9 @@ export function createInitialFsrsRecord(lexemeId: string, now = new Date()): Fsr
     dueIso: empty.due.toISOString(),
     stability: empty.stability,
     difficulty: empty.difficulty,
-    elapsedDays: empty.elapsed_days,
+    elapsedDays: 0,
     scheduledDays: empty.scheduled_days,
+    learningSteps: empty.learning_steps,
     reps: empty.reps,
     lapses: empty.lapses,
     state: empty.state,
@@ -146,14 +155,21 @@ export function reviewFsrsRecord(
   const next = scheduler.next(toTsFsrsCard(record), now, ratingMap[effectiveGrade]);
   const c = next.card;
   const prevAvg = record.averageLatencyMs > 0 ? record.averageLatencyMs : latencyMs;
+  const elapsedDays = record.lastReviewIso
+    ? Math.max(
+        0,
+        Math.round((now.getTime() - new Date(record.lastReviewIso).getTime()) / MS_PER_DAY),
+      )
+    : 0;
 
   return {
     lexemeId: record.lexemeId,
     dueIso: c.due.toISOString(),
     stability: Number(c.stability.toFixed(4)),
     difficulty: Number(c.difficulty.toFixed(4)),
-    elapsedDays: c.elapsed_days,
+    elapsedDays,
     scheduledDays: c.scheduled_days,
+    learningSteps: c.learning_steps,
     reps: c.reps,
     lapses: c.lapses,
     state: c.state,

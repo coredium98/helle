@@ -4,6 +4,13 @@ All notable changes to Helle are documented in this file.
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-18
+
+### Changed
+
+- Upgraded GitHub Actions workflows (`actions/checkout@v7`, `pnpm/action-setup@v6`, `actions/setup-node@v7`, `actions/upload-artifact@v7`) for native Node 24 runner compatibility.
+- Upgraded runtime and development dependencies across the monorepo (`zod` `4.6.7`, `ts-fsrs` `6.0.1`, `vite` `8.4.4`, `vitest` `5.1.2`, `@vitejs/plugin-react` `6.3.1`, `eslint` `10.17.0`, and `jsdom` `31.3.0`).
+
 ## [1.5.0] - 2026-12-18
 
 ### Added
