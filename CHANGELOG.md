@@ -4,6 +4,17 @@ All notable changes to Helle are documented in this file.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-18
+
+### Added
+
+- Canonical shared configuration (`shared/config/helle-defaults.json`) and machine-checked IPC command contract (`shared/schema/commands.json`) verified across TypeScript and Swift by `ipc-and-config-parity.test.ts`.
+- Dual-host `HelleBridgeClient` (`packages/platform/src/bridge-client.ts`) supporting both native macOS Swift `WKWebView` and cross-platform Windows/macOS Tauri 2 Rust (`helle_ipc`), plus Windows `Ctrl+1..9` keyboard shortcut parity.
+
+### Changed
+
+- Split monolithic UI and platform modules (`HelleWindowShell.tsx`, `QuickJumpSpotlight.tsx`, `SettingsWorkspace.tsx`, `window-chrome.ts`, `bridge-client.ts`, `speech-service.ts`, `ai-composer.ts`, `update-checker.ts`, `workspace-meta-selectors.ts`, `useHelleKeyboardAndMenuShortcuts.ts`), removed legacy `scripts/etl/` seed scripts, and renamed `apps/desktop` to `apps/desktop-macos`.
+
 ## [1.5.2] - 2026-12-18
 
 ### Fixed

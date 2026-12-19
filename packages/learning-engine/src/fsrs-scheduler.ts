@@ -14,42 +14,24 @@ import {
   type NounEntry,
   type VanPattenItem,
 } from "@helle/corpus";
-import { PRODUCTION_TIER_CODES, type ProductionTierCode, type UiLocale } from "@helle/i18n";
+import {
+  HELLE_DEFAULTS,
+  PRODUCTION_TIER_CODES,
+  type ProductionTierCode,
+  type UiLocale,
+} from "@helle/i18n";
 import type { ConfusionEdge } from "./confusion-graph";
 
-const FSRS_TARGET_RETENTION = 0.9;
-const FSRS_MAXIMUM_INTERVAL_DAYS = 365;
 const MS_PER_DAY = 86_400_000;
 const FSRS_DECAY_FACTOR = 19 / 81;
 const FSRS_DECAY_EXPONENT = -0.5;
+const FSRS_CFG = HELLE_DEFAULTS.fsrs;
 
-const LATENCY_BASE_ALLOWANCE_MS = 3500;
-const LATENCY_PER_CHAR_MS = 120;
-const LATENCY_EMA_PREV_WEIGHT = 0.7;
-const LATENCY_EMA_NEW_WEIGHT = 0.3;
-
-const TIER_2_STABILITY_THRESHOLD_DAYS = 2;
-const TIER_3_STABILITY_THRESHOLD_DAYS = 14;
-const SLOW_FLUENCY_STABILITY_FLOOR_DAYS = 5;
-
-const DEFAULT_CALIBRATION_DIFFICULTY = 4.2;
-const DEFAULT_CALIBRATION_REPS = 3;
-const DEFAULT_CALIBRATION_STATE = 2;
-const DEFAULT_CALIBRATION_LATENCY_MS = 2200;
-const BAND_PASS_RATIO = 0.65;
-const IMPUTED_BAND_STABILITY_FACTOR = 0.6;
-
-const STABILITY_BY_CEFR: Record<CefrLevel, number> = {
-  A1: 28,
-  A2: 18,
-  B1: 11,
-  B2: 7,
-  C1: 5,
-};
+const STABILITY_BY_CEFR: Record<CefrLevel, number> = FSRS_CFG.stabilityByCefrDays;
 
 const scheduler = fsrs({
-  request_retention: FSRS_TARGET_RETENTION,
-  maximum_interval: FSRS_MAXIMUM_INTERVAL_DAYS,
+  request_retention: FSRS_CFG.targetRetention,
+  maximum_interval: FSRS_CFG.maximumIntervalDays,
 });
 
 export interface FsrsCardRecord {
@@ -120,14 +102,17 @@ export function estimateRetrievabilityPercent(
 }
 
 export function computeExpectedLatencyBudgetMs(targetCharCount: number): number {
-  return LATENCY_BASE_ALLOWANCE_MS + Math.max(4, targetCharCount) * LATENCY_PER_CHAR_MS;
+  return (
+    FSRS_CFG.latencyBaseAllowanceMs +
+    Math.max(FSRS_CFG.latencyMinCharCount, targetCharCount) * FSRS_CFG.latencyPerCharMs
+  );
 }
 
 export function isCardAccurateButSlow(
   record: FsrsCardRecord | undefined,
-  targetCharCount = 12,
+  targetCharCount = FSRS_CFG.latencyDefaultCharCount,
 ): boolean {
-  if (!record || record.stability < SLOW_FLUENCY_STABILITY_FLOOR_DAYS) return false;
+  if (!record || record.stability < FSRS_CFG.slowFluencyStabilityFloorDays) return false;
   return record.averageLatencyMs > computeExpectedLatencyBudgetMs(targetCharCount);
 }
 
@@ -135,7 +120,7 @@ export function reviewFsrsRecord(
   record: FsrsCardRecord,
   grade: 1 | 2 | 3 | 4,
   latencyMs: number,
-  targetCharCount = 12,
+  targetCharCount = FSRS_CFG.latencyDefaultCharCount,
   now = new Date(),
 ): FsrsCardRecord {
   const ratingMap: Record<1 | 2 | 3 | 4, Grade> = {
@@ -175,7 +160,7 @@ export function reviewFsrsRecord(
     state: c.state,
     lastReviewIso: now.toISOString(),
     averageLatencyMs: Math.round(
-      prevAvg * LATENCY_EMA_PREV_WEIGHT + latencyMs * LATENCY_EMA_NEW_WEIGHT,
+      prevAvg * FSRS_CFG.latencyEmaPrevWeight + latencyMs * FSRS_CFG.latencyEmaNewWeight,
     ),
   };
 }
@@ -193,7 +178,7 @@ export function seedCalibrationPriors(
     const passedCount = band.sampleLexemeIds.filter((id) => checkedSet.has(id)).length;
     if (
       band.sampleLexemeIds.length > 0 &&
-      passedCount / band.sampleLexemeIds.length >= BAND_PASS_RATIO
+      passedCount / band.sampleLexemeIds.length >= FSRS_CFG.calibrationBandPassRatio
     ) {
       for (const verb of ALL_DERIVED_VERBS) {
         if (verb.cefr === band.cefr && verb.frequencyRank <= band.imputedMaxFrequencyRank) {
@@ -223,29 +208,32 @@ export function seedCalibrationPriors(
     const baseStab = STABILITY_BY_CEFR[level];
     const stab = checkedSet.has(id)
       ? baseStab
-      : Math.max(4, Math.round(baseStab * IMPUTED_BAND_STABILITY_FACTOR));
+      : Math.max(
+          FSRS_CFG.imputedMinStabilityDays,
+          Math.round(baseStab * FSRS_CFG.imputedBandStabilityFactor),
+        );
     const future = new Date(now.getTime() + stab * MS_PER_DAY);
     return {
       lexemeId: id,
       dueIso: future.toISOString(),
       stability: stab,
-      difficulty: DEFAULT_CALIBRATION_DIFFICULTY,
+      difficulty: FSRS_CFG.defaultCalibrationDifficulty,
       elapsedDays: stab,
       scheduledDays: stab,
-      reps: DEFAULT_CALIBRATION_REPS,
+      reps: FSRS_CFG.defaultCalibrationReps,
       lapses: 0,
-      state: DEFAULT_CALIBRATION_STATE,
+      state: FSRS_CFG.defaultCalibrationState,
       lastReviewIso: now.toISOString(),
-      averageLatencyMs: DEFAULT_CALIBRATION_LATENCY_MS,
+      averageLatencyMs: FSRS_CFG.defaultCalibrationLatencyMs,
     };
   });
 }
 
 export function determineProductionTier(card: FsrsCardRecord | undefined): ProductionTierCode {
-  if (!card || card.reps <= 1 || card.stability < TIER_2_STABILITY_THRESHOLD_DAYS) {
+  if (!card || card.reps <= 1 || card.stability < FSRS_CFG.tier2StabilityThresholdDays) {
     return PRODUCTION_TIER_CODES.BRICK_ASSEMBLY;
   }
-  if (card.stability < TIER_3_STABILITY_THRESHOLD_DAYS) {
+  if (card.stability < FSRS_CFG.tier3StabilityThresholdDays) {
     return PRODUCTION_TIER_CODES.MORPHEME_CLOZE;
   }
   return PRODUCTION_TIER_CODES.FULL_OUTPUT;
@@ -443,7 +431,7 @@ export function buildInterleavedSessionQueue(options: {
     confusions,
     activeCefr = "ALL",
     activeCornelsenTopicId = "ALL",
-    maxTurns = 36,
+    maxTurns = FSRS_CFG.sessionMaxTurns,
     now = new Date(),
   } = options;
   const nowMs = now.getTime();

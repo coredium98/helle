@@ -4,9 +4,17 @@ import HelleCore
 import WebKit
 
 private enum WindowGeometry {
-    static let initialRect = NSRect(x: 0, y: 0, width: 1440, height: 900)
-    static let minimumSize = NSSize(width: 1020, height: 660)
-    static let autosaveName = "HelleMainWindow"
+    static let initialRect = NSRect(
+        x: 0,
+        y: 0,
+        width: HelleHostConstants.windowInitialWidth,
+        height: HelleHostConstants.windowInitialHeight
+    )
+    static let minimumSize = NSSize(
+        width: HelleHostConstants.windowMinWidth,
+        height: HelleHostConstants.windowMinHeight
+    )
+    static let autosaveName = HelleHostConstants.windowAutosaveName
 }
 
 @MainActor

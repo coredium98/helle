@@ -7,7 +7,7 @@ import {
   type BerlinDialogueLine,
   type CefrLevel,
 } from "@helle/corpus";
-import { translate, type UiLocale } from "@helle/i18n";
+import { translate, type AiProviderCode, type UiLocale } from "@helle/i18n";
 import { analyzeGermanSentence } from "@helle/learning-engine";
 import { generateConstrainedBerlinScene, type GeneratedBerlinScene } from "@helle/platform";
 import { AudioIconButton, GenderBadge, MacSegmentedControl, SfIcon } from "@helle/ui";
@@ -54,7 +54,7 @@ export function BerlinWorkspace({
   activeCefr: CefrLevel | "ALL";
   activeCornelsenTopicId?: string | "ALL";
   knownLexemeIds: string[];
-  aiMode: "OFFLINE_COMPOSER" | "LOCAL_OLLAMA" | "MACOS_KEYCHAIN";
+  aiMode: AiProviderCode;
   onInspectLexeme: (lexemeId: string) => void;
   onPlayAudio: (germanText: string) => void;
 }): React.ReactElement {

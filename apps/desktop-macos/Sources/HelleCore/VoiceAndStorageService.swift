@@ -5,29 +5,36 @@ import Speech
 import SQLite3
 
 public struct GermanVoiceAudit: Sendable, Equatable, Codable {
+    public let platform: String
     public let hasPremiumGermanVoice: Bool
+    public let hasPremiumVoice: Bool
     public let activeVoiceName: String
     public let activeVoiceIdentifier: String?
     public let hasKeychainApiKey: Bool
+    public let hasStoredApiCredential: Bool
     public let supportsSpeechRecognition: Bool
 
     public init(
+        platform: String = "macos",
         hasPremiumGermanVoice: Bool,
         activeVoiceName: String,
         activeVoiceIdentifier: String?,
         hasKeychainApiKey: Bool = false,
         supportsSpeechRecognition: Bool = true
     ) {
+        self.platform = platform
         self.hasPremiumGermanVoice = hasPremiumGermanVoice
+        self.hasPremiumVoice = hasPremiumGermanVoice
         self.activeVoiceName = activeVoiceName
         self.activeVoiceIdentifier = activeVoiceIdentifier
         self.hasKeychainApiKey = hasKeychainApiKey
+        self.hasStoredApiCredential = hasKeychainApiKey
         self.supportsSpeechRecognition = supportsSpeechRecognition
     }
 }
 
 public enum HelleHostConstants {
-    public static let germanLocaleId = "de-DE"
+    public static let defaultTargetLocaleId = "de-DE"
     public static let spokenContentPrefsUrl =
         "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?SpokenContent"
     public static let keychainService = "com.coredium98.helle"
@@ -35,19 +42,29 @@ public enum HelleHostConstants {
     public static let appFolderName = "Helle"
     public static let sqliteFilename = "helle-state.sqlite"
     public static let legacyJsonFilename = "learner-snapshot.json"
+    public static let allowedExternalUrlPrefix = "https://github.com/coredium98/helle/"
     public static let defaultAiEndpoint = "https://api.openai.com/v1/chat/completions"
     public static let defaultAiModel = "gpt-4o-mini"
+    public static let aiRequestTimeoutSeconds: TimeInterval = 8
+    public static let windowInitialWidth: CGFloat = 1440
+    public static let windowInitialHeight: CGFloat = 900
+    public static let windowMinWidth: CGFloat = 1020
+    public static let windowMinHeight: CGFloat = 660
+    public static let windowAutosaveName = "HelleMainWindow"
 }
 
 public enum GermanVoiceInspector {
-    public static func auditInstalledVoices() -> GermanVoiceAudit {
-        let germanVoices = AVSpeechSynthesisVoice.speechVoices().filter {
-            $0.language.lowercased().hasPrefix("de")
+    public static func auditInstalledVoices(
+        localePrefix: String = "de",
+        localeIdentifier: String = HelleHostConstants.defaultTargetLocaleId
+    ) -> GermanVoiceAudit {
+        let matchingVoices = AVSpeechSynthesisVoice.speechVoices().filter {
+            $0.language.lowercased().hasPrefix(localePrefix.lowercased())
         }
         let hasKey = KeychainStore.readSecret(account: HelleHostConstants.keychainAiAccount) != nil
-        let sttReady = SFSpeechRecognizer(locale: Locale(identifier: HelleHostConstants.germanLocaleId)) != nil
+        let sttReady = SFSpeechRecognizer(locale: Locale(identifier: localeIdentifier)) != nil
 
-        guard let best = germanVoices.max(by: { $0.quality.rawValue < $1.quality.rawValue }) else {
+        guard let best = matchingVoices.max(by: { $0.quality.rawValue < $1.quality.rawValue }) else {
             return GermanVoiceAudit(
                 hasPremiumGermanVoice: false,
                 activeVoiceName: "System",
@@ -215,7 +232,7 @@ public enum KeychainAiClient {
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        request.timeoutInterval = 8
+        request.timeoutInterval = HelleHostConstants.aiRequestTimeoutSeconds
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
 
@@ -246,8 +263,8 @@ public enum KeychainAiClient {
 
 @MainActor
 public final class GermanSpeechRecognizer {
-    private let recognizer = SFSpeechRecognizer(
-        locale: Locale(identifier: HelleHostConstants.germanLocaleId)
+    private var recognizer = SFSpeechRecognizer(
+        locale: Locale(identifier: HelleHostConstants.defaultTargetLocaleId)
     )
     private var audioEngine: AVAudioEngine?
     private var request: SFSpeechAudioBufferRecognitionRequest?
@@ -256,10 +273,14 @@ public final class GermanSpeechRecognizer {
     public init() {}
 
     public func start(
+        localeIdentifier: String = HelleHostConstants.defaultTargetLocaleId,
         onUpdate: @escaping @Sendable (String, Bool) -> Void,
         onError: @escaping @Sendable () -> Void
     ) {
         stop()
+        self.recognizer =
+            SFSpeechRecognizer(locale: Locale(identifier: localeIdentifier))
+            ?? SFSpeechRecognizer(locale: Locale(identifier: String(localeIdentifier.prefix(2))))
         SFSpeechRecognizer.requestAuthorization { status in
             guard status == .authorized else {
                 onError()
