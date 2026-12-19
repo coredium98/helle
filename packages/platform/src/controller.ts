@@ -64,8 +64,10 @@ import {
   isNativeMacHost,
   openExternalReleaseUrl,
   openMacVoiceSettings,
+  requestNativeWindowClose,
   saveKeychainApiKey,
   speakGermanWithSyllables,
+  syncNativeTitlebarHitRegions,
   syncNativeWindowChrome,
   triggerNativeWindowDrag,
   type HelleUpdateReport,
@@ -175,8 +177,7 @@ export function useHelleWorkspaceController() {
     CORNELSEN_TOPICS[0]?.id ?? "corn_a1b1_praesens_vokal",
   );
   const [zoomStep, setZoomStep] = useState<TreeCanvasZoomStep>(100);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [inspectorOpen, setInspectorOpen] = useState(true);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [hasKeychainKey, setHasKeychainKey] = useState(
     () => detectGermanVoiceStatus().hasKeychainApiKey,
@@ -197,6 +198,8 @@ export function useHelleWorkspaceController() {
 
   const { settings } = snapshot;
   const locale = settings.uiLocale;
+  const sidebarOpen = settings.sidebarOpen;
+  const inspectorOpen = settings.inspectorOpen;
   const nativeHost = useMemo(() => isNativeMacHost(), []);
 
   useEffect(() => {
@@ -242,9 +245,49 @@ export function useHelleWorkspaceController() {
     root.setAttribute("data-theme", settings.theme);
     root.style.setProperty("--helle-glass-alpha", String(settings.glassOpacityPercent / 100));
     root.style.setProperty("--german-font-floor", `${settings.germanFontFloorPx}px`);
+    root.style.setProperty("--sidebar-open-w", `${settings.sidebarWidthPx}px`);
+    root.style.setProperty("--inspector-open-w", `${settings.inspectorWidthPx}px`);
     root.lang = LOCALE_BCP47[settings.uiLocale];
     syncNativeWindowChrome({ theme: settings.theme, locale: settings.uiLocale });
-  }, [settings.theme, settings.glassOpacityPercent, settings.germanFontFloorPx, settings.uiLocale]);
+  }, [
+    settings.theme,
+    settings.glassOpacityPercent,
+    settings.germanFontFloorPx,
+    settings.sidebarWidthPx,
+    settings.inspectorWidthPx,
+    settings.uiLocale,
+  ]);
+
+  useEffect(() => {
+    if (!nativeHost) return;
+    let rafId = requestAnimationFrame(() => {
+      syncNativeTitlebarHitRegions();
+    });
+    const onResize = (): void => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        syncNativeTitlebarHitRegions();
+      });
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [
+    activeStrand,
+    cornelsenVolumeFilter,
+    inspectorOpen,
+    locale,
+    morphView,
+    nativeHost,
+    settings.calibrationCompleted,
+    settings.inspectorWidthPx,
+    settings.sidebarWidthPx,
+    settingsOpen,
+    sidebarOpen,
+    spotlightOpen,
+  ]);
 
   useEffect(() => {
     if (canvasRef.current) {
@@ -261,6 +304,90 @@ export function useHelleWorkspaceController() {
     },
     [commitSnapshot],
   );
+
+  const setSidebarOpen = useCallback(
+    (nextOrUpdater: boolean | ((prev: boolean) => boolean)) => {
+      commitSnapshot((prev) => {
+        const nextOpen =
+          typeof nextOrUpdater === "function"
+            ? nextOrUpdater(prev.settings.sidebarOpen)
+            : nextOrUpdater;
+        return {
+          ...prev,
+          settings: { ...prev.settings, sidebarOpen: nextOpen },
+        };
+      });
+    },
+    [commitSnapshot],
+  );
+
+  const setInspectorOpen = useCallback(
+    (nextOrUpdater: boolean | ((prev: boolean) => boolean)) => {
+      commitSnapshot((prev) => {
+        const nextOpen =
+          typeof nextOrUpdater === "function"
+            ? nextOrUpdater(prev.settings.inspectorOpen)
+            : nextOrUpdater;
+        return {
+          ...prev,
+          settings: { ...prev.settings, inspectorOpen: nextOpen },
+        };
+      });
+    },
+    [commitSnapshot],
+  );
+
+  const resizeSidebarWidth = useCallback(
+    (rawWidthPx: number) => {
+      const maxAllowed = Math.min(
+        SETTINGS_LIMITS.SIDEBAR_WIDTH_MAX_PX,
+        Math.max(
+          SETTINGS_LIMITS.SIDEBAR_WIDTH_MIN_PX,
+          (typeof window !== "undefined" ? window.innerWidth : 1440) -
+            (inspectorOpen ? settings.inspectorWidthPx : 0) -
+            360,
+        ),
+      );
+      const clamped = Math.round(
+        Math.min(maxAllowed, Math.max(SETTINGS_LIMITS.SIDEBAR_WIDTH_MIN_PX, rawWidthPx)),
+      );
+      updateSettings({ sidebarOpen: true, sidebarWidthPx: clamped });
+    },
+    [inspectorOpen, settings.inspectorWidthPx, updateSettings],
+  );
+
+  const resetSidebarWidth = useCallback(() => {
+    updateSettings({
+      sidebarOpen: true,
+      sidebarWidthPx: SETTINGS_LIMITS.SIDEBAR_WIDTH_DEFAULT_PX,
+    });
+  }, [updateSettings]);
+
+  const resizeInspectorWidth = useCallback(
+    (rawWidthPx: number) => {
+      const maxAllowed = Math.min(
+        SETTINGS_LIMITS.INSPECTOR_WIDTH_MAX_PX,
+        Math.max(
+          SETTINGS_LIMITS.INSPECTOR_WIDTH_MIN_PX,
+          (typeof window !== "undefined" ? window.innerWidth : 1440) -
+            (sidebarOpen ? settings.sidebarWidthPx : 0) -
+            360,
+        ),
+      );
+      const clamped = Math.round(
+        Math.min(maxAllowed, Math.max(SETTINGS_LIMITS.INSPECTOR_WIDTH_MIN_PX, rawWidthPx)),
+      );
+      updateSettings({ inspectorOpen: true, inspectorWidthPx: clamped });
+    },
+    [settings.sidebarWidthPx, sidebarOpen, updateSettings],
+  );
+
+  const resetInspectorWidth = useCallback(() => {
+    updateSettings({
+      inspectorOpen: true,
+      inspectorWidthPx: SETTINGS_LIMITS.INSPECTOR_WIDTH_DEFAULT_PX,
+    });
+  }, [updateSettings]);
 
   const setMorphView = useCallback(
     (nextView: MorphologyViewId) => {
@@ -775,6 +902,11 @@ export function useHelleWorkspaceController() {
 
   const selectStrand = useCallback(
     (next: StrandId) => {
+      if (next === STRAND_IDS.SETTINGS) {
+        setSettingsOpen((v) => !v);
+        return;
+      }
+      setSettingsOpen(false);
       if (next === STRAND_IDS.COURSE) {
         const unit = COURSE_UNIT_BY_ID.get(settings.activeUnitId) ?? COURSE_UNITS[0];
         const firstId = unit?.essentialLexemeIds[0];
@@ -846,10 +978,8 @@ export function useHelleWorkspaceController() {
         }
         return next;
       });
-      if (next !== STRAND_IDS.SETTINGS) {
-        lastLearningStrandRef.current = next;
-        updateSettings({ activeStrand: next });
-      }
+      lastLearningStrandRef.current = next;
+      updateSettings({ activeStrand: next });
     },
     [
       activeCategoryId,
@@ -873,17 +1003,11 @@ export function useHelleWorkspaceController() {
   );
 
   const toggleSettingsStrand = useCallback(() => {
-    setActiveStrand((prev) => {
-      if (prev === STRAND_IDS.SETTINGS) {
-        return lastLearningStrandRef.current;
-      }
-      lastLearningStrandRef.current = prev;
-      return STRAND_IDS.SETTINGS;
-    });
+    setSettingsOpen((v) => !v);
   }, []);
 
   const closeSettingsStrand = useCallback(() => {
-    setActiveStrand(lastLearningStrandRef.current);
+    setSettingsOpen(false);
   }, []);
 
   useEffect(() => {
@@ -893,7 +1017,15 @@ export function useHelleWorkspaceController() {
         setSpotlightOpen((v) => !v);
       } else if ((ev.metaKey || ev.ctrlKey) && ev.key === ",") {
         ev.preventDefault();
-        toggleSettingsStrand();
+        setSettingsOpen((v) => !v);
+      } else if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "w") {
+        if (spotlightOpen) {
+          ev.preventDefault();
+          setSpotlightOpen(false);
+        } else if (settingsOpen) {
+          ev.preventDefault();
+          setSettingsOpen(false);
+        }
       } else if ((ev.metaKey || ev.ctrlKey) && (ev.key === "=" || ev.key === "+")) {
         ev.preventDefault();
         stepZoom("in");
@@ -904,7 +1036,13 @@ export function useHelleWorkspaceController() {
         ev.preventDefault();
         stepZoom("reset");
       } else if (ev.key === "Escape") {
-        setSpotlightOpen(false);
+        if (spotlightOpen) {
+          ev.preventDefault();
+          setSpotlightOpen(false);
+        } else if (settingsOpen) {
+          ev.preventDefault();
+          setSettingsOpen(false);
+        }
       }
     };
 
@@ -914,10 +1052,18 @@ export function useHelleWorkspaceController() {
       const cmd = typeof detail === "string" ? detail : detail?.command;
       if (cmd === NATIVE_MENU_COMMANDS.TOGGLE_SIDEBAR) setSidebarOpen((v) => !v);
       else if (cmd === NATIVE_MENU_COMMANDS.TOGGLE_INSPECTOR) setInspectorOpen((v) => !v);
-      else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SETTINGS) selectStrand(STRAND_IDS.SETTINGS);
+      else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SETTINGS) setSettingsOpen(true);
       else if (cmd === NATIVE_MENU_COMMANDS.CHECK_UPDATES) {
-        selectStrand(STRAND_IDS.SETTINGS);
+        setSettingsOpen(true);
         void triggerUpdateCheck();
+      } else if (cmd === NATIVE_MENU_COMMANDS.CLOSE_OR_DISMISS) {
+        if (spotlightOpen) {
+          setSpotlightOpen(false);
+        } else if (settingsOpen) {
+          setSettingsOpen(false);
+        } else {
+          requestNativeWindowClose();
+        }
       } else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SEARCH) setSpotlightOpen(true);
       else if (cmd === NATIVE_MENU_COMMANDS.EXPORT_CSV) exportCsv();
       else if (cmd === NATIVE_MENU_COMMANDS.EXPORT_ANKI) exportAnki();
@@ -952,8 +1098,11 @@ export function useHelleWorkspaceController() {
     exportCsv,
     playActiveSelection,
     selectStrand,
+    setInspectorOpen,
+    setSidebarOpen,
+    settingsOpen,
+    spotlightOpen,
     stepZoom,
-    toggleSettingsStrand,
     triggerUpdateCheck,
     updateSettings,
   ]);
@@ -1188,6 +1337,7 @@ export function useHelleWorkspaceController() {
     isNativeHost: nativeHost,
     sidebarOpen,
     inspectorOpen,
+    settingsOpen,
     activeStrand,
     morphView,
     activeUnitId: settings.activeUnitId,
@@ -1205,6 +1355,10 @@ export function useHelleWorkspaceController() {
     targetFamilies: coverage.targetFamilies,
     onToggleSidebar: () => setSidebarOpen((v) => !v),
     onToggleInspector: () => setInspectorOpen((v) => !v),
+    onResizeSidebar: resizeSidebarWidth,
+    onResetSidebarWidth: resetSidebarWidth,
+    onResizeInspector: resizeInspectorWidth,
+    onResetInspectorWidth: resetInspectorWidth,
     onSelectStrand: selectStrand,
     onSelectMorphView: setMorphView,
     onSelectUnit: selectUnit,
@@ -1386,6 +1540,7 @@ export function useHelleWorkspaceController() {
     zoomStep,
     sidebarOpen,
     inspectorOpen,
+    settingsOpen,
     spotlightOpen,
     hasKeychainKey,
     apkgSummaryText,
@@ -1399,6 +1554,7 @@ export function useHelleWorkspaceController() {
     setZoomStep,
     setSidebarOpen,
     setInspectorOpen,
+    setSettingsOpen,
     setSpotlightOpen,
     updateSettings,
     toggleZeroTranslation: () =>

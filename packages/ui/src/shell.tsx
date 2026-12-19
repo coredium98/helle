@@ -64,6 +64,7 @@ export function HelleWindowShell({
   isNativeHost,
   sidebarOpen,
   inspectorOpen,
+  settingsOpen = false,
   activeStrand,
   morphView,
   activeUnitId = "unit_01_sounds_greetings",
@@ -80,6 +81,10 @@ export function HelleWindowShell({
   targetFamilies,
   onToggleSidebar,
   onToggleInspector,
+  onResizeSidebar,
+  onResetSidebarWidth,
+  onResizeInspector,
+  onResetInspectorWidth,
   onSelectStrand,
   onSelectMorphView,
   onSelectUnit,
@@ -97,7 +102,6 @@ export function HelleWindowShell({
   showUpdateBanner = false,
   onOpenReleaseDownload,
   onDismissUpdateBanner,
-  onNativeWindowDrag,
   canvasRef,
   inspectorContent,
   children,
@@ -106,6 +110,7 @@ export function HelleWindowShell({
   isNativeHost: boolean;
   sidebarOpen: boolean;
   inspectorOpen: boolean;
+  settingsOpen?: boolean;
   activeStrand: StrandId;
   morphView: MorphologyViewId;
   activeUnitId?: string;
@@ -123,6 +128,10 @@ export function HelleWindowShell({
   targetFamilies: number;
   onToggleSidebar: () => void;
   onToggleInspector: () => void;
+  onResizeSidebar?: (widthPx: number) => void;
+  onResetSidebarWidth?: () => void;
+  onResizeInspector?: (widthPx: number) => void;
+  onResetInspectorWidth?: () => void;
   onSelectStrand: (strand: StrandId) => void;
   onSelectMorphView: (view: MorphologyViewId) => void;
   onSelectUnit?: (unitId: string) => void;
@@ -147,8 +156,7 @@ export function HelleWindowShell({
 }): React.ReactElement {
   const [categoriesOpen, setCategoriesOpen] = useState(true);
   const [cornelsenOpen, setCornelsenOpen] = useState(true);
-  const isSettingsStrand = activeStrand === STRAND_IDS.SETTINGS;
-  const effectiveInspectorOpen = inspectorOpen && !isSettingsStrand;
+  const [draggingEdge, setDraggingEdge] = useState<"sidebar" | "inspector" | null>(null);
   const showCefrToolbarFilter =
     activeStrand === STRAND_IDS.NOUNS ||
     activeStrand === STRAND_IDS.BERLIN ||
@@ -159,11 +167,40 @@ export function HelleWindowShell({
     target: targetFamilies,
   });
 
-  function handleHeaderMouseDown(ev: React.MouseEvent<HTMLElement>): void {
-    if (!isNativeHost || !onNativeWindowDrag) return;
-    const target = ev.target as HTMLElement;
-    if (target.closest("button, input, select, textarea, a")) return;
-    onNativeWindowDrag(ev.detail === 2);
+  function beginColumnDrag(
+    edge: "sidebar" | "inspector",
+    ev: React.MouseEvent<HTMLDivElement>,
+  ): void {
+    ev.preventDefault();
+    setDraggingEdge(edge);
+    document.documentElement.dataset.resizing = "col";
+
+    const onMove = (moveEv: MouseEvent): void => {
+      if (edge === "sidebar") {
+        if (moveEv.clientX < 120) {
+          if (sidebarOpen) onToggleSidebar();
+          return;
+        }
+        onResizeSidebar?.(moveEv.clientX);
+      } else {
+        const rightWidth = window.innerWidth - moveEv.clientX;
+        if (rightWidth < 160) {
+          if (inspectorOpen) onToggleInspector();
+          return;
+        }
+        onResizeInspector?.(rightWidth);
+      }
+    };
+
+    const onUp = (): void => {
+      setDraggingEdge(null);
+      delete document.documentElement.dataset.resizing;
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+    };
+
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
   }
 
   return (
@@ -171,13 +208,9 @@ export function HelleWindowShell({
       className="helle-window"
       data-native={isNativeHost ? "true" : "false"}
       data-sidebar={sidebarOpen ? "open" : "collapsed"}
-      data-inspector={effectiveInspectorOpen ? "open" : "collapsed"}
+      data-inspector={inspectorOpen ? "open" : "collapsed"}
     >
-      <aside
-        className="helle-sidebar"
-        aria-label={translate(locale, "nav.aria")}
-        onMouseDown={handleHeaderMouseDown}
-      >
+      <aside className="helle-sidebar" aria-label={translate(locale, "nav.aria")}>
         {isNativeHost ? <div className="helle-sidebar-traffic-spacer" /> : null}
 
         <div className="helle-sidebar-brand">
@@ -380,9 +413,9 @@ export function HelleWindowShell({
             type="button"
             className="helle-nav-item"
             data-primary-strand="true"
-            data-active={activeStrand === STRAND_IDS.SETTINGS}
-            aria-current={activeStrand === STRAND_IDS.SETTINGS ? "page" : undefined}
-            onClick={() => onSelectStrand(STRAND_IDS.SETTINGS)}
+            data-active={settingsOpen}
+            aria-expanded={settingsOpen}
+            onClick={onOpenSettings}
           >
             <span className="helle-nav-icon">
               <SfIcon name="gearshape" />
@@ -396,8 +429,23 @@ export function HelleWindowShell({
         </div>
       </aside>
 
+      {sidebarOpen ? (
+        <div
+          role="separator"
+          aria-orientation="vertical"
+          aria-label={translate(locale, "split.sidebar.aria")}
+          tabIndex={0}
+          className="helle-split-handle"
+          data-edge="sidebar"
+          data-dragging={draggingEdge === "sidebar" || undefined}
+          data-testid="sidebar-resize-handle"
+          onMouseDown={(ev) => beginColumnDrag("sidebar", ev)}
+          onDoubleClick={() => onResetSidebarWidth?.()}
+        />
+      ) : null}
+
       <div className="helle-stage-column">
-        <header className="helle-toolbar" onMouseDown={handleHeaderMouseDown}>
+        <header className="helle-toolbar">
           <div className="helle-toolbar-leading">
             <div className="helle-glass-capsule">
               <button
@@ -485,22 +533,20 @@ export function HelleWindowShell({
 
           <div className="helle-toolbar-trailing">
             <div className="helle-glass-capsule">
-              {!isSettingsStrand ? (
-                <button
-                  type="button"
-                  className="helle-icon-btn"
-                  data-active={audioSpeed === 0.8}
-                  title={
-                    audioSpeed === 1.0
-                      ? translate(locale, "toolbar.audio.normal")
-                      : translate(locale, "toolbar.audio.slow")
-                  }
-                  aria-label={translate(locale, "toolbar.audio.toggleAria")}
-                  onClick={onToggleAudioSpeed}
-                >
-                  <SfIcon name="speaker.wave.2" />
-                </button>
-              ) : null}
+              <button
+                type="button"
+                className="helle-icon-btn"
+                data-active={audioSpeed === 0.8}
+                title={
+                  audioSpeed === 1.0
+                    ? translate(locale, "toolbar.audio.normal")
+                    : translate(locale, "toolbar.audio.slow")
+                }
+                aria-label={translate(locale, "toolbar.audio.toggleAria")}
+                onClick={onToggleAudioSpeed}
+              >
+                <SfIcon name="speaker.wave.2" />
+              </button>
               <button
                 type="button"
                 className="helle-icon-btn"
@@ -510,30 +556,27 @@ export function HelleWindowShell({
               >
                 <SfIcon name="magnifyingglass" />
               </button>
-              {!isSettingsStrand ? (
-                <button
-                  type="button"
-                  className="helle-icon-btn"
-                  data-active={false}
-                  title={translate(locale, "toolbar.settings")}
-                  aria-label={translate(locale, "toolbar.settings")}
-                  onClick={onOpenSettings}
-                >
-                  <SfIcon name="gearshape" />
-                </button>
-              ) : null}
-              {!isSettingsStrand ? (
-                <button
-                  type="button"
-                  className="helle-icon-btn"
-                  data-active={effectiveInspectorOpen}
-                  title={translate(locale, "toolbar.inspector.toggle")}
-                  aria-label={translate(locale, "toolbar.inspector.toggle")}
-                  onClick={onToggleInspector}
-                >
-                  <SfIcon name="sidebar.right" />
-                </button>
-              ) : null}
+              <button
+                type="button"
+                className="helle-icon-btn"
+                data-active={settingsOpen}
+                aria-expanded={settingsOpen}
+                title={translate(locale, "toolbar.settings")}
+                aria-label={translate(locale, "toolbar.settings")}
+                onClick={onOpenSettings}
+              >
+                <SfIcon name="gearshape" />
+              </button>
+              <button
+                type="button"
+                className="helle-icon-btn"
+                data-active={inspectorOpen}
+                title={translate(locale, "toolbar.inspector.toggle")}
+                aria-label={translate(locale, "toolbar.inspector.toggle")}
+                onClick={onToggleInspector}
+              >
+                <SfIcon name="sidebar.right" />
+              </button>
             </div>
           </div>
         </header>
@@ -573,10 +616,25 @@ export function HelleWindowShell({
         </main>
       </div>
 
+      {inspectorOpen ? (
+        <div
+          role="separator"
+          aria-orientation="vertical"
+          aria-label={translate(locale, "split.inspector.aria")}
+          tabIndex={0}
+          className="helle-split-handle"
+          data-edge="inspector"
+          data-dragging={draggingEdge === "inspector" || undefined}
+          data-testid="inspector-resize-handle"
+          onMouseDown={(ev) => beginColumnDrag("inspector", ev)}
+          onDoubleClick={() => onResetInspectorWidth?.()}
+        />
+      ) : null}
+
       <aside className="helle-inspector" aria-label={translate(locale, "inspector.aria")}>
-        {effectiveInspectorOpen ? (
+        {inspectorOpen ? (
           <>
-            <div className="helle-inspector-topbar" onMouseDown={handleHeaderMouseDown}>
+            <div className="helle-inspector-topbar">
               <span className="helle-inspector-topbar-title">
                 {translate(locale, "inspector.headerTitle")}
               </span>
@@ -755,317 +813,366 @@ export function SettingsWorkspace({
   }
 
   return (
-    <div className="helle-settings-workspace">
-      <div className="helle-row-between-wrap">
-        <div>
-          <h1 className="helle-page-title">{translate(locale, "settings.title")}</h1>
-          <p className="helle-subtitle">{translate(locale, "settings.subtitle")}</p>
-        </div>
-        <button type="button" className="helle-pill-btn" data-primary="true" onClick={onClose}>
-          {translate(locale, "settings.close")}
-        </button>
-      </div>
-
-      {/* Group 1: Source-Language Learning Profile (FR-QC vs EN-US) */}
-      <section className="helle-stack-xs">
-        <div className="helle-settings-group-title">
-          {translate(locale, "settings.group.l1Profile")}
-        </div>
-        <div
-          className="helle-l1-profile-grid"
-          role="radiogroup"
-          aria-label={translate(locale, "settings.group.l1Profile")}
-        >
-          <button
-            type="button"
-            role="radio"
-            aria-checked={settings.uiLocale === "fr"}
-            className="helle-l1-profile-card"
-            onClick={() => onUpdate({ uiLocale: "fr" })}
-          >
-            <div className="helle-row-between">
-              <strong className="helle-section-title">
-                {translate(locale, "settings.l1.frTitle")}
-              </strong>
-              <span className="helle-tag-chip">{LOCALE_BADGE_CODE.fr}</span>
-            </div>
-            <span className="helle-secondary-text">{translate(locale, "settings.l1.frDesc")}</span>
-          </button>
-
-          <button
-            type="button"
-            role="radio"
-            aria-checked={settings.uiLocale === "en"}
-            className="helle-l1-profile-card"
-            onClick={() => onUpdate({ uiLocale: "en" })}
-          >
-            <div className="helle-row-between">
-              <strong className="helle-section-title">
-                {translate(locale, "settings.l1.enTitle")}
-              </strong>
-              <span className="helle-tag-chip">{LOCALE_BADGE_CODE.en}</span>
-            </div>
-            <span className="helle-secondary-text">{translate(locale, "settings.l1.enDesc")}</span>
-          </button>
-        </div>
-      </section>
-
-      {/* Group 2: Appearance, Dyslexia Reading Surface, and Voice */}
-      <section className="helle-stack-xs">
-        <div className="helle-settings-group-title">
-          {translate(locale, "settings.group.appearance")}
-        </div>
-        <div className="helle-settings-group">
-          <div className="helle-settings-row">
-            <span>{translate(locale, "settings.theme")}</span>
-            <MacSegmentedControl
-              ariaLabel={translate(locale, "settings.theme")}
-              value={settings.theme}
-              options={[
-                { value: "paper-light", label: translate(locale, "settings.theme.light") },
-                { value: "slate-dark", label: translate(locale, "settings.theme.dark") },
-              ]}
-              onChange={(next) => onUpdate({ theme: next })}
-            />
+    <div
+      className="helle-modal-backdrop"
+      data-testid="settings-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label={translate(locale, "settings.title")}
+      onClick={onClose}
+    >
+      <div
+        className="helle-settings-sheet"
+        data-testid="settings-modal-sheet"
+        onClick={(ev) => ev.stopPropagation()}
+      >
+        <div className="helle-settings-header">
+          <div>
+            <h1 className="helle-page-title">{translate(locale, "settings.title")}</h1>
+            <p className="helle-subtitle">{translate(locale, "settings.subtitle")}</p>
           </div>
-
-          <div className="helle-settings-row">
-            <span>{translate(locale, "settings.zeroTranslation")}</span>
-            <MacSwitch
-              checked={settings.zeroTranslationMode}
-              ariaLabel={translate(locale, "settings.zeroTranslation")}
-              onChange={(next) => onUpdate({ zeroTranslationMode: next })}
-            />
-          </div>
-
-          <div className="helle-settings-row">
-            <span>{translate(locale, "settings.syllableDots")}</span>
-            <MacSwitch
-              checked={settings.showSyllableDots}
-              ariaLabel={translate(locale, "settings.syllableDots")}
-              onChange={(next) => onUpdate({ showSyllableDots: next })}
-            />
-          </div>
-
-          <div className="helle-settings-row">
-            <span>{translate(locale, "settings.vowelLength")}</span>
-            <MacSwitch
-              checked={settings.showVowelLength}
-              ariaLabel={translate(locale, "settings.vowelLength")}
-              onChange={(next) => onUpdate({ showVowelLength: next })}
-            />
-          </div>
-
-          <div className="helle-settings-row">
-            <span>{translate(locale, "settings.audioSpeed")}</span>
-            <MacSegmentedControl
-              ariaLabel={translate(locale, "settings.audioSpeed")}
-              value={settings.audioSpeed === 1.0 ? "1.0" : "0.8"}
-              options={[
-                { value: "1.0", label: translate(locale, "toolbar.audio.normal") },
-                { value: "0.8", label: translate(locale, "toolbar.audio.slow") },
-              ]}
-              onChange={(next) => onUpdate({ audioSpeed: next === "0.8" ? 0.8 : 1.0 })}
-            />
-          </div>
-
-          <div className="helle-settings-row-stack">
-            <div className="helle-row-between">
-              <span>{translate(locale, "settings.glassOpacity")}</span>
-              <span className="helle-meta-caption">{settings.glassOpacityPercent} %</span>
-            </div>
-            <input
-              type="range"
-              className="helle-mac-slider"
-              aria-label={translate(locale, "settings.glassOpacity")}
-              min={limits.GLASS_OPACITY_MIN}
-              max={limits.GLASS_OPACITY_MAX}
-              value={settings.glassOpacityPercent}
-              onChange={(e) => onUpdate({ glassOpacityPercent: Number(e.target.value) })}
-            />
-          </div>
-
-          <div className="helle-settings-row-stack">
-            <div className="helle-row-between">
-              <span>{translate(locale, "settings.fontScale")}</span>
-              <span className="helle-meta-caption">{settings.germanFontFloorPx} px</span>
-            </div>
-            <input
-              type="range"
-              className="helle-mac-slider"
-              aria-label={translate(locale, "settings.fontScale")}
-              min={limits.GERMAN_FONT_MIN_PX}
-              max={limits.GERMAN_FONT_MAX_PX}
-              value={settings.germanFontFloorPx}
-              onChange={(e) => onUpdate({ germanFontFloorPx: Number(e.target.value) })}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Group 3: i+1 AI Engine and macOS Keychain */}
-      <section className="helle-stack-xs">
-        <div className="helle-settings-group-title">{translate(locale, "settings.group.ai")}</div>
-        <div className="helle-settings-group">
-          <div className="helle-settings-row">
-            <span>{translate(locale, "settings.aiProvider")}</span>
-            <select
-              className="helle-mac-select"
-              aria-label={translate(locale, "settings.aiProvider")}
-              value={settings.aiMode}
-              onChange={(e) => {
-                const val = e.target.value;
-                if (
-                  val === "OFFLINE_COMPOSER" ||
-                  val === "LOCAL_OLLAMA" ||
-                  val === "MACOS_KEYCHAIN"
-                ) {
-                  onUpdate({ aiMode: val });
-                }
-              }}
+          <div className="helle-settings-header-actions">
+            <button
+              type="button"
+              className="helle-pill-btn"
+              data-primary="true"
+              data-testid="settings-done-btn"
+              onClick={onClose}
             >
-              <option value="OFFLINE_COMPOSER">{translate(locale, "settings.ai.offline")}</option>
-              <option value="LOCAL_OLLAMA">{translate(locale, "settings.ai.ollama")}</option>
-              <option value="MACOS_KEYCHAIN">{translate(locale, "settings.ai.keychain")}</option>
-            </select>
-          </div>
-
-          {settings.aiMode === "MACOS_KEYCHAIN" ? (
-            <div className="helle-settings-row-stack">
-              <div className="helle-row-wrap">
-                <SfIcon name="key" size={14} />
-                <input
-                  type="password"
-                  className="helle-mac-input"
-                  value={apiKeyDraft}
-                  onChange={(e) => setApiKeyDraft(e.target.value)}
-                  placeholder={
-                    hasKeychainKey
-                      ? translate(locale, "settings.keychain.saved")
-                      : translate(locale, "settings.keychain.placeholder")
-                  }
-                />
-                <button
-                  type="button"
-                  className="helle-pill-btn"
-                  data-primary="true"
-                  onClick={() => {
-                    onSaveKeychainKey(apiKeyDraft);
-                    setApiKeyDraft("");
-                  }}
-                >
-                  {translate(locale, "settings.keychain.save")}
-                </button>
-                {hasKeychainKey ? (
-                  <button type="button" className="helle-pill-btn" onClick={onClearKeychainKey}>
-                    {translate(locale, "settings.keychain.clear")}
-                  </button>
-                ) : null}
-              </div>
-            </div>
-          ) : null}
-        </div>
-      </section>
-
-      {/* Group 4: Local .apkg Import and CSV / Anki Export */}
-      <section className="helle-stack-xs">
-        <div className="helle-settings-group-title">{translate(locale, "settings.group.data")}</div>
-        <div className="helle-settings-group">
-          <div className="helle-settings-row-stack">
-            <span>{translate(locale, "settings.apkg.importLabel")}</span>
-            <input
-              type="file"
-              className="helle-file-input"
-              accept=".apkg,.zip"
-              onChange={(e) => void handleFileSelect(e)}
-            />
-            {apkgSummaryText ? (
-              <div className="helle-banner-ok helle-secondary-text">{apkgSummaryText}</div>
-            ) : null}
-          </div>
-
-          <div className="helle-settings-row">
-            <div className="helle-row-wrap">
-              <button type="button" className="helle-pill-btn" onClick={onExportCsv}>
-                <SfIcon name="tray.and.arrow.down" size={14} />
-                <span>{translate(locale, "settings.exportCsv")}</span>
-              </button>
-              <button type="button" className="helle-pill-btn" onClick={onExportAnki}>
-                <SfIcon name="tray.and.arrow.down" size={14} />
-                <span>{translate(locale, "settings.exportAnki")}</span>
-              </button>
-            </div>
-            <button type="button" className="helle-pill-btn" onClick={onOpenVoicePrefs}>
-              <SfIcon name="speaker.wave.2" size={14} />
-              <span>{translate(locale, "settings.openVoicePrefs")}</span>
+              {translate(locale, "settings.done")}
+            </button>
+            <button
+              type="button"
+              className="helle-icon-btn"
+              data-testid="settings-close-icon-btn"
+              aria-label={translate(locale, "settings.close")}
+              title={translate(locale, "settings.close")}
+              onClick={onClose}
+            >
+              <SfIcon name="xmark" size={14} />
             </button>
           </div>
         </div>
-      </section>
 
-      {/* Group 5: Application Version and GitHub Release Update Alerts */}
-      <section className="helle-stack-xs" data-testid="settings-version-section">
-        <div className="helle-settings-group-title">
-          {translate(locale, "settings.group.updates")}
-        </div>
-        <div className="helle-settings-group">
-          <div className="helle-settings-row-stack">
-            <div className="helle-row-between-wrap">
-              <strong data-testid="settings-installed-version">
-                {translate(locale, "settings.version.current", { version: appVersion })}
-              </strong>
-              <span className="helle-tag-chip">v{appVersion}</span>
+        <div className="helle-settings-body">
+          {/* Group 1: Source-Language Learning Profile (FR-QC vs EN-US) */}
+          <section className="helle-stack-xs">
+            <div className="helle-settings-group-title">
+              {translate(locale, "settings.group.l1Profile")}
             </div>
-            <span className="helle-secondary-text" data-testid="settings-update-status">
-              {translate(locale, updateStatus, {
-                current: appVersion,
-                latest: latestVersion,
-              })}
-            </span>
-          </div>
-
-          <div className="helle-settings-row">
-            <span>{translate(locale, "settings.updates.autoCheck")}</span>
-            <MacSwitch
-              checked={settings.autoCheckUpdates}
-              ariaLabel={translate(locale, "settings.updates.autoCheck")}
-              onChange={(next) => onUpdate({ autoCheckUpdates: next })}
-            />
-          </div>
-
-          <div className="helle-settings-row">
-            <div className="helle-row-wrap">
+            <div
+              className="helle-l1-profile-grid"
+              role="radiogroup"
+              aria-label={translate(locale, "settings.group.l1Profile")}
+            >
               <button
                 type="button"
-                className="helle-pill-btn"
-                data-testid="settings-check-updates-btn"
-                disabled={updateStatus === UPDATE_STATUS_CODES.CHECKING}
-                onClick={onCheckUpdates}
+                role="radio"
+                aria-checked={settings.uiLocale === "fr"}
+                className="helle-l1-profile-card"
+                onClick={() => onUpdate({ uiLocale: "fr" })}
               >
-                <span>
-                  {updateStatus === UPDATE_STATUS_CODES.CHECKING
-                    ? translate(locale, "settings.updates.checking")
-                    : translate(locale, "settings.updates.checkNow")}
+                <div className="helle-row-between">
+                  <strong className="helle-section-title">
+                    {translate(locale, "settings.l1.frTitle")}
+                  </strong>
+                  <span className="helle-tag-chip">{LOCALE_BADGE_CODE.fr}</span>
+                </div>
+                <span className="helle-secondary-text">
+                  {translate(locale, "settings.l1.frDesc")}
                 </span>
               </button>
+
               <button
                 type="button"
-                className="helle-pill-btn"
-                data-primary={updateStatus === UPDATE_STATUS_CODES.AVAILABLE ? "true" : undefined}
-                data-testid="settings-open-releases-btn"
-                onClick={onOpenReleaseDownload}
+                role="radio"
+                aria-checked={settings.uiLocale === "en"}
+                className="helle-l1-profile-card"
+                onClick={() => onUpdate({ uiLocale: "en" })}
               >
-                <SfIcon name="tray.and.arrow.down" size={14} />
-                <span>
-                  {updateStatus === UPDATE_STATUS_CODES.AVAILABLE
-                    ? translate(locale, "settings.updates.downloadCta", { version: latestVersion })
-                    : translate(locale, "settings.updates.openReleases")}
+                <div className="helle-row-between">
+                  <strong className="helle-section-title">
+                    {translate(locale, "settings.l1.enTitle")}
+                  </strong>
+                  <span className="helle-tag-chip">{LOCALE_BADGE_CODE.en}</span>
+                </div>
+                <span className="helle-secondary-text">
+                  {translate(locale, "settings.l1.enDesc")}
                 </span>
               </button>
             </div>
-          </div>
+          </section>
+
+          {/* Group 2: Appearance, Dyslexia Reading Surface, and Voice */}
+          <section className="helle-stack-xs">
+            <div className="helle-settings-group-title">
+              {translate(locale, "settings.group.appearance")}
+            </div>
+            <div className="helle-settings-group">
+              <div className="helle-settings-row">
+                <span>{translate(locale, "settings.theme")}</span>
+                <MacSegmentedControl
+                  ariaLabel={translate(locale, "settings.theme")}
+                  value={settings.theme}
+                  options={[
+                    { value: "paper-light", label: translate(locale, "settings.theme.light") },
+                    { value: "slate-dark", label: translate(locale, "settings.theme.dark") },
+                  ]}
+                  onChange={(next) => onUpdate({ theme: next })}
+                />
+              </div>
+
+              <div className="helle-settings-row">
+                <span>{translate(locale, "settings.zeroTranslation")}</span>
+                <MacSwitch
+                  checked={settings.zeroTranslationMode}
+                  ariaLabel={translate(locale, "settings.zeroTranslation")}
+                  onChange={(next) => onUpdate({ zeroTranslationMode: next })}
+                />
+              </div>
+
+              <div className="helle-settings-row">
+                <span>{translate(locale, "settings.syllableDots")}</span>
+                <MacSwitch
+                  checked={settings.showSyllableDots}
+                  ariaLabel={translate(locale, "settings.syllableDots")}
+                  onChange={(next) => onUpdate({ showSyllableDots: next })}
+                />
+              </div>
+
+              <div className="helle-settings-row">
+                <span>{translate(locale, "settings.vowelLength")}</span>
+                <MacSwitch
+                  checked={settings.showVowelLength}
+                  ariaLabel={translate(locale, "settings.vowelLength")}
+                  onChange={(next) => onUpdate({ showVowelLength: next })}
+                />
+              </div>
+
+              <div className="helle-settings-row">
+                <span>{translate(locale, "settings.audioSpeed")}</span>
+                <MacSegmentedControl
+                  ariaLabel={translate(locale, "settings.audioSpeed")}
+                  value={settings.audioSpeed === 1.0 ? "1.0" : "0.8"}
+                  options={[
+                    { value: "1.0", label: translate(locale, "toolbar.audio.normal") },
+                    { value: "0.8", label: translate(locale, "toolbar.audio.slow") },
+                  ]}
+                  onChange={(next) => onUpdate({ audioSpeed: next === "0.8" ? 0.8 : 1.0 })}
+                />
+              </div>
+
+              <div className="helle-settings-row-stack">
+                <div className="helle-row-between">
+                  <span>{translate(locale, "settings.glassOpacity")}</span>
+                  <span className="helle-meta-caption">{settings.glassOpacityPercent} %</span>
+                </div>
+                <input
+                  type="range"
+                  className="helle-mac-slider"
+                  aria-label={translate(locale, "settings.glassOpacity")}
+                  min={limits.GLASS_OPACITY_MIN}
+                  max={limits.GLASS_OPACITY_MAX}
+                  value={settings.glassOpacityPercent}
+                  onChange={(e) => onUpdate({ glassOpacityPercent: Number(e.target.value) })}
+                />
+              </div>
+
+              <div className="helle-settings-row-stack">
+                <div className="helle-row-between">
+                  <span>{translate(locale, "settings.fontScale")}</span>
+                  <span className="helle-meta-caption">{settings.germanFontFloorPx} px</span>
+                </div>
+                <input
+                  type="range"
+                  className="helle-mac-slider"
+                  aria-label={translate(locale, "settings.fontScale")}
+                  min={limits.GERMAN_FONT_MIN_PX}
+                  max={limits.GERMAN_FONT_MAX_PX}
+                  value={settings.germanFontFloorPx}
+                  onChange={(e) => onUpdate({ germanFontFloorPx: Number(e.target.value) })}
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* Group 3: i+1 AI Engine and macOS Keychain */}
+          <section className="helle-stack-xs">
+            <div className="helle-settings-group-title">
+              {translate(locale, "settings.group.ai")}
+            </div>
+            <div className="helle-settings-group">
+              <div className="helle-settings-row">
+                <span>{translate(locale, "settings.aiProvider")}</span>
+                <select
+                  className="helle-mac-select"
+                  aria-label={translate(locale, "settings.aiProvider")}
+                  value={settings.aiMode}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (
+                      val === "OFFLINE_COMPOSER" ||
+                      val === "LOCAL_OLLAMA" ||
+                      val === "MACOS_KEYCHAIN"
+                    ) {
+                      onUpdate({ aiMode: val });
+                    }
+                  }}
+                >
+                  <option value="OFFLINE_COMPOSER">
+                    {translate(locale, "settings.ai.offline")}
+                  </option>
+                  <option value="LOCAL_OLLAMA">{translate(locale, "settings.ai.ollama")}</option>
+                  <option value="MACOS_KEYCHAIN">
+                    {translate(locale, "settings.ai.keychain")}
+                  </option>
+                </select>
+              </div>
+
+              {settings.aiMode === "MACOS_KEYCHAIN" ? (
+                <div className="helle-settings-row-stack">
+                  <div className="helle-row-wrap">
+                    <SfIcon name="key" size={14} />
+                    <input
+                      type="password"
+                      className="helle-mac-input"
+                      value={apiKeyDraft}
+                      onChange={(e) => setApiKeyDraft(e.target.value)}
+                      placeholder={
+                        hasKeychainKey
+                          ? translate(locale, "settings.keychain.saved")
+                          : translate(locale, "settings.keychain.placeholder")
+                      }
+                    />
+                    <button
+                      type="button"
+                      className="helle-pill-btn"
+                      data-primary="true"
+                      onClick={() => {
+                        onSaveKeychainKey(apiKeyDraft);
+                        setApiKeyDraft("");
+                      }}
+                    >
+                      {translate(locale, "settings.keychain.save")}
+                    </button>
+                    {hasKeychainKey ? (
+                      <button type="button" className="helle-pill-btn" onClick={onClearKeychainKey}>
+                        {translate(locale, "settings.keychain.clear")}
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          </section>
+
+          {/* Group 4: Local .apkg Import and CSV / Anki Export */}
+          <section className="helle-stack-xs">
+            <div className="helle-settings-group-title">
+              {translate(locale, "settings.group.data")}
+            </div>
+            <div className="helle-settings-group">
+              <div className="helle-settings-row-stack">
+                <span>{translate(locale, "settings.apkg.importLabel")}</span>
+                <input
+                  type="file"
+                  className="helle-file-input"
+                  accept=".apkg,.zip"
+                  onChange={(e) => void handleFileSelect(e)}
+                />
+                {apkgSummaryText ? (
+                  <div className="helle-banner-ok helle-secondary-text">{apkgSummaryText}</div>
+                ) : null}
+              </div>
+
+              <div className="helle-settings-row">
+                <div className="helle-row-wrap">
+                  <button type="button" className="helle-pill-btn" onClick={onExportCsv}>
+                    <SfIcon name="tray.and.arrow.down" size={14} />
+                    <span>{translate(locale, "settings.exportCsv")}</span>
+                  </button>
+                  <button type="button" className="helle-pill-btn" onClick={onExportAnki}>
+                    <SfIcon name="tray.and.arrow.down" size={14} />
+                    <span>{translate(locale, "settings.exportAnki")}</span>
+                  </button>
+                </div>
+                <button type="button" className="helle-pill-btn" onClick={onOpenVoicePrefs}>
+                  <SfIcon name="speaker.wave.2" size={14} />
+                  <span>{translate(locale, "settings.openVoicePrefs")}</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* Group 5: Application Version and GitHub Release Update Alerts */}
+          <section className="helle-stack-xs" data-testid="settings-version-section">
+            <div className="helle-settings-group-title">
+              {translate(locale, "settings.group.updates")}
+            </div>
+            <div className="helle-settings-group">
+              <div className="helle-settings-row-stack">
+                <div className="helle-row-between-wrap">
+                  <strong data-testid="settings-installed-version">
+                    {translate(locale, "settings.version.current", { version: appVersion })}
+                  </strong>
+                  <span className="helle-tag-chip">v{appVersion}</span>
+                </div>
+                <span className="helle-secondary-text" data-testid="settings-update-status">
+                  {translate(locale, updateStatus, {
+                    current: appVersion,
+                    latest: latestVersion,
+                  })}
+                </span>
+              </div>
+
+              <div className="helle-settings-row">
+                <span>{translate(locale, "settings.updates.autoCheck")}</span>
+                <MacSwitch
+                  checked={settings.autoCheckUpdates}
+                  ariaLabel={translate(locale, "settings.updates.autoCheck")}
+                  onChange={(next) => onUpdate({ autoCheckUpdates: next })}
+                />
+              </div>
+
+              <div className="helle-settings-row">
+                <div className="helle-row-wrap">
+                  <button
+                    type="button"
+                    className="helle-pill-btn"
+                    data-testid="settings-check-updates-btn"
+                    disabled={updateStatus === UPDATE_STATUS_CODES.CHECKING}
+                    onClick={onCheckUpdates}
+                  >
+                    <span>
+                      {updateStatus === UPDATE_STATUS_CODES.CHECKING
+                        ? translate(locale, "settings.updates.checking")
+                        : translate(locale, "settings.updates.checkNow")}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className="helle-pill-btn"
+                    data-primary={
+                      updateStatus === UPDATE_STATUS_CODES.AVAILABLE ? "true" : undefined
+                    }
+                    data-testid="settings-open-releases-btn"
+                    onClick={onOpenReleaseDownload}
+                  >
+                    <SfIcon name="tray.and.arrow.down" size={14} />
+                    <span>
+                      {updateStatus === UPDATE_STATUS_CODES.AVAILABLE
+                        ? translate(locale, "settings.updates.downloadCta", {
+                            version: latestVersion,
+                          })
+                        : translate(locale, "settings.updates.openReleases")}
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

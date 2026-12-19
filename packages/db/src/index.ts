@@ -29,6 +29,12 @@ export const SETTINGS_LIMITS = {
   GERMAN_FONT_MIN_PX: 16,
   GERMAN_FONT_MAX_PX: 22,
   GERMAN_FONT_DEFAULT_PX: 17,
+  SIDEBAR_WIDTH_MIN_PX: 200,
+  SIDEBAR_WIDTH_MAX_PX: 360,
+  SIDEBAR_WIDTH_DEFAULT_PX: 244,
+  INSPECTOR_WIDTH_MIN_PX: 300,
+  INSPECTOR_WIDTH_MAX_PX: 520,
+  INSPECTOR_WIDTH_DEFAULT_PX: 372,
 } as const;
 
 export type AiProviderMode = "OFFLINE_COMPOSER" | "LOCAL_OLLAMA" | "MACOS_KEYCHAIN";
@@ -69,6 +75,10 @@ export interface LearnerSettings {
   zeroTranslationMode: boolean;
   autoCheckUpdates: boolean;
   dismissedUpdateVersion: string;
+  sidebarOpen: boolean;
+  inspectorOpen: boolean;
+  sidebarWidthPx: number;
+  inspectorWidthPx: number;
 }
 
 export interface HelleDatabaseSnapshot {
@@ -108,6 +118,10 @@ export const DEFAULT_SETTINGS: LearnerSettings = {
   zeroTranslationMode: true,
   autoCheckUpdates: true,
   dismissedUpdateVersion: "",
+  sidebarOpen: true,
+  inspectorOpen: true,
+  sidebarWidthPx: SETTINGS_LIMITS.SIDEBAR_WIDTH_DEFAULT_PX,
+  inspectorWidthPx: SETTINGS_LIMITS.INSPECTOR_WIDTH_DEFAULT_PX,
 };
 
 const FsrsCardRecordSchema = z.object({
@@ -164,6 +178,18 @@ const PartialSettingsSchema = z.object({
   zeroTranslationMode: z.boolean().optional(),
   autoCheckUpdates: z.boolean().optional(),
   dismissedUpdateVersion: z.string().optional(),
+  sidebarOpen: z.boolean().optional(),
+  inspectorOpen: z.boolean().optional(),
+  sidebarWidthPx: z
+    .number()
+    .min(SETTINGS_LIMITS.SIDEBAR_WIDTH_MIN_PX)
+    .max(SETTINGS_LIMITS.SIDEBAR_WIDTH_MAX_PX)
+    .optional(),
+  inspectorWidthPx: z
+    .number()
+    .min(SETTINGS_LIMITS.INSPECTOR_WIDTH_MIN_PX)
+    .max(SETTINGS_LIMITS.INSPECTOR_WIDTH_MAX_PX)
+    .optional(),
 });
 
 const RawSnapshotSchema = z.object({
@@ -231,6 +257,12 @@ export function parseValidatedSnapshot(rawJson: string): HelleDatabaseSnapshot |
       autoCheckUpdates: rawSettings.autoCheckUpdates ?? DEFAULT_SETTINGS.autoCheckUpdates,
       dismissedUpdateVersion:
         rawSettings.dismissedUpdateVersion ?? DEFAULT_SETTINGS.dismissedUpdateVersion,
+      sidebarOpen: rawSettings.sidebarOpen ?? DEFAULT_SETTINGS.sidebarOpen,
+      inspectorOpen: rawSettings.inspectorOpen ?? DEFAULT_SETTINGS.inspectorOpen,
+      sidebarWidthPx: Math.round(rawSettings.sidebarWidthPx ?? DEFAULT_SETTINGS.sidebarWidthPx),
+      inspectorWidthPx: Math.round(
+        rawSettings.inspectorWidthPx ?? DEFAULT_SETTINGS.inspectorWidthPx,
+      ),
     };
     const cleanedCards: Record<string, FsrsCardRecord> = {};
     for (const [k, v] of Object.entries(parsed.data.cards ?? {})) {

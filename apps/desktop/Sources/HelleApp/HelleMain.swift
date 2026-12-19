@@ -31,11 +31,11 @@ final class HelleAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate 
             config.setURLSchemeHandler(HelleAssetSchemeHandler(rootDirectory: webRoot), forURLScheme: "helle")
         }
 
-        let createdWebView = WKWebView(frame: WindowGeometry.initialRect, configuration: config)
+        let createdWebView = HelleInteractiveWebView(frame: WindowGeometry.initialRect, configuration: config)
         createdWebView.autoresizingMask = [.width, .height]
         createdWebView.setValue(false, forKey: "drawsBackground")
 
-        let createdWindow = NSWindow(
+        let createdWindow = HelleMainWindow(
             contentRect: WindowGeometry.initialRect,
             styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
             backing: .buffered,

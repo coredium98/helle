@@ -49,6 +49,7 @@ export function MagneticTreeView({
   const rootAnchorRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
   const nodeRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const pinchDeltaRef = useRef(0);
   const [branches, setBranches] = useState<readonly MeasuredBranchPath[]>([]);
 
   const orderedDerivatives: readonly DerivedVerb[] = useMemo(
@@ -130,6 +131,30 @@ export function MagneticTreeView({
       window.removeEventListener("resize", recomputeBranches);
     };
   }, [recomputeBranches, activeRoot.id]);
+
+  // Support macOS trackpad pinch-to-zoom (ctrlKey wheel) and Cmd+scroll zoom on the tree canvas
+  useEffect(() => {
+    const stageEl = stageRef.current;
+    if (!stageEl) return;
+
+    const onWheel = (ev: WheelEvent): void => {
+      if (!ev.ctrlKey && !ev.metaKey) return;
+      ev.preventDefault();
+      pinchDeltaRef.current += ev.deltaY;
+      if (pinchDeltaRef.current <= -28) {
+        pinchDeltaRef.current = 0;
+        onChangeZoom(zoomStep === 90 ? 100 : 115);
+      } else if (pinchDeltaRef.current >= 28) {
+        pinchDeltaRef.current = 0;
+        onChangeZoom(zoomStep === 115 ? 100 : 90);
+      }
+    };
+
+    stageEl.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      stageEl.removeEventListener("wheel", onWheel);
+    };
+  }, [onChangeZoom, zoomStep]);
 
   const zoomClass =
     zoomStep === 90

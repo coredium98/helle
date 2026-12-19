@@ -111,6 +111,57 @@ export function syncNativeWindowChrome(options: {
   postNativeBridgeAction("syncAppearance", options);
 }
 
+export interface TitlebarHitRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+const TITLEBAR_DRAG_BAND_HEIGHT_PX = 52;
+const TITLEBAR_INTERACTIVE_SELECTOR = [
+  "button",
+  "input",
+  "select",
+  "textarea",
+  "a[href]",
+  '[role="button"]',
+  '[role="separator"]',
+  ".helle-glass-capsule",
+  ".helle-settings-sheet",
+  ".helle-spotlight-sheet",
+].join(", ");
+
+export function syncNativeTitlebarHitRegions(
+  dragBandHeight = TITLEBAR_DRAG_BAND_HEIGHT_PX,
+): TitlebarHitRect[] {
+  if (typeof document === "undefined") return [];
+  const elements = document.querySelectorAll<HTMLElement>(TITLEBAR_INTERACTIVE_SELECTOR);
+  const interactiveRects: TitlebarHitRect[] = [];
+
+  for (const el of elements) {
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) continue;
+    if (rect.top >= dragBandHeight + 4 || rect.bottom <= 0) continue;
+    interactiveRects.push({
+      x: Math.round(rect.left),
+      y: Math.round(rect.top),
+      width: Math.round(rect.width),
+      height: Math.round(rect.height),
+    });
+  }
+
+  postNativeBridgeAction("syncTitlebarHitRegions", {
+    dragBandHeight,
+    interactiveRects,
+  });
+  return interactiveRects;
+}
+
+export function requestNativeWindowClose(): boolean {
+  return postNativeBridgeAction("performWindowClose");
+}
+
 export function triggerNativeWindowDrag(isDoubleClick = false): void {
   postNativeBridgeAction(isDoubleClick ? "zoomWindow" : "beginWindowDrag");
 }

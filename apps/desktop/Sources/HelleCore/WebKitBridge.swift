@@ -4,6 +4,91 @@ import Foundation
 import UniformTypeIdentifiers
 import WebKit
 
+/// WKWebView subclass enabling first-click activation on unfocused macOS windows (Finder / Safari behavior).
+public final class HelleInteractiveWebView: WKWebView {
+    override public func acceptsFirstMouse(for event: NSEvent?) -> Bool {
+        true
+    }
+}
+
+/// Primary macOS window that intercepts synchronous `.leftMouseDown` events on empty titlebar/toolbar regions
+/// before WebKit's out-of-process subviews swallow them, delegating directly to AppKit's Window Server drag
+/// and respecting the user's macOS System Settings double-click preference (`AppleActionOnDoubleClick`).
+public final class HelleMainWindow: NSWindow {
+    public var titlebarDragBandHeight: CGFloat = 52
+    public var titlebarInteractiveRects: [CGRect] = []
+
+    public func shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint) -> Bool {
+        if styleMask.contains(.fullScreen) {
+            return false
+        }
+
+        let referenceSize = contentView?.bounds.size ?? frame.size
+        let width = referenceSize.width
+        let height = referenceSize.height
+        guard width > 40, height > 40 else { return false }
+
+        let x = locationInWindow.x
+        let topY = height - locationInWindow.y
+
+        // Preserve outer 5pt resize borders so native top/left/right window edge resizing always works
+        if topY <= 5 || x <= 5 || x >= width - 5 {
+            return false
+        }
+
+        if topY > titlebarDragBandHeight {
+            return false
+        }
+
+        // Never intercept native macOS Close / Minimize / Zoom traffic-light buttons
+        for kind: NSWindow.ButtonType in [.closeButton, .miniaturizeButton, .zoomButton] {
+            if let btn = standardWindowButton(kind), let superv = btn.superview {
+                let rectInWindow = superv.convert(btn.frame, to: nil).insetBy(dx: -4, dy: -4)
+                if rectInWindow.contains(locationInWindow) {
+                    return false
+                }
+            }
+        }
+        if x < 76 && topY < 36 {
+            return false
+        }
+
+        let topPoint = CGPoint(x: x, y: topY)
+        for rect in titlebarInteractiveRects {
+            if rect.insetBy(dx: -2, dy: -2).contains(topPoint) {
+                return false
+            }
+        }
+
+        return true
+    }
+
+    public func performTitlebarDoubleClickAction() {
+        let action = UserDefaults.standard.string(forKey: "AppleActionOnDoubleClick") ?? "Maximize"
+        if action == "None" {
+            return
+        }
+        if action == "Minimize" {
+            performMiniaturize(nil)
+            return
+        }
+        performZoom(nil)
+    }
+
+    override public func sendEvent(_ event: NSEvent) {
+        if event.type == .leftMouseDown,
+           shouldInterceptTitlebarMouseDown(locationInWindow: event.locationInWindow) {
+            if event.clickCount >= 2 {
+                performTitlebarDoubleClickAction()
+                return
+            }
+            performDrag(with: event)
+            return
+        }
+        super.sendEvent(event)
+    }
+}
+
 /// Serves bundled Vite ES modules over `helle://app/...` without `file://` CORS failures or open TCP ports.
 public final class HelleAssetSchemeHandler: NSObject, WKURLSchemeHandler {
     private let rootDirectory: URL
@@ -258,12 +343,34 @@ public final class HelleBridgeCoordinator: NSObject, WKScriptMessageHandler, AVS
             if let locale = payload["locale"] as? String {
                 onLocaleChanged?(locale)
             }
+        case "syncTitlebarHitRegions":
+            guard let payload = body["payload"] as? [String: Any],
+                  let mainWindow = attachedWindow as? HelleMainWindow else {
+                return
+            }
+            if let bandHeight = payload["dragBandHeight"] as? Double, bandHeight > 0 {
+                mainWindow.titlebarDragBandHeight = CGFloat(bandHeight)
+            }
+            if let rawRects = payload["interactiveRects"] as? [[String: Any]] {
+                mainWindow.titlebarInteractiveRects = rawRects.compactMap { item in
+                    guard let x = item["x"] as? Double,
+                          let y = item["y"] as? Double,
+                          let w = item["width"] as? Double,
+                          let h = item["height"] as? Double else {
+                        return nil
+                    }
+                    return CGRect(x: x, y: y, width: w, height: h)
+                }
+            }
+        case "performWindowClose":
+            attachedWindow?.performClose(nil)
         case "beginWindowDrag":
             if let event = NSApp.currentEvent {
                 attachedWindow?.performDrag(with: event)
             }
         case "zoomWindow":
-            attachedWindow?.performZoom(nil)
+            (attachedWindow as? HelleMainWindow)?.performTitlebarDoubleClickAction()
+                ?? attachedWindow?.performZoom(nil)
         default:
             break
         }
@@ -383,6 +490,8 @@ public enum HelleMenuBuilder {
         // 5. Window Menu
         let winItem = NSMenuItem()
         let winMenu = NSMenu(title: isFr ? "Fenêtre" : "Window")
+        winMenu.addItem(cmd(isFr ? "Fermer" : "Close", "w", [.command], "closeOrDismiss"))
+        winMenu.addItem(.separator())
         winMenu.addItem(withTitle: isFr ? "Placer dans le Dock" : "Minimize", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
         winMenu.addItem(withTitle: isFr ? "Réduire/agrandir" : "Zoom", action: #selector(NSWindow.performZoom(_:)), keyEquivalent: "")
         winItem.submenu = winMenu

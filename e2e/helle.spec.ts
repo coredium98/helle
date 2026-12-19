@@ -225,12 +225,12 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
     await expect(inspector).toContainText("schließt");
     await expect(inspector).not.toContainText("weißt");
 
-    // Switch L1 profile in dedicated Settings section (Right Inspector auto-collapses!) and execute a real unintercepted GitHub Releases update check
+    // Open Settings modal sheet over live workspace, run real GitHub Releases update check, switch L1 profile, and verify effortless exit paths (X icon, Escape, backdrop click)
     await page
       .locator("aside.helle-sidebar")
       .getByRole("button", { name: /Réglages/i })
       .click();
-    await expect(page.locator("div.helle-window")).toHaveAttribute("data-inspector", "collapsed");
+    await expect(page.getByTestId("settings-modal-sheet")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Réglages Helle" })).toBeVisible();
     await expect(page.getByTestId("settings-installed-version")).toContainText(
       `Helle v${EXPECTED_VERSION}`,
@@ -246,6 +246,52 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
       `Installed version: Helle v${EXPECTED_VERSION}`,
     );
     await expect(page.getByTestId("settings-open-releases-btn")).toBeVisible();
+
+    // Exit Path 1: Close via top-right X button
+    await page.getByTestId("settings-close-icon-btn").click();
+    await expect(page.getByTestId("settings-modal-sheet")).toHaveCount(0);
+
+    // Exit Path 2: Reopen via Cmd+, and exit via Escape
+    await page.keyboard.press("Control+,");
+    await expect(page.getByTestId("settings-modal-sheet")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("settings-modal-sheet")).toHaveCount(0);
+
+    // Exit Path 3: Reopen via toolbar gear icon and exit by clicking outside on backdrop
+    await toolbar.getByRole("button", { name: /Settings/i }).click();
+    await expect(page.getByTestId("settings-modal-sheet")).toBeVisible();
+    await page.mouse.click(24, 24);
+    await expect(page.getByTestId("settings-modal-sheet")).toHaveCount(0);
+
+    // Verify mouse-resizable Split-View dividers on both Sidebar and Right Inspector
+    const sidebarHandle = page.getByTestId("sidebar-resize-handle");
+    const inspectorHandle = page.getByTestId("inspector-resize-handle");
+    const sHandleBox = await sidebarHandle.boundingBox();
+    const iHandleBox = await inspectorHandle.boundingBox();
+    if (!sHandleBox || !iHandleBox) {
+      throw new Error("Expected sidebar and inspector split-view resize handles");
+    }
+
+    await page.mouse.move(sHandleBox.x + 4, 300);
+    await page.mouse.down();
+    await page.mouse.move(296, 300);
+    await page.mouse.up();
+    const resizedSidebar = await sidebar.boundingBox();
+    expect(Math.abs((resizedSidebar?.width ?? 0) - 296)).toBeLessThanOrEqual(3);
+
+    const vpWidth = page.viewportSize()?.width ?? 1280;
+    await page.mouse.move(iHandleBox.x + 4, 300);
+    await page.mouse.down();
+    await page.mouse.move(vpWidth - 416, 300);
+    await page.mouse.up();
+    const resizedInspector = await inspector.boundingBox();
+    expect(Math.abs((resizedInspector?.width ?? 0) - 416)).toBeLessThanOrEqual(3);
+
+    // Double-click split handles to reset back to default macOS column widths (244px and 372px)
+    await page.getByTestId("sidebar-resize-handle").dblclick();
+    await page.getByTestId("inspector-resize-handle").dblclick();
+    expect(Math.abs(((await sidebar.boundingBox())?.width ?? 0) - 244)).toBeLessThanOrEqual(2);
+    expect(Math.abs(((await inspector.boundingBox())?.width ?? 0) - 372)).toBeLessThanOrEqual(2);
 
     // Return to Visual Reference -> Verb Tree & Matrix -> bekommen and verify US English false-friend & Germanic cognate bridge
     await page

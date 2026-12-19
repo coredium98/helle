@@ -172,6 +172,10 @@ select {
   font-style: normal;
 }
 
+button {
+  user-select: none;
+}
+
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
@@ -180,10 +184,14 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-/* macOS 27 3-Column Split View Anatomy (1pt hairline dividers) */
+/* macOS 27 3-Column Split View Anatomy (1pt hairline dividers + mouse-resizable handles) */
 .helle-window {
+  position: relative;
   display: grid;
-  grid-template-columns: var(--sidebar-w, 244px) minmax(0, 1fr) var(--inspector-w, 372px);
+  grid-template-columns:
+    var(--sidebar-w, var(--sidebar-open-w, 244px))
+    minmax(0, 1fr)
+    var(--inspector-w, var(--inspector-open-w, 372px));
   height: 100vh;
   width: 100vw;
   background: var(--canvas-bg);
@@ -195,6 +203,48 @@ select:focus-visible {
 
 .helle-window[data-inspector="collapsed"] {
   --inspector-w: 0px;
+}
+
+.helle-split-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  z-index: 25;
+  cursor: col-resize;
+  user-select: none;
+  background: transparent;
+}
+
+.helle-split-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 2px;
+  background: transparent;
+  transition: background-color 120ms ease;
+}
+
+.helle-split-handle:hover::after,
+.helle-split-handle:focus-visible::after,
+.helle-split-handle[data-dragging="true"]::after {
+  background: var(--accent-macos);
+}
+
+.helle-split-handle[data-edge="sidebar"] {
+  left: calc(var(--sidebar-open-w, 244px) - 4px);
+}
+
+.helle-split-handle[data-edge="inspector"] {
+  right: calc(var(--inspector-open-w, 372px) - 4px);
+}
+
+html[data-resizing="col"],
+html[data-resizing="col"] * {
+  cursor: col-resize !important;
+  user-select: none !important;
 }
 
 /* Leading Floating Liquid Glass Sidebar */
@@ -497,6 +547,7 @@ select:focus-visible {
   overflow-x: clip;
   padding: 20px 24px 36px;
   background: var(--canvas-bg);
+  user-select: text;
 }
 
 /* Trailing 1pt Inspector Split Pane (Apple Pages / Dictionary anatomy) */
@@ -522,6 +573,7 @@ select:focus-visible {
   gap: 8px;
   border-bottom: 1px solid var(--divider-hairline);
   flex-shrink: 0;
+  user-select: none;
 }
 
 .helle-inspector-topbar-title {
@@ -538,6 +590,7 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  user-select: text;
 }
 
 .helle-inspector-section {
@@ -1874,8 +1927,8 @@ select:focus-visible {
 }
 
 .helle-settings-sheet {
-  width: min(540px, 94vw);
-  max-height: 86vh;
+  width: min(680px, 94vw);
+  max-height: min(85vh, 780px);
   background: var(--canvas-elevated);
   border-radius: 14px;
   box-shadow: var(--modal-shadow);
@@ -1885,20 +1938,29 @@ select:focus-visible {
 }
 
 .helle-settings-header {
-  padding: 13px 18px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--divider-hairline);
   background: var(--surface-card);
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.helle-settings-header-actions {
+  display: flex;
   align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .helle-settings-body {
-  padding: 16px 18px 20px;
+  padding: 16px 18px 22px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .helle-settings-group-title {
@@ -2288,7 +2350,8 @@ select:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
   .helle-stem-spine-col,
-  .helle-true-tree-connector {
+  .helle-true-tree-connector,
+  .helle-split-handle {
     display: none;
   }
 }
