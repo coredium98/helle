@@ -1,0 +1,20 @@
+{
+  "name": "@helle/language-core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@helle/i18n": "workspace:*"
+  },
+  "devDependencies": {
+    "@helle/eslint-config": "workspace:*",
+    "@helle/tsconfig": "workspace:*"
+  }
+}

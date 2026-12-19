@@ -5,19 +5,46 @@ export default defineConfig({
   base: "./",
   plugins: [react()],
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes("/node_modules/react/") || id.includes("/node_modules/react-dom/")) {
-            return "react-vendor";
-          }
-          if (id.includes("/packages/corpus/")) {
-            return "helle-corpus";
-          }
-          if (id.includes("/packages/learning-engine/")) {
-            return "helle-engine";
-          }
-          return undefined;
+        codeSplitting: {
+          groups: [
+            {
+              name: "react-vendor",
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              priority: 50,
+            },
+            {
+              name: "schema-vendor",
+              test: /node_modules[\\/](zod|ts-fsrs|fflate)[\\/]/,
+              priority: 40,
+            },
+            {
+              name: "helle-foundation",
+              test: /(packages[\\/]i18n|shared)[\\/]/,
+              priority: 35,
+            },
+            {
+              name: "helle-pack-de-verbs",
+              test: /packages[\\/]corpus[\\/]src[\\/]verbs[\\/]/,
+              priority: 30,
+            },
+            {
+              name: "helle-pack-de-course",
+              test: /packages[\\/]corpus[\\/]src[\\/](grammar-chapters-|guided-course|berlin-dialogues)/,
+              priority: 25,
+            },
+            {
+              name: "helle-pack-de-lexicon",
+              test: /packages[\\/]corpus[\\/]/,
+              priority: 20,
+            },
+            {
+              name: "helle-engine",
+              test: /packages[\\/](learning-engine|language-core|db|importer-apkg)[\\/]/,
+              priority: 10,
+            },
+          ],
         },
       },
     },

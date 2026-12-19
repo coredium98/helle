@@ -15,6 +15,7 @@
     "@helle/db": "workspace:*",
     "@helle/i18n": "workspace:*",
     "@helle/importer-apkg": "workspace:*",
+    "@helle/language-core": "workspace:*",
     "@helle/learning-engine": "workspace:*",
     "react": "^19.0.0",
     "zod": "^4.6.7"

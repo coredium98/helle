@@ -109,7 +109,7 @@ export type ProductionTierCode = (typeof PRODUCTION_TIER_CODES)[keyof typeof PRO
 
 import { HELLE_DEFAULTS } from "./shared-config";
 
-export const HELLE_APP_VERSION = "1.6.0" as const;
+export const HELLE_APP_VERSION = "1.7.0" as const;
 export const HELLE_RELEASES_URL = HELLE_DEFAULTS.app.releasesUrl;
 export const HELLE_LATEST_RELEASE_API_URL = HELLE_DEFAULTS.app.latestReleaseApiUrl;
 

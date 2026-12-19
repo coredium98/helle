@@ -75,6 +75,8 @@
     "latencyEmaPrevWeight": 0.7,
     "latencyEmaNewWeight": 0.3,
     "tier2StabilityThresholdDays": 2,
+    "knownStabilityThresholdDays": 3,
+    "ankiKnownStabilityThresholdDays": 7,
     "tier3StabilityThresholdDays": 14,
     "slowFluencyStabilityFloorDays": 5,
     "defaultCalibrationDifficulty": 4.2,
