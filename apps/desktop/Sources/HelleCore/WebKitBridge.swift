@@ -42,6 +42,7 @@ public final class HelleMainWindow: NSWindow {
         titlebarAppearsTransparent = true
         isMovable = true
         isMovableByWindowBackground = false
+        isReleasedWhenClosed = false
         collectionBehavior.insert(.fullScreenPrimary)
         self.minSize = minSize
         if let autosaveName {

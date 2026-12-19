@@ -25,7 +25,7 @@ private final class MenuTargetReceiver: NSObject {
     @objc func handleMenu(_ sender: Any?) {}
 }
 
-@Suite("HelleCore SQLite persistence, German voice audit, and menu localization")
+@Suite("HelleCore SQLite persistence, German voice audit, and menu localization", .serialized)
 struct HelleCoreTests {
     @Test("SnapshotStore persists and reloads learner state atomically in SQLite3")
     func snapshotSqlitePersistenceRoundtrip() throws {
@@ -244,6 +244,7 @@ struct HelleCoreTests {
         #expect(HelleMainWindow.resolveDoubleClickAction(applePreference: "Minimize") == .minimize)
         #expect(HelleMainWindow.resolveDoubleClickAction(applePreference: "None") == .none)
 
+        window.contentView = nil
         window.close()
     }
 }
