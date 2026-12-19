@@ -36,6 +36,16 @@ const FEATURE_PACKAGES = new Set([
   "@helle/feature-fluency",
 ]);
 
+const FORBIDDEN_MOCK_PATTERNS: ReadonlyArray<{ pattern: RegExp; label: string }> = [
+  { pattern: /\bvi\.(mock|fn|spyOn|stubGlobal|hoisted)\s*\(/, label: "Vitest mock/spy API" },
+  { pattern: /\bjest\.(mock|fn|spyOn)\s*\(/, label: "Jest mock/spy API" },
+  { pattern: /\b(page|context)\.route\s*\(/, label: "Playwright network route mock" },
+  { pattern: /\broute\.fulfill\s*\(/, label: "Playwright mocked route fulfillment" },
+  { pattern: /\bfetchImpl\b/, label: "Mock fetch injection hook (fetchImpl)" },
+  { pattern: /\bcreateMemoryDriver\b/, label: "Fake in-memory persistence driver" },
+  { pattern: /from\s+["'](msw|nock|sinon)["']/, label: "Mocking library import" },
+];
+
 const violations: string[] = [];
 
 function walk(dir: string): string[] {
@@ -94,6 +104,15 @@ for (const file of files) {
       violations.push(
         `${rel}:${idx + 1}: inline style={{...}} detected; move styling to @helle/ui tokens.css classes`,
       );
+    }
+    if (ext === ".ts" || ext === ".tsx" || ext === ".swift") {
+      for (const rule of FORBIDDEN_MOCK_PATTERNS) {
+        if (rule.pattern.test(line)) {
+          violations.push(
+            `${rel}:${idx + 1}: forbidden mock construct (${rule.label}); test against real engines only`,
+          );
+        }
+      }
     }
   });
 
@@ -175,5 +194,5 @@ if (violations.length > 0) {
 }
 
 console.log(
-  `Verified ${files.length} files: 0 dash violations, 0 inline styles, 0 boundary leaks, thin host shells OK (web=${webShellLoc} LOC).`,
+  `Verified ${files.length} files: 0 dash violations, 0 inline styles, 0 mocks, 0 boundary leaks, thin host shells OK (web=${webShellLoc} LOC).`,
 );

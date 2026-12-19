@@ -1,6 +1,11 @@
+import AppKit
 import Foundation
 import Testing
 @testable import HelleCore
+
+private final class MenuTargetReceiver: NSObject {
+    @objc func handleMenu(_ sender: Any?) {}
+}
 
 @Suite("HelleCore SQLite persistence, German voice audit, and menu localization")
 struct HelleCoreTests {
@@ -38,5 +43,39 @@ struct HelleCoreTests {
     func voiceInspectorAudit() {
         let audit = GermanVoiceInspector.auditInstalledVoices()
         #expect(!audit.activeVoiceName.isEmpty)
+    }
+
+    @MainActor
+    @Test("HelleMenuBuilder constructs localized real AppKit NSMenu hierarchies for all 9 strands and update actions")
+    func realAppKitMainMenuConstruction() {
+        let receiver = MenuTargetReceiver()
+        let frMenu = HelleMenuBuilder.buildMainMenu(
+            locale: "fr",
+            target: receiver,
+            action: #selector(MenuTargetReceiver.handleMenu(_:))
+        )
+        let enMenu = HelleMenuBuilder.buildMainMenu(
+            locale: "en",
+            target: receiver,
+            action: #selector(MenuTargetReceiver.handleMenu(_:))
+        )
+
+        #expect(frMenu.items.count == 6)
+        #expect(enMenu.items.count == 6)
+
+        let frViewItems = frMenu.items[2].submenu?.items.map(\.title) ?? []
+        let enViewItems = enMenu.items[2].submenu?.items.map(\.title) ?? []
+
+        #expect(frViewItems.contains("Parcours guidé"))
+        #expect(frViewItems.contains("Arbre et Verbes"))
+        #expect(frViewItems.contains("Noms et Komposita"))
+        #expect(frViewItems.contains("Cas et Prépositions"))
+        #expect(frViewItems.contains("Compagnon Cornelsen"))
+
+        #expect(enViewItems.contains("Guided Path"))
+        #expect(enViewItems.contains("Verb Tree & Matrix"))
+        #expect(enViewItems.contains("Nouns & Komposita"))
+        #expect(enViewItems.contains("Cases & Prepositions"))
+        #expect(enViewItems.contains("Cornelsen Companion"))
     }
 }

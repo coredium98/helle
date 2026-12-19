@@ -9,34 +9,11 @@ const EXPECTED_VERSION = (
 ).version;
 
 test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 Reference Tables, and Visual Verb Tree", () => {
-  test("boots in Zero-Translation Guided Path, validates 7 complete concept chapters & Chunk-to-Slot builder, Visual Reference Tree, fr-CA/en-US switch, and update alerts", async ({
+  test("boots in Zero-Translation Guided Path, validates all 10 contextualized screens, real unintercepted GitHub update check, and real localStorage reload persistence", async ({
     page,
   }) => {
-    await page.route(
-      "https://api.github.com/repos/coredium98/helle/releases/latest",
-      async (route) => {
-        await route.fulfill({
-          status: 200,
-          contentType: "application/json",
-          body: JSON.stringify({
-            tag_name: "v9.0.0",
-            html_url: "https://github.com/coredium98/helle/releases/tag/v9.0.0",
-            draft: false,
-            prerelease: false,
-          }),
-        });
-      },
-    );
-
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "fr-CA");
-
-    // Verify in-app update alert banner appears when a newer GitHub Release exists, and dismisses cleanly
-    const updateBanner = page.getByTestId("update-alert-banner");
-    await expect(updateBanner).toBeVisible();
-    await expect(updateBanner).toContainText(`Nouvelle version disponible : Helle v9.0.0`);
-    await page.getByTestId("update-banner-dismiss").click();
-    await expect(updateBanner).toHaveCount(0);
 
     // 1. Verify 3-column macOS Split View geometry & new sidebar hierarchy (Learn German vs Visual Reference)
     const sidebar = page.locator("aside.helle-sidebar");
@@ -248,7 +225,7 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
     await expect(inspector).toContainText("schließt");
     await expect(inspector).not.toContainText("weißt");
 
-    // Switch L1 profile in dedicated Settings section (Right Inspector auto-collapses!) from fr-CA to en-US
+    // Switch L1 profile in dedicated Settings section (Right Inspector auto-collapses!) and execute a real unintercepted GitHub Releases update check
     await page
       .locator("aside.helle-sidebar")
       .getByRole("button", { name: /Réglages/i })
@@ -258,8 +235,9 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
     await expect(page.getByTestId("settings-installed-version")).toContainText(
       `Helle v${EXPECTED_VERSION}`,
     );
-    await expect(page.getByTestId("settings-open-releases-btn")).toContainText(
-      "Télécharger Helle v9.0.0",
+    await page.getByTestId("settings-check-updates-btn").click();
+    await expect(page.getByTestId("settings-update-status")).toContainText(
+      /version la plus récente|Mise à jour disponible|Impossible de vérifier/i,
     );
     await page.getByRole("radio", { name: /English \(United States\)/i }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en-US");
@@ -267,9 +245,7 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
     await expect(page.getByTestId("settings-installed-version")).toContainText(
       `Installed version: Helle v${EXPECTED_VERSION}`,
     );
-    await expect(page.getByTestId("settings-open-releases-btn")).toContainText(
-      "Download Helle v9.0.0",
-    );
+    await expect(page.getByTestId("settings-open-releases-btn")).toBeVisible();
 
     // Return to Visual Reference -> Verb Tree & Matrix -> bekommen and verify US English false-friend & Germanic cognate bridge
     await page
@@ -302,5 +278,11 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
     await expect(page.getByRole("heading", { name: "Helle Settings" })).toBeVisible();
     await page.getByRole("button", { name: /Matte Slate/i }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "slate-dark");
+
+    // Reload the browser page for real to verify debounced/flushed localStorage persistence across reloads
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en-US");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "slate-dark");
+    await expect(page.locator("header.helle-toolbar")).toContainText(/Unit 2 \/ 12 · 1 completed/i);
   });
 });

@@ -335,8 +335,10 @@ public enum HelleMenuBuilder {
         helpItem.submenu = helpMenu
         mainMenu.addItem(helpItem)
 
-        NSApp.windowsMenu = winMenu
-        NSApp.helpMenu = helpMenu
+        if let app = NSApp {
+            app.windowsMenu = winMenu
+            app.helpMenu = helpMenu
+        }
         return mainMenu
     }
 }

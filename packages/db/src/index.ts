@@ -200,17 +200,6 @@ export function parseValidatedSnapshot(rawJson: string): HelleDatabaseSnapshot |
   }
 }
 
-export function createMemoryDriver(initial?: HelleDatabaseSnapshot): PersistenceDriver {
-  let state: HelleDatabaseSnapshot | null = initial ?? null;
-  return {
-    load: () => (state ? structuredClone(state) : null),
-    save: (next) => {
-      state = structuredClone(next);
-    },
-    flush: () => undefined,
-  };
-}
-
 interface HostPersistenceGlobals {
   helleNativeSnapshot?: string;
   localStorage?: Storage;
