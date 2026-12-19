@@ -11,38 +11,46 @@ Thank you for contributing to Helle.
    corepack pnpm install
    ```
 
-3. Run the full verification suite before opening a pull request:
+3. Run the web and package verification suite before opening a pull request:
 
    ```bash
    corepack pnpm check
+   corepack pnpm test:e2e
    ```
 
-   This runs Prettier formatting checks, ESLint monorepo boundary checks, hygiene verification, TypeScript typechecking, Vitest tests, and the production build.
+   This runs Prettier formatting checks, ESLint monorepo boundary checks, 5-manifest SemVer and zero-mock hygiene verification, TypeScript typechecking, Vitest tests (including 4-way IPC parity), production Rolldown chunk builds, and real Playwright E2E DOM geometry tests.
 
-4. For native macOS host changes (`apps/desktop/`):
+4. For native macOS Swift host changes (`apps/desktop-macos/`):
 
    ```bash
    swift build -c release && swift test
    ```
 
-## Architectural Boundaries
+5. For cross-platform Windows 11 / Tauri 2 Rust host changes (`apps/desktop-tauri/`):
 
-- Respect the vertical-slice dependency rules enforced in `tooling/eslint/index.mjs` and documented in `docs/adr/0001-monorepo-boundaries.md`.
-- Keep all learner data local-first and preserve bilingual FR/EN i18n parity in `packages/i18n`.
+   ```bash
+   mkdir -p apps/web/dist && cargo test --manifest-path apps/desktop-tauri/Cargo.toml
+   ```
 
-## Versioning Policy (SemVer 2.0.0 and macOS Build Numbers)
+## Architectural Boundaries and Shared Contracts
 
-Every Pull Request targeting `main` MUST increment the application version according to Semantic Versioning 2.0.0 (`MAJOR.MINOR.PATCH`) and Apple macOS `Info.plist` rules:
+- Respect the vertical-slice dependency rules enforced in `tooling/eslint/index.mjs` and documented in [docs/architecture.md](docs/architecture.md) and [docs/adr/0001-monorepo-boundaries.md](docs/adr/0001-monorepo-boundaries.md).
+- Any addition or change to native IPC commands must update `shared/schema/commands.json`, `packages/platform/src/bridge-client.ts`, `apps/desktop-macos/Sources/HelleCore/WebKitBridge.swift`, `apps/desktop-tauri/src/lib.rs`, and [docs/ipc-protocol.md](docs/ipc-protocol.md) together.
+- Keep all learner data local-first (`schemaVersion: 2` per-language profiles) and preserve bilingual FR/EN i18n parity in `packages/i18n`.
 
-- `PATCH` (`1.2.0` -> `1.2.1`, `fix:` / `refactor:` / `perf:` / `chore:`): backwards-compatible bug fixes, corpus corrections, UI polish, or internal maintenance.
-- `MINOR` (`1.1.0` -> `1.2.0`, `feat:`): backwards-compatible new user-facing features, new learning chapters, or new settings.
+## Versioning Policy (SemVer 2.0.0 Across All 5 Manifests)
+
+Every Pull Request targeting `main` MUST increment the application version according to Semantic Versioning 2.0.0 (`MAJOR.MINOR.PATCH`) across all five manifests in lockstep (`package.json`, `packages/i18n/src/codes.ts`, `apps/desktop-macos/Resources/Info.plist`, `apps/desktop-tauri/tauri.conf.json`, and `apps/desktop-tauri/Cargo.toml`):
+
+- `PATCH` (`1.8.0` -> `1.8.1`, `fix:` / `refactor:` / `perf:` / `chore:`): backwards-compatible bug fixes, corpus corrections, UI polish, or internal maintenance.
+- `MINOR` (`1.7.0` -> `1.8.0`, `feat:`): backwards-compatible new user-facing features, new language packs, new learning chapters, or new settings.
 - `MAJOR` (`1.x.x` -> `2.0.0`, `feat!:` / `BREAKING CHANGE`): incompatible learner database schema changes or breaking architectural overhauls.
-- Apple macOS dual-key contract: `CFBundleShortVersionString` holds `MAJOR.MINOR.PATCH` (digits and dots only, no pre-release suffixes), while `CFBundleVersion` holds the strictly monotonically increasing integer `MAJOR * 10000 + MINOR * 100 + PATCH`.
+- Apple macOS dual-key contract: `CFBundleShortVersionString` holds `MAJOR.MINOR.PATCH`, while `CFBundleVersion` holds the strictly monotonically increasing integer `MAJOR * 10000 + MINOR * 100 + PATCH`.
 
-Always bump all manifests in lockstep with:
+Always bump all 5 manifests in lockstep with:
 
 ```bash
 corepack pnpm version:bump <patch|minor|major>
 ```
 
-CI blocks any Pull Request that fails to increment the version above `main`, and merging into `main` automatically packages `Helle.app` and publishes the new GitHub Release so installed apps receive an in-app update alert.
+CI blocks any Pull Request that fails to increment the version above `main`, and merging into `main` automatically packages both `Helle.app` (macOS) and the Windows 11 Tauri 2 installers (`.msi` and `.exe`) onto the new GitHub Release so installed apps receive an in-app update alert.

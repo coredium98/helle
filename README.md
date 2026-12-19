@@ -1,40 +1,48 @@
 # Helle
 
-**Helle** (_die Helle_: clarity and brightness in German; _"helle sein"_: sharp-minded in Berlin slang) is an open-source macOS and Web learning application engineered for visual and dyslexic learners acquiring functional German (A1 to C1) for life and work in Berlin.
+**Helle** (_die Helle_: clarity and brightness in German; _"helle sein"_: sharp-minded in Berlin slang) is an open-source macOS, Windows 11, and Web learning application engineered for visual and dyslexic learners acquiring functional German (A1 to C1, with a multilingual core ready for French and Tunisian/Standard Arabic).
 
 ## Scientific and Design Foundations
 
-- **Paul Nation's Four Strands (4 x 25%)**: Balances explicit morphological study (_Word Workshop_), graded 95%-comprehensible Berlin discourse (_Berlin Situations_), active retrieval and input processing (_Active Practice_), and phonological speed automatization (_Fluency and Voice_).
-- **Reinvented 3-Rail Magnetic Stem Tree**: Replaces unstable force-directed physics graphs with a deterministic spatial layout: pinned left root anchor connected via an SVG magnetic stem spine to three macOS Inset Grouped rails: notched separable bricks (`[an] ╌ [kom·men]`), Bouma-preserving stress-shift bricks (_Wechselpräfixe_: `um·fah·ren` with prefix vs stem stress bar), and welded inseparable monoblocs (`[be·kom·men]`), paired with a 3-slot _Satzklammer_ structural tension stage (_Hauptsatz_, _Perfekt_ `-ge-` wedge, _Nebensatz_ re-weld).
-- **Dyslexia Cognitive Ergonomics (Rello & Baeza-Yates; Kormos; Paivio)**: Warm Matte Paper reading canvas (`#FAF8F5` Light / `#1E1E22` Dark), Apple `SF Pro` typography with zero italics, `>= 16px` floor on all `lang="de"` words, middle-dot morpheme segmentation, optional vowel-length macrons (`fāh·ren`), SVG shape-plus-zone noun gender badges (`der`, `die`, `das`), single-brick amber feedback, and Class I Ablaut-aware transposition evaluation (`ie`/`ei`).
-- **Predictive Local Engine**: FSRS v5 (`ts-fsrs`) due/retrievability scheduling with 5-band SUBTLEX-DE placement calibration, 3-tier graduated output ladder (tactile brick assembly -> morpheme cloze -> full written/spoken production), dynamic Dyslexia Confusion Graph injecting active contrastive pairs, Bill VanPatten OVS case-decoding drills, offline Morphological & _Satzklammer_ X-Ray Scanner, and 100%-known fluency shadowing pool.
-- **Apple macOS 27 Human Interface Guidelines**: Two-layer material separation (`Liquid Glass` floating Sidebar and max-3-group Toolbar capsules, crisp blur-free content canvas, `1pt` Split View dividers, localized FR/EN 6-menu macOS Menu Bar, native `AVSpeechSynthesizer` boundary sync, on-device `SFSpeechRecognizer` `de-DE`, macOS Keychain BYOK storage, and native `SQLite3` persistence).
+- **Paul Nation's Four Strands (4 x 25%)**: Balances zero-translation guided conceptual study (_Guided Path_ and _Concepts & Grammar_), graded 95%-comprehensible Berlin discourse (_Berlin Immersion_), active retrieval and input processing (_Active Practice_), and phonological speed automatization (_Fluency and Voice_).
+- **Reinvented 1-to-1 Magnetic Verb Tree and Single-Verb Matrix**: Replaces unstable force-directed physics graphs with a deterministic spatial layout: pinned left root anchor connected via SVG Bézier curves to three Inset Grouped rails: notched separable bricks (`[an] ╌ [kom·men]`), Bouma-preserving stress-shift bricks (_Wechselpräfixe_: `um·fah·ren` with prefix vs stem stress bar), and welded inseparable monoblocs (`[be·kom·men]`), paired with a 3-slot _Satzklammer_ structural stage (_Hauptsatz_, _Perfekt_ `-ge-` wedge, _Nebensatz_ re-weld).
+- **Dyslexia and Multilingual Script Ergonomics (Rello & Baeza-Yates; Kormos; Paivio)**: Warm Matte Paper reading canvas (`#FAF8F5` Light / `#1E1E22` Dark), zero italics, `>= 16px` floor on target-language words, middle-dot morpheme segmentation on Latin scripts, ligature-safe root-cluster highlighting without middle dots on `RTL` cursive Arabic (`ar-TN` Derja Tounsia + `MSA` roots), SVG shape-plus-zone noun gender badges (`der`, `die`, `das`), and dyslexia-aware transposition grading.
+- **Predictive Local Engine**: FSRS v5 (`ts-fsrs`) due/retrievability scheduling with isolated per-language SQLite learner profiles (`schemaVersion: 2`), 5-band SUBTLEX-DE placement calibration, 3-tier graduated output ladder, dynamic Dyslexia Confusion Graph, Bill VanPatten OVS case-decoding drills, offline _Satzklammer_ X-Ray Scanner, and 100%-known fluency shadowing pool.
+- **Native Dual-Host Desktop Experience**:
+  - **macOS (`apps/desktop-macos`, Swift 6 + AppKit)**: Apple macOS 27 HIG two-layer Liquid Glass chrome, 120Hz `HelleMainWindow.sendEvent(_:)` window dragging, localized FR/EN 6-menu `NSMenu` bar, `AVSpeechSynthesizer` character-boundary sync, `SFSpeechRecognizer`, macOS Keychain BYOK storage, and native `SQLite3`.
+  - **Windows 11 (`apps/desktop-tauri`, Tauri 2 + Rust + WebView2)**: Fluent 2 typography (`Segoe UI Variable` / `Cascadia Code`), native `Ctrl` shortcuts, bundled `rusqlite` SQLite3 persistence binary-compatible with macOS, `.msi` and `.exe` installers, and 4-way machine-checked IPC parity (`shared/schema/commands.json`).
 
-## Monorepo Architecture (`pnpm` + `Turborepo` + Swift 6)
+## Monorepo Architecture (`pnpm` + `Turborepo` + Swift 6 + Tauri 2 Rust)
 
 ```text
 helle/
 ├── apps/
-│   ├── desktop/                 # Native Swift 6 macOS application shell (Helle.app)
-│   └── web/                     # Thin Vite + React + TypeScript host shell (< 150 LOC)
+│   ├── desktop-macos/           # Native Swift 6 macOS application host (Helle.app)
+│   ├── desktop-tauri/           # Cross-platform Tauri 2 Rust host for Windows 11 (.msi/.exe) & macOS
+│   └── web/                     # Thin Vite 8 + React 19 lazy-chunked host shell (< 150 LOC)
+├── shared/
+│   ├── config/                  # Canonical cross-platform defaults (helle-defaults.json)
+│   └── schema/                  # Canonical 16-command IPC contract (commands.json)
 ├── packages/
-│   ├── corpus/                  # Verified A1-C1 bilingual (FR/EN) lexicon, 55 roots, 135 verbs, Cornelsen index
-│   ├── i18n/                    # Parity-tested French and English UI catalogs
-│   ├── ui/                      # Apple macOS 27 HIG design system, SF Symbols, magnetic word bricks, window shell
-│   ├── learning-engine/         # FSRS v5, 3-tier ladder, Confusion Graph, X-Ray Scanner, Dyslexia Orthography
-│   ├── db/                      # Drizzle ORM sqlite-proxy schema, Zod persistence driver, CSV & Anki TSV export
+│   ├── i18n/                    # Parity-tested French (fr-CA) and English (en-US) UI catalogs & codes
+│   ├── language-core/           # Multilingual orthography & voice descriptors (DE, FR, AR-TN + MSA RTL)
+│   ├── corpus/                  # Verified A1-C1 bilingual lexicon, 12 Guided Units, 20 tables, Cornelsen index
+│   ├── ui/                      # Apple macOS HIG + Windows 11 Fluent 2 design system & window shell
+│   ├── learning-engine/         # FSRS v5, 3-tier ladder, Confusion Graph, X-Ray Scanner, Orthography
+│   ├── db/                      # Schema v2 per-language SQLite/localStorage profiles, CSV & Anki TSV export
 │   ├── importer-apkg/           # Local .apkg ZIP unpacker, audio indexer, and German noun gender guard
-│   ├── platform/                # Native macOS / Web TTS & STT bridge, Keychain BYOK, and workspace controller
-│   ├── feature-morphology/      # Vertical slice: 3-Rail Tree, Compass, Matrix, Nouns/Komposita, Spatial Cases
-│   ├── feature-berlin/          # Vertical slice: Clear vs Berlin Street dialogues, X-Ray Scanner, i+1 Generator
+│   ├── platform/                # Dual-host Swift/Tauri IPC client, speech, AI composer, controller
+│   ├── feature-course/          # Vertical slice: 12-unit Zero-Translation Guided Path & 6 Native Concepts
+│   ├── feature-morphology/      # Vertical slice: 1-to-1 Verb Tree, Matrix, Nouns/Komposita, Cases, Cornelsen
+│   ├── feature-berlin/          # Vertical slice: Clear vs Berlin Street dialogues, X-Ray Scanner, i+1 AI
 │   ├── feature-practice/        # Vertical slice: 5-band Calibration, FSRS v5, 3-tier output, VanPatten OVS
-│   └── feature-fluency/         # Vertical slice: 100%-known syllable-karaoke shadowing and STT pronunciation check
-├── tooling/                     # Shared TypeScript and DRY ESLint boundary configurations
-├── scripts/
-│   ├── build/                   # Permanent build, icon generator, and hygiene verification scripts
-│   └── etl/                     # Corpus ingestion and legacy sanitization scripts
-└── e2e/                         # Playwright E2E and DOM getBoundingClientRect() collision suite
+│   └── feature-fluency/         # Vertical slice: 100%-known syllable-karaoke shadowing & STT check
+├── docs/                        # Architecture, IPC protocol, Science traceability, and ADRs 0001-0004
+├── scripts/build/               # Build, 5-manifest SemVer bump, icon generation, and hygiene verification
+└── e2e/                         # Playwright E2E and DOM getBoundingClientRect() geometry suite (0 mocks)
 ```
+
+See [docs/architecture.md](docs/architecture.md) and [docs/ipc-protocol.md](docs/ipc-protocol.md) for full architectural and wire-protocol specifications.
 
 ## Quick Start
 
@@ -42,8 +50,12 @@ helle/
 # Install workspace dependencies
 corepack pnpm install
 
-# Run full verification suite (format, ESLint boundaries, TypeScript, Vitest T1, Vite build)
+# Run full web & package verification (format, ESLint boundaries, hygiene, TypeScript, Vitest, Vite build)
 corepack pnpm check
+
+# Run native macOS Swift 6 and cross-platform Tauri 2 Rust tests
+swift test
+cargo test --manifest-path apps/desktop-tauri/Cargo.toml
 
 # Launch development server
 corepack pnpm dev

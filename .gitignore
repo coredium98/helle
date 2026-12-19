@@ -4,6 +4,8 @@ dist.noindex/
 .turbo/
 .build/
 .swiftpm/
+apps/desktop-tauri/target/
+apps/desktop-tauri/gen/
 playwright-report/
 test-results/
 coverage/

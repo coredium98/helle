@@ -2399,3 +2399,35 @@ html[data-resizing="col"] * {
   letter-spacing: 0 !important;
   font-style: normal;
 }
+
+/* Windows 11 Fluent 2 Platform Adaptation (Segoe UI Variable, Cascadia Code, Mica & 4px/8px radii) */
+:root[data-platform="windows"] {
+  --font-sans:
+    "Segoe UI Variable Text", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --accent-macos: #0067c0;
+  --accent-fill: #005fb8;
+  --accent-macos-soft: rgba(0, 103, 192, 0.11);
+}
+
+:root[data-platform="windows"][data-theme="slate-dark"] {
+  --accent-macos: #60cdff;
+  --accent-fill: #0067c0;
+  --accent-macos-soft: rgba(96, 205, 255, 0.16);
+}
+
+:root[data-platform="windows"] .helle-glass-capsule,
+:root[data-platform="windows"] .helle-pill-btn,
+:root[data-platform="windows"] .helle-segmented-btn,
+:root[data-platform="windows"] .helle-icon-btn {
+  border-radius: 6px;
+}
+
+:root[data-platform="windows"] .helle-nav-item {
+  border-radius: 6px;
+}
+
+:root[data-platform="windows"] .helle-settings-sheet,
+:root[data-platform="windows"] .helle-spotlight-sheet {
+  border-radius: 10px;
+}

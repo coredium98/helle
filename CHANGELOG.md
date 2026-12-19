@@ -4,6 +4,16 @@ All notable changes to Helle are documented in this file.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-18
+
+### Added
+
+- Cross-platform Windows 11 and macOS Tauri 2 Rust desktop host (`apps/desktop-tauri`) implementing all 16 canonical IPC commands (`helle_ipc`), bundled `rusqlite` SQLite3 persistence binary-compatible with macOS `learner_snapshots`, legacy JSON migration, private credential storage, external URL allowlist validation, and real TCP AI completions.
+- Windows 11 Fluent 2 platform styling (`:root[data-platform="windows"]` with `Segoe UI Variable`, `Cascadia Code`, Fluent 2 accent tokens, `6px`/`10px` radii, and dynamic `Ctrl+K` vs `⌘K` shortcut badges).
+- 4-way automated IPC contract parity test (`Schema <-> TypeScript <-> Swift <-> Rust`) and 5-manifest SemVer lockstep verification (`package.json`, `@helle/i18n`, `Info.plist`, `tauri.conf.json`, `Cargo.toml`).
+- Multi-OS GitHub Actions CI (`ubuntu-latest`, `macos-15` Swift, `macos-15` Rust, `windows-latest` Rust) and dual macOS + Windows 11 installer release pipeline (`Helle-macOS.zip`, `.msi`, `.exe`).
+- Enterprise architecture and protocol documentation (`docs/architecture.md`, `docs/ipc-protocol.md`, `docs/adr/0003-dual-host-swift-and-tauri-windows.md`, `docs/adr/0004-multilingual-engine-and-tunisian-arabic-rtl.md`).
+
 ## [1.7.0] - 2026-12-18
 
 ### Added
