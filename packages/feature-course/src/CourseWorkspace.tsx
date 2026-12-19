@@ -17,7 +17,7 @@ import { AudioIconButton, MacSegmentedControl, MacSwitch, SfIcon } from "@helle/
 import { ScobaInteractiveDiagram } from "./ScobaInteractiveDiagrams";
 import { ChunkToSlotBuilder } from "./SlotAndTableWidgets";
 
-type UnitLessonStep = "step1" | "step2" | "step3" | "step4";
+export type UnitLessonStep = "step1" | "step2" | "step3" | "step4";
 
 interface ResolvedEssentialCard {
   readonly id: string;
@@ -117,6 +117,8 @@ function deterministicBrickOrder(bricks: readonly string[], seed: string): strin
 
 export function CourseWorkspace({
   activeUnitId,
+  activeStep,
+  exerciseProgress,
   completedUnitIds,
   sidebarOpen = true,
   selectedLexemeId = null,
@@ -124,6 +126,8 @@ export function CourseWorkspace({
   zeroTranslationMode = true,
   locale,
   onSelectUnit,
+  onChangeStep,
+  onUpdateExerciseProgress,
   onCompleteUnit,
   onToggleZeroTranslation,
   onOpenGrammarModule,
@@ -132,6 +136,8 @@ export function CourseWorkspace({
   onPlayAudio,
 }: {
   activeUnitId: string;
+  activeStep?: UnitLessonStep;
+  exerciseProgress?: Readonly<Record<string, readonly number[]>>;
   completedUnitIds: readonly string[];
   sidebarOpen?: boolean;
   selectedLexemeId?: string | null;
@@ -139,6 +145,8 @@ export function CourseWorkspace({
   zeroTranslationMode?: boolean;
   locale: UiLocale;
   onSelectUnit: (unitId: string) => void;
+  onChangeStep?: (step: UnitLessonStep) => void;
+  onUpdateExerciseProgress?: (exerciseId: string, pickedIndices: number[]) => void;
   onCompleteUnit: (unitId: string, nextUnitId?: string) => void;
   onToggleZeroTranslation?: () => void;
   onOpenGrammarModule: (moduleId: string) => void;
@@ -146,15 +154,34 @@ export function CourseWorkspace({
   onInspectLexeme: (lexemeId: string) => void;
   onPlayAudio: (germanText: string) => void;
 }): React.ReactElement {
-  const [step, setStep] = useState<UnitLessonStep>("step1");
+  const [localStep, setLocalStep] = useState<UnitLessonStep>(activeStep ?? "step1");
   const [speechMode, setSpeechMode] = useState<"clear" | "street">("clear");
-  const [pickedBricksByEx, setPickedBricksByEx] = useState<Record<string, number[]>>({});
+  const [localPickedBricksByEx, setLocalPickedBricksByEx] = useState<Record<string, number[]>>({});
   const [revealedHints, setRevealedHints] = useState<Record<string, boolean>>({});
+  const prevUnitIdRef = React.useRef(activeUnitId);
+
+  const step = activeStep ?? localStep;
+  const pickedBricksByEx = exerciseProgress ?? localPickedBricksByEx;
+
+  function setStep(nextStep: UnitLessonStep): void {
+    setLocalStep(nextStep);
+    onChangeStep?.(nextStep);
+  }
+
+  function updateExerciseBricks(exerciseId: string, nextIndices: number[]): void {
+    setLocalPickedBricksByEx((prev) => ({ ...prev, [exerciseId]: nextIndices }));
+    onUpdateExerciseProgress?.(exerciseId, nextIndices);
+  }
 
   useEffect(() => {
-    setStep("step1");
-    setRevealedHints({});
-  }, [activeUnitId]);
+    if (prevUnitIdRef.current !== activeUnitId) {
+      prevUnitIdRef.current = activeUnitId;
+      if (activeStep === undefined) {
+        setLocalStep("step1");
+      }
+      setRevealedHints({});
+    }
+  }, [activeStep, activeUnitId]);
 
   const completedSet = useMemo(() => new Set(completedUnitIds), [completedUnitIds]);
   const unit: CourseUnit | undefined = COURSE_UNIT_BY_ID.get(activeUnitId) ?? COURSE_UNITS[0];
@@ -616,10 +643,10 @@ export function CourseWorkspace({
                             className="helle-pill-btn"
                             data-primary="true"
                             onClick={() =>
-                              setPickedBricksByEx((prev) => ({
-                                ...prev,
-                                [ex.id]: (prev[ex.id] ?? []).filter((_, i) => i !== pos),
-                              }))
+                              updateExerciseBricks(
+                                ex.id,
+                                picked.filter((_, i) => i !== pos),
+                              )
                             }
                           >
                             {shuffled[bIdx]}
@@ -640,7 +667,7 @@ export function CourseWorkspace({
                             disabled={used}
                             onClick={() => {
                               const next = [...picked, bIdx];
-                              setPickedBricksByEx((prev) => ({ ...prev, [ex.id]: next }));
+                              updateExerciseBricks(ex.id, next);
                               const candidate = next.map((i) => shuffled[i] ?? "").join(" ");
                               if (candidate === ex.targetGerman) {
                                 onPlayAudio(ex.targetGerman);
@@ -655,12 +682,7 @@ export function CourseWorkspace({
                         <button
                           type="button"
                           className="helle-pill-btn"
-                          onClick={() =>
-                            setPickedBricksByEx((prev) => ({
-                              ...prev,
-                              [ex.id]: [],
-                            }))
-                          }
+                          onClick={() => updateExerciseBricks(ex.id, [])}
                         >
                           <SfIcon name="arrow.counterclockwise" size={12} />
                           <span>{translate(locale, "practice.bricks.clear")}</span>

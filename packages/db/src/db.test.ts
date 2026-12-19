@@ -107,6 +107,12 @@ describe("@helle/db real on-disk SQLite3 execution, real browser localStorage pe
     const snap = createDefaultSnapshot();
     snap.settings.calibrationCompleted = true;
     snap.settings.showVowelLength = true;
+    snap.settings.activeStrand = "STRAND_MORPHOLOGY";
+    snap.settings.activeMorphView = "VIEW_CROSS_MATRIX";
+    snap.settings.activeRootId = "root_v_schliessen";
+    snap.settings.activeUnitId = "unit_02_cafe_gender_negation";
+    snap.settings.activeUnitStep = "step3";
+    snap.settings.unitExerciseProgress = { uex_02_a: [2, 0] };
     snap.cards["lex_v_ankommen_01"] = {
       lexemeId: "lex_v_ankommen_01",
       dueIso: "2026-12-25T00:00:00.000Z",
@@ -120,17 +126,37 @@ describe("@helle/db real on-disk SQLite3 execution, real browser localStorage pe
       averageLatencyMs: 1900,
     };
 
+    // Simulate immediate quit (< 140ms debounce window) flushed via __helleFlushPersistence
     writerDriver.save(snap);
-    writerDriver.flush();
+    const globalFlush = (window as unknown as { __helleFlushPersistence?: () => string | null })
+      .__helleFlushPersistence;
+    expect(typeof globalFlush).toBe("function");
+    const flushedPayload = globalFlush?.() ?? null;
+    expect(flushedPayload).not.toBeNull();
 
     const rawStored = window.localStorage.getItem(HELLE_STORAGE_KEY);
-    expect(rawStored).not.toBeNull();
+    expect(rawStored).toBe(flushedPayload);
 
     const readerDriver = createBrowserOrNativeDriver(HELLE_STORAGE_KEY);
     const loaded = readerDriver.load();
     expect(loaded?.settings.calibrationCompleted).toBe(true);
     expect(loaded?.settings.showVowelLength).toBe(true);
+    expect(loaded?.settings.activeStrand).toBe("STRAND_MORPHOLOGY");
+    expect(loaded?.settings.activeMorphView).toBe("VIEW_CROSS_MATRIX");
+    expect(loaded?.settings.activeRootId).toBe("root_v_schliessen");
+    expect(loaded?.settings.activeUnitId).toBe("unit_02_cafe_gender_negation");
+    expect(loaded?.settings.activeUnitStep).toBe("step3");
+    expect(loaded?.settings.unitExerciseProgress["uex_02_a"]).toEqual([2, 0]);
     expect(loaded?.cards["lex_v_ankommen_01"]?.stability).toBe(14);
+
+    // Backward-compatible migration of legacy v1.1-v1.3 snapshots lacking new resume fields
+    const legacyLoaded = parseValidatedSnapshot(
+      '{"schemaVersion":1,"settings":{"uiLocale":"en","activeUnitId":"unit_03_time_numbers"}}',
+    );
+    expect(legacyLoaded?.settings.uiLocale).toBe("en");
+    expect(legacyLoaded?.settings.activeStrand).toBe("STRAND_COURSE");
+    expect(legacyLoaded?.settings.activeUnitStep).toBe("step1");
+    expect(legacyLoaded?.settings.unitExerciseProgress).toEqual({});
 
     expect(parseValidatedSnapshot('{"schemaVersion":999}')).toBeNull();
     window.localStorage.clear();

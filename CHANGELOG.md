@@ -4,6 +4,13 @@ All notable changes to Helle are documented in this file.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-18
+
+### Added
+
+- Full session-resume persistence across app quits and relaunches: Helle now remembers the active workspace strand (`activeStrand`), active Verb Tree vs Matrix view (`activeMorphView`), active verb root (`activeRootId`), active lesson step inside an unfinished unit (`activeUnitStep`), and in-progress assembled sentence bricks (`unitExerciseProgress`).
+- Guaranteed synchronous quit-and-window-close SQLite flush (`applicationShouldTerminate`, `windowShouldClose`, serial `DispatchQueue`, and `window.__helleFlushPersistence`) plus frame-0 macOS menu bar locale restoration (`readSavedUiLocale`) so rapid `⌘Q` exits never lose recent actions.
+
 ## [1.3.1] - 2026-12-18
 
 ### Changed

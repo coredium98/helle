@@ -279,10 +279,29 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
     await page.getByRole("button", { name: /Matte Slate/i }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "slate-dark");
 
-    // Reload the browser page for real to verify debounced/flushed localStorage persistence across reloads
+    // 1) Reload from Settings: verify Helle restores en-US, Matte Slate, AND resumes the last active learning strand (Fluency and Voice)
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("lang", "en-US");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "slate-dark");
+    await expect(page.getByText(/100%-known sequences ready/i)).toBeVisible();
+
+    // 2) Return to Guided Path (Unit 2 / 12 · 1 completed), advance mid-unit to Step 4, place 1 brick in the tray, and reload mid-exercise
+    await page.locator("aside.helle-sidebar").getByRole("button", { name: "Guided Path" }).click();
     await expect(page.locator("header.helle-toolbar")).toContainText(/Unit 2 \/ 12 · 1 completed/i);
+    await page.getByRole("button", { name: "4. Zero-Translation Practice" }).click();
+    await expect(page.getByText(/Zero-Translation Unit 2 Lab/i)).toBeVisible();
+
+    const firstTray = page.locator(".helle-brick-tray").first();
+    const firstBrickPool = firstTray.locator("xpath=following-sibling::div[1]");
+    const firstScrambledBrick = firstBrickPool.locator("button").first();
+    const chosenBrickText = (await firstScrambledBrick.textContent()) ?? "";
+    await firstScrambledBrick.click();
+    await expect(firstTray.locator("button")).toHaveCount(1);
+
+    await page.reload();
+    await expect(page.getByTestId("guided-course-workspace")).toBeVisible();
+    await expect(page.getByText(/Zero-Translation Unit 2 Lab/i)).toBeVisible();
+    await expect(page.locator(".helle-brick-tray").first().locator("button")).toHaveCount(1);
+    await expect(page.locator(".helle-brick-tray").first()).toContainText(chosenBrickText.trim());
   });
 });

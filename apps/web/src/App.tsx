@@ -25,22 +25,7 @@ export function App(): React.ReactElement {
         inspectorContent={<MorphologyInspector {...ctl.inspectorProps} />}
       >
         {ctl.activeStrand === STRAND_IDS.COURSE ? (
-          <CourseWorkspace
-            activeUnitId={settings.activeUnitId}
-            completedUnitIds={settings.completedUnitIds}
-            sidebarOpen={ctl.sidebarOpen}
-            selectedLexemeId={ctl.activeLexemeId}
-            showDots={settings.showSyllableDots}
-            zeroTranslationMode={settings.zeroTranslationMode}
-            locale={locale}
-            onSelectUnit={ctl.selectUnit}
-            onCompleteUnit={ctl.completeUnit}
-            onToggleZeroTranslation={ctl.toggleZeroTranslation}
-            onOpenGrammarModule={ctl.selectGrammarModule}
-            onOpenRootInTree={ctl.openRootInTree}
-            onInspectLexeme={ctl.focusLexemeInInspectorOnly}
-            onPlayAudio={ctl.playGerman}
-          />
+          <CourseWorkspace {...ctl.courseProps} />
         ) : ctl.activeStrand === STRAND_IDS.GRAMMAR ? (
           <GrammarTheoryWorkspace
             activeModuleId={settings.activeGrammarModuleId}

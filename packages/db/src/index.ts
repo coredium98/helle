@@ -3,10 +3,18 @@ import {
   ADJECTIVE_ENTRIES,
   ALL_DERIVED_VERBS,
   CefrLevelSchema,
+  DEFAULT_CORPUS_SELECTION,
   NOUN_ENTRIES,
+  VERB_ROOT_BY_ID,
   type CefrLevel,
 } from "@helle/corpus";
-import type { UiLocale } from "@helle/i18n";
+import {
+  MORPHOLOGY_VIEWS,
+  STRAND_IDS,
+  type MorphologyViewId,
+  type StrandId,
+  type UiLocale,
+} from "@helle/i18n";
 import type { ConfusionEdge, FsrsCardRecord } from "@helle/learning-engine";
 
 export * from "./schema";
@@ -24,6 +32,19 @@ export const SETTINGS_LIMITS = {
 } as const;
 
 export type AiProviderMode = "OFFLINE_COMPOSER" | "LOCAL_OLLAMA" | "MACOS_KEYCHAIN";
+export type UnitLessonStepId = "step1" | "step2" | "step3" | "step4";
+
+const RESUMABLE_STRAND_SET: ReadonlySet<string> = new Set([
+  STRAND_IDS.COURSE,
+  STRAND_IDS.GRAMMAR,
+  STRAND_IDS.PRACTICE,
+  STRAND_IDS.BERLIN,
+  STRAND_IDS.FLUENCY,
+  STRAND_IDS.MORPHOLOGY,
+  STRAND_IDS.NOUNS,
+  STRAND_IDS.CASES,
+  STRAND_IDS.CORNELSEN,
+]);
 
 export interface LearnerSettings {
   uiLocale: UiLocale;
@@ -37,7 +58,12 @@ export interface LearnerSettings {
   activeCornelsenTopicId: string | "ALL";
   calibrationCompleted: boolean;
   aiMode: AiProviderMode;
+  activeStrand: StrandId;
+  activeMorphView: MorphologyViewId;
+  activeRootId: string;
   activeUnitId: string;
+  activeUnitStep: UnitLessonStepId;
+  unitExerciseProgress: Record<string, number[]>;
   activeGrammarModuleId: string;
   completedUnitIds: string[];
   zeroTranslationMode: boolean;
@@ -56,6 +82,7 @@ export interface PersistenceDriver {
   load(): HelleDatabaseSnapshot | null;
   save(snapshot: HelleDatabaseSnapshot): void;
   flush(): void;
+  flushAndSerialize(): string | null;
 }
 
 export const DEFAULT_SETTINGS: LearnerSettings = {
@@ -70,7 +97,12 @@ export const DEFAULT_SETTINGS: LearnerSettings = {
   activeCornelsenTopicId: "ALL",
   calibrationCompleted: false,
   aiMode: "OFFLINE_COMPOSER",
+  activeStrand: STRAND_IDS.COURSE,
+  activeMorphView: MORPHOLOGY_VIEWS.TREE,
+  activeRootId: DEFAULT_CORPUS_SELECTION.ROOT_ID,
   activeUnitId: "unit_01_sounds_greetings",
+  activeUnitStep: "step1",
+  unitExerciseProgress: {},
   activeGrammarModuleId: "mod_msl_sounds",
   completedUnitIds: [],
   zeroTranslationMode: true,
@@ -121,7 +153,12 @@ const PartialSettingsSchema = z.object({
   activeCornelsenTopicId: z.string().optional(),
   calibrationCompleted: z.boolean().optional(),
   aiMode: z.enum(["OFFLINE_COMPOSER", "LOCAL_OLLAMA", "MACOS_KEYCHAIN"]).optional(),
+  activeStrand: z.string().min(1).optional(),
+  activeMorphView: z.enum([MORPHOLOGY_VIEWS.TREE, MORPHOLOGY_VIEWS.MATRIX]).optional(),
+  activeRootId: z.string().min(1).optional(),
   activeUnitId: z.string().min(1).optional(),
+  activeUnitStep: z.enum(["step1", "step2", "step3", "step4"]).optional(),
+  unitExerciseProgress: z.record(z.string(), z.array(z.number().int().min(0))).optional(),
   activeGrammarModuleId: z.string().min(1).optional(),
   completedUnitIds: z.array(z.string()).optional(),
   zeroTranslationMode: z.boolean().optional(),
@@ -139,7 +176,11 @@ const RawSnapshotSchema = z.object({
 export function createDefaultSnapshot(): HelleDatabaseSnapshot {
   return {
     schemaVersion: 1,
-    settings: { ...DEFAULT_SETTINGS },
+    settings: {
+      ...DEFAULT_SETTINGS,
+      completedUnitIds: [...DEFAULT_SETTINGS.completedUnitIds],
+      unitExerciseProgress: {},
+    },
     cards: {},
     confusions: [],
   };
@@ -150,6 +191,19 @@ export function parseValidatedSnapshot(rawJson: string): HelleDatabaseSnapshot |
     const parsed = RawSnapshotSchema.safeParse(JSON.parse(rawJson));
     if (!parsed.success) return null;
     const rawSettings = parsed.data.settings ?? {};
+    const parsedStrand =
+      rawSettings.activeStrand && RESUMABLE_STRAND_SET.has(rawSettings.activeStrand)
+        ? (rawSettings.activeStrand as StrandId)
+        : DEFAULT_SETTINGS.activeStrand;
+    const parsedRootId =
+      rawSettings.activeRootId && VERB_ROOT_BY_ID.has(rawSettings.activeRootId)
+        ? rawSettings.activeRootId
+        : DEFAULT_SETTINGS.activeRootId;
+    const cleanedExerciseProgress: Record<string, number[]> = {};
+    for (const [exId, indices] of Object.entries(rawSettings.unitExerciseProgress ?? {})) {
+      cleanedExerciseProgress[exId] = [...indices];
+    }
+
     const cleanedSettings: LearnerSettings = {
       uiLocale: rawSettings.uiLocale ?? DEFAULT_SETTINGS.uiLocale,
       theme: rawSettings.theme ?? DEFAULT_SETTINGS.theme,
@@ -164,7 +218,12 @@ export function parseValidatedSnapshot(rawJson: string): HelleDatabaseSnapshot |
       calibrationCompleted:
         rawSettings.calibrationCompleted ?? DEFAULT_SETTINGS.calibrationCompleted,
       aiMode: rawSettings.aiMode ?? DEFAULT_SETTINGS.aiMode,
+      activeStrand: parsedStrand,
+      activeMorphView: rawSettings.activeMorphView ?? DEFAULT_SETTINGS.activeMorphView,
+      activeRootId: parsedRootId,
       activeUnitId: rawSettings.activeUnitId ?? DEFAULT_SETTINGS.activeUnitId,
+      activeUnitStep: rawSettings.activeUnitStep ?? DEFAULT_SETTINGS.activeUnitStep,
+      unitExerciseProgress: cleanedExerciseProgress,
       activeGrammarModuleId:
         rawSettings.activeGrammarModuleId ?? DEFAULT_SETTINGS.activeGrammarModuleId,
       completedUnitIds: rawSettings.completedUnitIds ?? DEFAULT_SETTINGS.completedUnitIds,
@@ -202,6 +261,7 @@ export function parseValidatedSnapshot(rawJson: string): HelleDatabaseSnapshot |
 
 interface HostPersistenceGlobals {
   helleNativeSnapshot?: string;
+  __helleFlushPersistence?: () => string | null;
   localStorage?: Storage;
   webkit?: {
     messageHandlers?: {
@@ -214,9 +274,11 @@ interface HostPersistenceGlobals {
 
 export function createBrowserOrNativeDriver(storageKey = HELLE_STORAGE_KEY): PersistenceDriver {
   let pendingSerialized: string | null = null;
+  let lastFlushedSerialized: string | null = null;
   let timer: ReturnType<typeof setTimeout> | null = null;
 
   function writeNow(serialized: string): void {
+    lastFlushedSerialized = serialized;
     try {
       const win = globalThis as unknown as HostPersistenceGlobals;
       win.localStorage?.setItem(storageKey, serialized);
@@ -229,34 +291,50 @@ export function createBrowserOrNativeDriver(storageKey = HELLE_STORAGE_KEY): Per
     }
   }
 
+  function flushAndSerialize(): string | null {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    if (pendingSerialized !== null) {
+      const toWrite = pendingSerialized;
+      pendingSerialized = null;
+      writeNow(toWrite);
+      return toWrite;
+    }
+    return lastFlushedSerialized;
+  }
+
+  const win = globalThis as unknown as HostPersistenceGlobals;
+  win.__helleFlushPersistence = flushAndSerialize;
+
   return {
     load(): HelleDatabaseSnapshot | null {
-      const win = globalThis as unknown as HostPersistenceGlobals;
-      const raw = win.helleNativeSnapshot ?? win.localStorage?.getItem(storageKey);
+      const host = globalThis as unknown as HostPersistenceGlobals;
+      const raw = host.helleNativeSnapshot ?? host.localStorage?.getItem(storageKey);
       if (!raw) return null;
-      return parseValidatedSnapshot(raw);
+      const validated = parseValidatedSnapshot(raw);
+      if (validated) {
+        lastFlushedSerialized = raw;
+      }
+      return validated;
     },
     save(snapshot: HelleDatabaseSnapshot): void {
       pendingSerialized = JSON.stringify(snapshot);
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => {
         if (pendingSerialized !== null) {
-          writeNow(pendingSerialized);
+          const toWrite = pendingSerialized;
           pendingSerialized = null;
+          writeNow(toWrite);
         }
         timer = null;
       }, SAVE_DEBOUNCE_MS);
     },
     flush(): void {
-      if (timer) {
-        clearTimeout(timer);
-        timer = null;
-      }
-      if (pendingSerialized !== null) {
-        writeNow(pendingSerialized);
-        pendingSerialized = null;
-      }
+      flushAndSerialize();
     },
+    flushAndSerialize,
   };
 }
 

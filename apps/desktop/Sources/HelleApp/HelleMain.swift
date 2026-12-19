@@ -15,8 +15,10 @@ final class HelleAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate 
     private var webView: WKWebView?
     private let bridge = HelleBridgeCoordinator()
     private var activeLocale = "fr"
+    private var allowImmediateWindowClose = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        activeLocale = bridge.readSavedUiLocale()
         rebuildMenuBar(locale: activeLocale)
 
         let contentController = WKUserContentController()
@@ -65,6 +67,22 @@ final class HelleAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate 
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         true
+    }
+
+    func windowShouldClose(_ sender: NSWindow) -> Bool {
+        if allowImmediateWindowClose { return true }
+        bridge.flushWebViewPersistenceBeforeTermination { [weak self, weak sender] in
+            self?.allowImmediateWindowClose = true
+            sender?.close()
+        }
+        return false
+    }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        bridge.flushWebViewPersistenceBeforeTermination {
+            sender.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
     }
 
     func windowDidBecomeKey(_ notification: Notification) {
