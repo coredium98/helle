@@ -310,6 +310,9 @@ importers:
       '@helle/i18n':
         specifier: workspace:*
         version: link:../i18n
+      '@helle/language-core':
+        specifier: workspace:*
+        version: link:../language-core
       '@helle/learning-engine':
         specifier: workspace:*
         version: link:../learning-engine
@@ -531,6 +534,19 @@ importers:
         specifier: workspace:*
         version: link:../../tooling/typescript
 
+  packages/language-core:
+    dependencies:
+      '@helle/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+    devDependencies:
+      '@helle/eslint-config':
+        specifier: workspace:*
+        version: link:../../tooling/eslint
+      '@helle/tsconfig':
+        specifier: workspace:*
+        version: link:../../tooling/typescript
+
   packages/learning-engine:
     dependencies:
       '@helle/corpus':
@@ -564,6 +580,9 @@ importers:
       '@helle/importer-apkg':
         specifier: workspace:*
         version: link:../importer-apkg
+      '@helle/language-core':
+        specifier: workspace:*
+        version: link:../language-core
       '@helle/learning-engine':
         specifier: workspace:*
         version: link:../learning-engine
@@ -592,6 +611,9 @@ importers:
       '@helle/i18n':
         specifier: workspace:*
         version: link:../i18n
+      '@helle/language-core':
+        specifier: workspace:*
+        version: link:../language-core
       react:
         specifier: ^19.0.0
         version: 19.3.1

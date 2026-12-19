@@ -25,6 +25,7 @@ import {
   exportCorpusAndProgressToAnkiTsv,
   exportCorpusAndProgressToCsv,
   SETTINGS_LIMITS,
+  switchSnapshotTargetLanguage,
   type HelleDatabaseSnapshot,
   type LearnerSettings,
   type UnitLessonStepId,
@@ -43,6 +44,7 @@ import {
   type StrandId,
 } from "@helle/i18n";
 import { inspectAndValidateApkgArchive } from "@helle/importer-apkg";
+import { getTargetLanguageDescriptor, type TargetLanguageCode } from "@helle/language-core";
 import {
   computeBerlinCoverage,
   createInitialFsrsRecord,
@@ -61,9 +63,9 @@ import {
   triggerNativeWindowDrag,
 } from "./bridge-client";
 import {
-  detectGermanVoiceStatus,
-  openMacVoiceSettings,
-  speakGermanWithSyllables,
+  detectVoiceEnvironment,
+  openSystemVoiceSettings,
+  speakTextWithSegments,
 } from "./speech-service";
 import {
   checkForHelleUpdate,
@@ -79,7 +81,7 @@ import {
 
 export type { PlatformInspectorGuide };
 export type TreeCanvasZoomStep = 90 | 100 | 115;
-const KNOWN_STABILITY_THRESHOLD_DAYS = 3;
+const KNOWN_STABILITY_THRESHOLD_DAYS = HELLE_DEFAULTS.fsrs.knownStabilityThresholdDays;
 const WINDOW_CFG = HELLE_DEFAULTS.window;
 
 export function useHelleWorkspaceController() {
@@ -175,7 +177,10 @@ export function useHelleWorkspaceController() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [hasKeychainKey, setHasKeychainKey] = useState(
-    () => detectGermanVoiceStatus().hasKeychainApiKey,
+    () =>
+      detectVoiceEnvironment(
+        getTargetLanguageDescriptor(snapshot.settings.activeTargetLanguage).bcp47Primary,
+      ).hasKeychainApiKey,
   );
   const [apkgSummaryText, setApkgSummaryText] = useState<string | null>(null);
   const [updateReport, setUpdateReport] = useState<HelleUpdateReport>({
@@ -197,6 +202,10 @@ export function useHelleWorkspaceController() {
   const inspectorOpen = settings.inspectorOpen;
   const nativeHost = useMemo(() => isNativeDesktopHost(), []);
   const hostPlatform = useMemo(() => detectHostPlatform(), []);
+  const targetLanguageDescriptor = useMemo(
+    () => getTargetLanguageDescriptor(settings.activeTargetLanguage),
+    [settings.activeTargetLanguage],
+  );
 
   useEffect(() => {
     driver.save(snapshot);
@@ -238,10 +247,18 @@ export function useHelleWorkspaceController() {
 
   useEffect(() => {
     const root = document.documentElement;
+    const fontFloorPx = settings.targetFontFloorPx ?? settings.germanFontFloorPx;
     root.setAttribute("data-theme", settings.theme);
     root.setAttribute("data-platform", hostPlatform);
+    root.setAttribute("data-target-lang", targetLanguageDescriptor.id);
+    root.setAttribute("data-target-dir", targetLanguageDescriptor.direction);
     root.style.setProperty("--helle-glass-alpha", String(settings.glassOpacityPercent / 100));
-    root.style.setProperty("--german-font-floor", `${settings.germanFontFloorPx}px`);
+    root.style.setProperty("--target-font-floor", `${fontFloorPx}px`);
+    root.style.setProperty("--german-font-floor", `${fontFloorPx}px`);
+    root.style.setProperty(
+      "--target-line-height",
+      String(targetLanguageDescriptor.lineHeightRatio),
+    );
     root.style.setProperty("--sidebar-open-w", `${settings.sidebarWidthPx}px`);
     root.style.setProperty("--inspector-open-w", `${settings.inspectorWidthPx}px`);
     root.lang = LOCALE_BCP47[settings.uiLocale];
@@ -250,10 +267,12 @@ export function useHelleWorkspaceController() {
     hostPlatform,
     settings.theme,
     settings.glassOpacityPercent,
+    settings.targetFontFloorPx,
     settings.germanFontFloorPx,
     settings.sidebarWidthPx,
     settings.inspectorWidthPx,
     settings.uiLocale,
+    targetLanguageDescriptor,
   ]);
 
   useEffect(() => {
@@ -295,10 +314,35 @@ export function useHelleWorkspaceController() {
 
   const updateSettings = useCallback(
     (patch: Partial<LearnerSettings>) => {
-      commitSnapshot((prev) => ({
-        ...prev,
-        settings: { ...prev.settings, ...patch },
-      }));
+      commitSnapshot((prev) => {
+        const fontFloorPatch = patch.targetFontFloorPx ?? patch.germanFontFloorPx;
+        const normalizedPatch: Partial<LearnerSettings> =
+          fontFloorPatch !== undefined
+            ? {
+                ...patch,
+                targetFontFloorPx: fontFloorPatch,
+                germanFontFloorPx: fontFloorPatch,
+              }
+            : patch;
+        const nextSnapshot: HelleDatabaseSnapshot = {
+          ...prev,
+          settings: { ...prev.settings, ...normalizedPatch },
+        };
+        if (
+          normalizedPatch.activeTargetLanguage &&
+          normalizedPatch.activeTargetLanguage !== prev.settings.activeTargetLanguage
+        ) {
+          return switchSnapshotTargetLanguage(prev, normalizedPatch.activeTargetLanguage);
+        }
+        return nextSnapshot;
+      });
+    },
+    [commitSnapshot],
+  );
+
+  const switchTargetLanguage = useCallback(
+    (nextLanguage: TargetLanguageCode) => {
+      commitSnapshot((prev) => switchSnapshotTargetLanguage(prev, nextLanguage));
     },
     [commitSnapshot],
   );
@@ -438,9 +482,15 @@ export function useHelleWorkspaceController() {
     (text: string, syllables?: string) => {
       stopAudioRef.current?.();
       const segs = (syllables ?? text).split(/[·\s]+/).filter(Boolean);
-      stopAudioRef.current = speakGermanWithSyllables(text, segs, settings.audioSpeed);
+      stopAudioRef.current = speakTextWithSegments(
+        text,
+        segs,
+        settings.audioSpeed,
+        undefined,
+        targetLanguageDescriptor.bcp47Primary,
+      );
     },
-    [settings.audioSpeed],
+    [settings.audioSpeed, targetLanguageDescriptor.bcp47Primary],
   );
 
   const playActiveSelection = useCallback(() => {
@@ -1269,7 +1319,7 @@ export function useHelleWorkspaceController() {
     onImportApkgBytes: importApkgBytes,
     onExportCsv: exportCsv,
     onExportAnki: exportAnki,
-    onOpenVoicePrefs: openMacVoiceSettings,
+    onOpenVoicePrefs: openSystemVoiceSettings,
     onClose: closeSettingsStrand,
   };
 
@@ -1277,6 +1327,8 @@ export function useHelleWorkspaceController() {
     snapshot,
     settings,
     locale,
+    hostPlatform,
+    targetLanguageDescriptor,
     shellProps,
     courseProps,
     morphologyProps,
@@ -1318,6 +1370,7 @@ export function useHelleWorkspaceController() {
     setSettingsOpen,
     setSpotlightOpen,
     updateSettings,
+    switchTargetLanguage,
     toggleZeroTranslation: () =>
       updateSettings({ zeroTranslationMode: !settings.zeroTranslationMode }),
     playGerman,
@@ -1343,7 +1396,7 @@ export function useHelleWorkspaceController() {
     importApkgBytes,
     handleSaveKeychainKey,
     handleClearKeychainKey,
-    openVoicePrefs: openMacVoiceSettings,
+    openVoicePrefs: openSystemVoiceSettings,
     onNativeWindowDrag: triggerNativeWindowDrag,
   };
 }

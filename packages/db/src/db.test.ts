@@ -15,6 +15,7 @@ import {
   HELLE_STORAGE_KEY,
   learnerSettingsTable,
   parseValidatedSnapshot,
+  switchSnapshotTargetLanguage,
 } from "./index";
 
 describe("@helle/db real on-disk SQLite3 execution, real browser localStorage persistence, and exporters", () => {
@@ -157,6 +158,37 @@ describe("@helle/db real on-disk SQLite3 execution, real browser localStorage pe
     expect(legacyLoaded?.settings.activeStrand).toBe("STRAND_COURSE");
     expect(legacyLoaded?.settings.activeUnitStep).toBe("step1");
     expect(legacyLoaded?.settings.unitExerciseProgress).toEqual({});
+    expect(legacyLoaded?.schemaVersion).toBe(2);
+    expect(legacyLoaded?.languageProfiles.de.activeUnitId).toBe("unit_03_time_numbers");
+
+    // Isolate per-language FSRS and unit progress when switching between German and Tunisian Arabic
+    if (!loaded) {
+      throw new Error("Expected loaded snapshot to be defined");
+    }
+    const switchedToArabic = switchSnapshotTargetLanguage(loaded, "ar");
+    expect(switchedToArabic.settings.activeTargetLanguage).toBe("ar");
+    expect(switchedToArabic.cards["lex_v_ankommen_01"]).toBeUndefined();
+    expect(switchedToArabic.languageProfiles.de.cards["lex_v_ankommen_01"]?.stability).toBe(14);
+
+    switchedToArabic.cards["lex_ar_tn_nefhem_01"] = {
+      lexemeId: "lex_ar_tn_nefhem_01",
+      dueIso: "2026-12-26T00:00:00.000Z",
+      stability: 9,
+      difficulty: 4.5,
+      elapsedDays: 9,
+      scheduledDays: 9,
+      reps: 2,
+      lapses: 0,
+      state: 2,
+      averageLatencyMs: 2100,
+    };
+    const switchedBackToGerman = switchSnapshotTargetLanguage(switchedToArabic, "de");
+    expect(switchedBackToGerman.settings.activeTargetLanguage).toBe("de");
+    expect(switchedBackToGerman.cards["lex_v_ankommen_01"]?.stability).toBe(14);
+    expect(switchedBackToGerman.cards["lex_ar_tn_nefhem_01"]).toBeUndefined();
+    expect(switchedBackToGerman.languageProfiles.ar.cards["lex_ar_tn_nefhem_01"]?.stability).toBe(
+      9,
+    );
 
     expect(parseValidatedSnapshot('{"schemaVersion":999}')).toBeNull();
     window.localStorage.clear();

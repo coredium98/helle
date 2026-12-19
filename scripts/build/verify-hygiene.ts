@@ -21,6 +21,7 @@ const TEXT_EXTS = new Set([".ts", ".tsx", ".js", ".mjs", ".json", ".css", ".md",
 const FOUNDATION_PACKAGES = new Set([
   "@helle/corpus",
   "@helle/i18n",
+  "@helle/language-core",
   "@helle/ui",
   "@helle/learning-engine",
   "@helle/db",

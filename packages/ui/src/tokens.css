@@ -5,8 +5,10 @@
     sans-serif;
   --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
 
-  /* Dyslexia reading floor for German words */
+  /* Dyslexia reading floor for target-language words */
   --german-font-floor: 17px;
+  --target-font-floor: var(--german-font-floor);
+  --target-line-height: 1.55;
   --helle-glass-alpha: 0.72;
   --helle-topbar-h: 56px;
 
@@ -2386,4 +2388,14 @@ html[data-resizing="col"] * {
     -webkit-backdrop-filter: none;
     background: var(--canvas-elevated);
   }
+}
+
+/* RTL & Cursive Arabic Typography Safeguards (Tunisian Derja & Standard Arabic harakat clearance) */
+[lang^="ar"],
+[dir="rtl"] {
+  font-family: "SF Arabic", "Geeza Pro", "Segoe UI", Tahoma, var(--font-sans);
+  font-size: max(var(--target-font-floor), 18px);
+  line-height: 1.85;
+  letter-spacing: 0 !important;
+  font-style: normal;
 }

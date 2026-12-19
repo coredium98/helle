@@ -4,6 +4,17 @@ All notable changes to Helle are documented in this file.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-18
+
+### Added
+
+- Multilingual foundation package `@helle/language-core` modeling German (`de-DE`), French (`fr-CA` / `fr-FR`), and Tunisian Spoken Arabic + Standard Arabic Root Bridge (`ar-TN` / `MSA`, `RTL`, `ma ... -sh` circumfix negation, `n-` / `n-...-u` Maghrebi verb framing, optional `harakat` toggle, Tunisian Arabizi digit decoding, and ligature-safe root-consonant highlighting that never inserts middle dots into joined Arabic script).
+- Per-language SQLite and `localStorage` learner profiles (`languageProfiles` in `schemaVersion: 2`) with lossless automatic migration from `schemaVersion: 1` snapshots and complete FSRS isolation when switching target languages.
+
+### Changed
+
+- Split web feature workspaces (`React.lazy`) and German corpus modules into modular `< 400 kB` chunks (`helle-pack-de-course`, `helle-pack-de-verbs`, `helle-pack-de-lexicon`), eliminating the `> 500 kB` startup bundle bottleneck.
+
 ## [1.6.0] - 2026-12-18
 
 ### Added

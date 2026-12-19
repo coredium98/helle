@@ -137,6 +137,10 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
     expect(hasHorizontalOverflow).toBe(false);
 
     // Mechanically verify 1-to-1 SVG branch count & exact vertical midpoint alignment with every derived verb card
+    await expect(page.getByTestId("tree-verb-node")).toHaveCount(7);
+    await expect(
+      page.locator('[data-testid="true-tree-svg"] circle.helle-tree-node-dot'),
+    ).toHaveCount(7);
     const treeAlignment = await page.evaluate(() => {
       const nodes = Array.from(document.querySelectorAll('[data-testid="tree-verb-node"]'));
       const paths = Array.from(
@@ -181,6 +185,7 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
 
     // Dyslexia typography floor (>= 16px on lang="de"), zero italics, and zero speaker emojis
     await page.getByRole("button", { name: "Arbre", exact: true }).click();
+    await expect(page.getByTestId("pinned-root-anchor")).toBeVisible();
     const domAudit = await page.evaluate(() => {
       const all = Array.from(document.querySelectorAll("*"));
       const italicFound = all.some((el) => window.getComputedStyle(el).fontStyle === "italic");

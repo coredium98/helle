@@ -19,11 +19,18 @@ import {
   type StrandId,
   type UiLocale,
 } from "@helle/i18n";
+import {
+  isValidTargetLanguageCode,
+  TARGET_LANGUAGE_CODES,
+  TARGET_LANGUAGE_ORDER,
+  type TargetLanguageCode,
+} from "@helle/language-core";
 import type { ConfusionEdge, FsrsCardRecord } from "@helle/learning-engine";
 
 export * from "./schema";
 
-export const HELLE_STORAGE_KEY = HELLE_DEFAULTS.app.legacyLocalStorageKey;
+export const HELLE_STORAGE_KEY = HELLE_DEFAULTS.app.localStorageKey;
+export const HELLE_LEGACY_STORAGE_KEY = HELLE_DEFAULTS.app.legacyLocalStorageKey;
 const SAVE_DEBOUNCE_MS = HELLE_DEFAULTS.app.saveDebounceMs;
 
 export const SETTINGS_LIMITS = {
@@ -33,6 +40,9 @@ export const SETTINGS_LIMITS = {
   GERMAN_FONT_MIN_PX: HELLE_DEFAULTS.settingsLimits.targetFontMinPx,
   GERMAN_FONT_MAX_PX: HELLE_DEFAULTS.settingsLimits.targetFontMaxPx,
   GERMAN_FONT_DEFAULT_PX: HELLE_DEFAULTS.settingsLimits.targetFontDefaultPx,
+  TARGET_FONT_MIN_PX: HELLE_DEFAULTS.settingsLimits.targetFontMinPx,
+  TARGET_FONT_MAX_PX: HELLE_DEFAULTS.settingsLimits.targetFontMaxPx,
+  TARGET_FONT_DEFAULT_PX: HELLE_DEFAULTS.settingsLimits.targetFontDefaultPx,
   SIDEBAR_WIDTH_MIN_PX: HELLE_DEFAULTS.settingsLimits.sidebarWidthMinPx,
   SIDEBAR_WIDTH_MAX_PX: HELLE_DEFAULTS.settingsLimits.sidebarWidthMaxPx,
   SIDEBAR_WIDTH_DEFAULT_PX: HELLE_DEFAULTS.settingsLimits.sidebarWidthDefaultPx,
@@ -56,10 +66,24 @@ const RESUMABLE_STRAND_SET: ReadonlySet<string> = new Set([
   STRAND_IDS.CORNELSEN,
 ]);
 
+export interface LanguageLearnerProfile {
+  cards: Record<string, FsrsCardRecord>;
+  confusions: ConfusionEdge[];
+  calibrationCompleted: boolean;
+  completedUnitIds: string[];
+  activeUnitId: string;
+  activeUnitStep: UnitLessonStepId;
+  unitExerciseProgress: Record<string, number[]>;
+  activeGrammarModuleId: string;
+  activeRootId: string;
+}
+
 export interface LearnerSettings {
   uiLocale: UiLocale;
+  activeTargetLanguage: TargetLanguageCode;
   theme: "paper-light" | "slate-dark";
   glassOpacityPercent: number;
+  targetFontFloorPx: number;
   germanFontFloorPx: number;
   showSyllableDots: boolean;
   showVowelLength: boolean;
@@ -86,10 +110,11 @@ export interface LearnerSettings {
 }
 
 export interface HelleDatabaseSnapshot {
-  schemaVersion: 1;
+  schemaVersion: 2;
   settings: LearnerSettings;
   cards: Record<string, FsrsCardRecord>;
   confusions: ConfusionEdge[];
+  languageProfiles: Record<TargetLanguageCode, LanguageLearnerProfile>;
 }
 
 export interface PersistenceDriver {
@@ -101,8 +126,10 @@ export interface PersistenceDriver {
 
 export const DEFAULT_SETTINGS: LearnerSettings = {
   uiLocale: "fr",
+  activeTargetLanguage: TARGET_LANGUAGE_CODES.GERMAN,
   theme: "paper-light",
   glassOpacityPercent: SETTINGS_LIMITS.GLASS_OPACITY_DEFAULT,
+  targetFontFloorPx: SETTINGS_LIMITS.TARGET_FONT_DEFAULT_PX,
   germanFontFloorPx: SETTINGS_LIMITS.GERMAN_FONT_DEFAULT_PX,
   showSyllableDots: true,
   showVowelLength: false,
@@ -128,6 +155,28 @@ export const DEFAULT_SETTINGS: LearnerSettings = {
   inspectorWidthPx: SETTINGS_LIMITS.INSPECTOR_WIDTH_DEFAULT_PX,
 };
 
+export function createEmptyLanguageProfile(): LanguageLearnerProfile {
+  return {
+    cards: {},
+    confusions: [],
+    calibrationCompleted: false,
+    completedUnitIds: [],
+    activeUnitId: DEFAULT_SETTINGS.activeUnitId,
+    activeUnitStep: DEFAULT_SETTINGS.activeUnitStep,
+    unitExerciseProgress: {},
+    activeGrammarModuleId: DEFAULT_SETTINGS.activeGrammarModuleId,
+    activeRootId: DEFAULT_SETTINGS.activeRootId,
+  };
+}
+
+function createDefaultLanguageProfiles(): Record<TargetLanguageCode, LanguageLearnerProfile> {
+  return {
+    de: createEmptyLanguageProfile(),
+    fr: createEmptyLanguageProfile(),
+    ar: createEmptyLanguageProfile(),
+  };
+}
+
 const FsrsCardRecordSchema = z.object({
   lexemeId: z.string().min(1),
   dueIso: z.string().min(1),
@@ -135,6 +184,7 @@ const FsrsCardRecordSchema = z.object({
   difficulty: z.number(),
   elapsedDays: z.number(),
   scheduledDays: z.number(),
+  learningSteps: z.number().optional(),
   reps: z.number(),
   lapses: z.number(),
   state: z.number(),
@@ -151,13 +201,31 @@ const ConfusionEdgeSchema = z.object({
   lastSeenIso: z.string().min(1),
 });
 
+const LanguageLearnerProfileSchema = z.object({
+  cards: z.record(z.string(), FsrsCardRecordSchema).optional(),
+  confusions: z.array(ConfusionEdgeSchema).optional(),
+  calibrationCompleted: z.boolean().optional(),
+  completedUnitIds: z.array(z.string()).optional(),
+  activeUnitId: z.string().min(1).optional(),
+  activeUnitStep: z.enum(["step1", "step2", "step3", "step4"]).optional(),
+  unitExerciseProgress: z.record(z.string(), z.array(z.number().int().min(0))).optional(),
+  activeGrammarModuleId: z.string().min(1).optional(),
+  activeRootId: z.string().min(1).optional(),
+});
+
 const PartialSettingsSchema = z.object({
   uiLocale: z.enum(["fr", "en"]).optional(),
+  activeTargetLanguage: z.string().optional(),
   theme: z.enum(["paper-light", "slate-dark"]).optional(),
   glassOpacityPercent: z
     .number()
     .min(SETTINGS_LIMITS.GLASS_OPACITY_MIN)
     .max(SETTINGS_LIMITS.GLASS_OPACITY_MAX)
+    .optional(),
+  targetFontFloorPx: z
+    .number()
+    .min(SETTINGS_LIMITS.TARGET_FONT_MIN_PX)
+    .max(SETTINGS_LIMITS.TARGET_FONT_MAX_PX)
     .optional(),
   germanFontFloorPx: z
     .number()
@@ -197,15 +265,16 @@ const PartialSettingsSchema = z.object({
 });
 
 const RawSnapshotSchema = z.object({
-  schemaVersion: z.literal(1),
+  schemaVersion: z.union([z.literal(1), z.literal(2)]),
   settings: PartialSettingsSchema.optional(),
   cards: z.record(z.string(), FsrsCardRecordSchema).optional(),
   confusions: z.array(ConfusionEdgeSchema).optional(),
+  languageProfiles: z.record(z.string(), LanguageLearnerProfileSchema).optional(),
 });
 
 export function createDefaultSnapshot(): HelleDatabaseSnapshot {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     settings: {
       ...DEFAULT_SETTINGS,
       completedUnitIds: [...DEFAULT_SETTINGS.completedUnitIds],
@@ -213,6 +282,93 @@ export function createDefaultSnapshot(): HelleDatabaseSnapshot {
     },
     cards: {},
     confusions: [],
+    languageProfiles: createDefaultLanguageProfiles(),
+  };
+}
+
+function cleanCardsMap(
+  rawCards: Record<string, z.infer<typeof FsrsCardRecordSchema>> | undefined,
+): Record<string, FsrsCardRecord> {
+  const out: Record<string, FsrsCardRecord> = {};
+  for (const [k, v] of Object.entries(rawCards ?? {})) {
+    out[k] = {
+      lexemeId: v.lexemeId,
+      dueIso: v.dueIso,
+      stability: v.stability,
+      difficulty: v.difficulty,
+      elapsedDays: v.elapsedDays,
+      scheduledDays: v.scheduledDays,
+      ...(v.learningSteps !== undefined ? { learningSteps: v.learningSteps } : {}),
+      reps: v.reps,
+      lapses: v.lapses,
+      state: v.state,
+      ...(v.lastReviewIso ? { lastReviewIso: v.lastReviewIso } : {}),
+      averageLatencyMs: v.averageLatencyMs,
+    };
+  }
+  return out;
+}
+
+function cloneExerciseProgress(
+  raw: Record<string, number[]> | undefined,
+): Record<string, number[]> {
+  const out: Record<string, number[]> = {};
+  for (const [exId, indices] of Object.entries(raw ?? {})) {
+    out[exId] = [...indices];
+  }
+  return out;
+}
+
+/**
+ * Synchronizes the top-level working `cards` / `confusions` / unit fields into
+ * `languageProfiles[activeTargetLanguage]` and switches cleanly when `nextLanguage` differs.
+ */
+export function switchSnapshotTargetLanguage(
+  snapshot: HelleDatabaseSnapshot,
+  nextLanguage: TargetLanguageCode,
+): HelleDatabaseSnapshot {
+  const currentLang = snapshot.settings.activeTargetLanguage;
+  const savedCurrentProfile: LanguageLearnerProfile = {
+    cards: cleanCardsMap(snapshot.cards),
+    confusions: [...snapshot.confusions],
+    calibrationCompleted: snapshot.settings.calibrationCompleted,
+    completedUnitIds: [...snapshot.settings.completedUnitIds],
+    activeUnitId: snapshot.settings.activeUnitId,
+    activeUnitStep: snapshot.settings.activeUnitStep,
+    unitExerciseProgress: cloneExerciseProgress(snapshot.settings.unitExerciseProgress),
+    activeGrammarModuleId: snapshot.settings.activeGrammarModuleId,
+    activeRootId: snapshot.settings.activeRootId,
+  };
+
+  const nextProfiles: Record<TargetLanguageCode, LanguageLearnerProfile> = {
+    ...snapshot.languageProfiles,
+    [currentLang]: savedCurrentProfile,
+  };
+
+  if (nextLanguage === currentLang) {
+    return {
+      ...snapshot,
+      languageProfiles: nextProfiles,
+    };
+  }
+
+  const targetProfile = nextProfiles[nextLanguage] ?? createEmptyLanguageProfile();
+  return {
+    schemaVersion: 2,
+    settings: {
+      ...snapshot.settings,
+      activeTargetLanguage: nextLanguage,
+      calibrationCompleted: targetProfile.calibrationCompleted,
+      completedUnitIds: [...targetProfile.completedUnitIds],
+      activeUnitId: targetProfile.activeUnitId,
+      activeUnitStep: targetProfile.activeUnitStep,
+      unitExerciseProgress: cloneExerciseProgress(targetProfile.unitExerciseProgress),
+      activeGrammarModuleId: targetProfile.activeGrammarModuleId,
+      activeRootId: targetProfile.activeRootId,
+    },
+    cards: cleanCardsMap(targetProfile.cards),
+    confusions: [...targetProfile.confusions],
+    languageProfiles: nextProfiles,
   };
 }
 
@@ -221,6 +377,12 @@ export function parseValidatedSnapshot(rawJson: string): HelleDatabaseSnapshot |
     const parsed = RawSnapshotSchema.safeParse(JSON.parse(rawJson));
     if (!parsed.success) return null;
     const rawSettings = parsed.data.settings ?? {};
+    const activeTargetLanguage: TargetLanguageCode = isValidTargetLanguageCode(
+      rawSettings.activeTargetLanguage,
+    )
+      ? rawSettings.activeTargetLanguage
+      : TARGET_LANGUAGE_CODES.GERMAN;
+
     const parsedStrand =
       rawSettings.activeStrand && RESUMABLE_STRAND_SET.has(rawSettings.activeStrand)
         ? (rawSettings.activeStrand as StrandId)
@@ -229,16 +391,20 @@ export function parseValidatedSnapshot(rawJson: string): HelleDatabaseSnapshot |
       rawSettings.activeRootId && VERB_ROOT_BY_ID.has(rawSettings.activeRootId)
         ? rawSettings.activeRootId
         : DEFAULT_SETTINGS.activeRootId;
-    const cleanedExerciseProgress: Record<string, number[]> = {};
-    for (const [exId, indices] of Object.entries(rawSettings.unitExerciseProgress ?? {})) {
-      cleanedExerciseProgress[exId] = [...indices];
-    }
+    const resolvedFontFloor =
+      rawSettings.targetFontFloorPx ??
+      rawSettings.germanFontFloorPx ??
+      DEFAULT_SETTINGS.targetFontFloorPx;
+
+    const cleanedExerciseProgress = cloneExerciseProgress(rawSettings.unitExerciseProgress);
 
     const cleanedSettings: LearnerSettings = {
       uiLocale: rawSettings.uiLocale ?? DEFAULT_SETTINGS.uiLocale,
+      activeTargetLanguage,
       theme: rawSettings.theme ?? DEFAULT_SETTINGS.theme,
       glassOpacityPercent: rawSettings.glassOpacityPercent ?? DEFAULT_SETTINGS.glassOpacityPercent,
-      germanFontFloorPx: rawSettings.germanFontFloorPx ?? DEFAULT_SETTINGS.germanFontFloorPx,
+      targetFontFloorPx: resolvedFontFloor,
+      germanFontFloorPx: resolvedFontFloor,
       showSyllableDots: rawSettings.showSyllableDots ?? DEFAULT_SETTINGS.showSyllableDots,
       showVowelLength: rawSettings.showVowelLength ?? DEFAULT_SETTINGS.showVowelLength,
       audioSpeed: rawSettings.audioSpeed ?? DEFAULT_SETTINGS.audioSpeed,
@@ -268,27 +434,51 @@ export function parseValidatedSnapshot(rawJson: string): HelleDatabaseSnapshot |
         rawSettings.inspectorWidthPx ?? DEFAULT_SETTINGS.inspectorWidthPx,
       ),
     };
-    const cleanedCards: Record<string, FsrsCardRecord> = {};
-    for (const [k, v] of Object.entries(parsed.data.cards ?? {})) {
-      cleanedCards[k] = {
-        lexemeId: v.lexemeId,
-        dueIso: v.dueIso,
-        stability: v.stability,
-        difficulty: v.difficulty,
-        elapsedDays: v.elapsedDays,
-        scheduledDays: v.scheduledDays,
-        reps: v.reps,
-        lapses: v.lapses,
-        state: v.state,
-        ...(v.lastReviewIso ? { lastReviewIso: v.lastReviewIso } : {}),
-        averageLatencyMs: v.averageLatencyMs,
-      };
+
+    const topCards = cleanCardsMap(parsed.data.cards);
+    const topConfusions = parsed.data.confusions ?? [];
+    const profiles = createDefaultLanguageProfiles();
+
+    for (const lang of TARGET_LANGUAGE_ORDER) {
+      const rawProf = parsed.data.languageProfiles?.[lang];
+      if (rawProf) {
+        profiles[lang] = {
+          cards: cleanCardsMap(rawProf.cards),
+          confusions: rawProf.confusions ?? [],
+          calibrationCompleted: rawProf.calibrationCompleted ?? false,
+          completedUnitIds: rawProf.completedUnitIds ?? [],
+          activeUnitId: rawProf.activeUnitId ?? DEFAULT_SETTINGS.activeUnitId,
+          activeUnitStep: rawProf.activeUnitStep ?? DEFAULT_SETTINGS.activeUnitStep,
+          unitExerciseProgress: cloneExerciseProgress(rawProf.unitExerciseProgress),
+          activeGrammarModuleId:
+            rawProf.activeGrammarModuleId ?? DEFAULT_SETTINGS.activeGrammarModuleId,
+          activeRootId:
+            rawProf.activeRootId && VERB_ROOT_BY_ID.has(rawProf.activeRootId)
+              ? rawProf.activeRootId
+              : DEFAULT_SETTINGS.activeRootId,
+        };
+      }
     }
+
+    // Ensure the active language profile reflects the latest top-level working snapshot (including v1 -> v2 migration)
+    profiles[activeTargetLanguage] = {
+      cards: topCards,
+      confusions: [...topConfusions],
+      calibrationCompleted: cleanedSettings.calibrationCompleted,
+      completedUnitIds: [...cleanedSettings.completedUnitIds],
+      activeUnitId: cleanedSettings.activeUnitId,
+      activeUnitStep: cleanedSettings.activeUnitStep,
+      unitExerciseProgress: cloneExerciseProgress(cleanedSettings.unitExerciseProgress),
+      activeGrammarModuleId: cleanedSettings.activeGrammarModuleId,
+      activeRootId: cleanedSettings.activeRootId,
+    };
+
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       settings: cleanedSettings,
-      cards: cleanedCards,
-      confusions: parsed.data.confusions ?? [],
+      cards: topCards,
+      confusions: topConfusions,
+      languageProfiles: profiles,
     };
   } catch {
     return null;
@@ -356,7 +546,12 @@ export function createBrowserOrNativeDriver(storageKey = HELLE_STORAGE_KEY): Per
   return {
     load(): HelleDatabaseSnapshot | null {
       const host = globalThis as unknown as HostPersistenceGlobals;
-      const raw = host.helleNativeSnapshot ?? host.localStorage?.getItem(storageKey);
+      const raw =
+        host.helleNativeSnapshot ??
+        host.localStorage?.getItem(storageKey) ??
+        (storageKey === HELLE_STORAGE_KEY
+          ? host.localStorage?.getItem(HELLE_LEGACY_STORAGE_KEY)
+          : null);
       if (!raw) return null;
       const validated = parseValidatedSnapshot(raw);
       if (validated) {
@@ -365,7 +560,8 @@ export function createBrowserOrNativeDriver(storageKey = HELLE_STORAGE_KEY): Per
       return validated;
     },
     save(snapshot: HelleDatabaseSnapshot): void {
-      pendingSerialized = JSON.stringify(snapshot);
+      const synced = switchSnapshotTargetLanguage(snapshot, snapshot.settings.activeTargetLanguage);
+      pendingSerialized = JSON.stringify(synced);
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => {
         if (pendingSerialized !== null) {
@@ -472,7 +668,10 @@ export function exportCorpusAndProgressToAnkiTsv(
   }
 
   for (const n of NOUN_ENTRIES) {
-    const stabTag = (snapshot.cards[n.id]?.stability ?? 0) >= 7 ? "helle::known" : "helle::study";
+    const stabTag =
+      (snapshot.cards[n.id]?.stability ?? 0) >= HELLE_DEFAULTS.fsrs.ankiKnownStabilityThresholdDays
+        ? "helle::known"
+        : "helle::study";
     lines.push(
       [
         clean(`${n.article} ${n.syllables} (Pl. ${n.plural})`),
