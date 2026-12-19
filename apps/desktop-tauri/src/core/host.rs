@@ -337,12 +337,12 @@ impl HelleRustHost {
     ) -> Option<String> {
         let api_key = self.read_api_credential()?;
         let endpoint = endpoint_override.unwrap_or(DEFAULT_AI_ENDPOINT);
-        let mut agent_builder =
-            ureq::AgentBuilder::new().timeout(Duration::from_millis(AI_REQUEST_TIMEOUT_MS));
+        let mut cfg_builder = ureq::Agent::config_builder()
+            .timeout_global(Some(Duration::from_millis(AI_REQUEST_TIMEOUT_MS)));
         if endpoint.starts_with("http://127.0.0.1:") {
-            agent_builder = agent_builder.try_proxy_from_env(false);
+            cfg_builder = cfg_builder.proxy(None);
         }
-        let agent = agent_builder.build();
+        let agent: ureq::Agent = cfg_builder.build().into();
         let body = json!({
             "model": DEFAULT_AI_MODEL,
             "response_format": { "type": "json_object" },
@@ -351,13 +351,13 @@ impl HelleRustHost {
             ]
         });
 
-        let response = agent
+        let mut response = agent
             .post(endpoint)
-            .set("Content-Type", "application/json")
-            .set("Authorization", &format!("Bearer {api_key}"))
-            .send_json(body)
+            .header("Content-Type", "application/json")
+            .header("Authorization", &format!("Bearer {api_key}"))
+            .send_json(&body)
             .ok()?;
-        let parsed: serde_json::Value = response.into_json().ok()?;
+        let parsed: serde_json::Value = response.body_mut().read_json().ok()?;
         parsed
             .get("choices")
             .and_then(|c| c.get(0))

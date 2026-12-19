@@ -1,6 +1,6 @@
 {
   "name": "helle",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "private": true,
   "description": "Apple-native macOS German learning environment grounded in SLA cognitive science and dyslexia ergonomics.",
   "packageManager": "pnpm@12.29.0",
@@ -32,7 +32,7 @@
     "prettier": "^3.5.2",
     "tsx": "^4.19.3",
     "turbo": "^2.4.4",
-    "typescript": "^5.8.2",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.25.0",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"

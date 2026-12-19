@@ -4,6 +4,12 @@ All notable changes to Helle are documented in this file.
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-18
+
+### Changed
+
+- Upgraded cross-platform dependencies from Dependabot PRs `#22` to `#25`: `rusqlite` `0.44.0`, `ureq` `3.6.0` (native OS TLS), `dirs` `7.0.0`, and `typescript` `6.0.3` (pinning `< 7.0.0` in Dependabot until `typescript-eslint` adds TS 7 support).
+
 ## [1.8.0] - 2026-12-18
 
 ### Added
