@@ -2,6 +2,7 @@ import { en } from "./en";
 import { fr, type TranslationCatalog, type TranslationKey } from "./fr";
 
 export * from "./codes";
+export * from "./shared-config";
 export { en, fr, type TranslationCatalog, type TranslationKey };
 
 export type UiLocale = "fr" | "en";

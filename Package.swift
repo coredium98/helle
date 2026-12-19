@@ -14,17 +14,17 @@ let package = Package(
     targets: [
         .target(
             name: "HelleCore",
-            path: "apps/desktop/Sources/HelleCore"
+            path: "apps/desktop-macos/Sources/HelleCore"
         ),
         .executableTarget(
             name: "HelleApp",
             dependencies: ["HelleCore"],
-            path: "apps/desktop/Sources/HelleApp"
+            path: "apps/desktop-macos/Sources/HelleApp"
         ),
         .testTarget(
             name: "HelleCoreTests",
             dependencies: ["HelleCore"],
-            path: "apps/desktop/Tests/HelleCoreTests"
+            path: "apps/desktop-macos/Tests/HelleCoreTests"
         )
     ]
 )

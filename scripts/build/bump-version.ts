@@ -4,7 +4,7 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const PACKAGE_JSON_PATH = path.join(ROOT, "package.json");
 const I18N_CODES_PATH = path.join(ROOT, "packages", "i18n", "src", "codes.ts");
-const INFO_PLIST_PATH = path.join(ROOT, "apps", "desktop", "Resources", "Info.plist");
+const INFO_PLIST_PATH = path.join(ROOT, "apps", "desktop-macos", "Resources", "Info.plist");
 
 type BumpKind = "major" | "minor" | "patch";
 
@@ -55,7 +55,7 @@ const updatedCodes = codesContent.replace(
 );
 fs.writeFileSync(I18N_CODES_PATH, updatedCodes, "utf8");
 
-// 3. Update apps/desktop/Resources/Info.plist (CFBundleShortVersionString & monotonic CFBundleVersion)
+// 3. Update apps/desktop-macos/Resources/Info.plist (CFBundleShortVersionString & monotonic CFBundleVersion)
 const plistContent = fs.readFileSync(INFO_PLIST_PATH, "utf8");
 const updatedPlist = plistContent
   .replace(

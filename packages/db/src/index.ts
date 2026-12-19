@@ -9,8 +9,12 @@ import {
   type CefrLevel,
 } from "@helle/corpus";
 import {
+  AI_PROVIDER_CODES,
+  HELLE_DEFAULTS,
   MORPHOLOGY_VIEWS,
+  normalizeAiProviderCode,
   STRAND_IDS,
+  type AiProviderCode,
   type MorphologyViewId,
   type StrandId,
   type UiLocale,
@@ -19,25 +23,25 @@ import type { ConfusionEdge, FsrsCardRecord } from "@helle/learning-engine";
 
 export * from "./schema";
 
-export const HELLE_STORAGE_KEY = "helle.localdb.v1";
-const SAVE_DEBOUNCE_MS = 140;
+export const HELLE_STORAGE_KEY = HELLE_DEFAULTS.app.legacyLocalStorageKey;
+const SAVE_DEBOUNCE_MS = HELLE_DEFAULTS.app.saveDebounceMs;
 
 export const SETTINGS_LIMITS = {
-  GLASS_OPACITY_MIN: 45,
-  GLASS_OPACITY_MAX: 96,
-  GLASS_OPACITY_DEFAULT: 72,
-  GERMAN_FONT_MIN_PX: 16,
-  GERMAN_FONT_MAX_PX: 22,
-  GERMAN_FONT_DEFAULT_PX: 17,
-  SIDEBAR_WIDTH_MIN_PX: 200,
-  SIDEBAR_WIDTH_MAX_PX: 360,
-  SIDEBAR_WIDTH_DEFAULT_PX: 244,
-  INSPECTOR_WIDTH_MIN_PX: 300,
-  INSPECTOR_WIDTH_MAX_PX: 520,
-  INSPECTOR_WIDTH_DEFAULT_PX: 372,
+  GLASS_OPACITY_MIN: HELLE_DEFAULTS.settingsLimits.glassOpacityMin,
+  GLASS_OPACITY_MAX: HELLE_DEFAULTS.settingsLimits.glassOpacityMax,
+  GLASS_OPACITY_DEFAULT: HELLE_DEFAULTS.settingsLimits.glassOpacityDefault,
+  GERMAN_FONT_MIN_PX: HELLE_DEFAULTS.settingsLimits.targetFontMinPx,
+  GERMAN_FONT_MAX_PX: HELLE_DEFAULTS.settingsLimits.targetFontMaxPx,
+  GERMAN_FONT_DEFAULT_PX: HELLE_DEFAULTS.settingsLimits.targetFontDefaultPx,
+  SIDEBAR_WIDTH_MIN_PX: HELLE_DEFAULTS.settingsLimits.sidebarWidthMinPx,
+  SIDEBAR_WIDTH_MAX_PX: HELLE_DEFAULTS.settingsLimits.sidebarWidthMaxPx,
+  SIDEBAR_WIDTH_DEFAULT_PX: HELLE_DEFAULTS.settingsLimits.sidebarWidthDefaultPx,
+  INSPECTOR_WIDTH_MIN_PX: HELLE_DEFAULTS.settingsLimits.inspectorWidthMinPx,
+  INSPECTOR_WIDTH_MAX_PX: HELLE_DEFAULTS.settingsLimits.inspectorWidthMaxPx,
+  INSPECTOR_WIDTH_DEFAULT_PX: HELLE_DEFAULTS.settingsLimits.inspectorWidthDefaultPx,
 } as const;
 
-export type AiProviderMode = "OFFLINE_COMPOSER" | "LOCAL_OLLAMA" | "MACOS_KEYCHAIN";
+export type AiProviderMode = AiProviderCode;
 export type UnitLessonStepId = "step1" | "step2" | "step3" | "step4";
 
 const RESUMABLE_STRAND_SET: ReadonlySet<string> = new Set([
@@ -106,7 +110,7 @@ export const DEFAULT_SETTINGS: LearnerSettings = {
   activeCefrFilter: "ALL",
   activeCornelsenTopicId: "ALL",
   calibrationCompleted: false,
-  aiMode: "OFFLINE_COMPOSER",
+  aiMode: AI_PROVIDER_CODES.OFFLINE_COMPOSER,
   activeStrand: STRAND_IDS.COURSE,
   activeMorphView: MORPHOLOGY_VIEWS.TREE,
   activeRootId: DEFAULT_CORPUS_SELECTION.ROOT_ID,
@@ -166,7 +170,7 @@ const PartialSettingsSchema = z.object({
   activeCefrFilter: z.union([CefrLevelSchema, z.literal("ALL")]).optional(),
   activeCornelsenTopicId: z.string().optional(),
   calibrationCompleted: z.boolean().optional(),
-  aiMode: z.enum(["OFFLINE_COMPOSER", "LOCAL_OLLAMA", "MACOS_KEYCHAIN"]).optional(),
+  aiMode: z.string().optional(),
   activeStrand: z.string().min(1).optional(),
   activeMorphView: z.enum([MORPHOLOGY_VIEWS.TREE, MORPHOLOGY_VIEWS.MATRIX]).optional(),
   activeRootId: z.string().min(1).optional(),
@@ -243,7 +247,7 @@ export function parseValidatedSnapshot(rawJson: string): HelleDatabaseSnapshot |
         rawSettings.activeCornelsenTopicId ?? DEFAULT_SETTINGS.activeCornelsenTopicId,
       calibrationCompleted:
         rawSettings.calibrationCompleted ?? DEFAULT_SETTINGS.calibrationCompleted,
-      aiMode: rawSettings.aiMode ?? DEFAULT_SETTINGS.aiMode,
+      aiMode: normalizeAiProviderCode(rawSettings.aiMode),
       activeStrand: parsedStrand,
       activeMorphView: rawSettings.activeMorphView ?? DEFAULT_SETTINGS.activeMorphView,
       activeRootId: parsedRootId,
@@ -302,6 +306,9 @@ interface HostPersistenceGlobals {
       };
     };
   };
+  __TAURI_INTERNALS__?: {
+    invoke: (cmd: string, args?: Record<string, unknown>) => Promise<unknown>;
+  };
 }
 
 export function createBrowserOrNativeDriver(storageKey = HELLE_STORAGE_KEY): PersistenceDriver {
@@ -315,9 +322,15 @@ export function createBrowserOrNativeDriver(storageKey = HELLE_STORAGE_KEY): Per
       const win = globalThis as unknown as HostPersistenceGlobals;
       win.localStorage?.setItem(storageKey, serialized);
       win.webkit?.messageHandlers?.helleBridge?.postMessage({
-        action: "persistSnapshot",
-        payload: serialized,
+        command: "persistSnapshot",
+        payload: { payloadJson: serialized },
       });
+      if (win.__TAURI_INTERNALS__) {
+        void win.__TAURI_INTERNALS__.invoke("helle_ipc", {
+          command: "persistSnapshot",
+          payload: { payloadJson: serialized },
+        });
+      }
     } catch {
       // Ignore quota errors in restricted sandboxes
     }

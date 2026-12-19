@@ -87,7 +87,7 @@ for (const file of files) {
     webShellLoc += lines.filter((l) => l.trim().length > 0).length;
   }
 
-  if (rel === path.join("apps", "desktop", "Sources", "HelleApp", "HelleMain.swift")) {
+  if (rel === path.join("apps", "desktop-macos", "Sources", "HelleApp", "HelleMain.swift")) {
     const swiftLoc = lines.filter((l) => l.trim().length > 0).length;
     if (swiftLoc >= MAX_THIN_SHELL_LOC) {
       violations.push(
@@ -166,7 +166,7 @@ if (!semverMatch) {
     );
   }
   const plistText = fs.readFileSync(
-    path.join(ROOT, "apps", "desktop", "Resources", "Info.plist"),
+    path.join(ROOT, "apps", "desktop-macos", "Resources", "Info.plist"),
     "utf8",
   );
   const shortVerMatch = /<key>CFBundleShortVersionString<\/key>\s*<string>([^<]+)<\/string>/.exec(
@@ -175,12 +175,12 @@ if (!semverMatch) {
   const buildVerMatch = /<key>CFBundleVersion<\/key>\s*<string>([^<]+)<\/string>/.exec(plistText);
   if (!shortVerMatch || shortVerMatch[1] !== pkgVersion) {
     violations.push(
-      `apps/desktop/Resources/Info.plist: CFBundleShortVersionString ("${shortVerMatch?.[1] ?? "missing"}") does not match package.json ("${pkgVersion}")`,
+      `apps/desktop-macos/Resources/Info.plist: CFBundleShortVersionString ("${shortVerMatch?.[1] ?? "missing"}") does not match package.json ("${pkgVersion}")`,
     );
   }
   if (!buildVerMatch || buildVerMatch[1] !== expectedBuild) {
     violations.push(
-      `apps/desktop/Resources/Info.plist: CFBundleVersion ("${buildVerMatch?.[1] ?? "missing"}") must equal monotonic build ${expectedBuild} for v${pkgVersion}`,
+      `apps/desktop-macos/Resources/Info.plist: CFBundleVersion ("${buildVerMatch?.[1] ?? "missing"}") must equal monotonic build ${expectedBuild} for v${pkgVersion}`,
     );
   }
 }

@@ -393,16 +393,29 @@ public final class HelleBridgeCoordinator: NSObject, WKScriptMessageHandler, AVS
         didReceive message: WKScriptMessage
     ) {
         guard let body = message.body as? [String: Any],
-              let action = body["action"] as? String else {
+              let command = (body["command"] as? String) ?? (body["action"] as? String) else {
             return
         }
 
-        switch action {
+        switch command {
+        case "getHostBootstrap":
+            let encoder = JSONEncoder()
+            if let statusData = try? encoder.encode(voiceAudit),
+               let json = String(data: statusData, encoding: .utf8) {
+                dispatchWebEvent(name: "helle:hostBootstrap", detailJSON: json)
+            }
         case "persistSnapshot":
-            if let payload = body["payload"] as? String {
+            let snapshotText: String? = {
+                if let dict = body["payload"] as? [String: Any],
+                   let json = dict["payloadJson"] as? String {
+                    return json
+                }
+                return body["payload"] as? String
+            }()
+            if let snapshotText {
                 let storeCopy = store
                 persistenceQueue.async {
-                    try? storeCopy.saveSnapshotJSON(payload)
+                    try? storeCopy.saveSnapshotJSON(snapshotText)
                 }
             }
         case "openVoiceSettings":
@@ -412,23 +425,27 @@ public final class HelleBridgeCoordinator: NSObject, WKScriptMessageHandler, AVS
         case "openExternalUrl":
             if let payload = body["payload"] as? [String: Any],
                let raw = payload["url"] as? String,
-               raw.hasPrefix("https://github.com/coredium98/helle/"),
+               raw.hasPrefix(HelleHostConstants.allowedExternalUrlPrefix),
                let url = URL(string: raw) {
                 NSWorkspace.shared.open(url)
             }
-        case "speakGerman":
+        case "speakText":
             guard let payload = body["payload"] as? [String: Any],
                   let text = payload["text"] as? String else {
                 return
             }
             let rate = (payload["rate"] as? Double) ?? 1.0
-            speak(text: text, rateMultiplier: Float(rate))
+            let langBcp47 = (payload["langBcp47"] as? String) ?? HelleHostConstants.defaultTargetLocaleId
+            speak(text: text, rateMultiplier: Float(rate), langBcp47: langBcp47)
         case "stopSpeaking":
             if synthesizer.isSpeaking {
                 synthesizer.stopSpeaking(at: .immediate)
             }
         case "startSpeechRecognition":
+            let payload = body["payload"] as? [String: Any]
+            let langBcp47 = (payload?["langBcp47"] as? String) ?? HelleHostConstants.defaultTargetLocaleId
             speechRecognizer.start(
+                localeIdentifier: langBcp47,
                 onUpdate: { [weak self] transcript, isFinal in
                     Task { @MainActor in
                         guard let self,
@@ -448,14 +465,14 @@ public final class HelleBridgeCoordinator: NSObject, WKScriptMessageHandler, AVS
             )
         case "stopSpeechRecognition":
             speechRecognizer.stop()
-        case "saveKeychainKey":
+        case "saveApiCredential":
             if let payload = body["payload"] as? [String: Any],
                let apiKey = payload["apiKey"] as? String {
                 _ = KeychainStore.saveSecret(account: HelleHostConstants.keychainAiAccount, value: apiKey)
             }
-        case "clearKeychainKey":
+        case "clearApiCredential":
             KeychainStore.deleteSecret(account: HelleHostConstants.keychainAiAccount)
-        case "generateKeychainCompletion":
+        case "completeAiJsonPrompt":
             guard let payload = body["payload"] as? [String: Any],
                   let requestId = payload["requestId"] as? String,
                   let prompt = payload["prompt"] as? String else {
@@ -518,16 +535,25 @@ public final class HelleBridgeCoordinator: NSObject, WKScriptMessageHandler, AVS
         }
     }
 
-    private func speak(text: String, rateMultiplier: Float) {
+    private func speak(text: String, rateMultiplier: Float, langBcp47: String) {
         if synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
         }
         let utterance = AVSpeechUtterance(string: text)
-        if let id = voiceAudit.activeVoiceIdentifier,
+        let requestedPrefix = String(langBcp47.prefix(2)).lowercased()
+        if requestedPrefix == "de",
+           let id = voiceAudit.activeVoiceIdentifier,
            let voice = AVSpeechSynthesisVoice(identifier: id) {
             utterance.voice = voice
         } else {
-            utterance.voice = AVSpeechSynthesisVoice(language: HelleHostConstants.germanLocaleId)
+            let candidates = AVSpeechSynthesisVoice.speechVoices().filter {
+                $0.language.lowercased().hasPrefix(requestedPrefix)
+            }
+            if let best = candidates.max(by: { $0.quality.rawValue < $1.quality.rawValue }) {
+                utterance.voice = best
+            } else {
+                utterance.voice = AVSpeechSynthesisVoice(language: langBcp47)
+            }
         }
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * max(0.65, min(rateMultiplier, 1.25))
         synthesizer.speak(utterance)

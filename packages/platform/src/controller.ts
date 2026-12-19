@@ -3,7 +3,6 @@ import {
   ADJECTIVE_BY_ID,
   ADJECTIVE_ENTRIES,
   ALL_DERIVED_VERBS,
-  BERLIN_DIALOGUES,
   CORNELSEN_TOPIC_BY_ID,
   CORNELSEN_TOPICS,
   COURSE_UNIT_BY_ID,
@@ -11,12 +10,9 @@ import {
   DEFAULT_CORPUS_SELECTION,
   DERIVED_VERB_BY_ID,
   FOUNDATION_BY_ID,
-  GRAMMAR_MODULE_BY_ID,
-  GRAMMAR_THEORY_MODULES,
   LEXEME_KIND_BY_ID,
   NOUN_BY_ID,
   NOUN_ENTRIES,
-  VERB_CATEGORIES,
   VERB_ROOT_BY_ID,
   VERB_ROOTS,
   type CefrLevel,
@@ -35,17 +31,15 @@ import {
 } from "@helle/db";
 import {
   HELLE_APP_VERSION,
+  HELLE_DEFAULTS,
   HELLE_RELEASES_URL,
-  LOCALE_BADGE_CODE,
   LOCALE_BCP47,
   MORPHOLOGY_VIEWS,
-  NATIVE_MENU_COMMANDS,
   STRAND_IDS,
   translate,
   UPDATE_STATUS_CODES,
   type CornelsenVolumeFilter,
   type MorphologyViewId,
-  type NativeMenuCommand,
   type StrandId,
 } from "@helle/i18n";
 import { inspectAndValidateApkgArchive } from "@helle/importer-apkg";
@@ -57,35 +51,36 @@ import {
   seedCalibrationPriors,
 } from "@helle/learning-engine";
 import {
-  checkForHelleUpdate,
   clearKeychainApiKey,
-  detectGermanVoiceStatus,
+  detectHostPlatform,
   downloadTextFile,
-  isNativeMacHost,
-  openExternalReleaseUrl,
-  openMacVoiceSettings,
-  requestNativeWindowClose,
+  isNativeDesktopHost,
   saveKeychainApiKey,
-  speakGermanWithSyllables,
   syncNativeTitlebarHitRegions,
   syncNativeWindowChrome,
   triggerNativeWindowDrag,
+} from "./bridge-client";
+import {
+  detectGermanVoiceStatus,
+  openMacVoiceSettings,
+  speakGermanWithSyllables,
+} from "./speech-service";
+import {
+  checkForHelleUpdate,
+  openExternalReleaseUrl,
   type HelleUpdateReport,
-} from "./index";
+} from "./update-checker";
+import { useHelleKeyboardAndMenuShortcuts } from "./useHelleKeyboardAndMenuShortcuts";
+import {
+  buildInspectorContextGuide,
+  buildWorkspaceToolbarSubtitle,
+  type PlatformInspectorGuide,
+} from "./workspace-meta-selectors";
 
+export type { PlatformInspectorGuide };
 export type TreeCanvasZoomStep = 90 | 100 | 115;
 const KNOWN_STABILITY_THRESHOLD_DAYS = 3;
-
-export interface PlatformInspectorGuide {
-  badge: string;
-  title: string;
-  summary: string;
-  cornelsenRef?: string;
-  bulletPoints?: readonly string[];
-  linkedGrammarModule?: { id: string; label: string };
-  linkedUnits?: readonly { id: string; label: string }[];
-  sampleLexemes?: readonly { id: string; labelDe: string; gloss: string }[];
-}
+const WINDOW_CFG = HELLE_DEFAULTS.window;
 
 export function useHelleWorkspaceController() {
   const driver = useMemo(() => createBrowserOrNativeDriver(), []);
@@ -200,7 +195,8 @@ export function useHelleWorkspaceController() {
   const locale = settings.uiLocale;
   const sidebarOpen = settings.sidebarOpen;
   const inspectorOpen = settings.inspectorOpen;
-  const nativeHost = useMemo(() => isNativeMacHost(), []);
+  const nativeHost = useMemo(() => isNativeDesktopHost(), []);
+  const hostPlatform = useMemo(() => detectHostPlatform(), []);
 
   useEffect(() => {
     driver.save(snapshot);
@@ -243,6 +239,7 @@ export function useHelleWorkspaceController() {
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-theme", settings.theme);
+    root.setAttribute("data-platform", hostPlatform);
     root.style.setProperty("--helle-glass-alpha", String(settings.glassOpacityPercent / 100));
     root.style.setProperty("--german-font-floor", `${settings.germanFontFloorPx}px`);
     root.style.setProperty("--sidebar-open-w", `${settings.sidebarWidthPx}px`);
@@ -250,6 +247,7 @@ export function useHelleWorkspaceController() {
     root.lang = LOCALE_BCP47[settings.uiLocale];
     syncNativeWindowChrome({ theme: settings.theme, locale: settings.uiLocale });
   }, [
+    hostPlatform,
     settings.theme,
     settings.glassOpacityPercent,
     settings.germanFontFloorPx,
@@ -343,9 +341,9 @@ export function useHelleWorkspaceController() {
         SETTINGS_LIMITS.SIDEBAR_WIDTH_MAX_PX,
         Math.max(
           SETTINGS_LIMITS.SIDEBAR_WIDTH_MIN_PX,
-          (typeof window !== "undefined" ? window.innerWidth : 1440) -
+          (typeof window !== "undefined" ? window.innerWidth : WINDOW_CFG.initialWidthPx) -
             (inspectorOpen ? settings.inspectorWidthPx : 0) -
-            360,
+            WINDOW_CFG.minCenterStageWidthPx,
         ),
       );
       const clamped = Math.round(
@@ -369,9 +367,9 @@ export function useHelleWorkspaceController() {
         SETTINGS_LIMITS.INSPECTOR_WIDTH_MAX_PX,
         Math.max(
           SETTINGS_LIMITS.INSPECTOR_WIDTH_MIN_PX,
-          (typeof window !== "undefined" ? window.innerWidth : 1440) -
+          (typeof window !== "undefined" ? window.innerWidth : WINDOW_CFG.initialWidthPx) -
             (sidebarOpen ? settings.sidebarWidthPx : 0) -
-            360,
+            WINDOW_CFG.minCenterStageWidthPx,
         ),
       );
       const clamped = Math.round(
@@ -1010,102 +1008,26 @@ export function useHelleWorkspaceController() {
     setSettingsOpen(false);
   }, []);
 
-  useEffect(() => {
-    const onKeyDown = (ev: KeyboardEvent): void => {
-      if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") {
-        ev.preventDefault();
-        setSpotlightOpen((v) => !v);
-      } else if ((ev.metaKey || ev.ctrlKey) && ev.key === ",") {
-        ev.preventDefault();
-        setSettingsOpen((v) => !v);
-      } else if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "w") {
-        if (spotlightOpen) {
-          ev.preventDefault();
-          setSpotlightOpen(false);
-        } else if (settingsOpen) {
-          ev.preventDefault();
-          setSettingsOpen(false);
-        }
-      } else if ((ev.metaKey || ev.ctrlKey) && (ev.key === "=" || ev.key === "+")) {
-        ev.preventDefault();
-        stepZoom("in");
-      } else if ((ev.metaKey || ev.ctrlKey) && ev.key === "-") {
-        ev.preventDefault();
-        stepZoom("out");
-      } else if ((ev.metaKey || ev.ctrlKey) && ev.key === "0") {
-        ev.preventDefault();
-        stepZoom("reset");
-      } else if (ev.key === "Escape") {
-        if (spotlightOpen) {
-          ev.preventDefault();
-          setSpotlightOpen(false);
-        } else if (settingsOpen) {
-          ev.preventDefault();
-          setSettingsOpen(false);
-        }
-      }
-    };
+  const reopenCalibrationAndPractice = useCallback(() => {
+    updateSettings({ calibrationCompleted: false });
+    selectStrand(STRAND_IDS.PRACTICE);
+  }, [selectStrand, updateSettings]);
 
-    const onMenuCommand = (ev: Event): void => {
-      const detail = (ev as CustomEvent<{ command?: NativeMenuCommand } | NativeMenuCommand>)
-        .detail;
-      const cmd = typeof detail === "string" ? detail : detail?.command;
-      if (cmd === NATIVE_MENU_COMMANDS.TOGGLE_SIDEBAR) setSidebarOpen((v) => !v);
-      else if (cmd === NATIVE_MENU_COMMANDS.TOGGLE_INSPECTOR) setInspectorOpen((v) => !v);
-      else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SETTINGS) setSettingsOpen(true);
-      else if (cmd === NATIVE_MENU_COMMANDS.CHECK_UPDATES) {
-        setSettingsOpen(true);
-        void triggerUpdateCheck();
-      } else if (cmd === NATIVE_MENU_COMMANDS.CLOSE_OR_DISMISS) {
-        if (spotlightOpen) {
-          setSpotlightOpen(false);
-        } else if (settingsOpen) {
-          setSettingsOpen(false);
-        } else {
-          requestNativeWindowClose();
-        }
-      } else if (cmd === NATIVE_MENU_COMMANDS.OPEN_SEARCH) setSpotlightOpen(true);
-      else if (cmd === NATIVE_MENU_COMMANDS.EXPORT_CSV) exportCsv();
-      else if (cmd === NATIVE_MENU_COMMANDS.EXPORT_ANKI) exportAnki();
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_1) selectStrand(STRAND_IDS.COURSE);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_2) selectStrand(STRAND_IDS.GRAMMAR);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_3) selectStrand(STRAND_IDS.PRACTICE);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_4) selectStrand(STRAND_IDS.BERLIN);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_5) selectStrand(STRAND_IDS.FLUENCY);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_6) selectStrand(STRAND_IDS.MORPHOLOGY);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_7) selectStrand(STRAND_IDS.NOUNS);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_8) selectStrand(STRAND_IDS.CASES);
-      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_9) selectStrand(STRAND_IDS.CORNELSEN);
-      else if (cmd === NATIVE_MENU_COMMANDS.RUN_CALIBRATION) {
-        updateSettings({ calibrationCompleted: false });
-        selectStrand(STRAND_IDS.PRACTICE);
-      } else if (cmd === NATIVE_MENU_COMMANDS.PLAY_SELECTION) playActiveSelection();
-      else if (cmd === NATIVE_MENU_COMMANDS.ZOOM_IN) stepZoom("in");
-      else if (cmd === NATIVE_MENU_COMMANDS.ZOOM_OUT) stepZoom("out");
-      else if (cmd === NATIVE_MENU_COMMANDS.ZOOM_RESET) stepZoom("reset");
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("helle:menuCommand", onMenuCommand);
-    window.addEventListener("helle:command", onMenuCommand);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("helle:menuCommand", onMenuCommand);
-      window.removeEventListener("helle:command", onMenuCommand);
-    };
-  }, [
-    exportAnki,
-    exportCsv,
-    playActiveSelection,
-    selectStrand,
-    setInspectorOpen,
-    setSidebarOpen,
-    settingsOpen,
+  useHelleKeyboardAndMenuShortcuts({
     spotlightOpen,
+    settingsOpen,
+    setSpotlightOpen,
+    setSettingsOpen,
+    setSidebarOpen,
+    setInspectorOpen,
+    selectStrand,
     stepZoom,
     triggerUpdateCheck,
-    updateSettings,
-  ]);
+    exportCsv,
+    exportAnki,
+    reopenCalibrationAndPractice,
+    playActiveSelection,
+  });
 
   const knownIds = useMemo(
     () =>
@@ -1119,215 +1041,53 @@ export function useHelleWorkspaceController() {
     [snapshot.cards],
   );
 
-  const toolbarSubtitle = useMemo(() => {
-    if (activeStrand === STRAND_IDS.COURSE) {
-      const unit = COURSE_UNIT_BY_ID.get(settings.activeUnitId) ?? COURSE_UNITS[0];
-      return translate(locale, "toolbar.sub.course", {
-        num: unit?.unitNumber ?? 1,
-        total: COURSE_UNITS.length,
-        done: settings.completedUnitIds.length,
-      });
-    }
-    if (activeStrand === STRAND_IDS.GRAMMAR) {
-      const mod =
-        GRAMMAR_MODULE_BY_ID.get(settings.activeGrammarModuleId) ?? GRAMMAR_THEORY_MODULES[0];
-      return translate(locale, "toolbar.sub.grammar", {
-        order: mod?.order ?? 1,
-        total: GRAMMAR_THEORY_MODULES.length,
-        cefr: mod?.cefr ?? "A1",
-      });
-    }
-    if (activeStrand === STRAND_IDS.PRACTICE) {
-      if (!settings.calibrationCompleted) {
-        return translate(locale, "toolbar.sub.practiceCalibration");
-      }
-      return translate(locale, "toolbar.sub.practice", {
-        unlocked: coverage.estimatedUnlockedFamilies,
-        target: coverage.targetFamilies,
-        percent: coverage.spokenCoveragePercent,
-      });
-    }
-    if (activeStrand === STRAND_IDS.BERLIN) {
-      const visibleCount = BERLIN_DIALOGUES.filter(
-        (d) => settings.activeCefrFilter === "ALL" || d.cefr === settings.activeCefrFilter,
-      ).length;
-      return translate(locale, "toolbar.sub.berlin", {
-        count: visibleCount,
-        percent: coverage.spokenCoveragePercent,
-      });
-    }
-    if (activeStrand === STRAND_IDS.FLUENCY) {
-      return translate(locale, "toolbar.sub.fluency");
-    }
-    if (activeStrand === STRAND_IDS.MORPHOLOGY) {
-      const cat = VERB_CATEGORIES.find((c) => c.id === activeCategoryId);
-      const roots =
-        activeCategoryId === "ALL"
-          ? VERB_ROOTS
-          : VERB_ROOTS.filter((r) => r.categoryId === activeCategoryId);
-      const verbCount = roots.reduce((acc, r) => acc + r.derivatives.length, 0);
-      return translate(locale, "toolbar.sub.morphology", {
-        category: cat
-          ? cat.label[locale]
-          : translate(locale, "nav.allRoots", { count: VERB_ROOTS.length }),
-        roots: roots.length,
-        verbs: verbCount,
-      });
-    }
-    if (activeStrand === STRAND_IDS.NOUNS) {
-      const nounCount = NOUN_ENTRIES.filter(
-        (n) => nounsCefrFilter === "ALL" || n.cefr === nounsCefrFilter,
-      ).length;
-      const adjCount = ADJECTIVE_ENTRIES.filter(
-        (a) => nounsCefrFilter === "ALL" || a.cefr === nounsCefrFilter,
-      ).length;
-      return translate(locale, "toolbar.sub.nouns", {
-        nouns: nounCount,
-        adjs: adjCount,
-        level: nounsCefrFilter === "ALL" ? translate(locale, "filter.allLevels") : nounsCefrFilter,
-      });
-    }
-    if (activeStrand === STRAND_IDS.CASES) {
-      return translate(locale, "toolbar.sub.cases");
-    }
-    if (activeStrand === STRAND_IDS.CORNELSEN) {
-      if (cornelsenVolumeFilter === "ALL") {
-        return translate(locale, "toolbar.sub.cornelsen");
-      }
-      const volCount = CORNELSEN_TOPICS.filter((t) => t.volume === cornelsenVolumeFilter).length;
-      return translate(locale, "toolbar.sub.cornelsenFiltered", {
-        vol: cornelsenVolumeFilter,
-        count: volCount,
-      });
-    }
-    return translate(locale, "toolbar.sub.settings", {
-      version: HELLE_APP_VERSION,
-      profile: LOCALE_BADGE_CODE[locale],
-    });
-  }, [
-    activeCategoryId,
-    activeStrand,
-    cornelsenVolumeFilter,
-    coverage.estimatedUnlockedFamilies,
-    coverage.spokenCoveragePercent,
-    coverage.targetFamilies,
-    locale,
-    nounsCefrFilter,
-    settings.activeCefrFilter,
-    settings.activeGrammarModuleId,
-    settings.activeUnitId,
-    settings.calibrationCompleted,
-    settings.completedUnitIds.length,
-  ]);
+  const toolbarSubtitle = useMemo(
+    () =>
+      buildWorkspaceToolbarSubtitle({
+        activeStrand,
+        locale,
+        activeUnitId: settings.activeUnitId,
+        completedUnitCount: settings.completedUnitIds.length,
+        activeGrammarModuleId: settings.activeGrammarModuleId,
+        calibrationCompleted: settings.calibrationCompleted,
+        activeCefrFilter: settings.activeCefrFilter,
+        nounsCefrFilter,
+        activeCategoryId,
+        cornelsenVolumeFilter,
+        coverage,
+      }),
+    [
+      activeCategoryId,
+      activeStrand,
+      cornelsenVolumeFilter,
+      coverage,
+      locale,
+      nounsCefrFilter,
+      settings.activeCefrFilter,
+      settings.activeGrammarModuleId,
+      settings.activeUnitId,
+      settings.calibrationCompleted,
+      settings.completedUnitIds.length,
+    ],
+  );
 
-  const inspectorContextGuide = useMemo<PlatformInspectorGuide | null>(() => {
-    if (activeStrand === STRAND_IDS.GRAMMAR) {
-      const mod =
-        GRAMMAR_MODULE_BY_ID.get(settings.activeGrammarModuleId) ?? GRAMMAR_THEORY_MODULES[0];
-      if (!mod) return null;
-      const linkedUnits = COURSE_UNITS.filter((u) => u.grammarModuleId === mod.id).map((u) => ({
-        id: u.id,
-        label: `U${u.unitNumber} · ${u.title[locale]}`,
-      }));
-      const sampleVerbs = ALL_DERIVED_VERBS.filter((v) =>
-        mod.linkedCornelsenTopicIds.includes(v.cornelsenTopicId),
-      )
-        .slice(0, 4)
-        .map((v) => ({
-          id: v.id,
-          labelDe: v.syllables,
-          gloss: v.natural[locale],
-        }));
-      return {
-        badge: translate(locale, "inspector.context.grammarBadge", { order: mod.order }),
-        title: mod.title[locale],
-        summary: mod.nativeLensComparison.germanIntuition[locale],
-        cornelsenRef: mod.cornelsenRef,
-        bulletPoints: mod.keyTakeaways.map((k) => k[locale]),
-        linkedUnits,
-        sampleLexemes: sampleVerbs,
-      };
-    }
-    if (activeStrand === STRAND_IDS.PRACTICE) {
-      return {
-        badge: settings.calibrationCompleted ? "FSRS v5" : "SUBTLEX-DE",
-        title: translate(
-          locale,
-          settings.calibrationCompleted
-            ? "inspector.context.practiceActiveTitle"
-            : "inspector.context.practiceCalTitle",
-        ),
-        summary: translate(
-          locale,
-          settings.calibrationCompleted
-            ? "inspector.context.practiceActiveBody"
-            : "inspector.context.practiceCalBody",
-        ),
-      };
-    }
-    if (activeStrand === STRAND_IDS.FLUENCY) {
-      return {
-        badge: "100 %",
-        title: translate(locale, "inspector.context.fluencyTitle"),
-        summary: translate(locale, "inspector.context.fluencyBody"),
-      };
-    }
-    if (activeStrand === STRAND_IDS.CASES) {
-      const caseSampleVerbs = ["lex_v_einstellen_01", "lex_v_ablegen_01", "lex_v_einziehen_01"]
-        .map((id) => DERIVED_VERB_BY_ID.get(id))
-        .filter((v): v is NonNullable<typeof v> => v !== undefined)
-        .map((v) => ({
-          id: v.id,
-          labelDe: v.syllables,
-          gloss: v.natural[locale],
-        }));
-      return {
-        badge: "Wo / Wohin",
-        title: translate(locale, "inspector.context.casesTitle"),
-        summary: translate(locale, "inspector.context.casesBody"),
-        sampleLexemes: caseSampleVerbs,
-      };
-    }
-    if (activeStrand === STRAND_IDS.CORNELSEN) {
-      const topic = CORNELSEN_TOPIC_BY_ID.get(focusedCornelsenTopicId) ?? CORNELSEN_TOPICS[0];
-      if (!topic) return null;
-      const linkedGrammar = GRAMMAR_THEORY_MODULES.find((m) =>
-        m.linkedCornelsenTopicIds.includes(topic.id),
-      );
-      const linkedUnits = linkedGrammar
-        ? COURSE_UNITS.filter((u) => u.grammarModuleId === linkedGrammar.id).map((u) => ({
-            id: u.id,
-            label: `U${u.unitNumber} · ${u.title[locale]}`,
-          }))
-        : [];
-      return {
-        badge: translate(locale, "inspector.context.cornelsenBadge"),
-        title: topic.shortTitle[locale],
-        summary: linkedGrammar
-          ? linkedGrammar.nativeLensComparison.germanIntuition[locale]
-          : topic.label[locale],
-        cornelsenRef: `${topic.volume} · ${topic.chapterCode}`,
-        ...(linkedGrammar
-          ? {
-              linkedGrammarModule: {
-                id: linkedGrammar.id,
-                label: translate(locale, "cornelsen.openGrammar", {
-                  title: linkedGrammar.title[locale],
-                }),
-              },
-            }
-          : {}),
-        linkedUnits,
-      };
-    }
-    return null;
-  }, [
-    activeStrand,
-    focusedCornelsenTopicId,
-    locale,
-    settings.activeGrammarModuleId,
-    settings.calibrationCompleted,
-  ]);
+  const inspectorContextGuide = useMemo<PlatformInspectorGuide | null>(
+    () =>
+      buildInspectorContextGuide({
+        activeStrand,
+        locale,
+        activeGrammarModuleId: settings.activeGrammarModuleId,
+        calibrationCompleted: settings.calibrationCompleted,
+        focusedCornelsenTopicId,
+      }),
+    [
+      activeStrand,
+      focusedCornelsenTopicId,
+      locale,
+      settings.activeGrammarModuleId,
+      settings.calibrationCompleted,
+    ],
+  );
 
   const effectiveToolbarCefr =
     activeStrand === STRAND_IDS.NOUNS ? nounsCefrFilter : settings.activeCefrFilter;
@@ -1335,6 +1095,7 @@ export function useHelleWorkspaceController() {
   const shellProps = {
     locale,
     isNativeHost: nativeHost,
+    hostPlatform,
     sidebarOpen,
     inspectorOpen,
     settingsOpen,

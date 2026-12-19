@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Helle IPC Command Contract",
+  "description": "Transport-agnostic commands and push events shared across the React UI, the native macOS Swift WKWebView host, and the cross-platform Windows/macOS Tauri 2 Rust host.",
+  "commands": [
+    "getHostBootstrap",
+    "persistSnapshot",
+    "syncAppearance",
+    "syncTitlebarHitRegions",
+    "beginWindowDrag",
+    "zoomWindow",
+    "performWindowClose",
+    "speakText",
+    "stopSpeaking",
+    "startSpeechRecognition",
+    "stopSpeechRecognition",
+    "openVoiceSettings",
+    "openExternalUrl",
+    "saveApiCredential",
+    "clearApiCredential",
+    "completeAiJsonPrompt"
+  ],
+  "events": [
+    "menuCommand",
+    "ttsBoundary",
+    "speechResult",
+    "windowActiveChanged",
+    "fullscreenChanged"
+  ]
+}
