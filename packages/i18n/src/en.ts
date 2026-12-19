@@ -40,6 +40,8 @@ export const en: TranslationCatalog = {
   VIEW_CASES_PREPOSITIONS: "Cases",
   "toolbar.sidebar.toggle": "Toggle sidebar",
   "toolbar.inspector.toggle": "Toggle inspector",
+  "split.sidebar.aria": "Resize sidebar (double-click to reset)",
+  "split.inspector.aria": "Resize inspector (double-click to reset)",
   "toolbar.viewMode.aria": "Morphology exploration view",
   "toolbar.cefrFilter.aria": "CEFR level filter",
   "toolbar.audio.toggleAria": "Toggle audio playback speed",
@@ -347,7 +349,8 @@ export const en: TranslationCatalog = {
   "settings.title": "Helle Settings",
   "settings.subtitle":
     "Choose your source-language learning profile (American English or Québécois French), tune the anti-halation reading surface, and manage local data.",
-  "settings.close": "Back to workshop",
+  "settings.done": "Done",
+  "settings.close": "Close settings (Esc)",
   "settings.group.l1Profile": "Source-Language Learning Profile (L1 Pedagogical Lens)",
   "settings.l1.frTitle": "Français (Québec) · fr-CA",
   "settings.l1.frDesc":

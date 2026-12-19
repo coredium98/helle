@@ -4,6 +4,18 @@ All notable changes to Helle are documented in this file.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-18
+
+### Added
+
+- Synchronous native AppKit window dragging and titlebar double-click action (`HelleMainWindow.sendEvent` + `HelleInteractiveWebView` first-mouse click-through + `syncNativeTitlebarHitRegions`) across the entire `52pt` top band of Sidebar, Center Toolbar, and Right Inspector while preserving traffic lights, `5pt` window resize edges, and toolbar controls.
+- Mouse-resizable Split-View dividers (`col-resize` drag handles with snap-to-collapse, double-click reset, and persisted `sidebarWidthPx` / `inspectorWidthPx`) on both Sidebar and Right Inspector boundaries, plus macOS trackpad pinch-to-zoom (`ctrlKey` / `metaKey` wheel) on the Verb Tree stage.
+- Native `Fenêtre > Fermer` (`⌘W`) support that dismisses an open Settings or Spotlight sheet first before closing the window.
+
+### Changed
+
+- Redesigned `Réglages` (`⌘,`) as a centered macOS Modal Sheet floating over the live workspace with 6 effortless exit paths: click-outside backdrop dismissal, sticky header `Terminé` / `Done` button, sticky `✕` close button, `Escape`, `⌘,` toggle, and `⌘W`.
+
 ## [1.4.0] - 2026-12-18
 
 ### Added

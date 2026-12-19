@@ -144,4 +144,40 @@ struct HelleCoreTests {
         #expect(relaunchBridge.readSavedUiLocale() == "en")
         #expect(relaunchBridge.makeBootstrapScript().source.contains("helleNativeSnapshot"))
     }
+
+    @MainActor
+    @Test("HelleMainWindow intercepts empty titlebar drag regions while preserving resize borders, traffic lights, and toolbar controls")
+    func titlebarWindowDragAndControlHitTesting() {
+        let rect = NSRect(x: 100, y: 100, width: 1440, height: 900)
+        let webView = HelleInteractiveWebView(frame: rect, configuration: WKWebViewConfiguration())
+        #expect(webView.acceptsFirstMouse(for: nil) == true)
+
+        let window = HelleMainWindow(
+            contentRect: rect,
+            styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+            backing: .buffered,
+            defer: true
+        )
+        window.contentView = webView
+        window.titlebarDragBandHeight = 52
+        window.titlebarInteractiveRects = [
+            CGRect(x: 240, y: 0, width: 8, height: 900),
+            CGRect(x: 258, y: 12, width: 34, height: 34),
+            CGRect(x: 610, y: 12, width: 180, height: 34),
+            CGRect(x: 910, y: 12, width: 140, height: 34),
+            CGRect(x: 1064, y: 0, width: 8, height: 900)
+        ]
+
+        // Empty top header areas across Sidebar (x=150), Center Toolbar (x=480), and Right Inspector (x=1220) drag the window
+        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 150, y: 900 - 22)) == true)
+        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 480, y: 900 - 26)) == true)
+        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 1220, y: 900 - 26)) == true)
+
+        // Outer 5pt resize edge, macOS traffic lights, toolbar capsules, split dividers, and main canvas are never hijacked
+        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 480, y: 900 - 3)) == false)
+        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 28, y: 900 - 18)) == false)
+        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 650, y: 900 - 26)) == false)
+        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 243, y: 900 - 26)) == false)
+        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 480, y: 900 - 180)) == false)
+    }
 }

@@ -107,7 +107,7 @@ export const PRODUCTION_TIER_CODES = {
 
 export type ProductionTierCode = (typeof PRODUCTION_TIER_CODES)[keyof typeof PRODUCTION_TIER_CODES];
 
-export const HELLE_APP_VERSION = "1.4.0" as const;
+export const HELLE_APP_VERSION = "1.5.0" as const;
 export const HELLE_RELEASES_URL = "https://github.com/coredium98/helle/releases" as const;
 export const HELLE_LATEST_RELEASE_API_URL =
   "https://api.github.com/repos/coredium98/helle/releases/latest" as const;
@@ -144,6 +144,7 @@ export const NATIVE_MENU_COMMANDS = {
   ZOOM_IN: "zoomIn",
   ZOOM_OUT: "zoomOut",
   ZOOM_RESET: "zoomReset",
+  CLOSE_OR_DISMISS: "closeOrDismiss",
 } as const;
 
 export type NativeMenuCommand = (typeof NATIVE_MENU_COMMANDS)[keyof typeof NATIVE_MENU_COMMANDS];

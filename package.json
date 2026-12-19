@@ -1,6 +1,6 @@
 {
   "name": "helle",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "Apple-native macOS German learning environment grounded in SLA cognitive science and dyslexia ergonomics.",
   "packageManager": "pnpm@12.29.0",

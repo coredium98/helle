@@ -67,8 +67,6 @@ export function App(): React.ReactElement {
             onGradeCard={ctl.gradeCard}
             onPlayAudio={ctl.playGerman}
           />
-        ) : ctl.activeStrand === STRAND_IDS.SETTINGS ? (
-          <SettingsWorkspace {...ctl.settingsProps} />
         ) : (
           <FluencyWorkspace
             locale={locale}
@@ -78,6 +76,7 @@ export function App(): React.ReactElement {
           />
         )}
       </HelleWindowShell>
+      {ctl.settingsOpen ? <SettingsWorkspace {...ctl.settingsProps} /> : null}
       {ctl.spotlightOpen ? (
         <QuickJumpSpotlight
           locale={locale}

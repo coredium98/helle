@@ -38,6 +38,8 @@ export const fr = {
   VIEW_CASES_PREPOSITIONS: "Cas",
   "toolbar.sidebar.toggle": "Afficher ou masquer la barre latérale",
   "toolbar.inspector.toggle": "Afficher ou masquer l'inspecteur",
+  "split.sidebar.aria": "Redimensionner la barre latérale (double-clic pour réinitialiser)",
+  "split.inspector.aria": "Redimensionner l'inspecteur (double-clic pour réinitialiser)",
   "toolbar.viewMode.aria": "Mode d'exploration morphologique",
   "toolbar.cefrFilter.aria": "Filtre de niveau CECR",
   "toolbar.audio.toggleAria": "Basculer la cadence de lecture audio",
@@ -359,7 +361,8 @@ export const fr = {
   "settings.title": "Réglages Helle",
   "settings.subtitle":
     "Choisis ton profil linguistique source (français québécois ou anglais américain), ajuste la surface de lecture anti-dyslexie et gère tes données locales.",
-  "settings.close": "Retour à l'atelier",
+  "settings.done": "Terminé",
+  "settings.close": "Fermer les réglages (Échap)",
   "settings.group.l1Profile": "Profil linguistique d'apprentissage (langue source L1)",
   "settings.l1.frTitle": "Français (Québec) · fr-CA",
   "settings.l1.frDesc":
