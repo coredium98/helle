@@ -107,7 +107,7 @@ export const PRODUCTION_TIER_CODES = {
 
 export type ProductionTierCode = (typeof PRODUCTION_TIER_CODES)[keyof typeof PRODUCTION_TIER_CODES];
 
-export const HELLE_APP_VERSION = "1.3.1" as const;
+export const HELLE_APP_VERSION = "1.4.0" as const;
 export const HELLE_RELEASES_URL = "https://github.com/coredium98/helle/releases" as const;
 export const HELLE_LATEST_RELEASE_API_URL =
   "https://api.github.com/repos/coredium98/helle/releases/latest" as const;

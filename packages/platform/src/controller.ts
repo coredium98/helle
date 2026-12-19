@@ -31,6 +31,7 @@ import {
   SETTINGS_LIMITS,
   type HelleDatabaseSnapshot,
   type LearnerSettings,
+  type UnitLessonStepId,
 } from "@helle/db";
 import {
   HELLE_APP_VERSION,
@@ -86,37 +87,88 @@ export interface PlatformInspectorGuide {
 
 export function useHelleWorkspaceController() {
   const driver = useMemo(() => createBrowserOrNativeDriver(), []);
-  const [snapshot, setSnapshot] = useState<HelleDatabaseSnapshot>(
+  const [snapshot, setSnapshotState] = useState<HelleDatabaseSnapshot>(
     () => driver.load() ?? createDefaultSnapshot(),
   );
+
+  const commitSnapshot = useCallback(
+    (updater: (prev: HelleDatabaseSnapshot) => HelleDatabaseSnapshot) => {
+      setSnapshotState((prev) => {
+        const next = updater(prev);
+        driver.save(next);
+        return next;
+      });
+    },
+    [driver],
+  );
+
+  const initialStrand: StrandId =
+    snapshot.settings.activeStrand === STRAND_IDS.SETTINGS
+      ? STRAND_IDS.COURSE
+      : snapshot.settings.activeStrand;
+  const initialMorphView: MorphologyViewId = snapshot.settings.activeMorphView;
+  const initialRootId = VERB_ROOT_BY_ID.has(snapshot.settings.activeRootId)
+    ? snapshot.settings.activeRootId
+    : DEFAULT_CORPUS_SELECTION.ROOT_ID;
   const initialUnitFirstLexemeId =
     (COURSE_UNIT_BY_ID.get(snapshot.settings.activeUnitId) ?? COURSE_UNITS[0])
       ?.essentialLexemeIds[0] ?? "fnd_surv_greetings";
   const initialLexemeKind = LEXEME_KIND_BY_ID.get(initialUnitFirstLexemeId);
 
-  const [activeStrand, setActiveStrand] = useState<StrandId>(STRAND_IDS.COURSE);
-  const [morphView, setMorphView] = useState<MorphologyViewId>(MORPHOLOGY_VIEWS.TREE);
+  const [activeStrand, setActiveStrand] = useState<StrandId>(initialStrand);
+  const [morphView, setMorphViewState] = useState<MorphologyViewId>(initialMorphView);
   const [activeCategoryId, setActiveCategoryId] = useState<string | "ALL">("ALL");
   const [nounsCefrFilter, setNounsCefrFilter] = useState<CefrLevel | "ALL">("ALL");
   const [selectedRootId, setSelectedRootId] = useState<string>(() => {
-    if (initialLexemeKind === "VERB") {
+    if (initialStrand === STRAND_IDS.COURSE && initialLexemeKind === "VERB") {
+      return DERIVED_VERB_BY_ID.get(initialUnitFirstLexemeId)?.rootId ?? initialRootId;
+    }
+    return initialRootId;
+  });
+  const [selectedVerbId, setSelectedVerbId] = useState<string | null>(() => {
+    if (initialStrand === STRAND_IDS.MORPHOLOGY) {
       return (
-        DERIVED_VERB_BY_ID.get(initialUnitFirstLexemeId)?.rootId ?? DEFAULT_CORPUS_SELECTION.ROOT_ID
+        VERB_ROOT_BY_ID.get(initialRootId)?.derivatives[0]?.id ?? DEFAULT_CORPUS_SELECTION.VERB_ID
       );
     }
-    return DEFAULT_CORPUS_SELECTION.ROOT_ID;
+    if (initialStrand === STRAND_IDS.BERLIN) {
+      return DERIVED_VERB_BY_ID.has("lex_v_ausdrucken_01")
+        ? "lex_v_ausdrucken_01"
+        : DEFAULT_CORPUS_SELECTION.VERB_ID;
+    }
+    if (initialStrand === STRAND_IDS.CORNELSEN) {
+      const firstTopic = CORNELSEN_TOPICS[0];
+      if (firstTopic && firstTopic.targetView !== "NOUNS") {
+        return ALL_DERIVED_VERBS.find((v) => v.cornelsenTopicId === firstTopic.id)?.id ?? null;
+      }
+      return null;
+    }
+    if (initialStrand === STRAND_IDS.COURSE && initialLexemeKind === "VERB") {
+      return initialUnitFirstLexemeId;
+    }
+    return null;
   });
-  const [selectedVerbId, setSelectedVerbId] = useState<string | null>(() =>
-    initialLexemeKind === "VERB" ? initialUnitFirstLexemeId : null,
-  );
-  const [selectedNounId, setSelectedNounId] = useState<string | null>(() =>
-    initialLexemeKind === "NOUN" ? initialUnitFirstLexemeId : null,
-  );
+  const [selectedNounId, setSelectedNounId] = useState<string | null>(() => {
+    if (initialStrand === STRAND_IDS.NOUNS) {
+      return NOUN_ENTRIES[0]?.id ?? null;
+    }
+    if (initialStrand === STRAND_IDS.CORNELSEN && CORNELSEN_TOPICS[0]?.targetView === "NOUNS") {
+      return NOUN_ENTRIES[0]?.id ?? null;
+    }
+    if (initialStrand === STRAND_IDS.COURSE && initialLexemeKind === "NOUN") {
+      return initialUnitFirstLexemeId;
+    }
+    return null;
+  });
   const [selectedAdjectiveId, setSelectedAdjectiveId] = useState<string | null>(() =>
-    initialLexemeKind === "ADJECTIVE" ? initialUnitFirstLexemeId : null,
+    initialStrand === STRAND_IDS.COURSE && initialLexemeKind === "ADJECTIVE"
+      ? initialUnitFirstLexemeId
+      : null,
   );
   const [selectedFoundationId, setSelectedFoundationId] = useState<string | null>(() =>
-    initialLexemeKind === "FOUNDATION" ? initialUnitFirstLexemeId : null,
+    initialStrand === STRAND_IDS.COURSE && initialLexemeKind === "FOUNDATION"
+      ? initialUnitFirstLexemeId
+      : null,
   );
   const [cornelsenVolumeFilter, setCornelsenVolumeFilter] = useState<CornelsenVolumeFilter>("ALL");
   const [focusedCornelsenTopicId, setFocusedCornelsenTopicId] = useState<string>(
@@ -137,7 +189,7 @@ export function useHelleWorkspaceController() {
     releaseUrl: HELLE_RELEASES_URL,
   });
 
-  const lastLearningStrandRef = useRef<StrandId>(STRAND_IDS.COURSE);
+  const lastLearningStrandRef = useRef<StrandId>(initialStrand);
   const canvasRef = useRef<HTMLElement | null>(null);
   const stopAudioRef = useRef<(() => void) | null>(null);
   const updateAbortRef = useRef<AbortController | null>(null);
@@ -153,12 +205,14 @@ export function useHelleWorkspaceController() {
 
   useEffect(() => {
     const flushNow = (): void => driver.flush();
+    window.addEventListener("beforeunload", flushNow);
     window.addEventListener("pagehide", flushNow);
     const onVisibility = (): void => {
       if (document.visibilityState === "hidden") driver.flush();
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
+      window.removeEventListener("beforeunload", flushNow);
       window.removeEventListener("pagehide", flushNow);
       document.removeEventListener("visibilitychange", onVisibility);
       stopAudioRef.current?.();
@@ -198,12 +252,62 @@ export function useHelleWorkspaceController() {
     }
   }, [activeStrand, morphView]);
 
-  const updateSettings = useCallback((patch: Partial<LearnerSettings>) => {
-    setSnapshot((prev) => ({
-      ...prev,
-      settings: { ...prev.settings, ...patch },
-    }));
-  }, []);
+  const updateSettings = useCallback(
+    (patch: Partial<LearnerSettings>) => {
+      commitSnapshot((prev) => ({
+        ...prev,
+        settings: { ...prev.settings, ...patch },
+      }));
+    },
+    [commitSnapshot],
+  );
+
+  const setMorphView = useCallback(
+    (nextView: MorphologyViewId) => {
+      setMorphViewState(nextView);
+      updateSettings({ activeMorphView: nextView });
+    },
+    [updateSettings],
+  );
+
+  const persistActiveStrand = useCallback(
+    (nextStrand: StrandId) => {
+      setActiveStrand(nextStrand);
+      if (nextStrand !== STRAND_IDS.SETTINGS) {
+        lastLearningStrandRef.current = nextStrand;
+        updateSettings({ activeStrand: nextStrand });
+      }
+    },
+    [updateSettings],
+  );
+
+  const setUnitStep = useCallback(
+    (nextStep: UnitLessonStepId) => {
+      updateSettings({ activeUnitStep: nextStep });
+    },
+    [updateSettings],
+  );
+
+  const updateUnitExerciseProgress = useCallback(
+    (exerciseId: string, pickedIndices: number[]) => {
+      commitSnapshot((prev) => {
+        const nextMap = { ...prev.settings.unitExerciseProgress };
+        if (pickedIndices.length === 0) {
+          delete nextMap[exerciseId];
+        } else {
+          nextMap[exerciseId] = [...pickedIndices];
+        }
+        return {
+          ...prev,
+          settings: {
+            ...prev.settings,
+            unitExerciseProgress: nextMap,
+          },
+        };
+      });
+    },
+    [commitSnapshot],
+  );
 
   const playGerman = useCallback(
     (text: string, syllables?: string) => {
@@ -254,26 +358,34 @@ export function useHelleWorkspaceController() {
     selectedVerbId,
   ]);
 
-  const selectRoot = useCallback((rootId: string) => {
-    setSelectedRootId(rootId);
-    const root = VERB_ROOT_BY_ID.get(rootId);
-    setSelectedVerbId(root?.derivatives[0]?.id ?? null);
-    setSelectedNounId(null);
-    setSelectedAdjectiveId(null);
-    setSelectedFoundationId(null);
-  }, []);
+  const selectRoot = useCallback(
+    (rootId: string) => {
+      setSelectedRootId(rootId);
+      updateSettings({ activeRootId: rootId });
+      const root = VERB_ROOT_BY_ID.get(rootId);
+      setSelectedVerbId(root?.derivatives[0]?.id ?? null);
+      setSelectedNounId(null);
+      setSelectedAdjectiveId(null);
+      setSelectedFoundationId(null);
+    },
+    [updateSettings],
+  );
 
-  const selectVerb = useCallback((verbId: string) => {
-    const verb = DERIVED_VERB_BY_ID.get(verbId);
-    if (verb) {
-      setSelectedRootId(verb.rootId);
-    }
-    setSelectedVerbId(verbId);
-    setSelectedNounId(null);
-    setSelectedAdjectiveId(null);
-    setSelectedFoundationId(null);
-    setInspectorOpen(true);
-  }, []);
+  const selectVerb = useCallback(
+    (verbId: string) => {
+      const verb = DERIVED_VERB_BY_ID.get(verbId);
+      if (verb) {
+        setSelectedRootId(verb.rootId);
+        updateSettings({ activeRootId: verb.rootId });
+      }
+      setSelectedVerbId(verbId);
+      setSelectedNounId(null);
+      setSelectedAdjectiveId(null);
+      setSelectedFoundationId(null);
+      setInspectorOpen(true);
+    },
+    [updateSettings],
+  );
 
   const selectNoun = useCallback((nounId: string) => {
     setSelectedNounId(nounId);
@@ -319,7 +431,16 @@ export function useHelleWorkspaceController() {
 
   const selectUnit = useCallback(
     (unitId: string) => {
-      updateSettings({ activeUnitId: unitId });
+      commitSnapshot((prev) => ({
+        ...prev,
+        settings: {
+          ...prev.settings,
+          activeStrand: STRAND_IDS.COURSE,
+          activeUnitId: unitId,
+          activeUnitStep:
+            prev.settings.activeUnitId === unitId ? prev.settings.activeUnitStep : "step1",
+        },
+      }));
       setActiveStrand(STRAND_IDS.COURSE);
       lastLearningStrandRef.current = STRAND_IDS.COURSE;
       const unit = COURSE_UNIT_BY_ID.get(unitId);
@@ -328,12 +449,15 @@ export function useHelleWorkspaceController() {
         focusLexemeInInspectorOnly(firstId);
       }
     },
-    [focusLexemeInInspectorOnly, updateSettings],
+    [commitSnapshot, focusLexemeInInspectorOnly],
   );
 
   const selectGrammarModule = useCallback(
     (moduleId: string) => {
-      updateSettings({ activeGrammarModuleId: moduleId });
+      updateSettings({
+        activeGrammarModuleId: moduleId,
+        activeStrand: STRAND_IDS.GRAMMAR,
+      });
       clearSelectedLexemes();
       setActiveStrand(STRAND_IDS.GRAMMAR);
       lastLearningStrandRef.current = STRAND_IDS.GRAMMAR;
@@ -346,16 +470,15 @@ export function useHelleWorkspaceController() {
       setActiveCategoryId("ALL");
       selectRoot(rootId);
       setMorphView(MORPHOLOGY_VIEWS.TREE);
-      setActiveStrand(STRAND_IDS.MORPHOLOGY);
-      lastLearningStrandRef.current = STRAND_IDS.MORPHOLOGY;
+      persistActiveStrand(STRAND_IDS.MORPHOLOGY);
     },
-    [selectRoot],
+    [persistActiveStrand, selectRoot, setMorphView],
   );
 
   const completeUnit = useCallback(
     (unitId: string, nextUnitId?: string) => {
       const unit = COURSE_UNIT_BY_ID.get(unitId);
-      setSnapshot((prev) => {
+      commitSnapshot((prev) => {
         const done = prev.settings.completedUnitIds.includes(unitId)
           ? prev.settings.completedUnitIds
           : [...prev.settings.completedUnitIds, unitId];
@@ -375,6 +498,7 @@ export function useHelleWorkspaceController() {
             ...prev.settings,
             completedUnitIds: done,
             activeUnitId: nextUnitId ?? prev.settings.activeUnitId,
+            activeUnitStep: nextUnitId ? "step1" : prev.settings.activeUnitStep,
           },
         };
       });
@@ -386,7 +510,7 @@ export function useHelleWorkspaceController() {
         }
       }
     },
-    [focusLexemeInInspectorOnly],
+    [commitSnapshot, focusLexemeInInspectorOnly],
   );
 
   const focusCornelsenTopicInInspector = useCallback(
@@ -413,11 +537,10 @@ export function useHelleWorkspaceController() {
       if (!topic) return;
       setCornelsenVolumeFilter((prev) => (prev === "ALL" || prev === topic.volume ? prev : "ALL"));
       setFocusedCornelsenTopicId(topic.id);
-      setActiveStrand(STRAND_IDS.CORNELSEN);
-      lastLearningStrandRef.current = STRAND_IDS.CORNELSEN;
+      persistActiveStrand(STRAND_IDS.CORNELSEN);
       focusCornelsenTopicInInspector(topic.id);
     },
-    [focusCornelsenTopicInInspector],
+    [focusCornelsenTopicInInspector, persistActiveStrand],
   );
 
   const selectCornelsenVolume = useCallback(
@@ -460,14 +583,12 @@ export function useHelleWorkspaceController() {
           NOUN_ENTRIES.find((n) => nounsCefrFilter === "ALL" || n.cefr === nounsCefrFilter) ??
           NOUN_ENTRIES[0];
         if (firstNoun) selectNoun(firstNoun.id);
-        setActiveStrand(STRAND_IDS.NOUNS);
-        lastLearningStrandRef.current = STRAND_IDS.NOUNS;
+        persistActiveStrand(STRAND_IDS.NOUNS);
         return;
       }
       if (topic.targetView === "CASES") {
         clearSelectedLexemes();
-        setActiveStrand(STRAND_IDS.CASES);
-        lastLearningStrandRef.current = STRAND_IDS.CASES;
+        persistActiveStrand(STRAND_IDS.CASES);
         return;
       }
       setActiveCategoryId("ALL");
@@ -478,10 +599,17 @@ export function useHelleWorkspaceController() {
       } else {
         selectRoot(DEFAULT_CORPUS_SELECTION.ROOT_ID);
       }
-      setActiveStrand(STRAND_IDS.MORPHOLOGY);
-      lastLearningStrandRef.current = STRAND_IDS.MORPHOLOGY;
+      persistActiveStrand(STRAND_IDS.MORPHOLOGY);
     },
-    [clearSelectedLexemes, nounsCefrFilter, selectNoun, selectRoot, selectVerb],
+    [
+      clearSelectedLexemes,
+      nounsCefrFilter,
+      persistActiveStrand,
+      selectNoun,
+      selectRoot,
+      selectVerb,
+      setMorphView,
+    ],
   );
 
   const inspectLexemeById = useCallback(
@@ -491,32 +619,39 @@ export function useHelleWorkspaceController() {
         const hostUnit =
           COURSE_UNITS.find((u) => u.essentialLexemeIds.includes(lexemeId)) ?? COURSE_UNITS[0];
         if (hostUnit) {
-          updateSettings({ activeUnitId: hostUnit.id });
+          updateSettings({
+            activeUnitId: hostUnit.id,
+            activeStrand: STRAND_IDS.COURSE,
+          });
         }
-        setActiveStrand(STRAND_IDS.COURSE);
-        lastLearningStrandRef.current = STRAND_IDS.COURSE;
+        persistActiveStrand(STRAND_IDS.COURSE);
         selectFoundation(lexemeId);
         return;
       }
       if (kind === "NOUN") {
         setNounsCefrFilter("ALL");
-        setActiveStrand(STRAND_IDS.NOUNS);
-        lastLearningStrandRef.current = STRAND_IDS.NOUNS;
+        persistActiveStrand(STRAND_IDS.NOUNS);
         selectNoun(lexemeId);
       } else if (kind === "ADJECTIVE") {
         setNounsCefrFilter("ALL");
-        setActiveStrand(STRAND_IDS.NOUNS);
-        lastLearningStrandRef.current = STRAND_IDS.NOUNS;
+        persistActiveStrand(STRAND_IDS.NOUNS);
         selectAdjective(lexemeId);
       } else if (kind === "VERB") {
         setActiveCategoryId("ALL");
-        setActiveStrand(STRAND_IDS.MORPHOLOGY);
-        lastLearningStrandRef.current = STRAND_IDS.MORPHOLOGY;
         setMorphView(MORPHOLOGY_VIEWS.TREE);
+        persistActiveStrand(STRAND_IDS.MORPHOLOGY);
         selectVerb(lexemeId);
       }
     },
-    [selectAdjective, selectFoundation, selectNoun, selectVerb, updateSettings],
+    [
+      persistActiveStrand,
+      selectAdjective,
+      selectFoundation,
+      selectNoun,
+      selectVerb,
+      setMorphView,
+      updateSettings,
+    ],
   );
 
   const handleSpotlightResult = useCallback(
@@ -546,8 +681,7 @@ export function useHelleWorkspaceController() {
   const selectCategory = useCallback(
     (categoryId: string | "ALL", firstRootId?: string) => {
       setActiveCategoryId(categoryId);
-      setActiveStrand(STRAND_IDS.MORPHOLOGY);
-      lastLearningStrandRef.current = STRAND_IDS.MORPHOLOGY;
+      persistActiveStrand(STRAND_IDS.MORPHOLOGY);
       if (morphView !== MORPHOLOGY_VIEWS.TREE && morphView !== MORPHOLOGY_VIEWS.MATRIX) {
         setMorphView(MORPHOLOGY_VIEWS.TREE);
       }
@@ -555,18 +689,21 @@ export function useHelleWorkspaceController() {
         selectRoot(firstRootId);
       }
     },
-    [morphView, selectRoot],
+    [morphView, persistActiveStrand, selectRoot, setMorphView],
   );
 
-  const completeCalibration = useCallback((knownLexemeIds: string[]) => {
-    const seeded = seedCalibrationPriors(knownLexemeIds);
-    const nextCards = Object.fromEntries(seeded.map((c) => [c.lexemeId, c]));
-    setSnapshot((prev) => ({
-      ...prev,
-      cards: { ...prev.cards, ...nextCards },
-      settings: { ...prev.settings, calibrationCompleted: true },
-    }));
-  }, []);
+  const completeCalibration = useCallback(
+    (knownLexemeIds: string[]) => {
+      const seeded = seedCalibrationPriors(knownLexemeIds);
+      const nextCards = Object.fromEntries(seeded.map((c) => [c.lexemeId, c]));
+      commitSnapshot((prev) => ({
+        ...prev,
+        cards: { ...prev.cards, ...nextCards },
+        settings: { ...prev.settings, calibrationCompleted: true },
+      }));
+    },
+    [commitSnapshot],
+  );
 
   const gradeCard = useCallback(
     (
@@ -576,7 +713,7 @@ export function useHelleWorkspaceController() {
       targetCharCount: number,
       wrongUserInput?: string,
     ) => {
-      setSnapshot((prev) => {
+      commitSnapshot((prev) => {
         const existing = prev.cards[lexemeId] ?? createInitialFsrsRecord(lexemeId);
         const updated = reviewFsrsRecord(existing, grade, latencyMs, targetCharCount);
         const nextConfusions =
@@ -590,7 +727,7 @@ export function useHelleWorkspaceController() {
         };
       });
     },
-    [],
+    [commitSnapshot],
   );
 
   const exportCsv = useCallback(() => {
@@ -709,6 +846,10 @@ export function useHelleWorkspaceController() {
         }
         return next;
       });
+      if (next !== STRAND_IDS.SETTINGS) {
+        lastLearningStrandRef.current = next;
+        updateSettings({ activeStrand: next });
+      }
     },
     [
       activeCategoryId,
@@ -725,7 +866,9 @@ export function useHelleWorkspaceController() {
       selectedNounId,
       selectedRootId,
       selectedVerbId,
+      setMorphView,
       settings.activeUnitId,
+      updateSettings,
     ],
   );
 
@@ -1155,6 +1298,28 @@ export function useHelleWorkspaceController() {
   const activeLexemeId =
     selectedFoundationId ?? selectedVerbId ?? selectedNounId ?? selectedAdjectiveId ?? null;
 
+  const courseProps = {
+    activeUnitId: settings.activeUnitId,
+    activeStep: settings.activeUnitStep,
+    exerciseProgress: settings.unitExerciseProgress,
+    completedUnitIds: settings.completedUnitIds,
+    sidebarOpen,
+    selectedLexemeId: activeLexemeId,
+    showDots: settings.showSyllableDots,
+    zeroTranslationMode: settings.zeroTranslationMode,
+    locale,
+    onSelectUnit: selectUnit,
+    onChangeStep: setUnitStep,
+    onUpdateExerciseProgress: updateUnitExerciseProgress,
+    onCompleteUnit: completeUnit,
+    onToggleZeroTranslation: () =>
+      updateSettings({ zeroTranslationMode: !settings.zeroTranslationMode }),
+    onOpenGrammarModule: selectGrammarModule,
+    onOpenRootInTree: openRootInTree,
+    onInspectLexeme: focusLexemeInInspectorOnly,
+    onPlayAudio: playGerman,
+  };
+
   const inspectorProps = {
     selectedVerb,
     selectedNoun,
@@ -1198,6 +1363,7 @@ export function useHelleWorkspaceController() {
     settings,
     locale,
     shellProps,
+    courseProps,
     morphologyProps,
     nounsProps,
     casesProps,

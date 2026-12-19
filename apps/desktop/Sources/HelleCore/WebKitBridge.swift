@@ -67,15 +67,75 @@ public final class HelleAssetSchemeHandler: NSObject, WKURLSchemeHandler {
 public final class HelleBridgeCoordinator: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDelegate {
     private let synthesizer = AVSpeechSynthesizer()
     private let speechRecognizer = GermanSpeechRecognizer()
-    private let store = SnapshotStore()
+    private let store: SnapshotStore
+    private let persistenceQueue = DispatchQueue(
+        label: "com.coredium98.helle.sqlite-persistence",
+        qos: .userInitiated
+    )
     private let voiceAudit = GermanVoiceInspector.auditInstalledVoices()
     public weak var attachedWindow: NSWindow?
     public weak var attachedWebView: WKWebView?
     public var onLocaleChanged: ((String) -> Void)?
 
-    public override init() {
+    public init(store: SnapshotStore = SnapshotStore()) {
+        self.store = store
         super.init()
         synthesizer.delegate = self
+    }
+
+    public func readSavedUiLocale() -> String {
+        guard let raw = store.loadSnapshotJSON(),
+              let data = raw.data(using: .utf8),
+              let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let settings = root["settings"] as? [String: Any],
+              let locale = settings["uiLocale"] as? String,
+              locale == "en" || locale == "fr" else {
+            return "fr"
+        }
+        return locale
+    }
+
+    public nonisolated func persistAndDrainSynchronously(_ latestJSON: String? = nil) {
+        let storeCopy = store
+        persistenceQueue.sync {
+            if let latestJSON, !latestJSON.isEmpty {
+                try? storeCopy.saveSnapshotJSON(latestJSON)
+            }
+        }
+    }
+
+    public func flushWebViewPersistenceBeforeTermination(
+        completion: @escaping @MainActor () -> Void
+    ) {
+        guard let webView = attachedWebView else {
+            persistAndDrainSynchronously()
+            completion()
+            return
+        }
+
+        var finished = false
+        let finishOnce: @MainActor (String?) -> Void = { [weak self] flushedJSON in
+            guard !finished else { return }
+            finished = true
+            self?.persistAndDrainSynchronously(flushedJSON)
+            completion()
+        }
+
+        let timeoutTask = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 200_000_000)
+            finishOnce(nil)
+        }
+
+        let script = """
+        typeof window.__helleFlushPersistence === 'function' ? window.__helleFlushPersistence() : null
+        """
+        webView.evaluateJavaScript(script) { result, _ in
+            let flushed = result as? String
+            Task { @MainActor in
+                timeoutTask.cancel()
+                finishOnce(flushed)
+            }
+        }
     }
 
     public func makeBootstrapScript() -> WKUserScript {
@@ -119,7 +179,7 @@ public final class HelleBridgeCoordinator: NSObject, WKScriptMessageHandler, AVS
         case "persistSnapshot":
             if let payload = body["payload"] as? String {
                 let storeCopy = store
-                Task.detached(priority: .utility) {
+                persistenceQueue.async {
                     try? storeCopy.saveSnapshotJSON(payload)
                 }
             }
