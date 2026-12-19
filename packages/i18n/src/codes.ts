@@ -2,6 +2,9 @@ export const STRAND_IDS = {
   COURSE: "STRAND_COURSE",
   GRAMMAR: "STRAND_GRAMMAR",
   MORPHOLOGY: "STRAND_MORPHOLOGY",
+  NOUNS: "STRAND_NOUNS",
+  CASES: "STRAND_CASES",
+  CORNELSEN: "STRAND_CORNELSEN",
   BERLIN: "STRAND_BERLIN",
   PRACTICE: "STRAND_PRACTICE",
   FLUENCY: "STRAND_FLUENCY",
@@ -18,7 +21,12 @@ export const LEARNING_STRAND_ORDER: readonly StrandId[] = [
   STRAND_IDS.FLUENCY,
 ];
 
-export const REFERENCE_STRAND_ORDER: readonly StrandId[] = [STRAND_IDS.MORPHOLOGY];
+export const REFERENCE_STRAND_ORDER: readonly StrandId[] = [
+  STRAND_IDS.MORPHOLOGY,
+  STRAND_IDS.NOUNS,
+  STRAND_IDS.CASES,
+  STRAND_IDS.CORNELSEN,
+];
 
 export const STRAND_ORDER: readonly StrandId[] = [
   ...LEARNING_STRAND_ORDER,
@@ -48,9 +56,10 @@ export type MorphologyViewId = (typeof MORPHOLOGY_VIEWS)[keyof typeof MORPHOLOGY
 export const MORPHOLOGY_VIEW_ORDER: readonly MorphologyViewId[] = [
   MORPHOLOGY_VIEWS.TREE,
   MORPHOLOGY_VIEWS.MATRIX,
-  MORPHOLOGY_VIEWS.NOUNS,
-  MORPHOLOGY_VIEWS.CASES,
 ];
+
+export const CORNELSEN_VOLUME_FILTERS = ["ALL", "A1-B1", "B2-C1"] as const;
+export type CornelsenVolumeFilter = (typeof CORNELSEN_VOLUME_FILTERS)[number];
 
 export const VOICE_STATUS_CODES = {
   PREMIUM_READY: "VOICE_STATUS_PREMIUM_READY",
@@ -98,7 +107,7 @@ export const PRODUCTION_TIER_CODES = {
 
 export type ProductionTierCode = (typeof PRODUCTION_TIER_CODES)[keyof typeof PRODUCTION_TIER_CODES];
 
-export const HELLE_APP_VERSION = "1.2.0" as const;
+export const HELLE_APP_VERSION = "1.3.0" as const;
 export const HELLE_RELEASES_URL = "https://github.com/coredium98/helle/releases" as const;
 export const HELLE_LATEST_RELEASE_API_URL =
   "https://api.github.com/repos/coredium98/helle/releases/latest" as const;
@@ -127,6 +136,9 @@ export const NATIVE_MENU_COMMANDS = {
   STRAND_4: "strand4",
   STRAND_5: "strand5",
   STRAND_6: "strand6",
+  STRAND_7: "strand7",
+  STRAND_8: "strand8",
+  STRAND_9: "strand9",
   RUN_CALIBRATION: "runCalibration",
   PLAY_SELECTION: "playSelection",
   ZOOM_IN: "zoomIn",

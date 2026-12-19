@@ -155,8 +155,8 @@ const SATZKLAMMER_SLIDES: readonly SatzklammerSlide[] = [
 
 interface V2Variant {
   readonly id: string;
-  readonly buttonLabel: string;
-  readonly seat1: string;
+  readonly buttonLabel: LocalizedText;
+  readonly seat1: LocalizedText;
   readonly pos2: string;
   readonly afterPos2: string;
   readonly plainDe: string;
@@ -166,8 +166,8 @@ interface V2Variant {
 const V2_VARIANTS: readonly V2Variant[] = [
   {
     id: "subj",
-    buttonLabel: "Ich ...",
-    seat1: "Ich",
+    buttonLabel: { fr: "Ich ...", en: "Ich ..." },
+    seat1: { fr: "Ich", en: "Ich" },
     pos2: "fahre",
     afterPos2: "heute mit der U-Bahn ins Büro.",
     plainDe: "Ich fahre heute mit der U-Bahn ins Büro.",
@@ -178,8 +178,8 @@ const V2_VARIANTS: readonly V2Variant[] = [
   },
   {
     id: "time",
-    buttonLabel: "Heute ...",
-    seat1: "Heute",
+    buttonLabel: { fr: "Heute ...", en: "Heute ..." },
+    seat1: { fr: "Heute", en: "Heute" },
     pos2: "fahre",
     afterPos2: "ich mit der U-Bahn ins Büro.",
     plainDe: "Heute fahre ich mit der U-Bahn ins Büro.",
@@ -190,8 +190,8 @@ const V2_VARIANTS: readonly V2Variant[] = [
   },
   {
     id: "place",
-    buttonLabel: "In Berlin ...",
-    seat1: "In Berlin",
+    buttonLabel: { fr: "In Berlin ...", en: "In Berlin ..." },
+    seat1: { fr: "In Berlin", en: "In Berlin" },
     pos2: "fahre",
     afterPos2: "ich immer mit der U-Bahn.",
     plainDe: "In Berlin fahre ich immer mit der U-Bahn.",
@@ -202,8 +202,8 @@ const V2_VARIANTS: readonly V2Variant[] = [
   },
   {
     id: "wfrag",
-    buttonLabel: "Wann ...?",
-    seat1: "Wann",
+    buttonLabel: { fr: "Wann ...?", en: "Wann ...?" },
+    seat1: { fr: "Wann", en: "Wann" },
     pos2: "fährst",
     afterPos2: "du heute ins Büro?",
     plainDe: "Wann fährst du heute ins Büro?",
@@ -214,8 +214,8 @@ const V2_VARIANTS: readonly V2Variant[] = [
   },
   {
     id: "yesno",
-    buttonLabel: "Oui / Non ?",
-    seat1: "(vide)",
+    buttonLabel: { fr: "Oui / Non ?", en: "Yes / No ?" },
+    seat1: { fr: "(vide)", en: "(empty)" },
     pos2: "Fährst",
     afterPos2: "du heute mit der U-Bahn?",
     plainDe: "Fährst du heute mit der U-Bahn?",
@@ -416,7 +416,9 @@ export function ScobaInteractiveDiagram({
               className="helle-scoba-tile"
               onClick={() => onPlayAudio("der Mieter, der U-Bahn-Plan")}
             >
-              <span className="helle-tag-chip">DER (Masculin)</span>
+              <span className="helle-tag-chip">
+                {locale === "fr" ? "DER (Masculin)" : "DER (Masculine)"}
+              </span>
               <strong lang="de">-er · -ling · -ismus</strong>
               <span className="helle-secondary-text" lang="de">
                 die U-Bahn + <strong>der Plan</strong> = <strong>der</strong> U-Bahn-Plan
@@ -427,7 +429,9 @@ export function ScobaInteractiveDiagram({
               className="helle-scoba-tile"
               onClick={() => onPlayAudio("die Wohnung, die Rechnung, die Möglichkeit")}
             >
-              <span className="helle-tag-chip">DIE (100 % Féminin)</span>
+              <span className="helle-tag-chip">
+                {locale === "fr" ? "DIE (100 % Féminin)" : "DIE (100% Feminine)"}
+              </span>
               <strong lang="de">-ung · -heit · -keit · -tion</strong>
               <span className="helle-secondary-text" lang="de">
                 die Woh·nung · die Rech·nung · die Kau·tion
@@ -438,8 +442,12 @@ export function ScobaInteractiveDiagram({
               className="helle-scoba-tile"
               onClick={() => onPlayAudio("das Brötchen, das Essen, das Dokument")}
             >
-              <span className="helle-tag-chip">DAS (100 % Neutre)</span>
-              <strong lang="de">-chen · -ment · Infinitif</strong>
+              <span className="helle-tag-chip">
+                {locale === "fr" ? "DAS (100 % Neutre)" : "DAS (100% Neuter)"}
+              </span>
+              <strong lang="de">
+                {locale === "fr" ? "-chen · -ment · Infinitif" : "-chen · -ment · Infinitive"}
+              </strong>
               <span className="helle-secondary-text" lang="de">
                 das Bröt·chen · das Es·sen · das Do·ku·ment
               </span>
@@ -452,7 +460,9 @@ export function ScobaInteractiveDiagram({
               className="helle-scoba-tile"
               onClick={() => onPlayAudio("Ich habe leider kein Bargeld und keine Zeit.")}
             >
-              <strong lang="de">kein / keine (+ Nom)</strong>
+              <strong lang="de">
+                {locale === "fr" ? "kein / keine (+ Nom)" : "kein / keine (+ Noun)"}
+              </strong>
               <span className="helle-secondary-text">
                 {locale === "fr"
                   ? "Remplace « pas de + nom » : kein Bargeld (neutre/masc.), keine Zeit (fém./plur.)."
@@ -467,7 +477,9 @@ export function ScobaInteractiveDiagram({
               className="helle-scoba-tile"
               onClick={() => onPlayAudio("Ich verstehe das leider nicht.")}
             >
-              <strong lang="de">nicht (+ Verbe / Adjectif)</strong>
+              <strong lang="de">
+                {locale === "fr" ? "nicht (+ Verbe / Adjectif)" : "nicht (+ Verb / Adjective)"}
+              </strong>
               <span className="helle-secondary-text">
                 {locale === "fr"
                   ? "Nie l'action ou un adjectif : se place après l'objet ou juste devant l'adjectif."
@@ -562,7 +574,11 @@ export function ScobaInteractiveDiagram({
             </div>
           ) : caseTab === "akk" ? (
             <div className="helle-stack-xs">
-              <strong lang="de">den / einen (masc.) · die · das (inchangés !)</strong>
+              <strong lang="de">
+                {locale === "fr"
+                  ? "den / einen (masc.) · die · das (inchangés !)"
+                  : "den / einen (masc.) · die · das (unchanged!)"}
+              </strong>
               <span className="helle-secondary-text">
                 {locale === "fr"
                   ? "SEUL le masculin change (-en) ! Sert pour l'objet direct (« einen Kaffee ») ET pour franchir une frontière (Wohin ? -> « in den Park »)."
@@ -571,7 +587,11 @@ export function ScobaInteractiveDiagram({
             </div>
           ) : (
             <div className="helle-stack-xs">
-              <strong lang="de">dem (masc.) · der (fém.) · dem (neutre) · den + -n (plur.)</strong>
+              <strong lang="de">
+                {locale === "fr"
+                  ? "dem (masc.) · der (fém.) · dem (neutre) · den + -n (plur.)"
+                  : "dem (masc.) · der (fem.) · dem (neut.) · den + -n (plur.)"}
+              </strong>
               <span className="helle-secondary-text">
                 {locale === "fr"
                   ? "Position immobile sur place (Wo ? -> « im [in dem] Park ») et après mit, nach, bei, seit, von, zu, aus (« mit dem Nachbarn »)."
@@ -608,14 +628,14 @@ export function ScobaInteractiveDiagram({
                 onPlayAudio(item.plainDe);
               }}
             >
-              {item.buttonLabel}
+              {item.buttonLabel[locale]}
             </button>
           ))}
         </div>
         <div className="helle-card helle-row-between-wrap">
           <div className="helle-stack-xs">
             <div className="helle-scoba-sentence-track" lang="de">
-              <span className="helle-scoba-slot-neutral">{v.seat1}</span>
+              <span className="helle-scoba-slot-neutral">{v.seat1[locale]}</span>
               <span className="helle-scoba-slot-v2">Pos. 2 : {v.pos2}</span>
               <span className="helle-scoba-slot-neutral">{v.afterPos2}</span>
             </div>
@@ -664,7 +684,9 @@ export function ScobaInteractiveDiagram({
             <div className="helle-scoba-sentence-track" lang="de">
               <span className="helle-scoba-slot-end">..., weil</span>
               <span className="helle-scoba-slot-neutral">es heute</span>
-              <span className="helle-scoba-slot-v2">regnet. (fin !)</span>
+              <span className="helle-scoba-slot-v2">
+                {locale === "fr" ? "regnet. (fin !)" : "regnet. (end!)"}
+              </span>
             </div>
           ) : (
             <div className="helle-scoba-sentence-track" lang="de">

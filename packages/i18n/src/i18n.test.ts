@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { en, fr, translate } from "./index";
+import {
+  en,
+  fr,
+  MORPHOLOGY_VIEW_ORDER,
+  MORPHOLOGY_VIEWS,
+  REFERENCE_STRAND_ORDER,
+  STRAND_IDS,
+  translate,
+} from "./index";
 
 function extractPlaceholders(text: string): string[] {
   return [...text.matchAll(/\{([a-zA-Z0-9_]+)\}/g)]
@@ -29,8 +37,15 @@ describe("@helle/i18n parity and hygiene", () => {
     }
   });
 
-  it("interpolates dynamic parameters cleanly", () => {
+  it("interpolates dynamic parameters cleanly and scopes reference strands vs morphology views", () => {
     const text = translate("fr", "toolbar.coverage.label", { unlocked: 420, target: 3000 });
     expect(text).toBe("Berlin 95 % : 420 / 3000 familles");
+    expect(REFERENCE_STRAND_ORDER).toEqual([
+      STRAND_IDS.MORPHOLOGY,
+      STRAND_IDS.NOUNS,
+      STRAND_IDS.CASES,
+      STRAND_IDS.CORNELSEN,
+    ]);
+    expect(MORPHOLOGY_VIEW_ORDER).toEqual([MORPHOLOGY_VIEWS.TREE, MORPHOLOGY_VIEWS.MATRIX]);
   });
 });

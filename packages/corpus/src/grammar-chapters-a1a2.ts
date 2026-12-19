@@ -71,19 +71,19 @@ export const GRAMMAR_CHAPTERS_A1_A2: GrammarTheoryModule[] = [
       slotAChoices: [
         {
           id: "g1",
-          visualCue: "[Matin]",
+          visualCue: "[08:00 · Morgen]",
           germanChunk: "Guten Morgen, ich heiße Zacharie",
           roleNote: { fr: "avant midi", en: "before noon" },
         },
         {
           id: "g2",
-          visualCue: "[Journée]",
+          visualCue: "[14:00 · Tag]",
           germanChunk: "Hallo, ich bin Zacharie",
           roleNote: { fr: "courant partout", en: "universal Berlin" },
         },
         {
           id: "g3",
-          visualCue: "[Soir]",
+          visualCue: "[19:00 · Abend]",
           germanChunk: "Guten Abend, ich bin neu hier",
           roleNote: { fr: "dès 18 h", en: "evening" },
         },
@@ -431,19 +431,19 @@ export const GRAMMAR_CHAPTERS_A1_A2: GrammarTheoryModule[] = [
       slotBChoices: [
         {
           id: "b_foot",
-          visualCue: "[À pied]",
+          visualCue: "[zu Fuß]",
           germanChunk: "gehe zu Fuß",
           roleNote: { fr: "marche (wir -> gehen)", en: "on foot" },
         },
         {
           id: "b_rail",
-          visualCue: "[Roues / Métro]",
+          visualCue: "[U-Bahn / S-Bahn]",
           germanChunk: "fahre mit der U-Bahn",
           roleNote: { fr: "véhicule", en: "transit/wheels" },
         },
         {
           id: "b_bike",
-          visualCue: "[Vélo]",
+          visualCue: "[Fahrrad]",
           germanChunk: "fahre mit dem Fahrrad",
           roleNote: { fr: "sur 2 roues", en: "by bike" },
         },
@@ -452,19 +452,19 @@ export const GRAMMAR_CHAPTERS_A1_A2: GrammarTheoryModule[] = [
       slotCChoices: [
         {
           id: "c_bak",
-          visualCue: "[Boulangerie]",
+          visualCue: "[Bäckerei]",
           germanChunk: "zum Bäcker.",
           roleNote: { fr: "zu + dem = zum", en: "zu + dem = zum" },
         },
         {
           id: "c_off",
-          visualCue: "[Bureau]",
+          visualCue: "[Büro]",
           germanChunk: "ins Büro.",
           roleNote: { fr: "in + das = ins", en: "in + das = ins" },
         },
         {
           id: "c_bhf",
-          visualCue: "[Gare]",
+          visualCue: "[Bahnhof]",
           germanChunk: "zum Hauptbahnhof.",
           roleNote: { fr: "point précis", en: "station target" },
         },
@@ -824,13 +824,13 @@ export const GRAMMAR_CHAPTERS_A1_A2: GrammarTheoryModule[] = [
       slotAChoices: [
         {
           id: "m1",
-          visualCue: "[Poli : je voudrais]",
+          visualCue: "[Höflich · möchte]",
           germanChunk: "Ich möchte",
           roleNote: { fr: "Sujet en Col. 1", en: "Subject in Col. 1" },
         },
         {
           id: "m2",
-          visualCue: "[Focus Aujourd'hui -> V2 !]",
+          visualCue: "[Fokus Heute -> V2]",
           germanChunk: "Heute muss ich",
           roleNote: {
             fr: "Heute Col. 1 -> muss Col. 2 -> ich Col. 3",
@@ -839,7 +839,7 @@ export const GRAMMAR_CHAPTERS_A1_A2: GrammarTheoryModule[] = [
         },
         {
           id: "m3",
-          visualCue: "[Question Oui/Non ?]",
+          visualCue: "[Ja / Nein ?]",
           germanChunk: "Können wir",
           roleNote: { fr: "Col. 1 vide -> question", en: "Empty Col. 1 -> question" },
         },
@@ -848,19 +848,19 @@ export const GRAMMAR_CHAPTERS_A1_A2: GrammarTheoryModule[] = [
       slotBChoices: [
         {
           id: "t1",
-          visualCue: "[14h30 · Café]",
+          visualCue: "[14:30 · Café]",
           germanChunk: "um halb drei im Café",
           roleNote: { fr: "Quand -> Où", en: "When -> Where" },
         },
         {
           id: "t2",
-          visualCue: "[Tout de suite · Carte]",
+          visualCue: "[Karte · sofort]",
           germanChunk: "jetzt schnell mit Karte",
           roleNote: { fr: "Quand -> Comment", en: "When -> How" },
         },
         {
           id: "t3",
-          visualCue: "[Tranquillement · Ici]",
+          visualCue: "[hier · in Ruhe]",
           germanChunk: "in Ruhe hier",
           roleNote: { fr: "Comment -> Où", en: "How -> Where" },
         },
@@ -872,19 +872,19 @@ export const GRAMMAR_CHAPTERS_A1_A2: GrammarTheoryModule[] = [
       slotCChoices: [
         {
           id: "e1",
-          visualCue: "[Payer]",
+          visualCue: "[Rechnung]",
           germanChunk: "bezahlen",
           roleNote: { fr: "infinitif invariable", en: "unchanged infinitive" },
         },
         {
           id: "e2",
-          visualCue: "[Manger / Dîner]",
+          visualCue: "[Abendessen]",
           germanChunk: "essen",
           roleNote: { fr: "infinitif invariable", en: "unchanged infinitive" },
         },
         {
           id: "e3",
-          visualCue: "[Travailler]",
+          visualCue: "[Arbeit]",
           germanChunk: "arbeiten",
           roleNote: { fr: "infinitif invariable", en: "unchanged infinitive" },
         },
@@ -1226,13 +1226,13 @@ export const GRAMMAR_CHAPTERS_A1_A2: GrammarTheoryModule[] = [
       slotAChoices: [
         {
           id: "sp_wo",
-          visualCue: "[Immobile : Wo ? -> Datif]",
+          visualCue: "[Wo ? -> Dativ]",
           germanChunk: "Ich bin jetzt",
           roleNote: { fr: "zone fixe -> Datif (-m / -r)", en: "static zone -> Dative (-m / -r)" },
         },
         {
           id: "sp_wohin",
-          visualCue: "[Trajet : Wohin ? -> Acc. / zu]",
+          visualCue: "[Wohin ? -> Akk. / zu]",
           germanChunk: "Ich gehe gleich",
           roleNote: { fr: "déplacement", en: "movement" },
         },
@@ -1241,19 +1241,19 @@ export const GRAMMAR_CHAPTERS_A1_A2: GrammarTheoryModule[] = [
       slotBChoices: [
         {
           id: "pl_park_dat",
-          visualCue: "[Parc : im (Wo) / in den (Wohin)]",
+          visualCue: "[Park · im / in den]",
           germanChunk: "im Park (Wo) / in den Park (Wohin)",
           roleNote: { fr: "der Park : dem vs den", en: "der Park: dem vs den" },
         },
         {
           id: "pl_cafe_dat",
-          visualCue: "[Café : im (Wo) / ins (Wohin)]",
+          visualCue: "[Café · im / ins]",
           germanChunk: "im Café (Wo) / ins Café (Wohin)",
           roleNote: { fr: "das Café : in dem vs in das", en: "das Café: in dem vs in das" },
         },
         {
           id: "pl_kuche_dat",
-          visualCue: "[Cuisine : in der (Wo) / in die (Wohin)]",
+          visualCue: "[Küche · in der / in die]",
           germanChunk: "in der Küche (Wo) / in die Küche (Wohin)",
           roleNote: { fr: "die Küche : der vs die", en: "die Küche: der vs die" },
         },
@@ -1262,13 +1262,13 @@ export const GRAMMAR_CHAPTERS_A1_A2: GrammarTheoryModule[] = [
       slotCChoices: [
         {
           id: "co1",
-          visualCue: "[Avec toi]",
+          visualCue: "[mit dir]",
           germanChunk: "mit dir.",
           roleNote: { fr: "mit + dir", en: "mit + dir" },
         },
         {
           id: "co2",
-          visualCue: "[Avec un ami]",
+          visualCue: "[mit Freund]",
           germanChunk: "mit einem Freund.",
           roleNote: { fr: "mit + einem (masc. Dat.)", en: "mit + einem (masc. Dat.)" },
         },

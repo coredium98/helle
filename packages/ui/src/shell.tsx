@@ -12,6 +12,7 @@ import {
   type CorpusSearchResult,
 } from "@helle/corpus";
 import {
+  CORNELSEN_VOLUME_FILTERS,
   HELLE_APP_VERSION,
   LEARNING_STRAND_ORDER,
   LOCALE_BADGE_CODE,
@@ -20,6 +21,7 @@ import {
   STRAND_IDS,
   translate,
   UPDATE_STATUS_CODES,
+  type CornelsenVolumeFilter,
   type MorphologyViewId,
   type StrandId,
   type UiLocale,
@@ -30,8 +32,11 @@ import { MacSegmentedControl, MacSwitch } from "./primitives";
 
 const STRAND_ICONS: Readonly<Record<StrandId, SfIconName>> = {
   STRAND_COURSE: "safari.compass",
-  STRAND_GRAMMAR: "book.closed",
+  STRAND_GRAMMAR: "sparkles",
   STRAND_MORPHOLOGY: "point.3.connected.trianglepath",
+  STRAND_NOUNS: "square.stack.3d.up",
+  STRAND_CASES: "arrow.triangle.turn.up.right.diamond",
+  STRAND_CORNELSEN: "book.closed",
   STRAND_BERLIN: "tram",
   STRAND_PRACTICE: "checkmark.seal",
   STRAND_FLUENCY: "waveform",
@@ -67,8 +72,10 @@ export function HelleWindowShell({
   activeCategoryId,
   activeCefrFilter,
   activeCornelsenTopicId,
+  cornelsenVolumeFilter = "ALL",
+  calibrationCompleted = true,
+  toolbarSubtitle,
   audioSpeed,
-  spokenCoveragePercent,
   estimatedUnlockedFamilies,
   targetFamilies,
   onToggleSidebar,
@@ -80,6 +87,7 @@ export function HelleWindowShell({
   onSelectCategory,
   onSelectCefr,
   onSelectCornelsen,
+  onSelectCornelsenVolume,
   onToggleAudioSpeed,
   onOpenSearch,
   onOpenSettings,
@@ -106,8 +114,11 @@ export function HelleWindowShell({
   activeCategoryId: string | "ALL";
   activeCefrFilter: CefrLevel | "ALL";
   activeCornelsenTopicId: string | "ALL";
+  cornelsenVolumeFilter?: CornelsenVolumeFilter;
+  calibrationCompleted?: boolean;
+  toolbarSubtitle?: string;
   audioSpeed: 0.8 | 1.0;
-  spokenCoveragePercent: number;
+  spokenCoveragePercent?: number;
   estimatedUnlockedFamilies: number;
   targetFamilies: number;
   onToggleSidebar: () => void;
@@ -119,6 +130,7 @@ export function HelleWindowShell({
   onSelectCategory: (categoryId: string | "ALL", firstRootId?: string) => void;
   onSelectCefr: (level: CefrLevel | "ALL") => void;
   onSelectCornelsen: (topic: CornelsenTopic | null) => void;
+  onSelectCornelsenVolume?: (vol: CornelsenVolumeFilter) => void;
   onToggleAudioSpeed: () => void;
   onOpenSearch: () => void;
   onOpenSettings: () => void;
@@ -135,6 +147,17 @@ export function HelleWindowShell({
 }): React.ReactElement {
   const [categoriesOpen, setCategoriesOpen] = useState(true);
   const [cornelsenOpen, setCornelsenOpen] = useState(true);
+  const isSettingsStrand = activeStrand === STRAND_IDS.SETTINGS;
+  const effectiveInspectorOpen = inspectorOpen && !isSettingsStrand;
+  const showCefrToolbarFilter =
+    activeStrand === STRAND_IDS.NOUNS ||
+    activeStrand === STRAND_IDS.BERLIN ||
+    (activeStrand === STRAND_IDS.PRACTICE && calibrationCompleted);
+
+  const fallbackSubtitle = translate(locale, "toolbar.coverage.label", {
+    unlocked: estimatedUnlockedFamilies,
+    target: targetFamilies,
+  });
 
   function handleHeaderMouseDown(ev: React.MouseEvent<HTMLElement>): void {
     if (!isNativeHost || !onNativeWindowDrag) return;
@@ -148,7 +171,7 @@ export function HelleWindowShell({
       className="helle-window"
       data-native={isNativeHost ? "true" : "false"}
       data-sidebar={sidebarOpen ? "open" : "collapsed"}
-      data-inspector={inspectorOpen ? "open" : "collapsed"}
+      data-inspector={effectiveInspectorOpen ? "open" : "collapsed"}
     >
       <aside
         className="helle-sidebar"
@@ -158,11 +181,8 @@ export function HelleWindowShell({
         {isNativeHost ? <div className="helle-sidebar-traffic-spacer" /> : null}
 
         <div className="helle-sidebar-brand">
-          <div className="helle-row-wrap">
-            <strong className="helle-sidebar-brand-name">{translate(locale, "app.name")}</strong>
-            <span className="helle-meta-caption">v{appVersion}</span>
-          </div>
-          <span className="helle-sidebar-brand-cov">{spokenCoveragePercent} %</span>
+          <strong className="helle-sidebar-brand-name">{translate(locale, "app.name")}</strong>
+          <span className="helle-meta-caption">v{appVersion}</span>
         </div>
 
         <div className="helle-sidebar-scroll">
@@ -170,186 +190,189 @@ export function HelleWindowShell({
             {translate(locale, "nav.section.strands")}
           </div>
           {LEARNING_STRAND_ORDER.map((strandId) => (
-            <button
-              key={strandId}
-              type="button"
-              className="helle-nav-item"
-              data-primary-strand="true"
-              data-active={activeStrand === strandId}
-              aria-current={activeStrand === strandId ? "page" : undefined}
-              onClick={() => onSelectStrand(strandId)}
-            >
-              <span className="helle-nav-icon">
-                <SfIcon name={STRAND_ICONS[strandId]} />
-              </span>
-              <span className="helle-nav-label">{translate(locale, strandId)}</span>
-            </button>
+            <React.Fragment key={strandId}>
+              <button
+                type="button"
+                className="helle-nav-item"
+                data-primary-strand="true"
+                data-active={activeStrand === strandId}
+                aria-current={activeStrand === strandId ? "page" : undefined}
+                onClick={() => onSelectStrand(strandId)}
+              >
+                <span className="helle-nav-icon">
+                  <SfIcon name={STRAND_ICONS[strandId]} />
+                </span>
+                <span className="helle-nav-label">{translate(locale, strandId)}</span>
+              </button>
+
+              {strandId === STRAND_IDS.COURSE && activeStrand === STRAND_IDS.COURSE ? (
+                <div className="helle-sidebar-sublist" data-testid="sidebar-sublist-course">
+                  <div className="helle-sidebar-group-title">
+                    {translate(locale, "nav.section.courseA1A2")}
+                  </div>
+                  {COURSE_UNITS.filter((u) => u.track === "FOUNDATION_A1_A2").map((u) => {
+                    const done = completedUnitIds.includes(u.id);
+                    return (
+                      <button
+                        key={u.id}
+                        type="button"
+                        className="helle-nav-item"
+                        data-active={activeUnitId === u.id}
+                        onClick={() => onSelectUnit?.(u.id)}
+                      >
+                        <span className="helle-nav-count">{done ? "✓" : `U${u.unitNumber}`}</span>
+                        <span className="helle-nav-label">{u.title[locale]}</span>
+                      </button>
+                    );
+                  })}
+
+                  <div className="helle-sidebar-group-title">
+                    {translate(locale, "nav.section.courseB1B2")}
+                  </div>
+                  {COURSE_UNITS.filter((u) => u.track === "EXTENSION_B1_B2").map((u) => {
+                    const done = completedUnitIds.includes(u.id);
+                    return (
+                      <button
+                        key={u.id}
+                        type="button"
+                        className="helle-nav-item"
+                        data-active={activeUnitId === u.id}
+                        onClick={() => onSelectUnit?.(u.id)}
+                      >
+                        <span className="helle-nav-count">{done ? "✓" : `U${u.unitNumber}`}</span>
+                        <span className="helle-nav-label">{u.title[locale]}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
+
+              {strandId === STRAND_IDS.GRAMMAR && activeStrand === STRAND_IDS.GRAMMAR ? (
+                <div className="helle-sidebar-sublist" data-testid="sidebar-sublist-grammar">
+                  <div className="helle-sidebar-group-title">
+                    {translate(locale, "nav.section.grammarModules")}
+                  </div>
+                  {GRAMMAR_THEORY_MODULES.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      className="helle-nav-item"
+                      data-active={activeGrammarModuleId === m.id}
+                      onClick={() => onSelectGrammarModule?.(m.id)}
+                    >
+                      <span className="helle-nav-count">{m.cefr}</span>
+                      <span className="helle-nav-label">{m.title[locale]}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </React.Fragment>
           ))}
 
           <div className="helle-sidebar-group-title">
             {translate(locale, "nav.section.reference")}
           </div>
           {REFERENCE_STRAND_ORDER.map((strandId) => (
-            <button
-              key={strandId}
-              type="button"
-              className="helle-nav-item"
-              data-primary-strand="true"
-              data-active={activeStrand === strandId}
-              aria-current={activeStrand === strandId ? "page" : undefined}
-              onClick={() => onSelectStrand(strandId)}
-            >
-              <span className="helle-nav-icon">
-                <SfIcon name={STRAND_ICONS[strandId]} />
-              </span>
-              <span className="helle-nav-label">{translate(locale, strandId)}</span>
-            </button>
-          ))}
-
-          {activeStrand === STRAND_IDS.COURSE ? (
-            <>
-              <div className="helle-sidebar-group-title">
-                {translate(locale, "nav.section.courseA1A2")}
-              </div>
-              {COURSE_UNITS.filter((u) => u.track === "FOUNDATION_A1_A2").map((u) => {
-                const done = completedUnitIds.includes(u.id);
-                return (
-                  <button
-                    key={u.id}
-                    type="button"
-                    className="helle-nav-item"
-                    data-active={activeUnitId === u.id}
-                    onClick={() => onSelectUnit?.(u.id)}
-                  >
-                    <span className="helle-nav-count">{done ? "✓" : `U${u.unitNumber}`}</span>
-                    <span className="helle-nav-label">{u.title[locale]}</span>
-                  </button>
-                );
-              })}
-
-              <div className="helle-sidebar-group-title">
-                {translate(locale, "nav.section.courseB1B2")}
-              </div>
-              {COURSE_UNITS.filter((u) => u.track === "EXTENSION_B1_B2").map((u) => {
-                const done = completedUnitIds.includes(u.id);
-                return (
-                  <button
-                    key={u.id}
-                    type="button"
-                    className="helle-nav-item"
-                    data-active={activeUnitId === u.id}
-                    onClick={() => onSelectUnit?.(u.id)}
-                  >
-                    <span className="helle-nav-count">{done ? "✓" : `U${u.unitNumber}`}</span>
-                    <span className="helle-nav-label">{u.title[locale]}</span>
-                  </button>
-                );
-              })}
-            </>
-          ) : activeStrand === STRAND_IDS.GRAMMAR ? (
-            <>
-              <div className="helle-sidebar-group-title">
-                {translate(locale, "nav.section.grammarModules")}
-              </div>
-              {GRAMMAR_THEORY_MODULES.map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  className="helle-nav-item"
-                  data-active={activeGrammarModuleId === m.id}
-                  onClick={() => onSelectGrammarModule?.(m.id)}
-                >
-                  <span className="helle-nav-count">{m.cefr}</span>
-                  <span className="helle-nav-label">{m.title[locale]}</span>
-                </button>
-              ))}
-            </>
-          ) : (
-            <>
+            <React.Fragment key={strandId}>
               <button
                 type="button"
-                className="helle-sidebar-group-header"
-                aria-expanded={categoriesOpen}
-                onClick={() => setCategoriesOpen((v) => !v)}
+                className="helle-nav-item"
+                data-primary-strand="true"
+                data-active={activeStrand === strandId}
+                aria-current={activeStrand === strandId ? "page" : undefined}
+                onClick={() => onSelectStrand(strandId)}
               >
-                <span>{translate(locale, "nav.section.categories")}</span>
-                <SfIcon name={categoriesOpen ? "chevron.down" : "chevron.right"} size={12} />
+                <span className="helle-nav-icon">
+                  <SfIcon name={STRAND_ICONS[strandId]} />
+                </span>
+                <span className="helle-nav-label">{translate(locale, strandId)}</span>
               </button>
 
-              {categoriesOpen ? (
-                <>
+              {strandId === STRAND_IDS.MORPHOLOGY && activeStrand === STRAND_IDS.MORPHOLOGY ? (
+                <div className="helle-sidebar-sublist" data-testid="sidebar-sublist-morphology">
                   <button
                     type="button"
-                    className="helle-nav-item"
-                    data-active={
-                      activeStrand === STRAND_IDS.MORPHOLOGY &&
-                      activeCategoryId === "ALL" &&
-                      activeCornelsenTopicId === "ALL"
-                    }
-                    onClick={() => onSelectCategory("ALL")}
+                    className="helle-sidebar-group-header"
+                    aria-expanded={categoriesOpen}
+                    onClick={() => setCategoriesOpen((v) => !v)}
                   >
-                    <span className="helle-nav-icon">
-                      <SfIcon name="square.grid.2x2" />
-                    </span>
-                    <span className="helle-nav-label">
-                      {translate(locale, "nav.allRoots", { count: VERB_ROOTS.length })}
-                    </span>
+                    <span>{translate(locale, "nav.section.categories")}</span>
+                    <SfIcon name={categoriesOpen ? "chevron.down" : "chevron.right"} size={12} />
                   </button>
-                  {VERB_CATEGORIES.map((cat) => (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      className="helle-nav-item"
-                      data-active={activeCategoryId === cat.id}
-                      onClick={() => onSelectCategory(cat.id, cat.rootIds[0])}
-                    >
-                      <span className="helle-nav-icon">
-                        <SfIcon name={resolveCategoryIconName(cat.iconName)} />
-                      </span>
-                      <span className="helle-nav-label">{cat.label[locale]}</span>
-                      <span className="helle-nav-count">{cat.rootIds.length}</span>
-                    </button>
-                  ))}
-                </>
+
+                  {categoriesOpen ? (
+                    <>
+                      <button
+                        type="button"
+                        className="helle-nav-item"
+                        data-active={activeCategoryId === "ALL"}
+                        onClick={() => onSelectCategory("ALL")}
+                      >
+                        <span className="helle-nav-icon">
+                          <SfIcon name="square.grid.2x2" />
+                        </span>
+                        <span className="helle-nav-label">
+                          {translate(locale, "nav.allRoots", { count: VERB_ROOTS.length })}
+                        </span>
+                      </button>
+                      {VERB_CATEGORIES.map((cat) => (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          className="helle-nav-item"
+                          data-active={activeCategoryId === cat.id}
+                          onClick={() => onSelectCategory(cat.id, cat.rootIds[0])}
+                        >
+                          <span className="helle-nav-icon">
+                            <SfIcon name={resolveCategoryIconName(cat.iconName)} />
+                          </span>
+                          <span className="helle-nav-label">{cat.label[locale]}</span>
+                          <span className="helle-nav-count">{cat.rootIds.length}</span>
+                        </button>
+                      ))}
+                    </>
+                  ) : null}
+                </div>
               ) : null}
-            </>
-          )}
 
-          {activeStrand !== STRAND_IDS.COURSE ? (
-            <>
-              <button
-                type="button"
-                className="helle-sidebar-group-header"
-                aria-expanded={cornelsenOpen}
-                onClick={() => setCornelsenOpen((v) => !v)}
-              >
-                <span>{translate(locale, "nav.section.cornelsen")}</span>
-                <SfIcon name={cornelsenOpen ? "chevron.down" : "chevron.right"} size={12} />
-              </button>
+              {strandId === STRAND_IDS.CORNELSEN && activeStrand === STRAND_IDS.CORNELSEN ? (
+                <div className="helle-sidebar-sublist" data-testid="sidebar-sublist-cornelsen">
+                  <button
+                    type="button"
+                    className="helle-sidebar-group-header"
+                    aria-expanded={cornelsenOpen}
+                    onClick={() => setCornelsenOpen((v) => !v)}
+                  >
+                    <span>{translate(locale, "nav.section.cornelsen")}</span>
+                    <SfIcon name={cornelsenOpen ? "chevron.down" : "chevron.right"} size={12} />
+                  </button>
 
-              {cornelsenOpen
-                ? CORNELSEN_TOPICS.map((topic) => (
-                    <button
-                      key={topic.id}
-                      type="button"
-                      className="helle-nav-item"
-                      data-active={activeCornelsenTopicId === topic.id}
-                      onClick={() =>
-                        onSelectCornelsen(activeCornelsenTopicId === topic.id ? null : topic)
-                      }
-                    >
-                      <span className="helle-nav-icon">
-                        <SfIcon name="book.closed" />
-                      </span>
-                      <span className="helle-nav-label-stack">
-                        <span className="helle-nav-label-main">{topic.shortTitle[locale]}</span>
-                        <span className="helle-nav-label-sub">{topic.chapterCode}</span>
-                      </span>
-                    </button>
-                  ))
-                : null}
-            </>
-          ) : null}
+                  {cornelsenOpen
+                    ? CORNELSEN_TOPICS.filter(
+                        (t) =>
+                          cornelsenVolumeFilter === "ALL" || t.volume === cornelsenVolumeFilter,
+                      ).map((topic) => (
+                        <button
+                          key={topic.id}
+                          type="button"
+                          className="helle-nav-item"
+                          data-active={activeCornelsenTopicId === topic.id}
+                          onClick={() => onSelectCornelsen(topic)}
+                        >
+                          <span className="helle-nav-icon">
+                            <SfIcon name="book.closed" />
+                          </span>
+                          <span className="helle-nav-label-stack">
+                            <span className="helle-nav-label-main">{topic.shortTitle[locale]}</span>
+                            <span className="helle-nav-label-sub">{topic.chapterCode}</span>
+                          </span>
+                        </button>
+                      ))
+                    : null}
+                </div>
+              ) : null}
+            </React.Fragment>
+          ))}
         </div>
 
         <div className="helle-sidebar-footer">
@@ -390,12 +413,7 @@ export function HelleWindowShell({
             </div>
             <div className="helle-inline-title">
               <strong>{translate(locale, activeStrand)}</strong>
-              <span>
-                {translate(locale, "toolbar.coverage.label", {
-                  unlocked: estimatedUnlockedFamilies,
-                  target: targetFamilies,
-                })}
-              </span>
+              <span>{toolbarSubtitle ?? fallbackSubtitle}</span>
             </div>
           </div>
 
@@ -417,11 +435,33 @@ export function HelleWindowShell({
                 </button>
               ))}
             </div>
-          ) : activeStrand === STRAND_IDS.SETTINGS ||
-            activeStrand === STRAND_IDS.COURSE ||
-            activeStrand === STRAND_IDS.GRAMMAR ? (
-            <div />
-          ) : (
+          ) : activeStrand === STRAND_IDS.CORNELSEN ? (
+            <div
+              className="helle-glass-capsule"
+              role="group"
+              aria-label={translate(locale, "toolbar.cornelsenVolume.aria")}
+            >
+              {CORNELSEN_VOLUME_FILTERS.map((vol) => {
+                const labelKey =
+                  vol === "ALL"
+                    ? "cornelsen.filter.all"
+                    : vol === "A1-B1"
+                      ? "cornelsen.filter.a1b1"
+                      : "cornelsen.filter.b2c1";
+                return (
+                  <button
+                    key={vol}
+                    type="button"
+                    className="helle-segmented-btn"
+                    aria-pressed={cornelsenVolumeFilter === vol}
+                    onClick={() => onSelectCornelsenVolume?.(vol)}
+                  >
+                    {translate(locale, labelKey)}
+                  </button>
+                );
+              })}
+            </div>
+          ) : showCefrToolbarFilter ? (
             <div
               className="helle-glass-capsule"
               role="group"
@@ -439,24 +479,28 @@ export function HelleWindowShell({
                 </button>
               ))}
             </div>
+          ) : (
+            <div />
           )}
 
           <div className="helle-toolbar-trailing">
             <div className="helle-glass-capsule">
-              <button
-                type="button"
-                className="helle-icon-btn"
-                data-active={audioSpeed === 0.8}
-                title={
-                  audioSpeed === 1.0
-                    ? translate(locale, "toolbar.audio.normal")
-                    : translate(locale, "toolbar.audio.slow")
-                }
-                aria-label={translate(locale, "toolbar.audio.toggleAria")}
-                onClick={onToggleAudioSpeed}
-              >
-                <SfIcon name="speaker.wave.2" />
-              </button>
+              {!isSettingsStrand ? (
+                <button
+                  type="button"
+                  className="helle-icon-btn"
+                  data-active={audioSpeed === 0.8}
+                  title={
+                    audioSpeed === 1.0
+                      ? translate(locale, "toolbar.audio.normal")
+                      : translate(locale, "toolbar.audio.slow")
+                  }
+                  aria-label={translate(locale, "toolbar.audio.toggleAria")}
+                  onClick={onToggleAudioSpeed}
+                >
+                  <SfIcon name="speaker.wave.2" />
+                </button>
+              ) : null}
               <button
                 type="button"
                 className="helle-icon-btn"
@@ -466,26 +510,30 @@ export function HelleWindowShell({
               >
                 <SfIcon name="magnifyingglass" />
               </button>
-              <button
-                type="button"
-                className="helle-icon-btn"
-                data-active={activeStrand === STRAND_IDS.SETTINGS}
-                title={translate(locale, "toolbar.settings")}
-                aria-label={translate(locale, "toolbar.settings")}
-                onClick={onOpenSettings}
-              >
-                <SfIcon name="gearshape" />
-              </button>
-              <button
-                type="button"
-                className="helle-icon-btn"
-                data-active={inspectorOpen}
-                title={translate(locale, "toolbar.inspector.toggle")}
-                aria-label={translate(locale, "toolbar.inspector.toggle")}
-                onClick={onToggleInspector}
-              >
-                <SfIcon name="sidebar.right" />
-              </button>
+              {!isSettingsStrand ? (
+                <button
+                  type="button"
+                  className="helle-icon-btn"
+                  data-active={false}
+                  title={translate(locale, "toolbar.settings")}
+                  aria-label={translate(locale, "toolbar.settings")}
+                  onClick={onOpenSettings}
+                >
+                  <SfIcon name="gearshape" />
+                </button>
+              ) : null}
+              {!isSettingsStrand ? (
+                <button
+                  type="button"
+                  className="helle-icon-btn"
+                  data-active={effectiveInspectorOpen}
+                  title={translate(locale, "toolbar.inspector.toggle")}
+                  aria-label={translate(locale, "toolbar.inspector.toggle")}
+                  onClick={onToggleInspector}
+                >
+                  <SfIcon name="sidebar.right" />
+                </button>
+              ) : null}
             </div>
           </div>
         </header>
@@ -526,7 +574,7 @@ export function HelleWindowShell({
       </div>
 
       <aside className="helle-inspector" aria-label={translate(locale, "inspector.aria")}>
-        {inspectorOpen ? (
+        {effectiveInspectorOpen ? (
           <>
             <div className="helle-inspector-topbar" onMouseDown={handleHeaderMouseDown}>
               <span className="helle-inspector-topbar-title">

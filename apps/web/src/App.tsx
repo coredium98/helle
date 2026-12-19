@@ -2,7 +2,13 @@ import React from "react";
 import { BerlinWorkspace } from "@helle/feature-berlin";
 import { CourseWorkspace, GrammarTheoryWorkspace } from "@helle/feature-course";
 import { FluencyWorkspace } from "@helle/feature-fluency";
-import { MorphologyInspector, MorphologyWorkspace } from "@helle/feature-morphology";
+import {
+  CasesSpaceView,
+  CornelsenCompanionView,
+  MorphologyInspector,
+  MorphologyWorkspace,
+  NounsKompositaView,
+} from "@helle/feature-morphology";
 import { PracticeWorkspace } from "@helle/feature-practice";
 import { STRAND_IDS } from "@helle/i18n";
 import { useHelleWorkspaceController } from "@helle/platform";
@@ -16,24 +22,14 @@ export function App(): React.ReactElement {
     <>
       <HelleWindowShell
         {...ctl.shellProps}
-        inspectorContent={
-          <MorphologyInspector
-            selectedVerb={ctl.selectedVerb}
-            selectedNoun={ctl.selectedNoun}
-            selectedAdjective={ctl.selectedAdjective}
-            selectedFoundation={ctl.selectedFoundation}
-            locale={locale}
-            showDots={settings.showSyllableDots}
-            showVowelLength={settings.showVowelLength}
-            onSelectVerb={ctl.selectVerb}
-            onPlayAudio={ctl.playGerman}
-          />
-        }
+        inspectorContent={<MorphologyInspector {...ctl.inspectorProps} />}
       >
         {ctl.activeStrand === STRAND_IDS.COURSE ? (
           <CourseWorkspace
             activeUnitId={settings.activeUnitId}
             completedUnitIds={settings.completedUnitIds}
+            sidebarOpen={ctl.sidebarOpen}
+            selectedLexemeId={ctl.activeLexemeId}
             showDots={settings.showSyllableDots}
             zeroTranslationMode={settings.zeroTranslationMode}
             locale={locale}
@@ -48,21 +44,28 @@ export function App(): React.ReactElement {
         ) : ctl.activeStrand === STRAND_IDS.GRAMMAR ? (
           <GrammarTheoryWorkspace
             activeModuleId={settings.activeGrammarModuleId}
+            sidebarOpen={ctl.sidebarOpen}
             locale={locale}
             onSelectModule={ctl.selectGrammarModule}
             onPlayAudio={ctl.playGerman}
           />
         ) : ctl.activeStrand === STRAND_IDS.MORPHOLOGY ? (
           <MorphologyWorkspace {...ctl.morphologyProps} />
+        ) : ctl.activeStrand === STRAND_IDS.NOUNS ? (
+          <NounsKompositaView {...ctl.nounsProps} />
+        ) : ctl.activeStrand === STRAND_IDS.CASES ? (
+          <CasesSpaceView {...ctl.casesProps} />
+        ) : ctl.activeStrand === STRAND_IDS.CORNELSEN ? (
+          <CornelsenCompanionView {...ctl.cornelsenProps} />
         ) : ctl.activeStrand === STRAND_IDS.BERLIN ? (
           <BerlinWorkspace
             locale={locale}
             zeroTranslationMode={settings.zeroTranslationMode}
             activeCefr={settings.activeCefrFilter}
-            activeCornelsenTopicId={settings.activeCornelsenTopicId}
+            activeCornelsenTopicId="ALL"
             knownLexemeIds={ctl.knownIds}
             aiMode={settings.aiMode}
-            onInspectLexeme={ctl.inspectLexemeById}
+            onInspectLexeme={ctl.focusLexemeInInspectorOnly}
             onPlayAudio={ctl.playGerman}
           />
         ) : ctl.activeStrand === STRAND_IDS.PRACTICE ? (
@@ -71,7 +74,7 @@ export function App(): React.ReactElement {
             calibrationCompleted={settings.calibrationCompleted}
             zeroTranslationMode={settings.zeroTranslationMode}
             activeCefr={settings.activeCefrFilter}
-            activeCornelsenTopicId={settings.activeCornelsenTopicId}
+            activeCornelsenTopicId="ALL"
             cards={ctl.snapshot.cards}
             confusions={ctl.snapshot.confusions}
             onCompleteCalibration={ctl.completeCalibration}
@@ -85,7 +88,7 @@ export function App(): React.ReactElement {
           <FluencyWorkspace
             locale={locale}
             audioSpeed={settings.audioSpeed}
-            activeCefr={settings.activeCefrFilter}
+            activeCefr="ALL"
             cards={ctl.snapshot.cards}
           />
         )}

@@ -7,6 +7,7 @@ import {
   PREFIX_BY_ID,
   VERB_ROOT_BY_ID,
   type AdjectiveEntry,
+  type CornelsenTopic,
   type DerivedVerb,
   type FoundationLexeme,
   type NounEntry,
@@ -22,32 +23,148 @@ import {
   SfIcon,
 } from "@helle/ui";
 
+export interface InspectorContextGuide {
+  badge: string;
+  title: string;
+  summary: string;
+  cornelsenRef?: string;
+  bulletPoints?: readonly string[];
+  linkedGrammarModule?: { id: string; label: string };
+  linkedUnits?: readonly { id: string; label: string }[];
+  sampleLexemes?: readonly { id: string; labelDe: string; gloss: string }[];
+}
+
 export function MorphologyInspector({
   selectedVerb,
   selectedNoun,
   selectedAdjective,
   selectedFoundation = null,
+  contextGuide = null,
   locale,
   showDots,
   showVowelLength = false,
   onSelectVerb,
+  onClearLexemeForGuide,
+  onSelectUnit,
+  onOpenGrammarModule,
+  onInspectSampleLexeme,
+  onOpenCornelsenTopic,
   onPlayAudio,
 }: {
   selectedVerb: DerivedVerb | null;
   selectedNoun: NounEntry | null;
   selectedAdjective?: AdjectiveEntry | null;
   selectedFoundation?: FoundationLexeme | null;
+  contextGuide?: InspectorContextGuide | null;
   locale: UiLocale;
   showDots: boolean;
   showVowelLength?: boolean;
   onSelectVerb?: (verbId: string) => void;
+  onClearLexemeForGuide?: () => void;
+  onSelectUnit?: (unitId: string) => void;
+  onOpenGrammarModule?: (moduleId: string) => void;
+  onInspectSampleLexeme?: (lexemeId: string) => void;
+  onOpenCornelsenTopic?: (topic: CornelsenTopic) => void;
   onPlayAudio: (text: string, syllables?: string) => void;
 }): React.ReactElement {
   const [clauseTab, setClauseTab] = useState<"hauptsatz" | "perfekt" | "nebensatz">("hauptsatz");
+  const hasSelectedLexeme = Boolean(
+    selectedVerb || selectedNoun || selectedAdjective || selectedFoundation,
+  );
+
+  if (contextGuide && !hasSelectedLexeme) {
+    return (
+      <div className="helle-stack-md" data-testid="inspector-context-guide">
+        <div className="helle-row-between-wrap">
+          <span className="helle-tag-chip">{contextGuide.badge}</span>
+          {contextGuide.cornelsenRef ? (
+            <span className="helle-meta-caption">{contextGuide.cornelsenRef}</span>
+          ) : null}
+        </div>
+
+        <div className="helle-stack-xs">
+          <strong className="helle-section-title">{contextGuide.title}</strong>
+          <p className="helle-secondary-text">{contextGuide.summary}</p>
+        </div>
+
+        {contextGuide.linkedGrammarModule && onOpenGrammarModule ? (
+          <button
+            type="button"
+            className="helle-pill-btn"
+            data-primary="true"
+            onClick={() => {
+              const target = contextGuide.linkedGrammarModule;
+              if (target) onOpenGrammarModule(target.id);
+            }}
+          >
+            <SfIcon name="sparkles" size={13} />
+            <span>{contextGuide.linkedGrammarModule.label}</span>
+          </button>
+        ) : null}
+
+        {contextGuide.bulletPoints && contextGuide.bulletPoints.length > 0 ? (
+          <InspectorSection title={translate(locale, "grammar.takeawaysTitle")}>
+            <div className="helle-stack-xs">
+              {contextGuide.bulletPoints.map((pt, idx) => (
+                <div key={`${idx}-${pt.slice(0, 18)}`} className="helle-inset-well">
+                  <span className="helle-secondary-text">{pt}</span>
+                </div>
+              ))}
+            </div>
+          </InspectorSection>
+        ) : null}
+
+        {contextGuide.linkedUnits && contextGuide.linkedUnits.length > 0 ? (
+          <InspectorSection title={translate(locale, "inspector.context.linkedUnits")}>
+            <div className="helle-stack-xs">
+              {contextGuide.linkedUnits.map((u) => (
+                <button
+                  key={u.id}
+                  type="button"
+                  className="helle-pill-btn"
+                  onClick={() => onSelectUnit?.(u.id)}
+                >
+                  <SfIcon name="safari.compass" size={13} />
+                  <span>{u.label}</span>
+                </button>
+              ))}
+            </div>
+          </InspectorSection>
+        ) : null}
+
+        {contextGuide.sampleLexemes && contextGuide.sampleLexemes.length > 0 ? (
+          <InspectorSection title={translate(locale, "inspector.context.sampleVerbs")}>
+            <div className="helle-stack-xs">
+              {contextGuide.sampleLexemes.map((lex) => (
+                <button
+                  key={lex.id}
+                  type="button"
+                  className="helle-pill-btn"
+                  onClick={() => onInspectSampleLexeme?.(lex.id)}
+                >
+                  <strong lang="de">{lex.labelDe}</strong>
+                  <span className="helle-meta-caption">· {lex.gloss}</span>
+                </button>
+              ))}
+            </div>
+          </InspectorSection>
+        ) : null}
+      </div>
+    );
+  }
+
+  const backToGuideButton =
+    contextGuide && onClearLexemeForGuide ? (
+      <button type="button" className="helle-pill-btn" onClick={onClearLexemeForGuide}>
+        <SfIcon name="arrow.counterclockwise" size={13} />
+        <span>{translate(locale, "inspector.context.backToGuide")}</span>
+      </button>
+    ) : null;
 
   if (selectedFoundation && !selectedVerb && !selectedNoun && !selectedAdjective) {
     return (
       <div className="helle-stack-md">
+        {backToGuideButton}
         <div className="helle-row-between">
           <span className="helle-tag-chip">
             {translate(locale, "inspector.foundationBadge", { cefr: selectedFoundation.cefr })}
@@ -103,6 +220,7 @@ export function MorphologyInspector({
   if (selectedAdjective && !selectedVerb && !selectedNoun) {
     return (
       <div className="helle-stack-md">
+        {backToGuideButton}
         <div className="helle-row-between">
           <span className="helle-tag-chip">{selectedAdjective.cefr}</span>
           <AudioIconButton
@@ -156,6 +274,7 @@ export function MorphologyInspector({
   if (selectedNoun && !selectedVerb) {
     return (
       <div className="helle-stack-md">
+        {backToGuideButton}
         <div className="helle-row-between">
           <GenderBadge gender={selectedNoun.gender} article={selectedNoun.article} />
           <AudioIconButton
@@ -253,6 +372,7 @@ export function MorphologyInspector({
 
   return (
     <div className="helle-stack-md">
+      {backToGuideButton}
       <div className="helle-row-between">
         <span className="helle-tag-chip">
           {selectedVerb.cefr} · {selectedVerb.auxiliary} · {selectedVerb.valency}
@@ -277,9 +397,18 @@ export function MorphologyInspector({
         <div className="helle-meta-caption">
           {translate(locale, "inspector.phonetics.guide")} : {selectedVerb.phonetics[locale]}
         </div>
-        {cornelsen ? (
-          <div className="helle-meta-caption">
-            {translate(locale, "inspector.cornelsenRef", { code: cornelsen.chapterCode })}
+        {cornelsen && onOpenCornelsenTopic ? (
+          <div>
+            <button
+              type="button"
+              className="helle-pill-btn"
+              onClick={() => onOpenCornelsenTopic(cornelsen)}
+            >
+              <SfIcon name="book.closed" size={12} />
+              <span>
+                {translate(locale, "inspector.cornelsenRef", { code: cornelsen.chapterCode })}
+              </span>
+            </button>
           </div>
         ) : null}
       </div>

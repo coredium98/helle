@@ -749,57 +749,68 @@ export function PracticeWorkspace({
 
       {activeTurn ? renderTurnBody(activeTurn) : null}
 
-      {confusions.length > 0 ? (
-        <section className="helle-card helle-stack-sm">
-          <span className="helle-meta-caption">
-            {translate(locale, "practice.confusion.passiveTitle", {
-              count: confusions.reduce((acc, c) => acc + c.occurrences, 0),
-            })}
-          </span>
-          <div className="helle-grid-auto-cards">
-            {confusions.slice(0, 4).map((edge) => {
-              const leftV = DERIVED_VERB_BY_ID.get(edge.leftId);
-              const rightV = DERIVED_VERB_BY_ID.get(edge.rightId);
-              const leftN = NOUN_BY_ID.get(edge.leftId);
-              const rightN = NOUN_BY_ID.get(edge.rightId);
-              const leftTitle = leftV
-                ? leftV.syllables
-                : leftN
-                  ? `${leftN.article} ${leftN.syllables}`
-                  : edge.leftId;
-              const rightTitle = rightV
-                ? rightV.syllables
-                : rightN
-                  ? `${rightN.article} ${rightN.syllables}`
-                  : edge.rightId;
-              const leftMeaning = leftV
-                ? leftV.natural[locale]
-                : leftN
-                  ? leftN.meaning[locale]
-                  : "";
-              const rightMeaning = rightV
-                ? rightV.natural[locale]
-                : rightN
-                  ? rightN.meaning[locale]
-                  : "";
+      {(() => {
+        const filteredConfusions = confusions.filter((edge) => {
+          if (activeCefr === "ALL") return true;
+          const lCefr =
+            DERIVED_VERB_BY_ID.get(edge.leftId)?.cefr ?? NOUN_BY_ID.get(edge.leftId)?.cefr;
+          const rCefr =
+            DERIVED_VERB_BY_ID.get(edge.rightId)?.cefr ?? NOUN_BY_ID.get(edge.rightId)?.cefr;
+          return lCefr === activeCefr || rCefr === activeCefr;
+        });
+        if (filteredConfusions.length === 0) return null;
+        return (
+          <section className="helle-card helle-stack-sm">
+            <span className="helle-meta-caption">
+              {translate(locale, "practice.confusion.passiveTitle", {
+                count: filteredConfusions.reduce((acc, c) => acc + c.occurrences, 0),
+              })}
+            </span>
+            <div className="helle-grid-auto-cards">
+              {filteredConfusions.slice(0, 4).map((edge) => {
+                const leftV = DERIVED_VERB_BY_ID.get(edge.leftId);
+                const rightV = DERIVED_VERB_BY_ID.get(edge.rightId);
+                const leftN = NOUN_BY_ID.get(edge.leftId);
+                const rightN = NOUN_BY_ID.get(edge.rightId);
+                const leftTitle = leftV
+                  ? leftV.syllables
+                  : leftN
+                    ? `${leftN.article} ${leftN.syllables}`
+                    : edge.leftId;
+                const rightTitle = rightV
+                  ? rightV.syllables
+                  : rightN
+                    ? `${rightN.article} ${rightN.syllables}`
+                    : edge.rightId;
+                const leftMeaning = leftV
+                  ? leftV.natural[locale]
+                  : leftN
+                    ? leftN.meaning[locale]
+                    : "";
+                const rightMeaning = rightV
+                  ? rightV.natural[locale]
+                  : rightN
+                    ? rightN.meaning[locale]
+                    : "";
 
-              return (
-                <div key={edge.pairKey} className="helle-inset-well helle-stack-xs">
-                  <div className="helle-row-between">
-                    <strong lang="de">
-                      {leftTitle} / {rightTitle}
-                    </strong>
-                    <span className="helle-tag-warn">{edge.occurrences}x</span>
+                return (
+                  <div key={edge.pairKey} className="helle-inset-well helle-stack-xs">
+                    <div className="helle-row-between">
+                      <strong lang="de">
+                        {leftTitle} / {rightTitle}
+                      </strong>
+                      <span className="helle-tag-warn">{edge.occurrences}x</span>
+                    </div>
+                    <div className="helle-secondary-text">
+                      {leftMeaning} · {rightMeaning}
+                    </div>
                   </div>
-                  <div className="helle-secondary-text">
-                    {leftMeaning} · {rightMeaning}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      ) : null}
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
     </div>
   );
 }

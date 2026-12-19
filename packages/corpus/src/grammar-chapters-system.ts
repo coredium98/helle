@@ -71,13 +71,13 @@ export const GRAMMAR_CHAPTERS_SYSTEM: GrammarTheoryModule[] = [
       slotAChoices: [
         {
           id: "mf_nom",
-          visualCue: "[Voici : Nominatif]",
+          visualCue: "[Das ist · Nominativ]",
           germanChunk: "Hier ist",
           roleNote: { fr: "Nominatif (rôle source)", en: "Nominative" },
         },
         {
           id: "mf_haben",
-          visualCue: "[Commander : Accusatif]",
+          visualCue: "[Bestellen · Akkusativ]",
           germanChunk: "Ich nehme",
           roleNote: { fr: "Accusatif (neutre/fém. = identique !)", en: "Accusative" },
         },
@@ -95,7 +95,7 @@ export const GRAMMAR_CHAPTERS_SYSTEM: GrammarTheoryModule[] = [
         },
         {
           id: "rel_ein",
-          visualCue: "[ein muet -> adj. -eS !]",
+          visualCue: "[ein -> adj. -eS]",
           germanChunk: "ein kaltes",
           roleNote: {
             fr: "ein muet -> kalteS porte -S !",
@@ -104,7 +104,7 @@ export const GRAMMAR_CHAPTERS_SYSTEM: GrammarTheoryModule[] = [
         },
         {
           id: "rel_zero",
-          visualCue: "[zéro article -> adj. -eS !]",
+          visualCue: "[Ø -> adj. -eS]",
           germanChunk: "kaltes",
           roleNote: {
             fr: "sans article -> kalteS porte -S !",
@@ -116,19 +116,19 @@ export const GRAMMAR_CHAPTERS_SYSTEM: GrammarTheoryModule[] = [
       slotCChoices: [
         {
           id: "nn1",
-          visualCue: "[Eau]",
+          visualCue: "[das Wasser]",
           germanChunk: "Wasser.",
           roleNote: { fr: "das Wasser", en: "das Wasser" },
         },
         {
           id: "nn2",
-          visualCue: "[Bière]",
+          visualCue: "[das Bier]",
           germanChunk: "Bier.",
           roleNote: { fr: "das Bier", en: "das Bier" },
         },
         {
           id: "nn3",
-          visualCue: "[Petit pain]",
+          visualCue: "[das Brötchen]",
           germanChunk: "Brötchen.",
           roleNote: { fr: "das Brötchen (-chen = das)", en: "das Brötchen (-chen = das)" },
         },
@@ -468,13 +468,13 @@ export const GRAMMAR_CHAPTERS_SYSTEM: GrammarTheoryModule[] = [
       slotAChoices: [
         {
           id: "st1",
-          visualCue: "[Maintenant : Wir]",
+          visualCue: "[Jetzt · Wir]",
           germanChunk: "Wir steigen",
           roleNote: { fr: "steigen en Pos. 2", en: "steigen in Pos. 2" },
         },
         {
           id: "st2",
-          visualCue: "[Station suivante : Ich]",
+          visualCue: "[Nächster Halt · Ich]",
           germanChunk: "Gleich steige ich",
           roleNote: { fr: "Gleich -> V2 steige ich", en: "Gleich -> V2 steige ich" },
         },
@@ -501,19 +501,19 @@ export const GRAMMAR_CHAPTERS_SYSTEM: GrammarTheoryModule[] = [
       slotCChoices: [
         {
           id: "sc_ein",
-          visualCue: "[ein : vers l'intérieur -> embarquer]",
+          visualCue: "[ein- -> hinein]",
           germanChunk: "ein.",
           roleNote: { fr: "ein·steigen", en: "ein·steigen (board)" },
         },
         {
           id: "sc_um",
-          visualCue: "[um : changement -> correspondance]",
+          visualCue: "[um- -> Wechsel]",
           germanChunk: "um.",
           roleNote: { fr: "um·steigen", en: "um·steigen (transfer)" },
         },
         {
           id: "sc_aus",
-          visualCue: "[aus : vers dehors -> débarquer]",
+          visualCue: "[aus- -> hinaus]",
           germanChunk: "aus.",
           roleNote: { fr: "aus·steigen", en: "aus·steigen (get off)" },
         },
@@ -873,13 +873,13 @@ export const GRAMMAR_CHAPTERS_SYSTEM: GrammarTheoryModule[] = [
       slotAChoices: [
         {
           id: "k1",
-          visualCue: "[Poli : Pourriez-vous...]",
+          visualCue: "[Sie · Könnten Sie...]",
           germanChunk: "Könnten Sie mir",
           roleNote: { fr: "können -> könnten", en: "could you (formal)" },
         },
         {
           id: "k2",
-          visualCue: "[Ami : Pourrais-tu...]",
+          visualCue: "[du · Könntest du...]",
           germanChunk: "Könntest du mir",
           roleNote: { fr: "du -> könntest", en: "could you (friend)" },
         },
@@ -909,13 +909,13 @@ export const GRAMMAR_CHAPTERS_SYSTEM: GrammarTheoryModule[] = [
       slotCChoices: [
         {
           id: "cn_weil",
-          visualCue: "[weil -> verbe bin à la fin !]",
+          visualCue: "[weil -> Verb am Ende]",
           germanChunk: "weil ich neu in Berlin bin?",
           roleNote: { fr: "weil -> bin tout au bout", en: "weil -> bin at the very end" },
         },
         {
           id: "cn_denn",
-          visualCue: "[denn -> ordre normal ich bin]",
+          visualCue: "[denn -> Pos. 0]",
           germanChunk: "denn ich bin neu in Berlin?",
           roleNote: { fr: "denn = Pos. 0 sans déplacer bin", en: "denn = Pos. 0 normal order" },
         },

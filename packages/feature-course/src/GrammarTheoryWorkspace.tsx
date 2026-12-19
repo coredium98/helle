@@ -11,11 +11,13 @@ import { ChunkToSlotBuilder, GrammarReferenceTablesSection } from "./SlotAndTabl
 
 export function GrammarTheoryWorkspace({
   activeModuleId,
+  sidebarOpen = true,
   locale,
   onSelectModule,
   onPlayAudio,
 }: {
   activeModuleId: string;
+  sidebarOpen?: boolean;
   locale: UiLocale;
   onSelectModule: (moduleId: string) => void;
   onPlayAudio: (germanText: string) => void;
@@ -34,57 +36,54 @@ export function GrammarTheoryWorkspace({
 
   return (
     <div className="helle-stack-lg" data-testid="grammar-theory-workspace">
-      <header className="helle-stack-xs">
-        <h1 className="helle-section-title">{translate(locale, "grammar.title")}</h1>
-        <p className="helle-secondary-text">{translate(locale, "grammar.subtitle")}</p>
-      </header>
+      {/* Compact Chapter Picker Only When Left Sidebar Is Collapsed */}
+      {!sidebarOpen ? (
+        <div className="helle-card helle-stack-sm" data-testid="collapsed-grammar-picker">
+          <div className="helle-stack-xs">
+            <span className="helle-meta-caption">
+              {translate(locale, "grammar.track.foundation")}
+            </span>
+            <div className="helle-row-wrap">
+              {foundationModules.map((mod) => (
+                <button
+                  key={mod.id}
+                  type="button"
+                  className="helle-pill-btn"
+                  data-primary={mod.id === activeModule.id ? "true" : undefined}
+                  onClick={() => onSelectModule(mod.id)}
+                >
+                  <span>{mod.title[locale]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
 
-      {/* Chapter Picker */}
-      <div className="helle-card helle-stack-sm">
-        <div className="helle-stack-xs">
-          <span className="helle-meta-caption">
-            {translate(locale, "grammar.track.foundation")}
-          </span>
-          <div className="helle-row-wrap">
-            {foundationModules.map((mod) => (
-              <button
-                key={mod.id}
-                type="button"
-                className="helle-pill-btn"
-                data-primary={mod.id === activeModule.id ? "true" : undefined}
-                onClick={() => onSelectModule(mod.id)}
-              >
-                <span>{mod.title[locale]}</span>
-              </button>
-            ))}
+          <div className="helle-stack-xs">
+            <span className="helle-meta-caption">
+              {translate(locale, "grammar.track.extension")}
+            </span>
+            <div className="helle-row-wrap">
+              {extensionModules.map((mod) => (
+                <button
+                  key={mod.id}
+                  type="button"
+                  className="helle-pill-btn"
+                  data-primary={mod.id === activeModule.id ? "true" : undefined}
+                  onClick={() => onSelectModule(mod.id)}
+                >
+                  <span>{mod.title[locale]}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
-
-        <div className="helle-stack-xs">
-          <span className="helle-meta-caption">{translate(locale, "grammar.track.extension")}</span>
-          <div className="helle-row-wrap">
-            {extensionModules.map((mod) => (
-              <button
-                key={mod.id}
-                type="button"
-                className="helle-pill-btn"
-                data-primary={mod.id === activeModule.id ? "true" : undefined}
-                onClick={() => onSelectModule(mod.id)}
-              >
-                <span>{mod.title[locale]}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      ) : null}
 
       {/* Full Chapter Content */}
       <article className="helle-card helle-stack-md">
         <div className="helle-row-between-wrap">
           <span className="helle-tag-chip">{activeModule.scienceTag[locale]}</span>
-          <span className="helle-tag-chip">
-            {activeModule.cefr} · {activeModule.cornelsenRef}
-          </span>
+          <span className="helle-tag-chip">{activeModule.cefr}</span>
         </div>
 
         <div className="helle-stack-xs">

@@ -61,7 +61,7 @@ function resolveUnitLexemeCard(
       bridge: verb.l1Bridge[locale],
       exampleDe: verb.clauses.hauptsatz.germanPlain,
       exampleTrans: verb.clauses.hauptsatz.natural[locale],
-      badge: `${verb.cefr} · ${verb.separability === "SEPARABLE" ? "Trennbar" : "Verbe"}`,
+      badge: `${verb.cefr} · ${verb.separability === "SEPARABLE" ? "Trennbar" : locale === "fr" ? "Verbe" : "Verb"}`,
     };
   }
   const noun = NOUN_BY_ID.get(id);
@@ -118,6 +118,8 @@ function deterministicBrickOrder(bricks: readonly string[], seed: string): strin
 export function CourseWorkspace({
   activeUnitId,
   completedUnitIds,
+  sidebarOpen = true,
+  selectedLexemeId = null,
   showDots,
   zeroTranslationMode = true,
   locale,
@@ -131,6 +133,8 @@ export function CourseWorkspace({
 }: {
   activeUnitId: string;
   completedUnitIds: readonly string[];
+  sidebarOpen?: boolean;
+  selectedLexemeId?: string | null;
   showDots: boolean;
   zeroTranslationMode?: boolean;
   locale: UiLocale;
@@ -186,27 +190,15 @@ export function CourseWorkspace({
 
   return (
     <div className="helle-stack-lg" data-testid="guided-course-workspace">
-      {/* Roadmap Header */}
-      <section className="helle-card helle-stack-sm">
-        <div className="helle-row-between-wrap">
-          <strong>
-            {unit.track === "FOUNDATION_A1_A2"
-              ? translate(locale, "course.header.trackA1A2")
-              : translate(locale, "course.header.trackB1B2")}
-          </strong>
-          <div className="helle-row-wrap">
-            {onToggleZeroTranslation ? (
-              <div className="helle-row-wrap">
-                <span className="helle-meta-caption">
-                  {translate(locale, "course.zeroTrans.toggle")}
-                </span>
-                <MacSwitch
-                  checked={zeroTranslationMode}
-                  ariaLabel={translate(locale, "course.zeroTrans.toggle")}
-                  onChange={() => onToggleZeroTranslation()}
-                />
-              </div>
-            ) : null}
+      {/* Compact Unit Strip Only When Left Sidebar Is Collapsed */}
+      {!sidebarOpen ? (
+        <section className="helle-card helle-stack-sm" data-testid="collapsed-course-roadmap">
+          <div className="helle-row-between-wrap">
+            <strong>
+              {unit.track === "FOUNDATION_A1_A2"
+                ? translate(locale, "course.header.trackA1A2")
+                : translate(locale, "course.header.trackB1B2")}
+            </strong>
             <span className="helle-tag-chip">
               {translate(locale, "course.header.progress", {
                 done: completedSet.size,
@@ -215,58 +207,62 @@ export function CourseWorkspace({
               })}
             </span>
           </div>
-        </div>
 
-        <div className="helle-stack-xs">
-          <span className="helle-meta-caption">{translate(locale, "nav.section.courseA1A2")}</span>
-          <div className="helle-unit-strip">
-            {foundationUnits.map((u) => {
-              const isDone = completedSet.has(u.id);
-              const isCurrent = u.id === unit.id;
-              return (
-                <button
-                  key={u.id}
-                  type="button"
-                  className="helle-unit-pill"
-                  data-active={isCurrent}
-                  data-done={isDone || undefined}
-                  onClick={() => onSelectUnit(u.id)}
-                >
-                  <span className="helle-unit-pill-num">
-                    {isDone ? "✓ " : ""}U{u.unitNumber}
-                  </span>
-                  <span className="helle-unit-pill-title">{u.title[locale]}</span>
-                </button>
-              );
-            })}
+          <div className="helle-stack-xs">
+            <span className="helle-meta-caption">
+              {translate(locale, "nav.section.courseA1A2")}
+            </span>
+            <div className="helle-unit-strip">
+              {foundationUnits.map((u) => {
+                const isDone = completedSet.has(u.id);
+                const isCurrent = u.id === unit.id;
+                return (
+                  <button
+                    key={u.id}
+                    type="button"
+                    className="helle-unit-pill"
+                    data-active={isCurrent}
+                    data-done={isDone || undefined}
+                    onClick={() => onSelectUnit(u.id)}
+                  >
+                    <span className="helle-unit-pill-num">
+                      {isDone ? "✓ " : ""}U{u.unitNumber}
+                    </span>
+                    <span className="helle-unit-pill-title">{u.title[locale]}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
 
-        <div className="helle-stack-xs">
-          <span className="helle-meta-caption">{translate(locale, "nav.section.courseB1B2")}</span>
-          <div className="helle-unit-strip">
-            {extensionUnits.map((u) => {
-              const isDone = completedSet.has(u.id);
-              const isCurrent = u.id === unit.id;
-              return (
-                <button
-                  key={u.id}
-                  type="button"
-                  className="helle-unit-pill"
-                  data-active={isCurrent}
-                  data-done={isDone || undefined}
-                  onClick={() => onSelectUnit(u.id)}
-                >
-                  <span className="helle-unit-pill-num">
-                    {isDone ? "✓ " : ""}U{u.unitNumber}
-                  </span>
-                  <span className="helle-unit-pill-title">{u.title[locale]}</span>
-                </button>
-              );
-            })}
+          <div className="helle-stack-xs">
+            <span className="helle-meta-caption">
+              {translate(locale, "nav.section.courseB1B2")}
+            </span>
+            <div className="helle-unit-strip">
+              {extensionUnits.map((u) => {
+                const isDone = completedSet.has(u.id);
+                const isCurrent = u.id === unit.id;
+                return (
+                  <button
+                    key={u.id}
+                    type="button"
+                    className="helle-unit-pill"
+                    data-active={isCurrent}
+                    data-done={isDone || undefined}
+                    onClick={() => onSelectUnit(u.id)}
+                  >
+                    <span className="helle-unit-pill-num">
+                      {isDone ? "✓ " : ""}U{u.unitNumber}
+                    </span>
+                    <span className="helle-unit-pill-title">{u.title[locale]}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {/* Active Unit Workspace */}
       <article className="helle-card helle-stack-md">
@@ -283,8 +279,17 @@ export function CourseWorkspace({
               <span className="helle-tag-ok">{translate(locale, "course.unit.completed")}</span>
             ) : null}
           </div>
-          {grammarMod ? (
-            <span className="helle-meta-caption">{grammarMod.cornelsenRef}</span>
+          {onToggleZeroTranslation ? (
+            <div className="helle-row-wrap">
+              <span className="helle-meta-caption">
+                {translate(locale, "course.zeroTrans.toggle")}
+              </span>
+              <MacSwitch
+                checked={zeroTranslationMode}
+                ariaLabel={translate(locale, "course.zeroTrans.toggle")}
+                onChange={() => onToggleZeroTranslation()}
+              />
+            </div>
           ) : null}
         </div>
 
@@ -373,6 +378,7 @@ export function CourseWorkspace({
                 <div
                   key={card.id}
                   className="helle-inset-well helle-stack-xs helle-clickable-card"
+                  data-selected={card.id === selectedLexemeId || undefined}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(ev) => {

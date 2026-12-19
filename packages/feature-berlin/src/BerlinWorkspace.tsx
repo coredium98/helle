@@ -87,10 +87,18 @@ export function BerlinWorkspace({
     return filtered.length > 0 ? filtered : BERLIN_DIALOGUES;
   }, [activeCefr, activeCornelsenTopicId]);
 
-  const sortedTargetVerbs = useMemo(
-    () => [...ALL_DERIVED_VERBS].sort((a, b) => a.frequencyRank - b.frequencyRank),
-    [],
-  );
+  const sortedTargetVerbs = useMemo(() => {
+    const filtered = ALL_DERIVED_VERBS.filter((v) => activeCefr === "ALL" || v.cefr === activeCefr);
+    const pool = filtered.length > 0 ? filtered : [...ALL_DERIVED_VERBS];
+    return [...pool].sort((a, b) => a.frequencyRank - b.frequencyRank);
+  }, [activeCefr]);
+
+  useEffect(() => {
+    if (!sortedTargetVerbs.some((v) => v.id === targetVerbId)) {
+      const first = sortedTargetVerbs[0];
+      if (first) setTargetVerbId(first.id);
+    }
+  }, [sortedTargetVerbs, targetVerbId]);
 
   async function handleGenerateScene(): Promise<void> {
     const verb = DERIVED_VERB_BY_ID.get(targetVerbId) ?? sortedTargetVerbs[0];
@@ -142,13 +150,18 @@ export function BerlinWorkspace({
                 percent: xrayReport.knownCoveragePercent,
               })}
             </span>
-            <button
-              type="button"
-              className="helle-pill-btn"
-              onClick={() => setXrayInput(DEFAULT_CORPUS_SELECTION.XRAY_SAMPLE_SENTENCE)}
-            >
-              {translate(locale, "berlin.xray.analyze")}
-            </button>
+            {xrayInput !== DEFAULT_CORPUS_SELECTION.XRAY_SAMPLE_SENTENCE ? (
+              <button
+                type="button"
+                className="helle-pill-btn"
+                onClick={() => {
+                  setXrayInput(DEFAULT_CORPUS_SELECTION.XRAY_SAMPLE_SENTENCE);
+                  onInspectLexeme("lex_v_ausdrucken_01");
+                }}
+              >
+                {translate(locale, "berlin.xray.analyze")}
+              </button>
+            ) : null}
           </div>
         </div>
 
@@ -208,7 +221,10 @@ export function BerlinWorkspace({
               className="helle-mac-select"
               aria-label={translate(locale, "berlin.generator.targetAria")}
               value={targetVerbId}
-              onChange={(e) => setTargetVerbId(e.target.value)}
+              onChange={(e) => {
+                setTargetVerbId(e.target.value);
+                onInspectLexeme(e.target.value);
+              }}
             >
               {sortedTargetVerbs.map((v) => (
                 <option key={v.id} value={v.id}>

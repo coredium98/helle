@@ -1,5 +1,6 @@
 import {
   ADJECTIVE_BY_LOWER_SURFACE,
+  ALL_DERIVED_VERBS,
   AUXILIARY_AND_MODAL_FORMS,
   COMPOUND_MORPHEME_STEMS,
   DERIVED_VERBS_BY_SURFACE,
@@ -8,6 +9,7 @@ import {
   PREFIX_BY_RAW,
   SEPARABLE_PARTICLES,
   SUBORDINATING_CONJUNCTIONS,
+  VERB_ROOT_BY_ID,
   VERB_ROOTS,
   type GrammaticalGender,
 } from "@helle/corpus";
@@ -297,7 +299,29 @@ export function analyzeGermanSentence(
       if (startTok && endTok) {
         startTok.role = "V2_ANCHOR";
         endTok.role = "CLOSING_BRACKET";
-        const isSepParticle = PREFIX_BY_RAW.has(`${endTok.cleanWord.toLowerCase()}-`);
+        const particleLower = endTok.cleanWord.toLowerCase();
+        const isSepParticle = PREFIX_BY_RAW.has(`${particleLower}-`);
+        if (isSepParticle) {
+          const stemLower = startTok.cleanWord.toLowerCase().replace(/(st|t|en|e)$/, "");
+          const splitVerb = ALL_DERIVED_VERBS.find((dv) => {
+            if (dv.separability === "INSEPARABLE") return false;
+            if (dv.prefix.toLowerCase().replace(/-$/, "") !== particleLower) return false;
+            const root = VERB_ROOT_BY_ID.get(dv.rootId);
+            if (!root) return false;
+            const rootBase = root.root.toLowerCase().replace(/e?n$/, "");
+            const duStem = root.presentDuStem.toLowerCase();
+            return (
+              (stemLower.length >= 2 && rootBase.startsWith(stemLower)) ||
+              startTok.cleanWord.toLowerCase().startsWith(duStem)
+            );
+          });
+          if (splitVerb) {
+            startTok.matchedLexemeId ??= splitVerb.id;
+            endTok.matchedLexemeId ??= splitVerb.id;
+            startTok.isKnownOrFunctionWord = true;
+            endTok.isKnownOrFunctionWord = true;
+          }
+        }
         bracketSpan = {
           startIndex: candidateIdx,
           endIndex,

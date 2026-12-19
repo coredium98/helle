@@ -132,6 +132,21 @@ describe("@helle/learning-engine cognitive, FSRS v5, and dyslexia invariants", (
     expect(compound?.predictedGender).toBe("DIE");
     expect(report.bracketSpan?.kindCode).toBe(BRACKET_KIND_CODES.SEPARABLE_V2);
     expect(report.bracketSpan?.endToken).toBe("aus");
+    const v2VerbToken = report.tokens.find((t) => t.cleanWord === "drucke");
+    const closingParticleToken = report.tokens.find((t) => t.cleanWord === "aus");
+    expect(v2VerbToken?.matchedLexemeId).toBe("lex_v_ausdrucken_01");
+    expect(closingParticleToken?.matchedLexemeId).toBe("lex_v_ausdrucken_01");
+
+    const a1OnlyQueue = buildInterleavedSessionQueue({
+      cards: {},
+      confusions: recordConfusionEvent([], "lex_v_umfahren_sep_01"),
+      activeCefr: "A1",
+      maxTurns: 12,
+    });
+    const leakedB2Contrast = a1OnlyQueue.turns.some(
+      (t) => t.kind === "CONTRASTIVE_PAIR" && t.target.cefr !== "A1",
+    );
+    expect(leakedB2Contrast).toBe(false);
 
     const seeded = seedCalibrationPriors(["lex_v_ankommen_01", "lex_v_abfahren_01"]);
     const cov = computeBerlinCoverage(seeded);
