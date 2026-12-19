@@ -7,10 +7,17 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          "react-vendor": ["react", "react-dom"],
-          "helle-corpus": ["@helle/corpus"],
-          "helle-engine": ["@helle/learning-engine"],
+        manualChunks(id) {
+          if (id.includes("/node_modules/react/") || id.includes("/node_modules/react-dom/")) {
+            return "react-vendor";
+          }
+          if (id.includes("/packages/corpus/")) {
+            return "helle-corpus";
+          }
+          if (id.includes("/packages/learning-engine/")) {
+            return "helle-engine";
+          }
+          return undefined;
         },
       },
     },
