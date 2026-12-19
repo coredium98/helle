@@ -4,6 +4,16 @@ All notable changes to Helle are documented in this file.
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-18
+
+### Fixed
+
+- Fixed native macOS window dragging and titlebar double-click zoom across non-fullscreen windows by tracking `.leftMouseDragged` frame updates and `lastLeftMouseDownEvent` directly in `HelleMainWindow.sendEvent(_:)` plus `[data-window-drag="true"]` chrome surfaces (`beginChromeDrag()`), matching `VersoWindow` so WebKit's `WKFlippedView` never drops mouse-down events.
+
+### Changed
+
+- Removed the redundant Settings gear icon from the top-right toolbar capsule (`Réglages` remains in the Sidebar footer and `Helle > Réglages…` `⌘,`) and aligned the `56px` bottom hairline across the center toolbar and Right Inspector header.
+
 ## [1.5.1] - 2026-12-18
 
 ### Changed

@@ -4,37 +4,84 @@ import Foundation
 import UniformTypeIdentifiers
 import WebKit
 
+/// Resolution of macOS System Settings -> Desktop & Dock -> "Double-click a window's title bar to".
+public enum HelleTitlebarDoubleClickAction: String, Sendable, Equatable {
+    case zoom
+    case minimize
+    case none
+}
+
 /// WKWebView subclass enabling first-click activation on unfocused macOS windows (Finder / Safari behavior).
+@MainActor
 public final class HelleInteractiveWebView: WKWebView {
     override public func acceptsFirstMouse(for event: NSEvent?) -> Bool {
         true
     }
 }
 
-/// Primary macOS window that intercepts synchronous `.leftMouseDown` events on empty titlebar/toolbar regions
-/// before WebKit's out-of-process subviews swallow them, delegating directly to AppKit's Window Server drag
-/// and respecting the user's macOS System Settings double-click preference (`AppleActionOnDoubleClick`).
+/// Primary macOS window that intercepts primary mouse gestures at the window boundary (`sendEvent`),
+/// combining native WindowServer dragging with direct 120Hz `.leftMouseDragged` frame tracking and
+/// `lastLeftMouseDownEvent` capture for `[data-window-drag="true"]` web chrome surfaces while protecting
+/// outer 5pt resize borders, traffic lights, and interactive toolbar controls.
+@MainActor
 public final class HelleMainWindow: NSWindow {
-    public var titlebarDragBandHeight: CGFloat = 52
+    public static let resizePerimeterPt: CGFloat = 5
+    public static let trafficLightsClearanceWidthPt: CGFloat = 78
+    public static let trafficLightsClearanceHeightPt: CGFloat = 36
+
+    public private(set) var lastLeftMouseDownEvent: NSEvent?
+    public var titlebarDragBandHeight: CGFloat = 56
     public var titlebarInteractiveRects: [CGRect] = []
+
+    private var dragAnchorInWindow: NSPoint = .zero
+    private var isTitlebarDragArmed = false
+    private var isWebChromeDragActive = false
+
+    public func configureManagedWindow(minSize: NSSize, autosaveName: String? = nil) {
+        titleVisibility = .hidden
+        titlebarAppearsTransparent = true
+        isMovable = true
+        isMovableByWindowBackground = false
+        isReleasedWhenClosed = false
+        collectionBehavior.insert(.fullScreenPrimary)
+        self.minSize = minSize
+        if let autosaveName {
+            if !setFrameUsingName(autosaveName) {
+                center()
+            }
+            setFrameAutosaveName(autosaveName)
+        }
+    }
+
+    public static func isPointInsideDraggableInterior(
+        pointInWindow: NSPoint,
+        windowSize: NSSize,
+        borderPt: CGFloat = resizePerimeterPt
+    ) -> Bool {
+        guard windowSize.width > borderPt * 2, windowSize.height > borderPt * 2 else {
+            return false
+        }
+        return pointInWindow.x > borderPt
+            && pointInWindow.x < (windowSize.width - borderPt)
+            && pointInWindow.y > borderPt
+            && pointInWindow.y < (windowSize.height - borderPt)
+    }
 
     public func shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint) -> Bool {
         if styleMask.contains(.fullScreen) {
             return false
         }
 
-        let referenceSize = contentView?.bounds.size ?? frame.size
-        let width = referenceSize.width
-        let height = referenceSize.height
-        guard width > 40, height > 40 else { return false }
-
-        let x = locationInWindow.x
-        let topY = height - locationInWindow.y
-
-        // Preserve outer 5pt resize borders so native top/left/right window edge resizing always works
-        if topY <= 5 || x <= 5 || x >= width - 5 {
+        let windowSize = frame.size
+        guard Self.isPointInsideDraggableInterior(
+            pointInWindow: locationInWindow,
+            windowSize: windowSize
+        ) else {
             return false
         }
+
+        let x = locationInWindow.x
+        let topY = windowSize.height - locationInWindow.y
 
         if topY > titlebarDragBandHeight {
             return false
@@ -49,7 +96,7 @@ public final class HelleMainWindow: NSWindow {
                 }
             }
         }
-        if x < 76 && topY < 36 {
+        if x <= Self.trafficLightsClearanceWidthPt && topY <= Self.trafficLightsClearanceHeightPt {
             return false
         }
 
@@ -63,28 +110,111 @@ public final class HelleMainWindow: NSWindow {
         return true
     }
 
-    public func performTitlebarDoubleClickAction() {
-        let action = UserDefaults.standard.string(forKey: "AppleActionOnDoubleClick") ?? "Maximize"
-        if action == "None" {
-            return
+    public nonisolated static func resolveDoubleClickAction(
+        applePreference: String?
+    ) -> HelleTitlebarDoubleClickAction {
+        guard let raw = applePreference?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !raw.isEmpty else {
+            return .zoom
         }
-        if action == "Minimize" {
+        switch raw.lowercased() {
+        case "none", "false", "0":
+            return .none
+        case "minimize":
+            return .minimize
+        default:
+            return .zoom
+        }
+    }
+
+    @discardableResult
+    public func performTitlebarDoubleClickAction(
+        applePreference: String? = UserDefaults.standard.string(forKey: "AppleActionOnDoubleClick")
+    ) -> HelleTitlebarDoubleClickAction {
+        guard !styleMask.contains(.fullScreen) else {
+            return .none
+        }
+        let action = Self.resolveDoubleClickAction(applePreference: applePreference)
+        switch action {
+        case .zoom:
+            performZoom(nil)
+        case .minimize:
             performMiniaturize(nil)
-            return
+        case .none:
+            break
         }
-        performZoom(nil)
+        return action
+    }
+
+    /// Invoked when React detects primary `mousedown` on a `[data-window-drag="true"]` chrome surface
+    /// below the top titlebar band (such as sidebar chrome or wrapped toolbar space).
+    @discardableResult
+    public func beginChromeDrag() -> Bool {
+        guard !styleMask.contains(.fullScreen),
+              let downEvent = lastLeftMouseDownEvent else {
+            return false
+        }
+        guard Self.isPointInsideDraggableInterior(
+            pointInWindow: downEvent.locationInWindow,
+            windowSize: frame.size
+        ) else {
+            return false
+        }
+        dragAnchorInWindow = downEvent.locationInWindow
+        isWebChromeDragActive = true
+        if downEvent.cgEvent != nil {
+            performDrag(with: downEvent)
+        }
+        return true
     }
 
     override public func sendEvent(_ event: NSEvent) {
-        if event.type == .leftMouseDown,
-           shouldInterceptTitlebarMouseDown(locationInWindow: event.locationInWindow) {
-            if event.clickCount >= 2 {
-                performTitlebarDoubleClickAction()
+        switch event.type {
+        case .leftMouseDown:
+            lastLeftMouseDownEvent = event
+            dragAnchorInWindow = event.locationInWindow
+            isWebChromeDragActive = false
+
+            if shouldInterceptTitlebarMouseDown(locationInWindow: event.locationInWindow) {
+                if event.clickCount == 2 {
+                    isTitlebarDragArmed = false
+                    performTitlebarDoubleClickAction()
+                    return
+                }
+                isTitlebarDragArmed = true
+                if event.cgEvent != nil {
+                    performDrag(with: event)
+                }
                 return
             }
-            performDrag(with: event)
-            return
+            isTitlebarDragArmed = false
+
+        case .leftMouseDragged:
+            if (isTitlebarDragArmed || isWebChromeDragActive) && !styleMask.contains(.fullScreen) {
+                let deltaX = event.locationInWindow.x - dragAnchorInWindow.x
+                let deltaY = event.locationInWindow.y - dragAnchorInWindow.y
+                var nextOrigin = NSPoint(
+                    x: frame.origin.x + deltaX,
+                    y: frame.origin.y + deltaY
+                )
+                if let visible = screen?.visibleFrame, visible.height >= frame.height {
+                    let maxTopY = visible.maxY - frame.height
+                    if nextOrigin.y > maxTopY {
+                        nextOrigin.y = maxTopY
+                    }
+                }
+                setFrameOrigin(nextOrigin)
+                return
+            }
+
+        case .leftMouseUp:
+            isTitlebarDragArmed = false
+            isWebChromeDragActive = false
+
+        default:
+            break
         }
+
         super.sendEvent(event)
     }
 }
@@ -243,6 +373,13 @@ public final class HelleBridgeCoordinator: NSObject, WKScriptMessageHandler, AVS
         attachedWebView?.evaluateJavaScript(js, completionHandler: nil)
     }
 
+    public func syncDocumentDataset(key: String, value: String) {
+        attachedWebView?.evaluateJavaScript(
+            "document.documentElement.dataset.\(key) = '\(value)';",
+            completionHandler: nil
+        )
+    }
+
     public func dispatchMenuCommand(_ command: String) {
         guard let encoded = try? JSONEncoder().encode(command),
               let literal = String(data: encoded, encoding: .utf8) else {
@@ -365,12 +502,17 @@ public final class HelleBridgeCoordinator: NSObject, WKScriptMessageHandler, AVS
         case "performWindowClose":
             attachedWindow?.performClose(nil)
         case "beginWindowDrag":
-            if let event = NSApp.currentEvent {
+            if let mainWindow = attachedWindow as? HelleMainWindow {
+                _ = mainWindow.beginChromeDrag()
+            } else if let event = NSApp.currentEvent {
                 attachedWindow?.performDrag(with: event)
             }
         case "zoomWindow":
-            (attachedWindow as? HelleMainWindow)?.performTitlebarDoubleClickAction()
-                ?? attachedWindow?.performZoom(nil)
+            if let mainWindow = attachedWindow as? HelleMainWindow {
+                _ = mainWindow.performTitlebarDoubleClickAction()
+            } else {
+                attachedWindow?.performZoom(nil)
+            }
         default:
             break
         }

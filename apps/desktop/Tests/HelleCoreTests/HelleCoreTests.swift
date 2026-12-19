@@ -25,7 +25,7 @@ private final class MenuTargetReceiver: NSObject {
     @objc func handleMenu(_ sender: Any?) {}
 }
 
-@Suite("HelleCore SQLite persistence, German voice audit, and menu localization")
+@Suite("HelleCore SQLite persistence, German voice audit, and menu localization", .serialized)
 struct HelleCoreTests {
     @Test("SnapshotStore persists and reloads learner state atomically in SQLite3")
     func snapshotSqlitePersistenceRoundtrip() throws {
@@ -146,38 +146,105 @@ struct HelleCoreTests {
     }
 
     @MainActor
-    @Test("HelleMainWindow intercepts empty titlebar drag regions while preserving resize borders, traffic lights, and toolbar controls")
-    func titlebarWindowDragAndControlHitTesting() {
-        let rect = NSRect(x: 100, y: 100, width: 1440, height: 900)
-        let webView = HelleInteractiveWebView(frame: rect, configuration: WKWebViewConfiguration())
+    @Test("HelleMainWindow moves its real (x, y) frame on titlebar and chrome drags via sendEvent while protecting resize borders, traffic lights, and toolbar controls")
+    func realWindowFrameMovesOnTitlebarAndChromeDrags() async {
+        let initialRect = NSRect(x: 120, y: 90, width: 1120, height: 720)
+        let webView = HelleInteractiveWebView(
+            frame: NSRect(origin: .zero, size: initialRect.size),
+            configuration: WKWebViewConfiguration()
+        )
+        webView.autoresizingMask = [.width, .height]
         #expect(webView.acceptsFirstMouse(for: nil) == true)
 
         let window = HelleMainWindow(
-            contentRect: rect,
+            contentRect: initialRect,
             styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
             backing: .buffered,
-            defer: true
+            defer: false
         )
+        window.configureManagedWindow(minSize: NSSize(width: 900, height: 600))
         window.contentView = webView
-        window.titlebarDragBandHeight = 52
+        window.setFrame(initialRect, display: true)
+        window.titlebarDragBandHeight = 56
         window.titlebarInteractiveRects = [
-            CGRect(x: 240, y: 0, width: 8, height: 900),
-            CGRect(x: 258, y: 12, width: 34, height: 34),
-            CGRect(x: 610, y: 12, width: 180, height: 34),
-            CGRect(x: 910, y: 12, width: 140, height: 34),
-            CGRect(x: 1064, y: 0, width: 8, height: 900)
+            CGRect(x: 240, y: 0, width: 8, height: 720),
+            CGRect(x: 258, y: 11, width: 36, height: 36),
+            CGRect(x: 560, y: 11, width: 180, height: 36),
+            CGRect(x: 840, y: 11, width: 116, height: 36)
         ]
 
-        // Empty top header areas across Sidebar (x=150), Center Toolbar (x=480), and Right Inspector (x=1220) drag the window
-        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 150, y: 900 - 22)) == true)
-        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 480, y: 900 - 26)) == true)
-        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 1220, y: 900 - 26)) == true)
+        #expect(window.titleVisibility == .hidden)
+        #expect(window.titlebarAppearsTransparent == true)
+        #expect(window.isMovable == true)
+        #expect(window.isMovableByWindowBackground == false)
 
-        // Outer 5pt resize edge, macOS traffic lights, toolbar capsules, split dividers, and main canvas are never hijacked
-        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 480, y: 900 - 3)) == false)
-        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 28, y: 900 - 18)) == false)
-        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 650, y: 900 - 26)) == false)
-        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 243, y: 900 - 26)) == false)
-        #expect(window.shouldInterceptTitlebarMouseDown(locationInWindow: NSPoint(x: 480, y: 900 - 180)) == false)
+        let waiter = NavigationFinishWaiter()
+        await waiter.waitForLoad(
+            of: webView,
+            html: "<!doctype html><html><body><header data-window-drag=\"true\">Helle</header></body></html>"
+        )
+
+        func makeMouseEvent(_ type: NSEvent.EventType, x: CGFloat, y: CGFloat, eventNumber: Int, clickCount: Int = 1) -> NSEvent {
+            NSEvent.mouseEvent(
+                with: type,
+                location: NSPoint(x: x, y: y),
+                modifierFlags: [],
+                timestamp: Double(eventNumber),
+                windowNumber: window.windowNumber,
+                context: nil,
+                eventNumber: eventNumber,
+                clickCount: clickCount,
+                pressure: type == .leftMouseUp ? 0.0 : 1.0
+            )!
+        }
+
+        let startOrigin = window.frame.origin
+
+        // 1. Top 5pt resize border (fromTop = 2pt -> y = 718) -> MUST NOT move window
+        window.sendEvent(makeMouseEvent(.leftMouseDown, x: 480, y: 718, eventNumber: 1))
+        #expect(window.lastLeftMouseDownEvent != nil)
+        window.sendEvent(makeMouseEvent(.leftMouseDragged, x: 530, y: 690, eventNumber: 1, clickCount: 0))
+        window.sendEvent(makeMouseEvent(.leftMouseUp, x: 530, y: 690, eventNumber: 1))
+        #expect(window.frame.origin == startOrigin)
+
+        // 2. macOS traffic lights (x = 36, fromTop = 18pt -> y = 702) -> MUST NOT move window
+        window.sendEvent(makeMouseEvent(.leftMouseDown, x: 36, y: 702, eventNumber: 2))
+        window.sendEvent(makeMouseEvent(.leftMouseDragged, x: 96, y: 662, eventNumber: 2, clickCount: 0))
+        window.sendEvent(makeMouseEvent(.leftMouseUp, x: 96, y: 662, eventNumber: 2))
+        #expect(window.frame.origin == startOrigin)
+
+        // 3. Toolbar interactive capsule (x = 620, fromTop = 26pt -> y = 694) -> MUST NOT move window
+        window.sendEvent(makeMouseEvent(.leftMouseDown, x: 620, y: 694, eventNumber: 3))
+        window.sendEvent(makeMouseEvent(.leftMouseDragged, x: 680, y: 654, eventNumber: 3, clickCount: 0))
+        window.sendEvent(makeMouseEvent(.leftMouseUp, x: 680, y: 654, eventNumber: 3))
+        #expect(window.frame.origin == startOrigin)
+
+        // 4. Empty toolbar / titlebar region (x = 420, fromTop = 24pt -> y = 696) -> MOVES real window (x, y)!
+        window.sendEvent(makeMouseEvent(.leftMouseDown, x: 420, y: 696, eventNumber: 4))
+        window.sendEvent(makeMouseEvent(.leftMouseDragged, x: 495, y: 666, eventNumber: 4, clickCount: 0))
+        window.sendEvent(makeMouseEvent(.leftMouseUp, x: 495, y: 666, eventNumber: 4))
+
+        let afterTitlebarOrigin = window.frame.origin
+        #expect(afterTitlebarOrigin.x == startOrigin.x + 75)
+        #expect(afterTitlebarOrigin.y == startOrigin.y - 30)
+
+        // 5. Deeper web chrome surface below 56pt (sidebar background at x = 140, fromTop = 180pt -> y = 540) via beginChromeDrag()
+        window.sendEvent(makeMouseEvent(.leftMouseDown, x: 140, y: 540, eventNumber: 5))
+        #expect(window.beginChromeDrag() == true)
+        window.sendEvent(makeMouseEvent(.leftMouseDragged, x: 100, y: 560, eventNumber: 5, clickCount: 0))
+        window.sendEvent(makeMouseEvent(.leftMouseUp, x: 100, y: 560, eventNumber: 5))
+
+        #expect(window.frame.origin.x == afterTitlebarOrigin.x - 40)
+        #expect(window.frame.origin.y == afterTitlebarOrigin.y + 20)
+
+        // 6. Double-click preference resolution honors Zoom/Fill, Minimize, and None
+        #expect(HelleMainWindow.resolveDoubleClickAction(applePreference: nil) == .zoom)
+        #expect(HelleMainWindow.resolveDoubleClickAction(applePreference: "Maximize") == .zoom)
+        #expect(HelleMainWindow.resolveDoubleClickAction(applePreference: "Fill") == .zoom)
+        #expect(HelleMainWindow.resolveDoubleClickAction(applePreference: "Minimize") == .minimize)
+        #expect(HelleMainWindow.resolveDoubleClickAction(applePreference: "None") == .none)
+
+        window.contentView = nil
+        window.close()
     }
 }

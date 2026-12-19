@@ -43,6 +43,76 @@ const STRAND_ICONS: Readonly<Record<StrandId, SfIconName>> = {
   STRAND_SETTINGS: "gearshape",
 };
 
+const WINDOW_RESIZE_PERIMETER_PX = 5;
+const TITLEBAR_DOUBLE_CLICK_MAX_Y_PX = 72;
+const WINDOW_CHROME_INTERACTIVE_SELECTOR = [
+  "button",
+  "input",
+  "select",
+  "textarea",
+  "a",
+  "label",
+  "summary",
+  '[role="button"]',
+  '[role="tab"]',
+  '[role="switch"]',
+  '[role="menuitem"]',
+  '[role="option"]',
+  '[role="separator"]',
+  '[role="slider"]',
+  '[role="checkbox"]',
+  '[role="radio"]',
+  '[contenteditable="true"]',
+  ".helle-glass-capsule",
+  ".helle-split-handle",
+  "[data-no-drag]",
+].join(", ");
+
+function resolvePointerElement(target: EventTarget | null): Element | null {
+  if (!target) return null;
+  if (target instanceof Element) return target;
+  if (target instanceof Node) return target.parentElement;
+  return null;
+}
+
+function isWindowChromeDragCandidate(ev: React.MouseEvent<HTMLElement>): boolean {
+  if (ev.button !== 0 || ev.defaultPrevented || typeof window === "undefined") {
+    return false;
+  }
+  if (document.documentElement.dataset.fullscreen === "true") {
+    return false;
+  }
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  if (
+    vw <= WINDOW_RESIZE_PERIMETER_PX * 2 ||
+    vh <= WINDOW_RESIZE_PERIMETER_PX * 2 ||
+    ev.clientX <= WINDOW_RESIZE_PERIMETER_PX ||
+    ev.clientX >= vw - WINDOW_RESIZE_PERIMETER_PX ||
+    ev.clientY <= WINDOW_RESIZE_PERIMETER_PX ||
+    ev.clientY >= vh - WINDOW_RESIZE_PERIMETER_PX
+  ) {
+    return false;
+  }
+  const el = resolvePointerElement(ev.target);
+  if (!el || el.closest(WINDOW_CHROME_INTERACTIVE_SELECTOR)) {
+    return false;
+  }
+  return Boolean(el.closest('[data-window-drag="true"]'));
+}
+
+function shouldZoomWindowOnChromeDoubleClick(ev: React.MouseEvent<HTMLElement>): boolean {
+  if (!isWindowChromeDragCandidate(ev)) {
+    return false;
+  }
+  const el = resolvePointerElement(ev.target);
+  if (!el) return false;
+  if (el.closest('[data-window-zoom="true"]')) {
+    return true;
+  }
+  return ev.clientY <= TITLEBAR_DOUBLE_CLICK_MAX_Y_PX;
+}
+
 export interface HelleShellSettingsView {
   uiLocale: UiLocale;
   theme: "paper-light" | "slate-dark";
@@ -102,6 +172,7 @@ export function HelleWindowShell({
   showUpdateBanner = false,
   onOpenReleaseDownload,
   onDismissUpdateBanner,
+  onNativeWindowDrag,
   canvasRef,
   inspectorContent,
   children,
@@ -209,11 +280,31 @@ export function HelleWindowShell({
       data-native={isNativeHost ? "true" : "false"}
       data-sidebar={sidebarOpen ? "open" : "collapsed"}
       data-inspector={inspectorOpen ? "open" : "collapsed"}
+      onMouseDown={(ev) => {
+        if (ev.detail === 1 && isWindowChromeDragCandidate(ev)) {
+          onNativeWindowDrag?.(false);
+        }
+      }}
+      onDoubleClick={(ev) => {
+        if (shouldZoomWindowOnChromeDoubleClick(ev)) {
+          onNativeWindowDrag?.(true);
+        }
+      }}
     >
-      <aside className="helle-sidebar" aria-label={translate(locale, "nav.aria")}>
-        {isNativeHost ? <div className="helle-sidebar-traffic-spacer" /> : null}
+      <aside
+        className="helle-sidebar"
+        aria-label={translate(locale, "nav.aria")}
+        data-window-drag="true"
+      >
+        {isNativeHost ? (
+          <div
+            className="helle-sidebar-traffic-spacer"
+            data-window-drag="true"
+            data-window-zoom="true"
+          />
+        ) : null}
 
-        <div className="helle-sidebar-brand">
+        <div className="helle-sidebar-brand" data-window-drag="true" data-window-zoom="true">
           <strong className="helle-sidebar-brand-name">{translate(locale, "app.name")}</strong>
           <span className="helle-meta-caption">v{appVersion}</span>
         </div>
@@ -445,7 +536,7 @@ export function HelleWindowShell({
       ) : null}
 
       <div className="helle-stage-column">
-        <header className="helle-toolbar">
+        <header className="helle-toolbar" data-window-drag="true" data-window-zoom="true">
           <div className="helle-toolbar-leading">
             <div className="helle-glass-capsule">
               <button
@@ -559,17 +650,6 @@ export function HelleWindowShell({
               <button
                 type="button"
                 className="helle-icon-btn"
-                data-active={settingsOpen}
-                aria-expanded={settingsOpen}
-                title={translate(locale, "toolbar.settings")}
-                aria-label={translate(locale, "toolbar.settings")}
-                onClick={onOpenSettings}
-              >
-                <SfIcon name="gearshape" />
-              </button>
-              <button
-                type="button"
-                className="helle-icon-btn"
                 data-active={inspectorOpen}
                 title={translate(locale, "toolbar.inspector.toggle")}
                 aria-label={translate(locale, "toolbar.inspector.toggle")}
@@ -634,7 +714,7 @@ export function HelleWindowShell({
       <aside className="helle-inspector" aria-label={translate(locale, "inspector.aria")}>
         {inspectorOpen ? (
           <>
-            <div className="helle-inspector-topbar">
+            <div className="helle-inspector-topbar" data-window-drag="true" data-window-zoom="true">
               <span className="helle-inspector-topbar-title">
                 {translate(locale, "inspector.headerTitle")}
               </span>
