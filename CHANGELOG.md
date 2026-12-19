@@ -4,6 +4,20 @@ All notable changes to Helle are documented in this file.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-18
+
+### Added
+
+- Dedicated 4-part Visual Reference sidebar section (`Arbre et Verbes` `⌘6`, `Noms et Komposita` `⌘7`, `Cas et Prépositions` `⌘8`, and `Compagnon Cornelsen` `⌘9`) across web and native macOS menus.
+- Dedicated `Compagnon Cornelsen` workspace for _Grammatik aktiv_ (`Vol. A1-B1` and `Vol. B2-C1`) with direct bridges to generative concept chapters, corpus verbs, and Berlin dialogues.
+- Context-aware Right Inspector quick guides (`InspectorContextGuide`) for Concepts & Grammar chapters, Cases & Prepositions, Active Practice, Fluency, and Cornelsen chapters.
+
+### Changed
+
+- Nested sidebar sub-navigation inline directly underneath each active primary strand (`NSOutlineView` disclosure pattern) and hid duplicate unit/chapter picker walls whenever the sidebar is open.
+- Scoped top toolbar capsules strictly to each active screen (`Arbre | Matrice` on Verb Tree, volume filter on Cornelsen, decoupled CEFR filter on Nouns vs Practice/Berlin, zero filter on Fluency, and auto-collapsed Inspector on Settings).
+- Reconstructed split V2 separable verbs (`drucke ... aus`) in the offline X-Ray sentence scanner for direct Inspector lookup and localized all remaining SCOBA and Chunk-to-Slot visual cues in `en-US`.
+
 ## [1.2.0] - 2026-12-18
 
 ### Added

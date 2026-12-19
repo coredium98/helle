@@ -58,7 +58,13 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
     expect(Math.abs(toolbarBox.height - 52)).toBeLessThanOrEqual(2);
     expect(Math.abs(inspectorTopbarBox.height - 52)).toBeLessThanOrEqual(2);
 
-    // 2. Verify Home Screen is Guided Course (Unit 1) with Chunk-to-Slot Builder & Inspector
+    // 2. Verify Home Screen is Guided Course (Unit 1) with inline sidebar sublist, zero duplicate roadmap wall, Chunk-to-Slot Builder & Inspector
+    await expect(sidebar.getByTestId("sidebar-sublist-course")).toBeVisible();
+    await expect(sidebar.getByTestId("sidebar-sublist-grammar")).toHaveCount(0);
+    await expect(sidebar.getByTestId("sidebar-sublist-morphology")).toHaveCount(0);
+    await expect(sidebar.getByTestId("sidebar-sublist-cornelsen")).toHaveCount(0);
+    await expect(page.getByTestId("collapsed-course-roadmap")).toHaveCount(0);
+
     await expect(page.getByTestId("guided-course-workspace")).toBeVisible();
     await expect(
       page.getByRole("heading", { name: /U1 · Lire l'allemand, saluer et se présenter/i }),
@@ -96,33 +102,52 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
     await expect(
       page.getByRole("heading", { name: /U2 · Commander au café, relais du genre et dire non/i }),
     ).toBeVisible();
-    await expect(page.getByText(/1 \/ 12 unités complétées/i)).toBeVisible();
+    await expect(page.locator("header.helle-toolbar")).toContainText(
+      /Unité 2 \/ 12 · 1 complétées/i,
+    );
 
-    // 3. Navigate to Concepts & Grammar (7 complete chapters, Chunk-to-Slot, and 20 audio reference tables)
+    // 3. Navigate to Concepts & Grammar (contextual inline chapter list + contextual Inspector guide)
     await sidebar.getByRole("button", { name: "Concepts et Grammaire" }).click();
+    await expect(sidebar.getByTestId("sidebar-sublist-grammar")).toBeVisible();
+    await expect(sidebar.getByTestId("sidebar-sublist-course")).toHaveCount(0);
+    await expect(page.getByTestId("collapsed-grammar-picker")).toHaveCount(0);
     await expect(page.getByTestId("grammar-theory-workspace")).toBeVisible();
     await expect(page.getByTestId("chunk-to-slot-builder")).toBeVisible();
     await expect(page.getByTestId("grammar-reference-tables")).toBeVisible();
+    await expect(inspector.getByTestId("inspector-context-guide")).toContainText(
+      "Repère du Chapitre 1",
+    );
 
-    await page
+    await sidebar
+      .getByTestId("sidebar-sublist-grammar")
       .getByRole("button", { name: /3\. Concept 2 : Le Plan fixe à 5 Champs/i })
-      .first()
       .click();
     await expect(page.getByText(/Topologisches Feldermodell/i)).toBeVisible();
+    await expect(inspector.getByTestId("inspector-context-guide")).toContainText(
+      "Repère du Chapitre 3",
+    );
     await page.getByRole("button", { name: /A\. fahre ich mit dem Zug/i }).click();
     await expect(page.getByText(/Col\. 1 = Morgen -> Col\. 2 fixe = fahre/i)).toBeVisible();
 
-    // 4. Navigate to Visual Reference -> Arbre et Verbes -> Verify True 1-to-1 Tree SVG alignment & Single-Verb Matrix
+    // 4. Navigate to Visual Reference -> Arbre et Verbes -> strictly Arbre | Matrice in toolbar & True 1-to-1 Tree SVG alignment
     await sidebar.getByRole("button", { name: "Arbre et Verbes" }).click();
+    await expect(sidebar.getByTestId("sidebar-sublist-morphology")).toBeVisible();
+    await expect(sidebar.getByTestId("sidebar-sublist-grammar")).toHaveCount(0);
+
+    const toolbar = page.locator("header.helle-toolbar");
+    await expect(toolbar.getByRole("button", { name: "Cas", exact: true })).toHaveCount(0);
+    await expect(toolbar.getByRole("button", { name: "Noms", exact: true })).toHaveCount(0);
 
     const leadBar = await page.locator(".helle-toolbar-leading").boundingBox();
     const trailBar = await page.locator(".helle-toolbar-trailing").boundingBox();
-    const casTabBox = await page.getByRole("button", { name: "Cas", exact: true }).boundingBox();
-    if (!leadBar || !trailBar || !casTabBox) {
-      throw new Error("Expected toolbar leading, center Cas tab, and trailing capsules");
+    const matrixTabBox = await toolbar
+      .getByRole("button", { name: "Matrice", exact: true })
+      .boundingBox();
+    if (!leadBar || !trailBar || !matrixTabBox) {
+      throw new Error("Expected toolbar leading, center Matrice tab, and trailing capsules");
     }
     expect(Math.abs(leadBar.y - trailBar.y)).toBeLessThan(6);
-    expect(casTabBox.x + casTabBox.width).toBeLessThanOrEqual(trailBar.x - 8);
+    expect(matrixTabBox.x + matrixTabBox.width).toBeLessThanOrEqual(trailBar.x - 8);
 
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -186,6 +211,29 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
     expect(domAudit.fontSize).toBeGreaterThanOrEqual(16);
     expect(domAudit.hasEmojiSpeaker).toBe(false);
 
+    // Verify dedicated Visual Reference screens: Noms et Komposita, Cas et Prépositions, and Compagnon Cornelsen
+    await sidebar.getByRole("button", { name: "Noms et Komposita" }).click();
+    await expect(sidebar.getByTestId("sidebar-sublist-morphology")).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", {
+        name: /Architecture des Noms, Genres par Suffixe et Komposita/i,
+      }),
+    ).toBeVisible();
+    await toolbar.getByRole("button", { name: "A1", exact: true }).click();
+    await expect(toolbar).toContainText(/\(A1\)/);
+
+    await sidebar.getByRole("button", { name: "Cas et Prépositions" }).click();
+    await expect(toolbar.getByRole("group", { name: /Filtre de niveau CECR/i })).toHaveCount(0);
+    await expect(inspector.getByTestId("inspector-context-guide")).toContainText(
+      "Boussole rapide des Cas & Connecteurs",
+    );
+
+    await sidebar.getByRole("button", { name: "Compagnon Cornelsen" }).click();
+    await expect(sidebar.getByTestId("sidebar-sublist-cornelsen")).toBeVisible();
+    await expect(page.getByTestId("cornelsen-companion-workspace")).toBeVisible();
+    await toolbar.getByRole("button", { name: "Vol. B2-C1" }).click();
+    await expect(toolbar).toContainText(/B2-C1 \(3 chapitres\)/);
+
     // Cmd+K Spotlight: check Franco-Québécois trap on anrufen, then du schließt accuracy
     await page.keyboard.press("Control+k");
     const spotlightInput = page.locator(".helle-spotlight-input");
@@ -200,11 +248,12 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
     await expect(inspector).toContainText("schließt");
     await expect(inspector).not.toContainText("weißt");
 
-    // Switch L1 profile in dedicated Settings section from fr-CA to en-US
+    // Switch L1 profile in dedicated Settings section (Right Inspector auto-collapses!) from fr-CA to en-US
     await page
       .locator("aside.helle-sidebar")
       .getByRole("button", { name: /Réglages/i })
       .click();
+    await expect(page.locator("div.helle-window")).toHaveAttribute("data-inspector", "collapsed");
     await expect(page.getByRole("heading", { name: "Réglages Helle" })).toBeVisible();
     await expect(page.getByTestId("settings-installed-version")).toContainText(
       `Helle v${EXPECTED_VERSION}`,
@@ -222,25 +271,31 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
       "Download Helle v9.0.0",
     );
 
-    // Return to Visual Reference -> Verb Tree & Reference -> bekommen and verify US English false-friend & Germanic cognate bridge
+    // Return to Visual Reference -> Verb Tree & Matrix -> bekommen and verify US English false-friend & Germanic cognate bridge
     await page
       .locator("aside.helle-sidebar")
-      .getByRole("button", { name: "Verb Tree & Reference" })
+      .getByRole("button", { name: "Verb Tree & Matrix" })
       .click();
+    await expect(page.locator("div.helle-window")).toHaveAttribute("data-inspector", "open");
     await page.getByRole("button", { name: "Tree", exact: true }).click();
     await page.locator(".helle-root-pill", { hasText: /kom·men/ }).click();
     await page.getByRole("button", { name: /^bekommen:/i }).click();
     await expect(inspector).toContainText("L1 Bridge: American English (en-US)");
     await expect(inspector).toContainText("Major US English false friend");
 
-    // Verify Active Practice (in Zero-Translation mode with Meaning hint button), Fluency, and Slate Dark theme switch in Settings
+    // Verify Active Practice (Nouns A1 filter did NOT mutate Practice's global A1-C1 filter!) & Fluency (zero CEFR filter)
     await page.getByRole("button", { name: "Active Practice" }).click();
     await expect(page.getByText(/5-Band Adaptive Placement Calibration/i)).toBeVisible();
     await page.getByRole("button", { name: /Initialize my FSRS profile/i }).click();
+    await expect(toolbar.getByRole("button", { name: "A1-C1", exact: true })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expect(page.getByText(/Tier 1\/3: Tactile Brick Assembly/i)).toBeVisible();
     await expect(page.getByTestId("practice-peek-meaning")).toBeVisible();
 
     await page.getByRole("button", { name: "Fluency and Voice" }).click();
+    await expect(toolbar.getByRole("group", { name: /CEFR level filter/i })).toHaveCount(0);
     await expect(page.getByText(/100%-known sequences ready/i)).toBeVisible();
 
     await page.keyboard.press("Control+,");

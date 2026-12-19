@@ -31,15 +31,21 @@ export function RootChipBar({
   }, [activeRootId]);
 
   const fallbackNext = roots.find((r) => r.id !== activeRootId);
+  const candidateLeverage = coverage.nextHighestLeverageRoot;
+  const leverageInVisibleRoots =
+    candidateLeverage &&
+    candidateLeverage.root.id !== activeRootId &&
+    roots.some((r) => r.id === candidateLeverage.root.id)
+      ? candidateLeverage
+      : null;
   const nextSuggestion =
-    coverage.nextHighestLeverageRoot && coverage.nextHighestLeverageRoot.root.id !== activeRootId
-      ? coverage.nextHighestLeverageRoot
-      : fallbackNext
-        ? {
-            root: fallbackNext,
-            unlockedDerivativesGain: fallbackNext.derivatives.length,
-          }
-        : null;
+    leverageInVisibleRoots ??
+    (fallbackNext
+      ? {
+          root: fallbackNext,
+          unlockedDerivativesGain: fallbackNext.derivatives.length,
+        }
+      : null);
 
   return (
     <div className="helle-stack-sm">

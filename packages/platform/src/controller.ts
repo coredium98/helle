@@ -1,16 +1,25 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ADJECTIVE_BY_ID,
+  ADJECTIVE_ENTRIES,
+  ALL_DERIVED_VERBS,
+  BERLIN_DIALOGUES,
   CORNELSEN_TOPIC_BY_ID,
+  CORNELSEN_TOPICS,
   COURSE_UNIT_BY_ID,
+  COURSE_UNITS,
   DEFAULT_CORPUS_SELECTION,
   DERIVED_VERB_BY_ID,
   FOUNDATION_BY_ID,
+  GRAMMAR_MODULE_BY_ID,
   GRAMMAR_THEORY_MODULES,
   LEXEME_KIND_BY_ID,
   NOUN_BY_ID,
+  NOUN_ENTRIES,
+  VERB_CATEGORIES,
   VERB_ROOT_BY_ID,
   VERB_ROOTS,
+  type CefrLevel,
   type CornelsenTopic,
   type CorpusSearchResult,
 } from "@helle/corpus";
@@ -26,12 +35,14 @@ import {
 import {
   HELLE_APP_VERSION,
   HELLE_RELEASES_URL,
+  LOCALE_BADGE_CODE,
   LOCALE_BCP47,
   MORPHOLOGY_VIEWS,
   NATIVE_MENU_COMMANDS,
   STRAND_IDS,
   translate,
   UPDATE_STATUS_CODES,
+  type CornelsenVolumeFilter,
   type MorphologyViewId,
   type NativeMenuCommand,
   type StrandId,
@@ -62,20 +73,54 @@ import {
 export type TreeCanvasZoomStep = 90 | 100 | 115;
 const KNOWN_STABILITY_THRESHOLD_DAYS = 3;
 
+export interface PlatformInspectorGuide {
+  badge: string;
+  title: string;
+  summary: string;
+  cornelsenRef?: string;
+  bulletPoints?: readonly string[];
+  linkedGrammarModule?: { id: string; label: string };
+  linkedUnits?: readonly { id: string; label: string }[];
+  sampleLexemes?: readonly { id: string; labelDe: string; gloss: string }[];
+}
+
 export function useHelleWorkspaceController() {
   const driver = useMemo(() => createBrowserOrNativeDriver(), []);
   const [snapshot, setSnapshot] = useState<HelleDatabaseSnapshot>(
     () => driver.load() ?? createDefaultSnapshot(),
   );
+  const initialUnitFirstLexemeId =
+    (COURSE_UNIT_BY_ID.get(snapshot.settings.activeUnitId) ?? COURSE_UNITS[0])
+      ?.essentialLexemeIds[0] ?? "fnd_surv_greetings";
+  const initialLexemeKind = LEXEME_KIND_BY_ID.get(initialUnitFirstLexemeId);
+
   const [activeStrand, setActiveStrand] = useState<StrandId>(STRAND_IDS.COURSE);
   const [morphView, setMorphView] = useState<MorphologyViewId>(MORPHOLOGY_VIEWS.TREE);
   const [activeCategoryId, setActiveCategoryId] = useState<string | "ALL">("ALL");
-  const [selectedRootId, setSelectedRootId] = useState<string>(DEFAULT_CORPUS_SELECTION.ROOT_ID);
-  const [selectedVerbId, setSelectedVerbId] = useState<string | null>(null);
-  const [selectedNounId, setSelectedNounId] = useState<string | null>(null);
-  const [selectedAdjectiveId, setSelectedAdjectiveId] = useState<string | null>(null);
-  const [selectedFoundationId, setSelectedFoundationId] = useState<string | null>(
-    "fnd_surv_greetings",
+  const [nounsCefrFilter, setNounsCefrFilter] = useState<CefrLevel | "ALL">("ALL");
+  const [selectedRootId, setSelectedRootId] = useState<string>(() => {
+    if (initialLexemeKind === "VERB") {
+      return (
+        DERIVED_VERB_BY_ID.get(initialUnitFirstLexemeId)?.rootId ?? DEFAULT_CORPUS_SELECTION.ROOT_ID
+      );
+    }
+    return DEFAULT_CORPUS_SELECTION.ROOT_ID;
+  });
+  const [selectedVerbId, setSelectedVerbId] = useState<string | null>(() =>
+    initialLexemeKind === "VERB" ? initialUnitFirstLexemeId : null,
+  );
+  const [selectedNounId, setSelectedNounId] = useState<string | null>(() =>
+    initialLexemeKind === "NOUN" ? initialUnitFirstLexemeId : null,
+  );
+  const [selectedAdjectiveId, setSelectedAdjectiveId] = useState<string | null>(() =>
+    initialLexemeKind === "ADJECTIVE" ? initialUnitFirstLexemeId : null,
+  );
+  const [selectedFoundationId, setSelectedFoundationId] = useState<string | null>(() =>
+    initialLexemeKind === "FOUNDATION" ? initialUnitFirstLexemeId : null,
+  );
+  const [cornelsenVolumeFilter, setCornelsenVolumeFilter] = useState<CornelsenVolumeFilter>("ALL");
+  const [focusedCornelsenTopicId, setFocusedCornelsenTopicId] = useState<string>(
+    CORNELSEN_TOPICS[0]?.id ?? "corn_a1b1_praesens_vokal",
   );
   const [zoomStep, setZoomStep] = useState<TreeCanvasZoomStep>(100);
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -254,6 +299,13 @@ export function useHelleWorkspaceController() {
     setInspectorOpen(true);
   }, []);
 
+  const clearSelectedLexemes = useCallback(() => {
+    setSelectedVerbId(null);
+    setSelectedNounId(null);
+    setSelectedAdjectiveId(null);
+    setSelectedFoundationId(null);
+  }, []);
+
   const focusLexemeInInspectorOnly = useCallback(
     (lexemeId: string) => {
       const kind = LEXEME_KIND_BY_ID.get(lexemeId);
@@ -282,14 +334,16 @@ export function useHelleWorkspaceController() {
   const selectGrammarModule = useCallback(
     (moduleId: string) => {
       updateSettings({ activeGrammarModuleId: moduleId });
+      clearSelectedLexemes();
       setActiveStrand(STRAND_IDS.GRAMMAR);
       lastLearningStrandRef.current = STRAND_IDS.GRAMMAR;
     },
-    [updateSettings],
+    [clearSelectedLexemes, updateSettings],
   );
 
   const openRootInTree = useCallback(
     (rootId: string) => {
+      setActiveCategoryId("ALL");
       selectRoot(rootId);
       setMorphView(MORPHOLOGY_VIEWS.TREE);
       setActiveStrand(STRAND_IDS.MORPHOLOGY);
@@ -335,64 +389,134 @@ export function useHelleWorkspaceController() {
     [focusLexemeInInspectorOnly],
   );
 
-  const selectCornelsen = useCallback(
-    (topic: CornelsenTopic | null) => {
-      if (!topic) {
-        updateSettings({ activeCornelsenTopicId: "ALL" });
+  const focusCornelsenTopicInInspector = useCallback(
+    (topicId: string) => {
+      const topic = CORNELSEN_TOPIC_BY_ID.get(topicId);
+      if (!topic) return;
+      if (topic.targetView === "NOUNS") {
+        const firstNoun = NOUN_ENTRIES[0];
+        if (firstNoun) selectNoun(firstNoun.id);
         return;
       }
-      if (activeStrand === STRAND_IDS.GRAMMAR) {
-        const linkedMod = GRAMMAR_THEORY_MODULES.find((m) =>
-          m.linkedCornelsenTopicIds.includes(topic.id),
-        );
-        if (linkedMod) {
-          updateSettings({
-            activeCornelsenTopicId: topic.id,
-            activeGrammarModuleId: linkedMod.id,
-          });
-          return;
-        }
-      }
-      updateSettings({ activeCornelsenTopicId: topic.id });
-      setActiveCategoryId("ALL");
-      setActiveStrand(STRAND_IDS.MORPHOLOGY);
-      if (topic.targetView === "NOUNS") {
-        setMorphView(MORPHOLOGY_VIEWS.NOUNS);
-      } else if (topic.targetView === "CASES") {
-        setMorphView(MORPHOLOGY_VIEWS.CASES);
+      const matchingVerb = ALL_DERIVED_VERBS.find((v) => v.cornelsenTopicId === topic.id);
+      if (matchingVerb) {
+        selectVerb(matchingVerb.id);
       } else {
-        setMorphView(MORPHOLOGY_VIEWS.TREE);
-        const matchingRoot = VERB_ROOTS.find((r) =>
-          r.derivatives.some((d) => d.cornelsenTopicId === topic.id),
-        );
-        if (matchingRoot) {
-          selectRoot(matchingRoot.id);
+        clearSelectedLexemes();
+      }
+    },
+    [clearSelectedLexemes, selectNoun, selectVerb],
+  );
+
+  const selectCornelsen = useCallback(
+    (topic: CornelsenTopic | null) => {
+      if (!topic) return;
+      setCornelsenVolumeFilter((prev) => (prev === "ALL" || prev === topic.volume ? prev : "ALL"));
+      setFocusedCornelsenTopicId(topic.id);
+      setActiveStrand(STRAND_IDS.CORNELSEN);
+      lastLearningStrandRef.current = STRAND_IDS.CORNELSEN;
+      focusCornelsenTopicInInspector(topic.id);
+    },
+    [focusCornelsenTopicInInspector],
+  );
+
+  const selectCornelsenVolume = useCallback(
+    (vol: CornelsenVolumeFilter) => {
+      setCornelsenVolumeFilter(vol);
+      const matching = CORNELSEN_TOPICS.filter((t) => vol === "ALL" || t.volume === vol);
+      if (!matching.some((t) => t.id === focusedCornelsenTopicId) && matching[0]) {
+        setFocusedCornelsenTopicId(matching[0].id);
+        focusCornelsenTopicInInspector(matching[0].id);
+      }
+    },
+    [focusCornelsenTopicInInspector, focusedCornelsenTopicId],
+  );
+
+  const selectNounsCefr = useCallback(
+    (lvl: CefrLevel | "ALL") => {
+      setNounsCefrFilter(lvl);
+      if (lvl === "ALL") return;
+      const activeNoun = selectedNounId ? NOUN_BY_ID.get(selectedNounId) : undefined;
+      const activeAdj = selectedAdjectiveId ? ADJECTIVE_BY_ID.get(selectedAdjectiveId) : undefined;
+      const stillVisible =
+        (activeNoun && activeNoun.cefr === lvl) || (activeAdj && activeAdj.cefr === lvl);
+      if (!stillVisible) {
+        const nextNoun = NOUN_ENTRIES.find((n) => n.cefr === lvl);
+        if (nextNoun) {
+          selectNoun(nextNoun.id);
+        } else {
+          const nextAdj = ADJECTIVE_ENTRIES.find((a) => a.cefr === lvl);
+          if (nextAdj) selectAdjective(nextAdj.id);
         }
       }
     },
-    [activeStrand, selectRoot, updateSettings],
+    [selectAdjective, selectNoun, selectedAdjectiveId, selectedNounId],
+  );
+
+  const exploreCornelsenTarget = useCallback(
+    (topic: CornelsenTopic) => {
+      if (topic.targetView === "NOUNS") {
+        const firstNoun =
+          NOUN_ENTRIES.find((n) => nounsCefrFilter === "ALL" || n.cefr === nounsCefrFilter) ??
+          NOUN_ENTRIES[0];
+        if (firstNoun) selectNoun(firstNoun.id);
+        setActiveStrand(STRAND_IDS.NOUNS);
+        lastLearningStrandRef.current = STRAND_IDS.NOUNS;
+        return;
+      }
+      if (topic.targetView === "CASES") {
+        clearSelectedLexemes();
+        setActiveStrand(STRAND_IDS.CASES);
+        lastLearningStrandRef.current = STRAND_IDS.CASES;
+        return;
+      }
+      setActiveCategoryId("ALL");
+      setMorphView(MORPHOLOGY_VIEWS.TREE);
+      const matchingVerb = ALL_DERIVED_VERBS.find((d) => d.cornelsenTopicId === topic.id);
+      if (matchingVerb) {
+        selectVerb(matchingVerb.id);
+      } else {
+        selectRoot(DEFAULT_CORPUS_SELECTION.ROOT_ID);
+      }
+      setActiveStrand(STRAND_IDS.MORPHOLOGY);
+      lastLearningStrandRef.current = STRAND_IDS.MORPHOLOGY;
+    },
+    [clearSelectedLexemes, nounsCefrFilter, selectNoun, selectRoot, selectVerb],
   );
 
   const inspectLexemeById = useCallback(
     (lexemeId: string) => {
       const kind = LEXEME_KIND_BY_ID.get(lexemeId);
       if (kind === "FOUNDATION") {
+        const hostUnit =
+          COURSE_UNITS.find((u) => u.essentialLexemeIds.includes(lexemeId)) ?? COURSE_UNITS[0];
+        if (hostUnit) {
+          updateSettings({ activeUnitId: hostUnit.id });
+        }
+        setActiveStrand(STRAND_IDS.COURSE);
+        lastLearningStrandRef.current = STRAND_IDS.COURSE;
         selectFoundation(lexemeId);
         return;
       }
-      setActiveStrand(STRAND_IDS.MORPHOLOGY);
       if (kind === "NOUN") {
-        setMorphView(MORPHOLOGY_VIEWS.NOUNS);
+        setNounsCefrFilter("ALL");
+        setActiveStrand(STRAND_IDS.NOUNS);
+        lastLearningStrandRef.current = STRAND_IDS.NOUNS;
         selectNoun(lexemeId);
       } else if (kind === "ADJECTIVE") {
-        setMorphView(MORPHOLOGY_VIEWS.NOUNS);
+        setNounsCefrFilter("ALL");
+        setActiveStrand(STRAND_IDS.NOUNS);
+        lastLearningStrandRef.current = STRAND_IDS.NOUNS;
         selectAdjective(lexemeId);
       } else if (kind === "VERB") {
+        setActiveCategoryId("ALL");
+        setActiveStrand(STRAND_IDS.MORPHOLOGY);
+        lastLearningStrandRef.current = STRAND_IDS.MORPHOLOGY;
         setMorphView(MORPHOLOGY_VIEWS.TREE);
         selectVerb(lexemeId);
       }
     },
-    [selectAdjective, selectFoundation, selectNoun, selectVerb],
+    [selectAdjective, selectFoundation, selectNoun, selectVerb, updateSettings],
   );
 
   const handleSpotlightResult = useCallback(
@@ -406,7 +530,7 @@ export function useHelleWorkspaceController() {
         return;
       }
       if (hit.kind === "FOUNDATION") {
-        selectFoundation(hit.id);
+        inspectLexemeById(hit.id);
         return;
       }
       if (hit.kind === "CORNELSEN") {
@@ -416,22 +540,22 @@ export function useHelleWorkspaceController() {
       }
       inspectLexemeById(hit.id);
     },
-    [inspectLexemeById, selectCornelsen, selectFoundation, selectGrammarModule, selectUnit],
+    [inspectLexemeById, selectCornelsen, selectGrammarModule, selectUnit],
   );
 
   const selectCategory = useCallback(
     (categoryId: string | "ALL", firstRootId?: string) => {
       setActiveCategoryId(categoryId);
-      updateSettings({ activeCornelsenTopicId: "ALL" });
       setActiveStrand(STRAND_IDS.MORPHOLOGY);
-      if (morphView === MORPHOLOGY_VIEWS.NOUNS || morphView === MORPHOLOGY_VIEWS.CASES) {
+      lastLearningStrandRef.current = STRAND_IDS.MORPHOLOGY;
+      if (morphView !== MORPHOLOGY_VIEWS.TREE && morphView !== MORPHOLOGY_VIEWS.MATRIX) {
         setMorphView(MORPHOLOGY_VIEWS.TREE);
       }
       if (firstRootId) {
         selectRoot(firstRootId);
       }
     },
-    [morphView, selectRoot, updateSettings],
+    [morphView, selectRoot],
   );
 
   const completeCalibration = useCallback((knownLexemeIds: string[]) => {
@@ -514,16 +638,71 @@ export function useHelleWorkspaceController() {
 
   const selectStrand = useCallback(
     (next: StrandId) => {
-      if (
-        next === STRAND_IDS.MORPHOLOGY &&
-        !selectedVerbId &&
-        !selectedNounId &&
-        !selectedAdjectiveId
+      if (next === STRAND_IDS.COURSE) {
+        const unit = COURSE_UNIT_BY_ID.get(settings.activeUnitId) ?? COURSE_UNITS[0];
+        const firstId = unit?.essentialLexemeIds[0];
+        if (firstId) focusLexemeInInspectorOnly(firstId);
+      } else if (
+        next === STRAND_IDS.GRAMMAR ||
+        next === STRAND_IDS.PRACTICE ||
+        next === STRAND_IDS.FLUENCY ||
+        next === STRAND_IDS.CASES
       ) {
-        const root = VERB_ROOT_BY_ID.get(selectedRootId);
-        setSelectedVerbId(root?.derivatives[0]?.id ?? DEFAULT_CORPUS_SELECTION.VERB_ID);
-        setSelectedFoundationId(null);
+        clearSelectedLexemes();
+      } else if (next === STRAND_IDS.MORPHOLOGY) {
+        if (morphView !== MORPHOLOGY_VIEWS.TREE && morphView !== MORPHOLOGY_VIEWS.MATRIX) {
+          setMorphView(MORPHOLOGY_VIEWS.TREE);
+        }
+        const categoryRoots =
+          activeCategoryId === "ALL"
+            ? VERB_ROOTS
+            : VERB_ROOTS.filter((r) => r.categoryId === activeCategoryId);
+        const currentVerbRoot = selectedVerbId
+          ? VERB_ROOT_BY_ID.get(DERIVED_VERB_BY_ID.get(selectedVerbId)?.rootId ?? "")
+          : undefined;
+        const rootMatchesCategory =
+          currentVerbRoot !== undefined &&
+          (activeCategoryId === "ALL" || currentVerbRoot.categoryId === activeCategoryId);
+
+        if (!selectedVerbId || !rootMatchesCategory) {
+          const fallbackRoot =
+            categoryRoots.find((r) => r.id === selectedRootId) ??
+            categoryRoots[0] ??
+            VERB_ROOT_BY_ID.get(DEFAULT_CORPUS_SELECTION.ROOT_ID);
+          if (fallbackRoot) {
+            selectRoot(fallbackRoot.id);
+          } else {
+            selectVerb(DEFAULT_CORPUS_SELECTION.VERB_ID);
+          }
+        } else {
+          setSelectedNounId(null);
+          setSelectedAdjectiveId(null);
+          setSelectedFoundationId(null);
+        }
+      } else if (next === STRAND_IDS.NOUNS) {
+        const activeNoun = selectedNounId ? NOUN_BY_ID.get(selectedNounId) : undefined;
+        const activeAdj = selectedAdjectiveId
+          ? ADJECTIVE_BY_ID.get(selectedAdjectiveId)
+          : undefined;
+        const matchesNounsCefr =
+          (activeNoun && (nounsCefrFilter === "ALL" || activeNoun.cefr === nounsCefrFilter)) ||
+          (activeAdj && (nounsCefrFilter === "ALL" || activeAdj.cefr === nounsCefrFilter));
+        if (!matchesNounsCefr) {
+          const firstNoun =
+            NOUN_ENTRIES.find((n) => nounsCefrFilter === "ALL" || n.cefr === nounsCefrFilter) ??
+            NOUN_ENTRIES[0];
+          if (firstNoun) selectNoun(firstNoun.id);
+        } else {
+          setSelectedVerbId(null);
+          setSelectedFoundationId(null);
+        }
+      } else if (next === STRAND_IDS.CORNELSEN) {
+        focusCornelsenTopicInInspector(focusedCornelsenTopicId);
+      } else if (next === STRAND_IDS.BERLIN) {
+        const xrayVerb = DERIVED_VERB_BY_ID.get("lex_v_ausdrucken_01");
+        selectVerb(xrayVerb ? xrayVerb.id : DEFAULT_CORPUS_SELECTION.VERB_ID);
       }
+
       setActiveStrand((prev) => {
         if (prev !== STRAND_IDS.SETTINGS) {
           lastLearningStrandRef.current = prev;
@@ -531,7 +710,23 @@ export function useHelleWorkspaceController() {
         return next;
       });
     },
-    [selectedAdjectiveId, selectedNounId, selectedRootId, selectedVerbId],
+    [
+      activeCategoryId,
+      clearSelectedLexemes,
+      focusCornelsenTopicInInspector,
+      focusedCornelsenTopicId,
+      focusLexemeInInspectorOnly,
+      morphView,
+      nounsCefrFilter,
+      selectNoun,
+      selectRoot,
+      selectVerb,
+      selectedAdjectiveId,
+      selectedNounId,
+      selectedRootId,
+      selectedVerbId,
+      settings.activeUnitId,
+    ],
   );
 
   const toggleSettingsStrand = useCallback(() => {
@@ -589,6 +784,9 @@ export function useHelleWorkspaceController() {
       else if (cmd === NATIVE_MENU_COMMANDS.STRAND_4) selectStrand(STRAND_IDS.BERLIN);
       else if (cmd === NATIVE_MENU_COMMANDS.STRAND_5) selectStrand(STRAND_IDS.FLUENCY);
       else if (cmd === NATIVE_MENU_COMMANDS.STRAND_6) selectStrand(STRAND_IDS.MORPHOLOGY);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_7) selectStrand(STRAND_IDS.NOUNS);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_8) selectStrand(STRAND_IDS.CASES);
+      else if (cmd === NATIVE_MENU_COMMANDS.STRAND_9) selectStrand(STRAND_IDS.CORNELSEN);
       else if (cmd === NATIVE_MENU_COMMANDS.RUN_CALIBRATION) {
         updateSettings({ calibrationCompleted: false });
         selectStrand(STRAND_IDS.PRACTICE);
@@ -629,6 +827,219 @@ export function useHelleWorkspaceController() {
     [snapshot.cards],
   );
 
+  const toolbarSubtitle = useMemo(() => {
+    if (activeStrand === STRAND_IDS.COURSE) {
+      const unit = COURSE_UNIT_BY_ID.get(settings.activeUnitId) ?? COURSE_UNITS[0];
+      return translate(locale, "toolbar.sub.course", {
+        num: unit?.unitNumber ?? 1,
+        total: COURSE_UNITS.length,
+        done: settings.completedUnitIds.length,
+      });
+    }
+    if (activeStrand === STRAND_IDS.GRAMMAR) {
+      const mod =
+        GRAMMAR_MODULE_BY_ID.get(settings.activeGrammarModuleId) ?? GRAMMAR_THEORY_MODULES[0];
+      return translate(locale, "toolbar.sub.grammar", {
+        order: mod?.order ?? 1,
+        total: GRAMMAR_THEORY_MODULES.length,
+        cefr: mod?.cefr ?? "A1",
+      });
+    }
+    if (activeStrand === STRAND_IDS.PRACTICE) {
+      if (!settings.calibrationCompleted) {
+        return translate(locale, "toolbar.sub.practiceCalibration");
+      }
+      return translate(locale, "toolbar.sub.practice", {
+        unlocked: coverage.estimatedUnlockedFamilies,
+        target: coverage.targetFamilies,
+        percent: coverage.spokenCoveragePercent,
+      });
+    }
+    if (activeStrand === STRAND_IDS.BERLIN) {
+      const visibleCount = BERLIN_DIALOGUES.filter(
+        (d) => settings.activeCefrFilter === "ALL" || d.cefr === settings.activeCefrFilter,
+      ).length;
+      return translate(locale, "toolbar.sub.berlin", {
+        count: visibleCount,
+        percent: coverage.spokenCoveragePercent,
+      });
+    }
+    if (activeStrand === STRAND_IDS.FLUENCY) {
+      return translate(locale, "toolbar.sub.fluency");
+    }
+    if (activeStrand === STRAND_IDS.MORPHOLOGY) {
+      const cat = VERB_CATEGORIES.find((c) => c.id === activeCategoryId);
+      const roots =
+        activeCategoryId === "ALL"
+          ? VERB_ROOTS
+          : VERB_ROOTS.filter((r) => r.categoryId === activeCategoryId);
+      const verbCount = roots.reduce((acc, r) => acc + r.derivatives.length, 0);
+      return translate(locale, "toolbar.sub.morphology", {
+        category: cat
+          ? cat.label[locale]
+          : translate(locale, "nav.allRoots", { count: VERB_ROOTS.length }),
+        roots: roots.length,
+        verbs: verbCount,
+      });
+    }
+    if (activeStrand === STRAND_IDS.NOUNS) {
+      const nounCount = NOUN_ENTRIES.filter(
+        (n) => nounsCefrFilter === "ALL" || n.cefr === nounsCefrFilter,
+      ).length;
+      const adjCount = ADJECTIVE_ENTRIES.filter(
+        (a) => nounsCefrFilter === "ALL" || a.cefr === nounsCefrFilter,
+      ).length;
+      return translate(locale, "toolbar.sub.nouns", {
+        nouns: nounCount,
+        adjs: adjCount,
+        level: nounsCefrFilter === "ALL" ? translate(locale, "filter.allLevels") : nounsCefrFilter,
+      });
+    }
+    if (activeStrand === STRAND_IDS.CASES) {
+      return translate(locale, "toolbar.sub.cases");
+    }
+    if (activeStrand === STRAND_IDS.CORNELSEN) {
+      if (cornelsenVolumeFilter === "ALL") {
+        return translate(locale, "toolbar.sub.cornelsen");
+      }
+      const volCount = CORNELSEN_TOPICS.filter((t) => t.volume === cornelsenVolumeFilter).length;
+      return translate(locale, "toolbar.sub.cornelsenFiltered", {
+        vol: cornelsenVolumeFilter,
+        count: volCount,
+      });
+    }
+    return translate(locale, "toolbar.sub.settings", {
+      version: HELLE_APP_VERSION,
+      profile: LOCALE_BADGE_CODE[locale],
+    });
+  }, [
+    activeCategoryId,
+    activeStrand,
+    cornelsenVolumeFilter,
+    coverage.estimatedUnlockedFamilies,
+    coverage.spokenCoveragePercent,
+    coverage.targetFamilies,
+    locale,
+    nounsCefrFilter,
+    settings.activeCefrFilter,
+    settings.activeGrammarModuleId,
+    settings.activeUnitId,
+    settings.calibrationCompleted,
+    settings.completedUnitIds.length,
+  ]);
+
+  const inspectorContextGuide = useMemo<PlatformInspectorGuide | null>(() => {
+    if (activeStrand === STRAND_IDS.GRAMMAR) {
+      const mod =
+        GRAMMAR_MODULE_BY_ID.get(settings.activeGrammarModuleId) ?? GRAMMAR_THEORY_MODULES[0];
+      if (!mod) return null;
+      const linkedUnits = COURSE_UNITS.filter((u) => u.grammarModuleId === mod.id).map((u) => ({
+        id: u.id,
+        label: `U${u.unitNumber} · ${u.title[locale]}`,
+      }));
+      const sampleVerbs = ALL_DERIVED_VERBS.filter((v) =>
+        mod.linkedCornelsenTopicIds.includes(v.cornelsenTopicId),
+      )
+        .slice(0, 4)
+        .map((v) => ({
+          id: v.id,
+          labelDe: v.syllables,
+          gloss: v.natural[locale],
+        }));
+      return {
+        badge: translate(locale, "inspector.context.grammarBadge", { order: mod.order }),
+        title: mod.title[locale],
+        summary: mod.nativeLensComparison.germanIntuition[locale],
+        cornelsenRef: mod.cornelsenRef,
+        bulletPoints: mod.keyTakeaways.map((k) => k[locale]),
+        linkedUnits,
+        sampleLexemes: sampleVerbs,
+      };
+    }
+    if (activeStrand === STRAND_IDS.PRACTICE) {
+      return {
+        badge: settings.calibrationCompleted ? "FSRS v5" : "SUBTLEX-DE",
+        title: translate(
+          locale,
+          settings.calibrationCompleted
+            ? "inspector.context.practiceActiveTitle"
+            : "inspector.context.practiceCalTitle",
+        ),
+        summary: translate(
+          locale,
+          settings.calibrationCompleted
+            ? "inspector.context.practiceActiveBody"
+            : "inspector.context.practiceCalBody",
+        ),
+      };
+    }
+    if (activeStrand === STRAND_IDS.FLUENCY) {
+      return {
+        badge: "100 %",
+        title: translate(locale, "inspector.context.fluencyTitle"),
+        summary: translate(locale, "inspector.context.fluencyBody"),
+      };
+    }
+    if (activeStrand === STRAND_IDS.CASES) {
+      const caseSampleVerbs = ["lex_v_einstellen_01", "lex_v_ablegen_01", "lex_v_einziehen_01"]
+        .map((id) => DERIVED_VERB_BY_ID.get(id))
+        .filter((v): v is NonNullable<typeof v> => v !== undefined)
+        .map((v) => ({
+          id: v.id,
+          labelDe: v.syllables,
+          gloss: v.natural[locale],
+        }));
+      return {
+        badge: "Wo / Wohin",
+        title: translate(locale, "inspector.context.casesTitle"),
+        summary: translate(locale, "inspector.context.casesBody"),
+        sampleLexemes: caseSampleVerbs,
+      };
+    }
+    if (activeStrand === STRAND_IDS.CORNELSEN) {
+      const topic = CORNELSEN_TOPIC_BY_ID.get(focusedCornelsenTopicId) ?? CORNELSEN_TOPICS[0];
+      if (!topic) return null;
+      const linkedGrammar = GRAMMAR_THEORY_MODULES.find((m) =>
+        m.linkedCornelsenTopicIds.includes(topic.id),
+      );
+      const linkedUnits = linkedGrammar
+        ? COURSE_UNITS.filter((u) => u.grammarModuleId === linkedGrammar.id).map((u) => ({
+            id: u.id,
+            label: `U${u.unitNumber} · ${u.title[locale]}`,
+          }))
+        : [];
+      return {
+        badge: translate(locale, "inspector.context.cornelsenBadge"),
+        title: topic.shortTitle[locale],
+        summary: linkedGrammar
+          ? linkedGrammar.nativeLensComparison.germanIntuition[locale]
+          : topic.label[locale],
+        cornelsenRef: `${topic.volume} · ${topic.chapterCode}`,
+        ...(linkedGrammar
+          ? {
+              linkedGrammarModule: {
+                id: linkedGrammar.id,
+                label: translate(locale, "cornelsen.openGrammar", {
+                  title: linkedGrammar.title[locale],
+                }),
+              },
+            }
+          : {}),
+        linkedUnits,
+      };
+    }
+    return null;
+  }, [
+    activeStrand,
+    focusedCornelsenTopicId,
+    locale,
+    settings.activeGrammarModuleId,
+    settings.calibrationCompleted,
+  ]);
+
+  const effectiveToolbarCefr =
+    activeStrand === STRAND_IDS.NOUNS ? nounsCefrFilter : settings.activeCefrFilter;
+
   const shellProps = {
     locale,
     isNativeHost: nativeHost,
@@ -640,8 +1051,11 @@ export function useHelleWorkspaceController() {
     activeGrammarModuleId: settings.activeGrammarModuleId,
     completedUnitIds: settings.completedUnitIds,
     activeCategoryId,
-    activeCefrFilter: settings.activeCefrFilter,
-    activeCornelsenTopicId: settings.activeCornelsenTopicId,
+    activeCefrFilter: effectiveToolbarCefr,
+    activeCornelsenTopicId: focusedCornelsenTopicId,
+    cornelsenVolumeFilter,
+    calibrationCompleted: settings.calibrationCompleted,
+    toolbarSubtitle,
     audioSpeed: settings.audioSpeed,
     spokenCoveragePercent: coverage.spokenCoveragePercent,
     estimatedUnlockedFamilies: coverage.estimatedUnlockedFamilies,
@@ -653,9 +1067,15 @@ export function useHelleWorkspaceController() {
     onSelectUnit: selectUnit,
     onSelectGrammarModule: selectGrammarModule,
     onSelectCategory: selectCategory,
-    onSelectCefr: (lvl: LearnerSettings["activeCefrFilter"]) =>
-      updateSettings({ activeCefrFilter: lvl }),
+    onSelectCefr: (lvl: LearnerSettings["activeCefrFilter"]) => {
+      if (activeStrand === STRAND_IDS.NOUNS) {
+        selectNounsCefr(lvl);
+      } else {
+        updateSettings({ activeCefrFilter: lvl });
+      }
+    },
     onSelectCornelsen: selectCornelsen,
+    onSelectCornelsenVolume: selectCornelsenVolume,
     onToggleAudioSpeed: () =>
       updateSettings({ audioSpeed: settings.audioSpeed === 1.0 ? 0.8 : 1.0 }),
     onOpenSearch: () => setSpotlightOpen(true),
@@ -676,12 +1096,8 @@ export function useHelleWorkspaceController() {
   const morphologyProps = {
     activeView: morphView,
     activeCategoryId,
-    activeCefr: settings.activeCefrFilter,
-    activeCornelsenTopicId: settings.activeCornelsenTopicId,
     selectedRootId,
     selectedVerbId,
-    selectedNounId,
-    selectedAdjectiveId,
     locale,
     showDots: settings.showSyllableDots,
     showVowelLength: settings.showVowelLength,
@@ -690,8 +1106,70 @@ export function useHelleWorkspaceController() {
     onChangeZoom: setZoomStep,
     onSelectRoot: selectRoot,
     onSelectVerb: selectVerb,
+    onPlayAudio: playGerman,
+  };
+
+  const nounsProps = {
+    activeCefr: nounsCefrFilter,
+    selectedNounId,
+    selectedAdjectiveId,
+    showDots: settings.showSyllableDots,
+    showVowelLength: settings.showVowelLength,
+    locale,
     onSelectNoun: selectNoun,
     onSelectAdjective: selectAdjective,
+    onPlayAudio: playGerman,
+  };
+
+  const casesProps = {
+    showDots: settings.showSyllableDots,
+    locale,
+    onPlayAudio: playGerman,
+  };
+
+  const cornelsenProps = {
+    volumeFilter: cornelsenVolumeFilter,
+    focusedTopicId: focusedCornelsenTopicId,
+    selectedVerbId,
+    showDots: settings.showSyllableDots,
+    locale,
+    onSelectTopic: (topicId: string) => {
+      setFocusedCornelsenTopicId(topicId);
+      focusCornelsenTopicInInspector(topicId);
+    },
+    onInspectVerb: selectVerb,
+    onOpenGrammarModule: selectGrammarModule,
+    onExploreTarget: exploreCornelsenTarget,
+    onPlayAudio: playGerman,
+  };
+
+  const selectedVerb = selectedVerbId ? (DERIVED_VERB_BY_ID.get(selectedVerbId) ?? null) : null;
+  const selectedNoun = selectedNounId ? (NOUN_BY_ID.get(selectedNounId) ?? null) : null;
+  const selectedAdjective = selectedAdjectiveId
+    ? (ADJECTIVE_BY_ID.get(selectedAdjectiveId) ?? null)
+    : null;
+  const selectedFoundation = selectedFoundationId
+    ? (FOUNDATION_BY_ID.get(selectedFoundationId) ?? null)
+    : null;
+
+  const activeLexemeId =
+    selectedFoundationId ?? selectedVerbId ?? selectedNounId ?? selectedAdjectiveId ?? null;
+
+  const inspectorProps = {
+    selectedVerb,
+    selectedNoun,
+    selectedAdjective,
+    selectedFoundation,
+    contextGuide: inspectorContextGuide,
+    locale,
+    showDots: settings.showSyllableDots,
+    showVowelLength: settings.showVowelLength,
+    onSelectVerb: selectVerb,
+    onClearLexemeForGuide: clearSelectedLexemes,
+    onSelectUnit: selectUnit,
+    onOpenGrammarModule: selectGrammarModule,
+    onInspectSampleLexeme: focusLexemeInInspectorOnly,
+    onOpenCornelsenTopic: selectCornelsen,
     onPlayAudio: playGerman,
   };
 
@@ -721,6 +1199,10 @@ export function useHelleWorkspaceController() {
     locale,
     shellProps,
     morphologyProps,
+    nounsProps,
+    casesProps,
+    cornelsenProps,
+    inspectorProps,
     settingsProps,
     nativeHost,
     activeStrand,
@@ -730,14 +1212,11 @@ export function useHelleWorkspaceController() {
     selectedVerbId,
     selectedNounId,
     selectedAdjectiveId,
-    selectedVerb: selectedVerbId ? (DERIVED_VERB_BY_ID.get(selectedVerbId) ?? null) : null,
-    selectedNoun: selectedNounId ? (NOUN_BY_ID.get(selectedNounId) ?? null) : null,
-    selectedAdjective: selectedAdjectiveId
-      ? (ADJECTIVE_BY_ID.get(selectedAdjectiveId) ?? null)
-      : null,
-    selectedFoundation: selectedFoundationId
-      ? (FOUNDATION_BY_ID.get(selectedFoundationId) ?? null)
-      : null,
+    activeLexemeId,
+    selectedVerb,
+    selectedNoun,
+    selectedAdjective,
+    selectedFoundation,
     zoomStep,
     sidebarOpen,
     inspectorOpen,

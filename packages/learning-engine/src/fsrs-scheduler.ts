@@ -532,7 +532,11 @@ export function buildInterleavedSessionQueue(options: {
   for (const edge of confusions) {
     const leftVerb = DERIVED_VERB_BY_ID.get(edge.leftId);
     const rightVerb = DERIVED_VERB_BY_ID.get(edge.rightId);
-    if (leftVerb && rightVerb) {
+    if (
+      leftVerb &&
+      rightVerb &&
+      (activeCefr === "ALL" || leftVerb.cefr === activeCefr || rightVerb.cefr === activeCefr)
+    ) {
       contrastiveTurns.push({
         kind: "CONTRASTIVE_PAIR",
         target: leftVerb,
@@ -544,7 +548,11 @@ export function buildInterleavedSessionQueue(options: {
   if (contrastiveTurns.length === 0) {
     const defLeft = DERIVED_VERB_BY_ID.get("lex_v_umfahren_sep_01");
     const defRight = DERIVED_VERB_BY_ID.get("lex_v_umfahren_insep_01");
-    if (defLeft && defRight) {
+    if (
+      defLeft &&
+      defRight &&
+      (activeCefr === "ALL" || defLeft.cefr === activeCefr || defRight.cefr === activeCefr)
+    ) {
       contrastiveTurns.push({
         kind: "CONTRASTIVE_PAIR",
         target: defLeft,

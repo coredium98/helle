@@ -356,6 +356,15 @@ select:focus-visible {
   flex-shrink: 0;
 }
 
+.helle-sidebar-sublist {
+  margin: 3px 0 8px 14px;
+  padding-left: 8px;
+  border-left: 1px solid var(--divider-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
 /* Central Column: Unified Floating Liquid Glass Toolbar + Clean Matte Canvas */
 .helle-stage-column {
   display: flex;
@@ -2185,6 +2194,11 @@ select:focus-visible {
 
 .helle-clickable-card:hover {
   border-color: var(--accent-fill);
+}
+
+.helle-clickable-card[data-selected="true"] {
+  border-color: var(--accent-macos);
+  box-shadow: inset 0 0 0 1px var(--accent-macos);
 }
 
 .helle-brick-tray {

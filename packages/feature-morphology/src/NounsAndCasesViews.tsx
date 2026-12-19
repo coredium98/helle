@@ -120,6 +120,109 @@ export function NounsKompositaView({
         <span className="helle-secondary-text">{translate(locale, "nouns.l1GenderNote.body")}</span>
       </div>
 
+      {/* Filtered Berlin Nouns & Komposita Cards (directly above the fold so Top Toolbar CEFR filter responds immediately) */}
+      <section className="helle-stack-sm">
+        <h2 className="helle-section-title">{translate(locale, "nouns.kompositaLab")}</h2>
+        <div className="helle-grid-auto-cards">
+          {NOUN_ENTRIES.filter((n) => activeCefr === "ALL" || n.cefr === activeCefr).map((noun) => {
+            const isSelected = selectedNounId === noun.id;
+            return (
+              <button
+                key={noun.id}
+                type="button"
+                className="helle-card-interactive helle-stack-sm"
+                data-selected={isSelected}
+                onClick={() => {
+                  onSelectNoun(noun.id);
+                  onPlayAudio(`${noun.article} ${noun.noun}`, noun.syllables);
+                }}
+              >
+                <div className="helle-row-between">
+                  <GenderBadge gender={noun.gender} article={noun.article} />
+                  <div className="helle-row-wrap">
+                    {noun.falseFriendAlert?.[locale] ? (
+                      <span className="helle-tag-warn">
+                        {translate(locale, "inspector.falseFriend")}
+                      </span>
+                    ) : null}
+                    <span className="helle-meta-caption">{noun.cefr}</span>
+                  </div>
+                </div>
+
+                <div className="helle-row-wrap" lang="de">
+                  {noun.bricks.map((b, idx) => {
+                    const isLast = idx === noun.bricks.length - 1;
+                    return (
+                      <React.Fragment key={`${b.segment}-${idx}`}>
+                        {idx > 0 ? <span className="helle-meta-caption">+</span> : null}
+                        <span
+                          className="helle-komposita-brick"
+                          data-head={isLast ? noun.gender : undefined}
+                        >
+                          {b.segment}
+                        </span>
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
+
+                <div className="helle-primary-meaning">{noun.meaning[locale]}</div>
+                <div className="helle-meta-caption" lang="de">
+                  {formatSyllableDisplay(noun.syllables, {
+                    showDots,
+                    showVowelLength,
+                    syllablesWithLength: noun.syllablesWithLength,
+                  })}{" "}
+                  · {translate(locale, "nouns.pluralShort", { plural: noun.plural })}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* High-Frequency Adjectives & False Friends */}
+      <section className="helle-stack-sm">
+        <h2 className="helle-section-title">{translate(locale, "nouns.adjectivesTitle")}</h2>
+        <div className="helle-grid-auto-cards">
+          {ADJECTIVE_ENTRIES.filter((a) => activeCefr === "ALL" || a.cefr === activeCefr).map(
+            (adj) => {
+              const isSelected = selectedAdjectiveId === adj.id;
+              return (
+                <button
+                  key={adj.id}
+                  type="button"
+                  className="helle-card-interactive helle-stack-xs"
+                  data-selected={isSelected}
+                  onClick={() => {
+                    onSelectAdjective(adj.id);
+                    onPlayAudio(adj.lemma, adj.syllables);
+                  }}
+                >
+                  <div className="helle-row-between">
+                    <strong className="helle-german-title" lang="de">
+                      {formatSyllableDisplay(adj.syllables, showDots)}
+                    </strong>
+                    <div className="helle-row-wrap">
+                      {adj.falseFriendAlert?.[locale] ? (
+                        <span className="helle-tag-warn">
+                          {translate(locale, "inspector.falseFriend")}
+                        </span>
+                      ) : null}
+                      <span className="helle-meta-caption">{adj.cefr}</span>
+                    </div>
+                  </div>
+                  <div className="helle-primary-meaning">{adj.meaning[locale]}</div>
+                  <div className="helle-secondary-text" lang="de">
+                    {adj.berlinExample.de}
+                  </div>
+                </button>
+              );
+            },
+          )}
+        </div>
+      </section>
+
       {/* Interactive Komposita Last-Brick Assembler */}
       <section className="helle-card helle-stack-sm">
         <div className="helle-row-between-wrap">
@@ -206,109 +309,6 @@ export function NounsKompositaView({
               ))}
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Berlin Nouns & Komposita Cards */}
-      <section className="helle-stack-sm">
-        <h2 className="helle-section-title">{translate(locale, "nouns.kompositaLab")}</h2>
-        <div className="helle-grid-auto-cards">
-          {NOUN_ENTRIES.filter((n) => activeCefr === "ALL" || n.cefr === activeCefr).map((noun) => {
-            const isSelected = selectedNounId === noun.id;
-            return (
-              <button
-                key={noun.id}
-                type="button"
-                className="helle-card-interactive helle-stack-sm"
-                data-selected={isSelected}
-                onClick={() => {
-                  onSelectNoun(noun.id);
-                  onPlayAudio(`${noun.article} ${noun.noun}`, noun.syllables);
-                }}
-              >
-                <div className="helle-row-between">
-                  <GenderBadge gender={noun.gender} article={noun.article} />
-                  <div className="helle-row-wrap">
-                    {noun.falseFriendAlert?.[locale] ? (
-                      <span className="helle-tag-warn">
-                        {translate(locale, "inspector.falseFriend")}
-                      </span>
-                    ) : null}
-                    <span className="helle-meta-caption">{noun.cefr}</span>
-                  </div>
-                </div>
-
-                <div className="helle-row-wrap" lang="de">
-                  {noun.bricks.map((b, idx) => {
-                    const isLast = idx === noun.bricks.length - 1;
-                    return (
-                      <React.Fragment key={`${b.segment}-${idx}`}>
-                        {idx > 0 ? <span className="helle-meta-caption">+</span> : null}
-                        <span
-                          className="helle-komposita-brick"
-                          data-head={isLast ? noun.gender : undefined}
-                        >
-                          {b.segment}
-                        </span>
-                      </React.Fragment>
-                    );
-                  })}
-                </div>
-
-                <div className="helle-primary-meaning">{noun.meaning[locale]}</div>
-                <div className="helle-meta-caption" lang="de">
-                  {formatSyllableDisplay(noun.syllables, {
-                    showDots,
-                    showVowelLength,
-                    syllablesWithLength: noun.syllablesWithLength,
-                  })}{" "}
-                  · {translate(locale, "nouns.pluralShort", { plural: noun.plural })}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* High-Frequency A1-C1 Adjectives & False Friends */}
-      <section className="helle-stack-sm">
-        <h2 className="helle-section-title">{translate(locale, "nouns.adjectivesTitle")}</h2>
-        <div className="helle-grid-auto-cards">
-          {ADJECTIVE_ENTRIES.filter((a) => activeCefr === "ALL" || a.cefr === activeCefr).map(
-            (adj) => {
-              const isSelected = selectedAdjectiveId === adj.id;
-              return (
-                <button
-                  key={adj.id}
-                  type="button"
-                  className="helle-card-interactive helle-stack-xs"
-                  data-selected={isSelected}
-                  onClick={() => {
-                    onSelectAdjective(adj.id);
-                    onPlayAudio(adj.lemma, adj.syllables);
-                  }}
-                >
-                  <div className="helle-row-between">
-                    <strong className="helle-german-title" lang="de">
-                      {formatSyllableDisplay(adj.syllables, showDots)}
-                    </strong>
-                    <div className="helle-row-wrap">
-                      {adj.falseFriendAlert?.[locale] ? (
-                        <span className="helle-tag-warn">
-                          {translate(locale, "inspector.falseFriend")}
-                        </span>
-                      ) : null}
-                      <span className="helle-meta-caption">{adj.cefr}</span>
-                    </div>
-                  </div>
-                  <div className="helle-primary-meaning">{adj.meaning[locale]}</div>
-                  <div className="helle-secondary-text" lang="de">
-                    {adj.berlinExample.de}
-                  </div>
-                </button>
-              );
-            },
-          )}
         </div>
       </section>
     </div>
