@@ -141,7 +141,7 @@ export const DEFAULT_SETTINGS: LearnerSettings = {
   activeStrand: STRAND_IDS.COURSE,
   activeMorphView: MORPHOLOGY_VIEWS.TREE,
   activeRootId: DEFAULT_CORPUS_SELECTION.ROOT_ID,
-  activeUnitId: "unit_01_sounds_greetings",
+  activeUnitId: "unit_01_greetings_sein",
   activeUnitStep: "step1",
   unitExerciseProgress: {},
   activeGrammarModuleId: "mod_msl_sounds",

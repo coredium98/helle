@@ -1,0 +1,628 @@
+import type { FoundationLexeme } from "./schemas";
+
+export const EVERYDAY_FOUNDATION_LEXEMES: FoundationLexeme[] = [
+  {
+    id: "fnd_verb_sprechen_lernen",
+    category: "CORE_VERBS",
+    cefr: "A1",
+    frequencyRank: 7,
+    german: "sprechen (du sprichst, er spricht) · lernen",
+    syllables: "spre·chen · sprichst · ler·nen",
+    phonetics: {
+      fr: "CHPRÈ-kheun · chprikhst · LÈR-neun",
+      en: "SHPREH-khen · shprikhst · LAIR-nen",
+    },
+    meaning: {
+      fr: "parler · apprendre",
+      en: "to speak · to learn",
+    },
+    l1Bridge: {
+      fr: "« sp- » au début d'un mot se prononce toujours « chp- ». Attention au changement e -> i au singulier : ich spreche, mais du sprichst / er spricht (alors que lernen est 100 % régulier : ich lerne, du lernst).",
+      en: "Initial 'sp-' always sounds like 'shp-'. Watch the e -> i vowel shift in singular: ich spreche, du sprichst, er spricht ('lernen' stays regular: ich lerne, du lernst).",
+    },
+    exampleDe: "Ich lerne Deutsch. Sprichst du auch Französisch?",
+    exampleTranslation: {
+      fr: "J'apprends l'allemand. Parles-tu aussi français ?",
+      en: "I am learning German. Do you speak French too?",
+    },
+    cornelsenTopicId: "corn_a1b1_praesens_vokal",
+  },
+  {
+    id: "fnd_surv_drinks_cafe",
+    category: "DAILY_SURVIVAL",
+    cefr: "A1",
+    frequencyRank: 9,
+    german: "der Kaffee · der Tee · das Wasser · die Milch",
+    syllables: "Kaf·fee · Tee · Was·ser · Milch",
+    phonetics: {
+      fr: "KA-fé · té · VA-seur · milkh",
+      en: "KAH-feh · tay · VAH-ser · milkh",
+    },
+    meaning: {
+      fr: "le café · le thé · l'eau · le lait",
+      en: "coffee · tea · water · milk",
+    },
+    l1Bridge: {
+      fr: "En allemand, l'accent de « KA-ffee » tombe sur la 1re syllabe (jamais ka-FÉ). Les boissons chaudes de base sont masculines (der Kaffee, der Tee), l'eau est neutre (das Wasser) et le lait est féminin (die Milch, contrairement au français !).",
+      en: "Stress falls on the first syllable of 'KAF-fee'. Coffee and tea are masculine (der Kaffee, der Tee), water is neuter (das Wasser), and milk is feminine (die Milch).",
+    },
+    exampleDe: "Ich möchte einen Kaffee mit Milch und ein Wasser, bitte.",
+    exampleTranslation: {
+      fr: "Je voudrais un café avec du lait et une eau, s'il vous plaît.",
+      en: "I would like a coffee with milk and a water, please.",
+    },
+    cornelsenTopicId: "corn_a1b1_genus_komposita",
+  },
+  {
+    id: "fnd_surv_articles_core",
+    category: "PRONOUNS",
+    cefr: "A1",
+    frequencyRank: 10,
+    german: "der / ein (masc.) · das / ein (neutre) · die / eine (fém.)",
+    syllables: "der · das · die · ein · ei·ne",
+    phonetics: {
+      fr: "dèr · dass · dî · aïne · AÏ-ne",
+      en: "dair · dahs · dee · eyen · EYE-neh",
+    },
+    meaning: {
+      fr: "le / un · le-neutre / un · la / une",
+      en: "the / a (masc., neuter, fem.)",
+    },
+    l1Bridge: {
+      fr: "Apprends toujours le nom soudé à son article : masculin « der -> ein » (der Tee -> ein Tee), neutre « das -> ein » (das Brot -> ein Brot), féminin « die -> eine » avec -e (die Karte -> eine Karte).",
+      en: "Lock every noun to its article from day one: masculine 'der -> ein', neuter 'das -> ein', and feminine 'die -> eine' (matching the '-e' ending).",
+    },
+    exampleDe: "Das ist ein Kaffee, ein Brot und eine Suppe.",
+    exampleTranslation: {
+      fr: "C'est un café, un pain et une soupe.",
+      en: "That is a coffee, a bread, and a soup.",
+    },
+    cornelsenTopicId: "corn_a1b1_genus_komposita",
+  },
+  {
+    id: "fnd_verb_kaufen_kosten",
+    category: "CORE_VERBS",
+    cefr: "A1",
+    frequencyRank: 11,
+    german: "kaufen · kosten · bezahlen",
+    syllables: "kau·fen · kos·ten · be·zah·len",
+    phonetics: {
+      fr: "KAOU-feun · KOS-teun · be-TSA-leun",
+      en: "KOW-fen · KOS-ten · beh-TSAH-len",
+    },
+    meaning: {
+      fr: "acheter · coûter · payer",
+      en: "to buy · to cost · to pay",
+    },
+    l1Bridge: {
+      fr: "Trois verbes 100 % réguliers du quotidien. Pour un seul objet : « Wie viel kostet das? » ; pour plusieurs : « Wie viel kosten die Äpfel? ». Dans « be·zahlen », le « z » claque comme « ts ».",
+      en: "Three regular shopping verbs. Singular item: 'Wie viel kostet das?'; plural items: 'Wie viel kosten die Äpfel?'. Pronounce 'z' in 'bezahlen' sharply as 'ts'.",
+    },
+    exampleDe: "Wie viel kostet das Brot? Kann ich mit Karte bezahlen?",
+    exampleTranslation: {
+      fr: "Combien coûte le pain ? Puis-je payer par carte ?",
+      en: "How much does the bread cost? Can I pay by card?",
+    },
+    cornelsenTopicId: "corn_a1b1_praesens_vokal",
+  },
+  {
+    id: "fnd_time_money_euro",
+    category: "TIME_NUMBERS",
+    cefr: "A1",
+    frequencyRank: 12,
+    german: "der Euro · das Bargeld · die Karte · teuer / günstig",
+    syllables: "Eu·ro · Bar·geld · Kar·te · teu·er · güns·tig",
+    phonetics: {
+      fr: "OÏ-rô · BAR-guèlt · KAR-te · TOÏ-eur · GUNS-tikh",
+      en: "OY-roh · BAHR-gelt · KAR-teh · TOY-er · GEWNS-tikh",
+    },
+    meaning: {
+      fr: "l'euro · l'argent comptant · la carte · cher / abordable",
+      en: "euro · cash · card · expensive / affordable",
+    },
+    l1Bridge: {
+      fr: "« eu » en allemand se prononce toujours « oï » (OÏ-rô, TOÏ-eur). À Berlin, beaucoup de boulangeries et Spätis demandent encore du « Bargeld » (comptant).",
+      en: "German 'eu' always sounds like 'oy' (OY-roh, TOY-er). Many Berlin bakeries and Spätis still prefer 'Bargeld' (cash) over 'mit Karte'.",
+    },
+    exampleDe: "Das kostet vier Euro. Das ist günstig, nicht teuer.",
+    exampleTranslation: {
+      fr: "Ça coûte quatre euros. C'est abordable, pas cher.",
+      en: "That costs four euros. That is affordable, not expensive.",
+    },
+    cornelsenTopicId: "corn_a1b1_praesens_vokal",
+  },
+  {
+    id: "fnd_verb_essen_trinken",
+    category: "CORE_VERBS",
+    cefr: "A1",
+    frequencyRank: 13,
+    german: "essen (du isst, er isst) · trinken · nehmen (du nimmst, er nimmt)",
+    syllables: "es·sen · trin·ken · neh·men",
+    phonetics: {
+      fr: "È-seun (ist) · TRIN-keun · NÉ-meun (nimst)",
+      en: "ES-sen (ist) · TRIN-ken · NAY-men (nimst)",
+    },
+    meaning: {
+      fr: "manger · boire · prendre",
+      en: "to eat · to drink · to take",
+    },
+    l1Bridge: {
+      fr: "Au comptoir berlinois, on commande avec « Ich nehme... » (Je prends...). Attention au changement e -> i avec du/er : du isst / er isst, et du nimmst / er nimmt !",
+      en: "At any Berlin counter, locals order with 'Ich nehme...' ('I'll take...'). Watch the e -> i vowel shift on du/er: du isst / er isst, and du nimmst / er nimmt.",
+    },
+    exampleDe: "Was nimmst du? Ich nehme einen Apfel und trinke Wasser.",
+    exampleTranslation: {
+      fr: "Qu'est-ce que tu prends ? Je prends une pomme et je bois de l'eau.",
+      en: "What are you getting? I'll take an apple and drink water.",
+    },
+    cornelsenTopicId: "corn_a1b1_praesens_vokal",
+  },
+  {
+    id: "fnd_surv_groceries_core",
+    category: "DAILY_SURVIVAL",
+    cefr: "A1",
+    frequencyRank: 15,
+    german: "das Brot · der Käse · der Apfel · die Suppe",
+    syllables: "Brot · Kä·se · Ap·fel · Sup·pe",
+    phonetics: {
+      fr: "brôt · KÈ-ze · AP-feul · ZOU-pe",
+      en: "broht · KAY-zeh · AHP-fel · ZOO-peh",
+    },
+    meaning: {
+      fr: "le pain · le fromage · la pomme · la soupe",
+      en: "bread · cheese · apple · soup",
+    },
+    l1Bridge: {
+      fr: "Piège classique pour francophones : « der Apfel » est masculin (comme der Salat !), donc quand tu l'achètes ou le manges (objet direct = Accusatif), « der / ein » devient « den / einen Apfel » !",
+      en: "Notice the two masculine food nouns ('der Käse', 'der Apfel'): when you buy or eat them (direct object = Accusative), 'der / ein' shifts to 'den / einen Apfel'.",
+    },
+    exampleDe: "Ich kaufe das Brot, die Suppe und einen Apfel.",
+    exampleTranslation: {
+      fr: "J'achète le pain, la soupe et une pomme.",
+      en: "I am buying the bread, the soup, and an apple.",
+    },
+    cornelsenTopicId: "corn_a1b1_genus_komposita",
+  },
+  {
+    id: "fnd_verb_brauchen_suchen",
+    category: "CORE_VERBS",
+    cefr: "A1",
+    frequencyRank: 16,
+    german: "brauchen · suchen · finden (+ Akkusativ)",
+    syllables: "brau·chen · su·chen · fin·den",
+    phonetics: {
+      fr: "BRAOU-kheun · ZOU-kheun · FIN-deun",
+      en: "BROW-khen · ZOO-khen · FIN-den",
+    },
+    meaning: {
+      fr: "avoir besoin de · chercher · trouver",
+      en: "to need · to look for · to find",
+    },
+    l1Bridge: {
+      fr: "En français on dit « avoir besoin DE », mais en allemand « brauchen » prend l'objet direct sans préposition (+ Accusatif) : « Ich brauche einen Termin » ! Même chose pour « suchen » (chercher).",
+      en: "All three take a direct Accusative object with zero preposition (never 'suchen für'!): 'Ich suche den Bahnhof' = I am looking for the train station.",
+    },
+    exampleDe: "Ich suche den Supermarkt. Ich brauche noch Brot.",
+    exampleTranslation: {
+      fr: "Je cherche le supermarché. J'ai encore besoin de pain.",
+      en: "I am looking for the supermarket. I still need bread.",
+    },
+    cornelsenTopicId: "corn_a1b1_praesens_vokal",
+  },
+  {
+    id: "fnd_verb_gehen_fahren",
+    category: "CORE_VERBS",
+    cefr: "A1",
+    frequencyRank: 17,
+    german: "gehen (à pied) · fahren (du fährst, er fährt)",
+    syllables: "ge·hen · fah·ren · fährt",
+    phonetics: {
+      fr: "GUÉ-eun · FA-reun · fèrt",
+      en: "GAY-en · FAH-ren · fairt",
+    },
+    meaning: {
+      fr: "aller à pied · aller en véhicule (métro, vélo, train, auto)",
+      en: "to go on foot · to go by vehicle / ride",
+    },
+    l1Bridge: {
+      fr: "Ne dis jamais « Ich gehe nach Berlin » si tu prends le train ou l'auto : « gehen » = marcher avec tes pieds ; dès qu'il y a des roues (U-Bahn, vélo, train), un Allemand dit toujours « fahren » (du fährst, er fährt) !",
+      en: "Never use 'gehen' for trains, bikes, or cars: 'gehen' means walking on foot, while anything on wheels (U-Bahn, bike, train) requires 'fahren' (du fährst, er fährt).",
+    },
+    exampleDe: "Gehst du zu Fuß? Nein, ich fahre mit der U-Bahn.",
+    exampleTranslation: {
+      fr: "Tu y vas à pied ? Non, j'y vais en métro.",
+      en: "Are you walking? No, I am taking the U-Bahn.",
+    },
+    cornelsenTopicId: "corn_a1b1_praesens_vokal",
+  },
+  {
+    id: "fnd_surv_transit_vehicles",
+    category: "DAILY_SURVIVAL",
+    cefr: "A1",
+    frequencyRank: 19,
+    german: "die U-Bahn · die S-Bahn · der Bus · der Zug",
+    syllables: "U-Bahn · S-Bahn · Bus · Zug",
+    phonetics: {
+      fr: "OU-bane · ÈSS-bane · bouss · tsouk",
+      en: "OO-bahn · ESS-bahn · boos · tsook",
+    },
+    meaning: {
+      fr: "le métro · le train urbain · l'autobus · le train",
+      en: "subway · city rail · bus · train",
+    },
+    l1Bridge: {
+      fr: "Après « mit » (en / avec), l'allemand utilise toujours le Datif : « die U-Bahn -> mit DER U-Bahn », et « der Bus / der Zug -> mit DEM Bus / mit DEM Zug ».",
+      en: "After 'mit' (by / with), German always triggers Dative: 'die U-Bahn -> mit DER U-Bahn', and 'der Bus / der Zug -> mit DEM Bus / mit DEM Zug'.",
+    },
+    exampleDe: "Fährst du mit dem Bus oder mit der U-Bahn?",
+    exampleTranslation: {
+      fr: "Tu y vas en autobus ou en métro ?",
+      en: "Are you riding the bus or the U-Bahn?",
+    },
+    cornelsenTopicId: "corn_a1b1_wechselpraep",
+  },
+  {
+    id: "fnd_surv_city_places",
+    category: "DAILY_SURVIVAL",
+    cefr: "A1",
+    frequencyRank: 20,
+    german: "der Bahnhof · die Straße · der Supermarkt · zum / zur",
+    syllables: "Bahn·hof · Stra·ße · Su·per·markt",
+    phonetics: {
+      fr: "BANE-hôf · CHTRA-se · ZOU-peur-markt",
+      en: "BAHN-hohf · SHTRAH-seh · ZOO-per-markt",
+    },
+    meaning: {
+      fr: "la gare · la rue · le supermarché · vers le / vers la",
+      en: "train station · street · supermarket · to the",
+    },
+    l1Bridge: {
+      fr: "Pour aller vers un lieu précis dans la ville, utilise « zu » (+ Datif) : « zu dem = zum Bahnhof / zum Supermarkt », et au féminin « zu der = zur Straße / zur U-Bahn ».",
+      en: "To head to a city destination, use 'zu' (+ Dative): 'zu dem = zum Bahnhof / zum Supermarkt', and feminine 'zu der = zur U-Bahn'.",
+    },
+    exampleDe: "Entschuldigung, wie komme ich zum Bahnhof?",
+    exampleTranslation: {
+      fr: "Excusez-moi, comment est-ce que je me rends à la gare ?",
+      en: "Excuse me, how do I get to the train station?",
+    },
+    cornelsenTopicId: "corn_a1b1_wechselpraep",
+  },
+  {
+    id: "fnd_surv_apartment_rooms",
+    category: "DAILY_SURVIVAL",
+    cefr: "A1",
+    frequencyRank: 21,
+    german: "die Wohnung · das Zimmer · die Küche · das Bad",
+    syllables: "Woh·nung · Zim·mer · Kü·che · Bad",
+    phonetics: {
+      fr: "VÔ-noung · TSI-meur · KU-khe · bat",
+      en: "VOH-noong · TSIM-mer · KEW-kheh · baht",
+    },
+    meaning: {
+      fr: "l'appartement · la pièce/chambre · la cuisine · la salle de bain",
+      en: "apartment · room · kitchen · bathroom",
+    },
+    l1Bridge: {
+      fr: "Tous les mots en « -ung » sont 100 % féminins : « wohnen -> die Wohnung » (donc meine Wohnung, eine Wohnung) ! Et « das Zimmer » reste neutre (mein Zimmer, ein Zimmer).",
+      en: "Every '-ung' noun is 100% feminine: 'wohnen -> die Wohnung' (meine Wohnung). 'das Zimmer' and 'das Bad' are neuter (mein Zimmer).",
+    },
+    exampleDe: "Meine Wohnung hat zwei Zimmer, eine Küche und ein Bad.",
+    exampleTranslation: {
+      fr: "Mon appartement a deux pièces, une cuisine et une salle de bain.",
+      en: "My apartment has two rooms, a kitchen, and a bathroom.",
+    },
+    cornelsenTopicId: "corn_a1b1_genus_komposita",
+  },
+  {
+    id: "fnd_time_weekdays",
+    category: "TIME_NUMBERS",
+    cefr: "A1",
+    frequencyRank: 22,
+    german: "am Montag · am Freitag · am Wochenende · von ... bis",
+    syllables: "Mon·tag · Frei·tag · Wo·chen·en·de",
+    phonetics: {
+      fr: "am MÔN-tak · FRAÏ-tak · VO-kheun-èn-de",
+      en: "ahm MOHN-tahk · FRY-tahk · VOKH-en-en-deh",
+    },
+    meaning: {
+      fr: "lundi · vendredi · la fin de semaine · de ... à",
+      en: "on Monday · on Friday · on the weekend · from ... to",
+    },
+    l1Bridge: {
+      fr: "Les jours et moments de la journée prennent « am » : am Montag, am Morgen, am Abend, am Wochenende (exception : in der Nacht). Pour l'heure précise, utilise « um » (um neun Uhr).",
+      en: "Days and parts of the day take 'am': am Montag, am Abend, am Wochenende (exception: in der Nacht), while clock times take 'um' (um neun Uhr).",
+    },
+    exampleDe: "Ich arbeite von Montag bis Freitag. Am Wochenende habe ich frei.",
+    exampleTranslation: {
+      fr: "Je travaille du lundi au vendredi. En fin de semaine j'ai congé.",
+      en: "I work from Monday to Friday. On the weekend I am off.",
+    },
+    cornelsenTopicId: "corn_a1b1_wechselpraep",
+  },
+  {
+    id: "fnd_verb_arbeiten_machen",
+    category: "CORE_VERBS",
+    cefr: "A1",
+    frequencyRank: 23,
+    german: "arbeiten (du arbeitest, er arbeitet) · machen · frei haben",
+    syllables: "ar·bei·ten · ma·chen · frei ha·ben",
+    phonetics: {
+      fr: "AR-baï-teun · MA-kheun · fraï HA-beun",
+      en: "AR-by-ten · MAH-khen · fry HAH-ben",
+    },
+    meaning: {
+      fr: "travailler · faire · avoir congé",
+      en: "to work · to do/make · to have time off",
+    },
+    l1Bridge: {
+      fr: "Comme le radical « arbeit- » finit par -t, on glisse un petit -e- pour respirer : du arbeit-est, er arbeit-et. « Was machst du heute? » = Qu'est-ce que tu fais aujourd'hui ?",
+      en: "Because stem 'arbeit-' ends in '-t', German inserts a cushion '-e-': du arbeitest, er arbeitet. 'Was machst du heute?' = What are you doing today?",
+    },
+    exampleDe: "Heute arbeite ich zu Hause, morgen habe ich frei.",
+    exampleTranslation: {
+      fr: "Aujourd'hui je travaille à la maison, demain j'ai congé.",
+      en: "Today I am working from home; tomorrow I am off.",
+    },
+    cornelsenTopicId: "corn_a1b1_praesens_vokal",
+  },
+  {
+    id: "fnd_verb_perfekt_core",
+    category: "CORE_VERBS",
+    cefr: "A1",
+    frequencyRank: 24,
+    german: "ich war · ich hatte · habe gemacht / gekauft / gegessen",
+    syllables: "war · hat·te · ge·macht · ge·kauft · ge·ges·sen",
+    phonetics: {
+      fr: "var · HA-te · gue-MAKHT · gue-KAOUFT · gue-GUÈ-seun",
+      en: "vahr · HAH-teh · geh-MAHKHT · geh-KOWFT · geh-GES-sen",
+    },
+    meaning: {
+      fr: "j'étais · j'avais · j'ai fait / acheté / mangé",
+      en: "I was · I had · I did / bought / ate",
+    },
+    l1Bridge: {
+      fr: "À l'oral à Berlin : 1) « sein » et « haben » prennent leur forme courte « ich war » (j'étais) et « ich hatte » (j'avais) ; 2) tous les autres verbes utilisent le Perfekt en tenaille : « Ich habe Brot gekauft » ou « Ich bin nach Hause gefahren » (déplacement A->B = bin !).",
+      en: "Spoken Berlin rule: 1) use short 'ich war' (was) and 'ich hatte' (had); 2) all other verbs use the Perfekt bracket: 'Ich habe Brot gekauft' vs A->B motion 'Ich bin nach Berlin gefahren'.",
+    },
+    exampleDe: "Gestern war ich müde und habe zu Hause Pizza gegessen.",
+    exampleTranslation: {
+      fr: "Hier j'étais fatigué et j'ai mangé de la pizza à la maison.",
+      en: "Yesterday I was tired and ate pizza at home.",
+    },
+    cornelsenTopicId: "corn_a1b1_perfekt_aux",
+  },
+  {
+    id: "fnd_pron_akk_dat_core",
+    category: "PRONOUNS",
+    cefr: "A2",
+    frequencyRank: 25,
+    german: "mich / mir · dich / dir · Ihnen (Datif poli)",
+    syllables: "mich · mir · dich · dir · Ih·nen",
+    phonetics: {
+      fr: "mikh / mîr · dikh / dîr · Î-neun",
+      en: "mikh / meer · dikh / deer · EE-nen",
+    },
+    meaning: {
+      fr: "me (direct vs à moi) · te (direct vs à toi) · à vous (poli)",
+      en: "me (direct vs to me) · you (direct vs to you) · to you (formal)",
+    },
+    l1Bridge: {
+      fr: "En français « me / te » cache la différence ! En allemand : cible directe (Accusatif) = mich / dich (« Ich rufe dich an » = je t'appelle) ; bénéficiaire / ressenti (Datif « à moi / à toi ») = mir / dir (« Kannst du mir helfen? », « Wie geht es dir? »).",
+      en: "Direct target (Accusative) = mich / dich ('Ich sehe dich', 'Ich rufe dich an'); beneficiary or experiencer (Dative) = mir / dir / Ihnen ('Kann ich Ihnen helfen?', 'Mir ist kalt').",
+    },
+    exampleDe: "Wie geht es dir? Kannst du mir kurz helfen?",
+    exampleTranslation: {
+      fr: "Comment ça va ? Peux-tu m'aider deux secondes ?",
+      en: "How are you doing? Can you help me real quick?",
+    },
+    cornelsenTopicId: "corn_a1b1_wechselpraep",
+  },
+  {
+    id: "fnd_verb_helfen_gefallen",
+    category: "CORE_VERBS",
+    cefr: "A2",
+    frequencyRank: 26,
+    german: "helfen (du hilfst, er hilft + Dat.) · gefallen (gefällt + Dat.)",
+    syllables: "hel·fen · hilfst · ge·fal·len · ge·fällt",
+    phonetics: {
+      fr: "HÈL-feun · hilfst · gue-FA-leun · gue-FÈLT",
+      en: "HEL-fen · hilfst · geh-FAH-len · geh-FELT",
+    },
+    meaning: {
+      fr: "aider (quelqu'un) · plaire (à quelqu'un)",
+      en: "to help (+ Dat.) · to appeal to / like (+ Dat.)",
+    },
+    l1Bridge: {
+      fr: "Piège #1 pour un francophone : on dit « aider quelqu'un », mais l'allemand dit « donner de l'aide À quelqu'un » (Datif : « Ich helfe dir / Ihnen »). Et pour « j'aime Berlin », on dit « Berlin plaît à moi » : « Berlin gefällt mir! ».",
+      en: "Both govern Dative: 'Ich helfe dir / Ihnen' (give help to you), and 'Berlin gefällt mir' (literally 'Berlin appeals to me' = I like Berlin).",
+    },
+    exampleDe: "Die Wohnung gefällt mir sehr. Hilfst du mir am Samstag?",
+    exampleTranslation: {
+      fr: "L'appartement me plaît beaucoup. Tu m'aides samedi ?",
+      en: "I really like the apartment. Will you help me on Saturday?",
+    },
+    cornelsenTopicId: "corn_a1b1_wechselpraep",
+  },
+  {
+    id: "fnd_surv_furniture_space",
+    category: "DAILY_SURVIVAL",
+    cefr: "A2",
+    frequencyRank: 27,
+    german: "der Tisch · der Stuhl · die Tür · auf / in / neben",
+    syllables: "Tisch · Stuhl · Tür · ne·ben",
+    phonetics: {
+      fr: "tich · chtoul · tur · NÉ-beun",
+      en: "tish · shtool · tewr · NAY-ben",
+    },
+    meaning: {
+      fr: "la table · la chaise · la porte · sur / dans / à côté de",
+      en: "table · chair · door · on / in / next to",
+    },
+    l1Bridge: {
+      fr: "« la table » et « la chaise » sont toutes les deux MASCULINES en allemand (« der Tisch », « der Stuhl ») ! Si tu poses quelque chose dessus (mouvement Wohin) -> « auf DEN Tisch » ; si c'est déjà posé (immobile Wo) -> « auf DEM Tisch ».",
+      en: "'der Tisch' and 'der Stuhl' are masculine: placing onto (Wohin motion) -> 'auf DEN Tisch'; resting still (Wo location) -> 'auf DEM Tisch'.",
+    },
+    exampleDe: "Der Kaffee steht schon auf dem Tisch neben der Tür.",
+    exampleTranslation: {
+      fr: "Le café est déjà posé sur la table à côté de la porte.",
+      en: "The coffee is already sitting on the table next to the door.",
+    },
+    cornelsenTopicId: "corn_a1b1_wechselpraep",
+  },
+  {
+    id: "fnd_glue_weil_dass_wenn",
+    category: "NEGATION_GLUE",
+    cefr: "A2",
+    frequencyRank: 29,
+    german: "weil (parce que) · dass (que) · wenn (quand/si) -> Verbe Fin",
+    syllables: "weil · dass · wenn",
+    phonetics: {
+      fr: "vaïl · dass · vèn",
+      en: "vyle · dahs · ven",
+    },
+    meaning: {
+      fr: "parce que · que · quand / si (propulsent le verbe à la fin)",
+      en: "because · that · when / if (send conjugated verb to the end)",
+    },
+    l1Bridge: {
+      fr: "Les 3 aimants de subordonnée les plus fréquents d'Allemagne : dès que tu dis « weil », « dass » ou « wenn », le verbe conjugué glisse tout au bout de la clause (« ..., weil ich heute zu Hause arbeite »).",
+      en: "The big 3 subordinating magnets: right after 'weil', 'dass', or 'wenn', the conjugated verb slides all the way to the end of the clause ('..., weil ich heute arbeite').",
+    },
+    exampleDe: "Ich bleibe heute zu Hause, weil es stark regnet.",
+    exampleTranslation: {
+      fr: "Je reste à la maison aujourd'hui parce qu'il pleut fort.",
+      en: "I am staying home today because it is raining hard.",
+    },
+    cornelsenTopicId: "corn_b2c1_konnektoren_kausal",
+  },
+  {
+    id: "fnd_glue_deshalb_ob",
+    category: "NEGATION_GLUE",
+    cefr: "A2",
+    frequencyRank: 30,
+    german: "deshalb (c'est pourquoi -> V2) · ob (si oui ou non -> Fin)",
+    syllables: "des·halb · ob",
+    phonetics: {
+      fr: "DÈSS-halp · op",
+      en: "DES-hahlp · ohp",
+    },
+    meaning: {
+      fr: "c'est pourquoi (verbe tout de suite après) · si (question indirecte)",
+      en: "therefore (V2 right after) · whether / if (verb to end)",
+    },
+    l1Bridge: {
+      fr: "Deux faux jumeaux du « si » français : 1) condition « si tu viens » = « wenn » ; 2) question indirecte « je ne sais pas SI (oui ou non) » = « ob » (+ verbe à la fin !). Et « deshalb » prend la Position 1, donc le verbe frappe immédiatement en Position 2 (« deshalb bleibe ich »).",
+      en: "Use 'ob' for 'whether / if (yes or no)' ('Weißt du, ob...?'), sending the verb to the end. By contrast, 'deshalb' sits in Position 1 so the verb follows immediately ('deshalb bleibe ich').",
+    },
+    exampleDe: "Weißt du, ob der Bus heute pünktlich kommt?",
+    exampleTranslation: {
+      fr: "Sais-tu si l'autobus arrive à l'heure aujourd'hui ?",
+      en: "Do you know whether the bus is coming on time today?",
+    },
+    cornelsenTopicId: "corn_b2c1_konnektoren_kausal",
+  },
+  {
+    id: "fnd_verb_wissen_denken",
+    category: "CORE_VERBS",
+    cefr: "A2",
+    frequencyRank: 31,
+    german: "wissen (ich weiß, du weißt) · denken · glauben",
+    syllables: "wis·sen · weiß · den·ken · glau·ben",
+    phonetics: {
+      fr: "VI-seun · vaïss · DÈN-keun · GLAOU-beun",
+      en: "VIS-sen · vyss · DEN-ken · GLOW-ben",
+    },
+    meaning: {
+      fr: "savoir (un fait) · penser · croire",
+      en: "to know (a fact) · to think · to believe",
+    },
+    l1Bridge: {
+      fr: "« wissen » (ich weiß, er weiß, comme un modal sans -t !) sert pour un fait ou une info (« Ich weiß es nicht » = ch'sais pas), jamais pour connaître une personne ou une ville (qui se dit « kennen » : Ich kenne Berlin).",
+      en: "'wissen' (ich weiß, er weiß) is for facts and clauses ('Ich weiß nicht, ob...'), whereas knowing a person or city uses 'kennen' ('Ich kenne Berlin').",
+    },
+    exampleDe: "Ich weiß leider nicht, wann das Büro öffnet.",
+    exampleTranslation: {
+      fr: "Je ne sais malheureusement pas quand le bureau ouvre.",
+      en: "Unfortunately I do not know when the office opens.",
+    },
+    cornelsenTopicId: "corn_a1b1_praesens_vokal",
+  },
+  {
+    id: "fnd_surv_polite_konjunktiv",
+    category: "MODAL_VERBS",
+    cefr: "A2",
+    frequencyRank: 32,
+    german: "Ich hätte gern... · Könnten Sie...? · besser / lieber als",
+    syllables: "hät·te gern · könn·ten · bes·ser · lie·ber",
+    phonetics: {
+      fr: "HÈ-te guèrn · KEUN-teun · BÈ-seur · LÎ-beur",
+      en: "HET-teh gairn · KERN-ten · BES-ser · LEE-ber",
+    },
+    meaning: {
+      fr: "J'aimerais avoir... · Pourriez-vous...? · meilleur / plutôt que",
+      en: "I would like... · Could you...? · better / rather than",
+    },
+    l1Bridge: {
+      fr: "L'umlaut adoucit tout de suite le ton à Berlin : « haben -> ich hätte gern » (j'aimerais avoir) et « können -> Könnten Sie mir helfen? » (pourriez-vous m'aider ?). Pour comparer : « lieber Tee als Kaffee » (plutôt du thé que du café).",
+      en: "Adding the umlaut turns 'haben / können' into warm Berlin politeness: 'Ich hätte gern...' and 'Könnten Sie...?'. For preferences: 'Ich trinke lieber Tee als Kaffee'.",
+    },
+    exampleDe: "Könnten Sie das Fenster schließen? Ich hätte gern einen Tee.",
+    exampleTranslation: {
+      fr: "Pourriez-vous fermer la fenêtre ? J'aimerais avoir un thé.",
+      en: "Could you close the window? I would like a tea.",
+    },
+    cornelsenTopicId: "corn_a1b1_praesens_vokal",
+  },
+  {
+    id: "fnd_surv_adjectives_core",
+    category: "DAILY_SURVIVAL",
+    cefr: "B1",
+    frequencyRank: 33,
+    german: "gut · neu · groß / klein · ruhig · hell",
+    syllables: "gut · neu · groß · klein · ru·hig · hell",
+    phonetics: {
+      fr: "gout · noï · grôss · klaïne · ROU-ikh · hèl",
+      en: "goot · noy · grohs · klyne · ROO-ikh · hel",
+    },
+    meaning: {
+      fr: "bon · nouveau · grand / petit · tranquille · lumineux",
+      en: "good · new · big / small · quiet · bright",
+    },
+    l1Bridge: {
+      fr: "Règle d'or de la Monoflexion : 1) après « ist », l'adjectif ne change JAMAIS (« Das Zimmer ist ruhig und hell ») ; 2) devant le nom, si « ein » ne montre pas le neutre -s ou le masculin Accusatif -en, l'adjectif prend le relais (« ein ruhiges Zimmer », « einen guten Kaffee ») ; si « der / die / das » montre déjà le genre, l'adjectif se repose en « -e » (« das ruhige Zimmer ») !",
+      en: "Monoflexion law: 1) after 'ist', never add an ending ('Das Zimmer ist ruhig'); 2) before a noun, if 'ein' hides neuter '-s', the adjective carries it ('ein ruhiges Zimmer'); if 'der/die/das' already shows gender, the adjective relaxes to '-e' ('das ruhige Zimmer').",
+    },
+    exampleDe: "Wir suchen ein ruhiges, helles Zimmer in Berlin.",
+    exampleTranslation: {
+      fr: "Nous cherchons une chambre tranquille et lumineuse à Berlin.",
+      en: "We are looking for a quiet, bright room in Berlin.",
+    },
+    cornelsenTopicId: "corn_a1b1_genus_komposita",
+  },
+  {
+    id: "fnd_surv_work_team",
+    category: "DAILY_SURVIVAL",
+    cefr: "B1",
+    frequencyRank: 34,
+    german: "die Besprechung · der Vorschlag · Bescheid geben · obwohl",
+    syllables: "Be·spre·chung · Vor·schlag · Be·scheid ge·ben · ob·wohl",
+    phonetics: {
+      fr: "be-CHPRÈ-khoung · FÔR-chlak · be-CHAÏT GUÉ-beun · op-VÔL",
+      en: "beh-SHPREH-khoong · FOR-shlahk · beh-SHYTE GAY-ben · ohp-VOHL",
+    },
+    meaning: {
+      fr: "la réunion · la proposition · tenir au courant · bien que",
+      en: "meeting · proposal · to let someone know · although",
+    },
+    l1Bridge: {
+      fr: "Au bureau à Berlin, « jemandem (Dat.) Bescheid geben » remplace « confirmer / informer » : « Ich gebe dir morgen Bescheid » (gebe en Pos. 2, Bescheid ferme la Pos. 4). Et « obwohl » (bien que) envoie le verbe conjugué à la fin comme « weil ».",
+      en: "In Berlin workplaces, 'jemandem (Dat.) Bescheid geben' is the everyday idiom for 'let someone know' ('Ich gebe Ihnen morgen Bescheid'). 'obwohl' (although) sends the verb to the end.",
+    },
+    exampleDe: "Der Vorschlag ist gut. Ich gebe Ihnen nach der Besprechung Bescheid.",
+    exampleTranslation: {
+      fr: "La proposition est bonne. Je vous tiens au courant après la réunion.",
+      en: "The proposal is good. I will let you know after the meeting.",
+    },
+    cornelsenTopicId: "corn_b2c1_funktionsverbgefuege",
+  },
+];

@@ -2,8 +2,10 @@ import React, { useState } from "react";
 import {
   CEFR_LEVELS,
   CORNELSEN_TOPICS,
+  COURSE_SPIRAL_STAGES,
   COURSE_UNITS,
   GRAMMAR_THEORY_MODULES,
+  normalizeCourseUnitId,
   VERB_CATEGORIES,
   VERB_ROOTS,
   type CefrLevel,
@@ -257,41 +259,34 @@ export function HelleWindowShell({
 
               {strandId === STRAND_IDS.COURSE && activeStrand === STRAND_IDS.COURSE ? (
                 <div className="helle-sidebar-sublist" data-testid="sidebar-sublist-course">
-                  <div className="helle-sidebar-group-title">
-                    {translate(locale, "nav.section.courseA1A2")}
-                  </div>
-                  {COURSE_UNITS.filter((u) => u.track === "FOUNDATION_A1_A2").map((u) => {
-                    const done = completedUnitIds.includes(u.id);
-                    return (
-                      <button
-                        key={u.id}
-                        type="button"
-                        className="helle-nav-item"
-                        data-active={activeUnitId === u.id}
-                        onClick={() => onSelectUnit?.(u.id)}
-                      >
-                        <span className="helle-nav-count">{done ? "✓" : `U${u.unitNumber}`}</span>
-                        <span className="helle-nav-label">{u.title[locale]}</span>
-                      </button>
+                  {COURSE_SPIRAL_STAGES.map((stage) => {
+                    const resolvedActiveUnitId = normalizeCourseUnitId(activeUnitId);
+                    const normalizedCompleted = completedUnitIds.map((id) =>
+                      normalizeCourseUnitId(id),
                     );
-                  })}
-
-                  <div className="helle-sidebar-group-title">
-                    {translate(locale, "nav.section.courseB1B2")}
-                  </div>
-                  {COURSE_UNITS.filter((u) => u.track === "EXTENSION_B1_B2").map((u) => {
-                    const done = completedUnitIds.includes(u.id);
                     return (
-                      <button
-                        key={u.id}
-                        type="button"
-                        className="helle-nav-item"
-                        data-active={activeUnitId === u.id}
-                        onClick={() => onSelectUnit?.(u.id)}
-                      >
-                        <span className="helle-nav-count">{done ? "✓" : `U${u.unitNumber}`}</span>
-                        <span className="helle-nav-label">{u.title[locale]}</span>
-                      </button>
+                      <React.Fragment key={stage}>
+                        <div className="helle-sidebar-group-title">
+                          {translate(locale, `nav.section.stage.${stage}`)}
+                        </div>
+                        {COURSE_UNITS.filter((u) => u.spiralStage === stage).map((u) => {
+                          const done = normalizedCompleted.includes(u.id);
+                          return (
+                            <button
+                              key={u.id}
+                              type="button"
+                              className="helle-nav-item"
+                              data-active={resolvedActiveUnitId === u.id}
+                              onClick={() => onSelectUnit?.(u.id)}
+                            >
+                              <span className="helle-nav-count">
+                                {done ? "✓" : `U${u.unitNumber}`}
+                              </span>
+                              <span className="helle-nav-label">{u.title[locale]}</span>
+                            </button>
+                          );
+                        })}
+                      </React.Fragment>
                     );
                   })}
                 </div>

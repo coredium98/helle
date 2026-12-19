@@ -1,6 +1,7 @@
+import { EVERYDAY_FOUNDATION_LEXEMES } from "./foundation-everyday";
 import type { FoundationLexeme } from "./schemas";
 
-export const FOUNDATION_LEXEMES: FoundationLexeme[] = [
+const CORE_FOUNDATION_LEXEMES: FoundationLexeme[] = [
   // 1. PRONOUNS & POLITENESS
   {
     id: "fnd_pron_ich_du",
@@ -844,4 +845,9 @@ export const FOUNDATION_LEXEMES: FoundationLexeme[] = [
     },
     cornelsenTopicId: "corn_a1b1_praesens_vokal",
   },
+];
+
+export const FOUNDATION_LEXEMES: FoundationLexeme[] = [
+  ...CORE_FOUNDATION_LEXEMES,
+  ...EVERYDAY_FOUNDATION_LEXEMES,
 ];
