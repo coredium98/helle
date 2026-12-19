@@ -42,13 +42,12 @@ final class HelleAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate 
             defer: false
         )
         createdWindow.title = "Helle"
-        createdWindow.titleVisibility = .hidden
-        createdWindow.titlebarAppearsTransparent = true
-        createdWindow.minSize = WindowGeometry.minimumSize
-        createdWindow.setFrameAutosaveName(WindowGeometry.autosaveName)
         createdWindow.delegate = self
         createdWindow.contentView = createdWebView
-        createdWindow.center()
+        createdWindow.configureManagedWindow(
+            minSize: WindowGeometry.minimumSize,
+            autosaveName: WindowGeometry.autosaveName
+        )
         createdWindow.makeKeyAndOrderFront(nil)
 
         self.webView = createdWebView
@@ -86,11 +85,19 @@ final class HelleAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate 
     }
 
     func windowDidBecomeKey(_ notification: Notification) {
-        webView?.evaluateJavaScript("document.documentElement.dataset.windowActive = 'true';", completionHandler: nil)
+        bridge.syncDocumentDataset(key: "windowActive", value: "true")
     }
 
     func windowDidResignKey(_ notification: Notification) {
-        webView?.evaluateJavaScript("document.documentElement.dataset.windowActive = 'false';", completionHandler: nil)
+        bridge.syncDocumentDataset(key: "windowActive", value: "false")
+    }
+
+    func windowDidEnterFullScreen(_ notification: Notification) {
+        bridge.syncDocumentDataset(key: "fullscreen", value: "true")
+    }
+
+    func windowDidExitFullScreen(_ notification: Notification) {
+        bridge.syncDocumentDataset(key: "fullscreen", value: "false")
     }
 
     private func rebuildMenuBar(locale: String) {

@@ -8,6 +8,7 @@
   /* Dyslexia reading floor for German words */
   --german-font-floor: 17px;
   --helle-glass-alpha: 0.72;
+  --helle-topbar-h: 56px;
 
   /* Warm Matte Paper Light Theme (Zero #FFFFFF glare, zero Liquid Glass in content layer) */
   --canvas-bg: #faf8f5;
@@ -286,6 +287,10 @@ html[data-resizing="col"] * {
   flex-shrink: 0;
 }
 
+:root[data-fullscreen="true"] .helle-sidebar-traffic-spacer {
+  height: 8px;
+}
+
 .helle-sidebar-brand {
   padding: 4px 10px 8px;
   display: flex;
@@ -430,19 +435,26 @@ html[data-resizing="col"] * {
   justify-content: space-between;
   flex-wrap: nowrap;
   gap: 8px;
-  min-height: 52px;
-  padding: 8px 14px;
+  min-height: var(--helle-topbar-h);
+  padding: 6px 14px;
   border-bottom: 1px solid var(--divider-hairline);
   background: var(--glass-bg);
   backdrop-filter: blur(20px) saturate(150%);
   -webkit-backdrop-filter: blur(20px) saturate(150%);
   z-index: 10;
   user-select: none;
+  -webkit-user-select: none;
 }
 
 /* Reserve macOS Red/Yellow/Green traffic-light width when native window sidebar is collapsed */
 .helle-window[data-native="true"][data-sidebar="collapsed"] .helle-toolbar {
   padding-left: 82px;
+}
+
+:root[data-fullscreen="true"]
+  .helle-window[data-native="true"][data-sidebar="collapsed"]
+  .helle-toolbar {
+  padding-left: 14px;
 }
 
 .helle-toolbar-leading,
@@ -565,7 +577,7 @@ html[data-resizing="col"] * {
 }
 
 .helle-inspector-topbar {
-  min-height: 52px;
+  min-height: var(--helle-topbar-h);
   padding: 0 16px;
   display: flex;
   align-items: center;
@@ -574,6 +586,7 @@ html[data-resizing="col"] * {
   border-bottom: 1px solid var(--divider-hairline);
   flex-shrink: 0;
   user-select: none;
+  -webkit-user-select: none;
 }
 
 .helle-inspector-topbar-title {

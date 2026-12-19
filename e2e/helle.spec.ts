@@ -32,8 +32,13 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
 
     expect(sidebarBox.x + sidebarBox.width).toBeLessThanOrEqual(stageBox.x + 1.5);
     expect(stageBox.x + stageBox.width).toBeLessThanOrEqual(inspectorBox.x + 1.5);
-    expect(Math.abs(toolbarBox.height - 52)).toBeLessThanOrEqual(2);
-    expect(Math.abs(inspectorTopbarBox.height - 52)).toBeLessThanOrEqual(2);
+    expect(Math.abs(toolbarBox.height - 56)).toBeLessThanOrEqual(2);
+    expect(Math.abs(inspectorTopbarBox.height - 56)).toBeLessThanOrEqual(2);
+    expect(
+      Math.abs(
+        toolbarBox.y + toolbarBox.height - (inspectorTopbarBox.y + inspectorTopbarBox.height),
+      ),
+    ).toBeLessThanOrEqual(1);
 
     // 2. Verify Home Screen is Guided Course (Unit 1) with inline sidebar sublist, zero duplicate roadmap wall, Chunk-to-Slot Builder & Inspector
     await expect(sidebar.getByTestId("sidebar-sublist-course")).toBeVisible();
@@ -257,8 +262,14 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
     await page.keyboard.press("Escape");
     await expect(page.getByTestId("settings-modal-sheet")).toHaveCount(0);
 
-    // Exit Path 3: Reopen via toolbar gear icon and exit by clicking outside on backdrop
-    await toolbar.getByRole("button", { name: /Settings/i }).click();
+    // Top toolbar has zero redundant Settings gear icon; Settings lives in Sidebar footer and Cmd+,
+    await expect(toolbar.getByRole("button", { name: /Settings|Réglages/i })).toHaveCount(0);
+
+    // Exit Path 3: Reopen via Sidebar Settings button and exit by clicking outside on backdrop
+    await page
+      .locator("aside.helle-sidebar")
+      .getByRole("button", { name: /Settings/i })
+      .click();
     await expect(page.getByTestId("settings-modal-sheet")).toBeVisible();
     await page.mouse.click(24, 24);
     await expect(page.getByTestId("settings-modal-sheet")).toHaveCount(0);

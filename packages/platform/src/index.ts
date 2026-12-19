@@ -118,7 +118,7 @@ export interface TitlebarHitRect {
   height: number;
 }
 
-const TITLEBAR_DRAG_BAND_HEIGHT_PX = 52;
+const DEFAULT_TITLEBAR_DRAG_BAND_HEIGHT_PX = 56;
 const TITLEBAR_INTERACTIVE_SELECTOR = [
   "button",
   "input",
@@ -128,21 +128,29 @@ const TITLEBAR_INTERACTIVE_SELECTOR = [
   '[role="button"]',
   '[role="separator"]',
   ".helle-glass-capsule",
+  ".helle-split-handle",
+  ".helle-modal-backdrop",
   ".helle-settings-sheet",
   ".helle-spotlight-sheet",
 ].join(", ");
 
-export function syncNativeTitlebarHitRegions(
-  dragBandHeight = TITLEBAR_DRAG_BAND_HEIGHT_PX,
-): TitlebarHitRect[] {
+export function syncNativeTitlebarHitRegions(dragBandHeight?: number): TitlebarHitRect[] {
   if (typeof document === "undefined") return [];
+  const toolbarEl = document.querySelector<HTMLElement>(".helle-toolbar");
+  const measuredToolbarBottom = toolbarEl
+    ? Math.round(toolbarEl.getBoundingClientRect().bottom)
+    : 0;
+  const resolvedBandHeight =
+    dragBandHeight ??
+    (measuredToolbarBottom > 34 ? measuredToolbarBottom : DEFAULT_TITLEBAR_DRAG_BAND_HEIGHT_PX);
+
   const elements = document.querySelectorAll<HTMLElement>(TITLEBAR_INTERACTIVE_SELECTOR);
   const interactiveRects: TitlebarHitRect[] = [];
 
   for (const el of elements) {
     const rect = el.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) continue;
-    if (rect.top >= dragBandHeight + 4 || rect.bottom <= 0) continue;
+    if (rect.top >= resolvedBandHeight + 4 || rect.bottom <= 0) continue;
     interactiveRects.push({
       x: Math.round(rect.left),
       y: Math.round(rect.top),
@@ -152,7 +160,7 @@ export function syncNativeTitlebarHitRegions(
   }
 
   postNativeBridgeAction("syncTitlebarHitRegions", {
-    dragBandHeight,
+    dragBandHeight: resolvedBandHeight,
     interactiveRects,
   });
   return interactiveRects;
