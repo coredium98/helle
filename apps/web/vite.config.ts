@@ -30,8 +30,13 @@ export default defineConfig({
               priority: 30,
             },
             {
+              name: "helle-pack-de-grammar",
+              test: /packages[\\/]corpus[\\/]src[\\/](grammar-chapters-|grammar-theory|berlin-dialogues)/,
+              priority: 26,
+            },
+            {
               name: "helle-pack-de-course",
-              test: /packages[\\/]corpus[\\/]src[\\/](grammar-chapters-|guided-course|berlin-dialogues)/,
+              test: /packages[\\/]corpus[\\/]src[\\/](course[\\/]|guided-course)/,
               priority: 25,
             },
             {

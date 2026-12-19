@@ -411,33 +411,88 @@ export const GrammarTheoryModuleSchema = z.object({
 });
 export type GrammarTheoryModule = z.infer<typeof GrammarTheoryModuleSchema>;
 
-export const CourseUnitPracticeItemSchema = z.object({
-  id: z.string().regex(/^uex_[a-z0-9_]+$/),
-  germanContextPrompt: z.string().min(4),
-  visualSceneCues: z.array(z.string().min(2)).min(2),
-  promptTranslation: LocalizedTextSchema,
-  targetGerman: z.string().min(3),
-  scrambledBricks: z.array(z.string().min(1)).min(3),
+export const CourseSpiralStageSchema = z.enum(["STAGE_A1_1", "STAGE_A1_2", "STAGE_A2", "STAGE_B1"]);
+export type CourseSpiralStage = z.infer<typeof CourseSpiralStageSchema>;
+
+export const UnitSpiralDialogueLineSchema = z.object({
+  speaker: z.string().min(1),
+  german: z.string().min(2),
+  translation: LocalizedTextSchema,
+});
+export type UnitSpiralDialogueLine = z.infer<typeof UnitSpiralDialogueLineSchema>;
+
+export const UnitSpiralDialogueSchema = z.object({
+  location: z.string().min(2),
+  title: LocalizedTextSchema,
+  lines: z.array(UnitSpiralDialogueLineSchema).min(4).max(6),
+});
+export type UnitSpiralDialogue = z.infer<typeof UnitSpiralDialogueSchema>;
+
+export const UnitComprehensionQuestionSchema = z.object({
+  id: z.string().regex(/^ucmp_[a-z0-9_]+$/),
+  questionDe: z.string().min(4),
+  questionTranslation: LocalizedTextSchema,
+  optionsDe: z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)]),
+  correctIndex: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+  explanation: LocalizedTextSchema,
+});
+export type UnitComprehensionQuestion = z.infer<typeof UnitComprehensionQuestionSchema>;
+
+export const UnitDistractorAssemblySchema = z.object({
+  id: z.string().regex(/^uasm_[a-z0-9_]+$/),
+  interlocutorDe: z.string().min(3),
+  interlocutorTranslation: LocalizedTextSchema,
+  situationIcons: z.array(z.string().min(1)).min(1).max(4),
+  replyIntent: LocalizedTextSchema,
+  targetTokens: z.array(z.string().min(1)).min(3),
+  distractorTokens: z.array(z.string().min(1)).min(2).max(4),
+  punctuation: z.enum([".", "?", "!"]),
+  targetGerman: z.string().min(4),
+  focusLexemeId: z.string().min(3),
   coachingHint: LocalizedTextSchema,
 });
-export type CourseUnitPracticeItem = z.infer<typeof CourseUnitPracticeItemSchema>;
+export type UnitDistractorAssembly = z.infer<typeof UnitDistractorAssemblySchema>;
+
+export const UnitActiveRecallSchema = z.object({
+  id: z.string().regex(/^urec_[a-z0-9_]+$/),
+  interlocutorDe: z.string().min(3).optional(),
+  cuePrompt: LocalizedTextSchema,
+  clozeTemplateDe: z.string().includes("___"),
+  expectedAnswerDe: z.string().min(1),
+  acceptedVariantsDe: z.array(z.string().min(1)).optional(),
+  fullSentenceDe: z.string().min(4),
+  focusLexemeId: z.string().min(3),
+  explanation: LocalizedTextSchema,
+});
+export type UnitActiveRecall = z.infer<typeof UnitActiveRecallSchema>;
 
 export const CourseUnitSchema = z.object({
   id: z.string().regex(/^unit_[0-9]{2}_[a-z0-9_]+$/),
-  unitNumber: z.number().int().min(1).max(12),
+  unitNumber: z.number().int().min(1).max(20),
+  spiralStage: CourseSpiralStageSchema,
   track: z.enum(["FOUNDATION_A1_A2", "EXTENSION_B1_B2"]),
   cefr: CefrLevelSchema,
   estimatedMinutes: z.number().int().min(8).max(25),
+  cornelsenRef: z.string().min(3),
+  oneRuleSummary: LocalizedTextSchema,
+  recycledUnitNumbers: z.array(z.number().int().min(1).max(20)),
+  recycledRatioPercent: z.number().int().min(0).max(95),
   title: LocalizedTextSchema,
   goal: LocalizedTextSchema,
   grammarModuleId: z.string().regex(/^mod_[a-z0-9_]+$/),
   unitCoachTip: LocalizedTextSchema,
-  essentialLexemeIds: z.array(z.string()).min(5),
-  dialogueId: z.string().regex(/^dlg_berlin_[a-z0-9_]+$/),
+  essentialLexemeIds: z.array(z.string()).min(5).max(8),
+  dialogueId: z
+    .string()
+    .regex(/^dlg_berlin_[a-z0-9_]+$/)
+    .optional(),
   recommendedRootId: z
     .string()
     .regex(/^root_v_[a-z0-9_]+$/)
     .optional(),
-  practiceExercises: z.array(CourseUnitPracticeItemSchema).min(3),
+  unitDialogue: UnitSpiralDialogueSchema,
+  comprehensionChecks: z.tuple([UnitComprehensionQuestionSchema, UnitComprehensionQuestionSchema]),
+  assemblyExercises: z.array(UnitDistractorAssemblySchema).min(3),
+  recallExercises: z.array(UnitActiveRecallSchema).min(3),
 });
 export type CourseUnit = z.infer<typeof CourseUnitSchema>;

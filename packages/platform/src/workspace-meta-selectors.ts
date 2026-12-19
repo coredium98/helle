@@ -9,6 +9,7 @@ import {
   DERIVED_VERB_BY_ID,
   GRAMMAR_MODULE_BY_ID,
   GRAMMAR_THEORY_MODULES,
+  normalizeCourseUnitId,
   NOUN_ENTRIES,
   VERB_CATEGORIES,
   VERB_ROOTS,
@@ -64,7 +65,7 @@ export function buildWorkspaceToolbarSubtitle(options: {
   } = options;
 
   if (activeStrand === STRAND_IDS.COURSE) {
-    const unit = COURSE_UNIT_BY_ID.get(activeUnitId) ?? COURSE_UNITS[0];
+    const unit = COURSE_UNIT_BY_ID.get(normalizeCourseUnitId(activeUnitId)) ?? COURSE_UNITS[0];
     return translate(locale, "toolbar.sub.course", {
       num: unit?.unitNumber ?? 1,
       total: COURSE_UNITS.length,

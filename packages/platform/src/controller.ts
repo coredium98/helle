@@ -11,6 +11,7 @@ import {
   DERIVED_VERB_BY_ID,
   FOUNDATION_BY_ID,
   LEXEME_KIND_BY_ID,
+  normalizeCourseUnitId,
   NOUN_BY_ID,
   NOUN_ENTRIES,
   VERB_ROOT_BY_ID,
@@ -956,7 +957,8 @@ export function useHelleWorkspaceController() {
       }
       setSettingsOpen(false);
       if (next === STRAND_IDS.COURSE) {
-        const unit = COURSE_UNIT_BY_ID.get(settings.activeUnitId) ?? COURSE_UNITS[0];
+        const unit =
+          COURSE_UNIT_BY_ID.get(normalizeCourseUnitId(settings.activeUnitId)) ?? COURSE_UNITS[0];
         const firstId = unit?.essentialLexemeIds[0];
         if (firstId) focusLexemeInInspectorOnly(firstId);
       } else if (
@@ -1264,10 +1266,11 @@ export function useHelleWorkspaceController() {
     selectedFoundationId ?? selectedVerbId ?? selectedNounId ?? selectedAdjectiveId ?? null;
 
   const courseProps = {
-    activeUnitId: settings.activeUnitId,
+    activeUnitId: normalizeCourseUnitId(settings.activeUnitId),
     activeStep: settings.activeUnitStep,
     exerciseProgress: settings.unitExerciseProgress,
     completedUnitIds: settings.completedUnitIds,
+    cards: snapshot.cards,
     sidebarOpen,
     selectedLexemeId: activeLexemeId,
     showDots: settings.showSyllableDots,
@@ -1276,6 +1279,7 @@ export function useHelleWorkspaceController() {
     onSelectUnit: selectUnit,
     onChangeStep: setUnitStep,
     onUpdateExerciseProgress: updateUnitExerciseProgress,
+    onGradeCard: gradeCard,
     onCompleteUnit: completeUnit,
     onToggleZeroTranslation: () =>
       updateSettings({ zeroTranslationMode: !settings.zeroTranslationMode }),

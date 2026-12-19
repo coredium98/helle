@@ -9,6 +9,7 @@ import {
   ConnectorMagnetSchema,
   CORNELSEN_TOPICS,
   CornelsenTopicSchema,
+  COURSE_SPIRAL_STAGES,
   COURSE_UNITS,
   CourseUnitSchema,
   conjugateDerivedVerb,
@@ -29,7 +30,9 @@ import {
   GRAMMAR_MODULE_BY_ID,
   GRAMMAR_THEORY_MODULES,
   GrammarTheoryModuleSchema,
+  LEGACY_COURSE_UNIT_ID_MAP,
   LEXEME_KIND_BY_ID,
+  normalizeCourseUnitId,
   NOUN_ENTRIES,
   NounEntrySchema,
   PREFIX_ENTRIES,
@@ -180,10 +183,11 @@ describe("@helle/corpus linguistic integrity, French localization, and schema va
     }
   });
 
-  it("validates A1-A2 survival foundations, 7 complete generative concept chapters (20 reference tables), and 12 Zero-Translation guided units", () => {
-    expect(FOUNDATION_LEXEMES.length).toBeGreaterThanOrEqual(28);
+  it("validates 61+ everyday A1-B1 foundations, 7 complete concept chapters, 20 spiral Grammatik aktiv units, and mechanical anti-spoiler rules", () => {
+    expect(FOUNDATION_LEXEMES.length).toBeGreaterThanOrEqual(61);
     expect(GRAMMAR_THEORY_MODULES.length).toBe(7);
-    expect(COURSE_UNITS.length).toBe(12);
+    expect(COURSE_UNITS.length).toBe(20);
+    expect(COURSE_SPIRAL_STAGES).toEqual(["STAGE_A1_1", "STAGE_A1_2", "STAGE_A2", "STAGE_B1"]);
 
     const fndIds = new Set<string>();
     for (const fnd of FOUNDATION_LEXEMES) {
@@ -211,30 +215,143 @@ describe("@helle/corpus linguistic integrity, French localization, and schema va
     expect(searchCorpus("anrufen", "fr")[0]?.id).toBe("lex_v_anrufen_01");
     expect(searchCorpus("abschließen", "fr")[0]?.id).toBe("lex_v_abschliessen_01");
 
-    const a1a2Units = COURSE_UNITS.filter((u) => u.track === "FOUNDATION_A1_A2");
-    const b1b2Units = COURSE_UNITS.filter((u) => u.track === "EXTENSION_B1_B2");
-    expect(a1a2Units.length).toBe(8);
-    expect(b1b2Units.length).toBe(4);
+    expect(COURSE_UNITS.filter((u) => u.spiralStage === "STAGE_A1_1").length).toBe(6);
+    expect(COURSE_UNITS.filter((u) => u.spiralStage === "STAGE_A1_2").length).toBe(6);
+    expect(COURSE_UNITS.filter((u) => u.spiralStage === "STAGE_A2").length).toBe(4);
+    expect(COURSE_UNITS.filter((u) => u.spiralStage === "STAGE_B1").length).toBe(4);
 
-    const usedDialogues = new Set<string>();
-    for (const unit of COURSE_UNITS) {
+    // Verify lossless legacy v1.0-v1.8 unit ID migration map
+    for (const [legacyId, mappedId] of Object.entries(LEGACY_COURSE_UNIT_ID_MAP)) {
+      expect(normalizeCourseUnitId(legacyId)).toBe(mappedId);
+      expect(COURSE_UNITS.some((u) => u.id === mappedId)).toBe(true);
+    }
+
+    const forbiddenCapitalizedSentenceStarters = new Set([
+      "Ich",
+      "Du",
+      "Er",
+      "Es",
+      "Wir",
+      "Ihr",
+      "Mein",
+      "Meine",
+      "Meinen",
+      "Dein",
+      "Deine",
+      "Bin",
+      "Bist",
+      "Ist",
+      "Sind",
+      "Habe",
+      "Hast",
+      "Hat",
+      "Haben",
+      "Heute",
+      "Morgen",
+      "Gestern",
+      "Jetzt",
+      "Hier",
+      "Ja",
+      "Nein",
+      "Entschuldigung",
+      "Wie",
+      "Wann",
+      "Wo",
+      "Woher",
+      "Wohin",
+      "Warum",
+      "Darf",
+      "Kann",
+      "Kannst",
+      "Können",
+      "Könnten",
+      "Muss",
+      "Gehen",
+      "Fahren",
+      "Fährst",
+      "Sprechen",
+      "Sprichst",
+      "Wissen",
+      "Am",
+      "Um",
+      "Auf",
+      "In",
+      "Der",
+      "Die",
+      "Das",
+      "Ein",
+      "Eine",
+      "Einen",
+      "Kein",
+      "Keine",
+    ]);
+
+    const seenUnitIds = new Set<string>();
+    const seenExerciseIds = new Set<string>();
+
+    COURSE_UNITS.forEach((unit, idx) => {
       const parsed = CourseUnitSchema.parse(unit);
-      expect(GRAMMAR_MODULE_BY_ID.has(parsed.grammarModuleId)).toBe(true);
-      expect(DIALOGUE_BY_ID.has(parsed.dialogueId)).toBe(true);
-      expect(usedDialogues.has(parsed.dialogueId)).toBe(false);
-      usedDialogues.add(parsed.dialogueId);
+      expect(parsed.unitNumber).toBe(idx + 1);
+      expect(seenUnitIds.has(parsed.id)).toBe(false);
+      seenUnitIds.add(parsed.id);
 
+      expect(GRAMMAR_MODULE_BY_ID.has(parsed.grammarModuleId)).toBe(true);
+      if (parsed.dialogueId) {
+        expect(DIALOGUE_BY_ID.has(parsed.dialogueId)).toBe(true);
+      }
       if (parsed.recommendedRootId) {
         expect(VERB_ROOT_BY_ID.has(parsed.recommendedRootId)).toBe(true);
       }
+      if (parsed.unitNumber === 1) {
+        expect(parsed.recycledRatioPercent).toBe(0);
+      } else {
+        expect(parsed.recycledRatioPercent).toBeGreaterThanOrEqual(80);
+        expect(parsed.recycledUnitNumbers.length).toBeGreaterThanOrEqual(1);
+        for (const prevNum of parsed.recycledUnitNumbers) {
+          expect(prevNum).toBeLessThan(parsed.unitNumber);
+        }
+      }
+
       for (const lexId of parsed.essentialLexemeIds) {
         expect(LEXEME_KIND_BY_ID.has(lexId)).toBe(true);
       }
-      for (const ex of parsed.practiceExercises) {
-        expect(ex.scrambledBricks.join(" ")).toBe(ex.targetGerman);
-        expect(ex.germanContextPrompt.length).toBeGreaterThan(8);
-        expect(ex.visualSceneCues.length).toBeGreaterThanOrEqual(2);
+
+      // Stage 1 comprehension checks
+      for (const cmp of parsed.comprehensionChecks) {
+        expect(seenExerciseIds.has(cmp.id)).toBe(false);
+        seenExerciseIds.add(cmp.id);
       }
-    }
+
+      // Stage 2 mechanical anti-spoiler audit on distractor assembly exercises
+      for (const ex of parsed.assemblyExercises) {
+        expect(seenExerciseIds.has(ex.id)).toBe(false);
+        seenExerciseIds.add(ex.id);
+        expect(LEXEME_KIND_BY_ID.has(ex.focusLexemeId)).toBe(true);
+
+        for (const icon of ex.situationIcons) {
+          expect(icon).not.toContain("·");
+          expect(icon).not.toMatch(/\b(der|die|das|ein|eine|einen|dem)\s+[A-ZÄÖÜ]/);
+        }
+
+        for (const tok of [...ex.targetTokens, ...ex.distractorTokens]) {
+          expect(tok.includes(" ")).toBe(false);
+          expect(/^[.,!?;:]|[.,!?;:]$/.test(tok)).toBe(false);
+          expect(forbiddenCapitalizedSentenceStarters.has(tok)).toBe(false);
+        }
+
+        const joinedRaw = ex.targetTokens.join(" ");
+        const expectedPlain =
+          joinedRaw.charAt(0).toUpperCase() + joinedRaw.slice(1) + ex.punctuation;
+        expect(ex.targetGerman.replace(/,/g, "")).toBe(expectedPlain);
+      }
+
+      // Stage 3 blank-slate memory recall integrity
+      for (const rec of parsed.recallExercises) {
+        expect(seenExerciseIds.has(rec.id)).toBe(false);
+        seenExerciseIds.add(rec.id);
+        expect(LEXEME_KIND_BY_ID.has(rec.focusLexemeId)).toBe(true);
+        expect(rec.clozeTemplateDe.replace("___", rec.expectedAnswerDe)).toBe(rec.fullSentenceDe);
+      }
+    });
   });
 });

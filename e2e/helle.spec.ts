@@ -40,8 +40,13 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
       ),
     ).toBeLessThanOrEqual(1);
 
-    // 2. Verify Home Screen is Guided Course (Unit 1) with inline sidebar sublist, zero duplicate roadmap wall, Chunk-to-Slot Builder & Inspector
-    await expect(sidebar.getByTestId("sidebar-sublist-course")).toBeVisible();
+    // 2. Verify Home Screen is Guided Course (20-unit A1.1-B1 spiral) with 4 progressive stages in sidebar & 4-stage active lesson engine
+    const courseSublist = sidebar.getByTestId("sidebar-sublist-course");
+    await expect(courseSublist).toBeVisible();
+    await expect(courseSublist).toContainText("A1.1 · Premiers pas (U1-U6)");
+    await expect(courseSublist).toContainText("A1.2 · Quotidien & Passé (U7-U12)");
+    await expect(courseSublist).toContainText("A2 · Espace & Connecteurs (U13-U16)");
+    await expect(courseSublist).toContainText("B1 · Nuances & Vie à Berlin (U17-U20)");
     await expect(sidebar.getByTestId("sidebar-sublist-grammar")).toHaveCount(0);
     await expect(sidebar.getByTestId("sidebar-sublist-morphology")).toHaveCount(0);
     await expect(sidebar.getByTestId("sidebar-sublist-cornelsen")).toHaveCount(0);
@@ -49,43 +54,74 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
 
     await expect(page.getByTestId("guided-course-workspace")).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: /U1 · Lire l'allemand, saluer et se présenter/i }),
+      page.getByRole("heading", { name: /U1 · Saluer et dire qui on est/i }),
     ).toBeVisible();
-    await expect(page.getByTestId("chunk-to-slot-builder")).toBeVisible();
+    await expect(page.getByTestId("unit-one-rule-card")).toContainText(
+      "Grammatik aktiv A1-B1 · Kap. 1, 3, 11",
+    );
     const inspector = page.locator("aside.helle-inspector");
     await expect(inspector).toContainText("Brique essentielle");
     await expect(inspector).toContainText("Pont contrastif : Français québécois (fr-CA)");
 
-    // Step through Unit 1 in Zero-Translation mode: translations stay hidden until "Indice de sens" is clicked
-    await page.getByRole("button", { name: "2. Briques & Sons" }).click();
-    await expect(page.getByText(/être \(le verbe #1 de l'allemand\)/i)).toBeVisible();
+    // Stage 1: Zero-Translation dialogue hides translations by default + active comprehension check
+    const spiralDialogue = page.getByTestId("unit-spiral-dialogue");
+    await expect(spiralDialogue).not.toContainText("Salut ! Je suis Jonas. Qui es-tu ?");
+    await spiralDialogue.getByRole("button", { name: "Indice de sens" }).first().click();
+    await expect(spiralDialogue).toContainText("Salut ! Je suis Jonas. Qui es-tu ?");
 
-    await page.getByRole("button", { name: "3. Immersion Berlin" }).click();
-    await page.getByRole("button", { name: /Rue berlinoise/i }).click();
-    await expect(page.getByText(/T'es-tu nouveau dans le bloc/i)).toHaveCount(0);
-    await page.getByRole("button", { name: "Indice de sens" }).first().click();
-    await expect(page.getByText(/T'es-tu nouveau dans le bloc/i)).toBeVisible();
-
-    await page.getByRole("button", { name: "4. Pratique Zéro-Traduction" }).click();
-    await expect(
-      page.getByText(/Nachbar Jonas fragt: Hallo! Woher kommst du und wo wohnst du jetzt\?/i),
-    ).toBeVisible();
-    await expect(page.getByText("Je suis du Canada et j'habite maintenant à Berlin.")).toHaveCount(
-      0,
+    await page.getByTestId("comprehension-opt-ucmp_01_a-0").click();
+    await expect(page.getByTestId("comprehension-opt-ucmp_01_a-0")).toHaveAttribute(
+      "data-state",
+      "correct",
     );
-    await page.getByTestId("peek-meaning-uex_01_a").click();
-    await expect(
-      page.getByText("Je suis du Canada et j'habite maintenant à Berlin."),
-    ).toBeVisible();
+
+    // Stage 2: Distractor assembly rejects morphological intruder ("bist"), then validates clean sequence and updates FSRS v5
+    await page.getByRole("button", { name: "2. Assemblage avec Intrus" }).click();
+    const bank1a = page.getByTestId("assembly-bank-uasm_01_a");
+    await bank1a.getByRole("button", { name: "ich", exact: true }).click();
+    await bank1a.getByRole("button", { name: "bist", exact: true }).click();
+    await page.getByTestId("check-assembly-uasm_01_a").click();
+    await expect(page.getByTestId("assembly-feedback-uasm_01_a")).toContainText(
+      "Intrus sélectionné (bist)",
+    );
 
     await page
-      .getByRole("button", { name: /Marquer l'Unité 1 complétée et passer à l'Unité 2/i })
+      .getByTestId("assembly-card-uasm_01_a")
+      .getByRole("button", { name: "Vider" })
       .click();
+    for (const tok of ["ich", "bin", "aus", "Kanada", "und", "neu", "in", "Berlin"]) {
+      await bank1a.getByRole("button", { name: tok, exact: true }).click();
+    }
+    await page.getByTestId("check-assembly-uasm_01_a").click();
+    await expect(page.getByTestId("assembly-solved-uasm_01_a")).toContainText(
+      "Ich bin aus Kanada und neu in Berlin.",
+    );
+
+    // Stage 3: Blank-slate memory recall (exact match + dyslexia adjacent letter-transposition tolerance "bsit" -> "bist")
+    await page.getByRole("button", { name: "3. Rappel de Mémoire" }).click();
+    await page.getByTestId("recall-input-urec_01_a").fill("bist");
+    await page.getByTestId("check-recall-urec_01_a").click();
+    await expect(page.getByTestId("recall-feedback-urec_01_a")).toContainText("ich -> bin");
+
+    await page.getByTestId("recall-input-urec_01_a").fill("bin");
+    await page.getByTestId("check-recall-urec_01_a").click();
+    await expect(page.getByTestId("recall-solved-urec_01_a")).toContainText(
+      "Ja, ich bin aus Kanada.",
+    );
+
+    await page.getByTestId("recall-input-urec_01_b").fill("bsit");
+    await page.getByTestId("check-recall-urec_01_b").click();
+    await expect(page.getByTestId("recall-solved-urec_01_b")).toContainText("bist");
+
+    // Stage 4: Live FSRS v5 stability anchor verified before unit completion, then advance Unit 1 -> Unit 2 / 20
+    await page.getByRole("button", { name: "4. Bilan & Ancrage FSRS" }).click();
+    await expect(page.getByTestId("unit-fsrs-anchor-grid")).toContainText(/Stabilité :/);
+    await page.getByTestId("complete-unit-cta").click();
     await expect(
-      page.getByRole("heading", { name: /U2 · Commander au café, relais du genre et dire non/i }),
+      page.getByRole("heading", { name: /U2 · Origine, quartier et langues/i }),
     ).toBeVisible();
     await expect(page.locator("header.helle-toolbar")).toContainText(
-      /Unité 2 \/ 12 · 1 complétées/i,
+      /Unité 2 \/ 20 · 1 complétées/i,
     );
 
     // 3. Navigate to Concepts & Grammar (contextual inline chapter list + contextual Inspector guide)
@@ -347,14 +383,16 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
     await expect(page.locator("html")).toHaveAttribute("data-theme", "slate-dark");
     await expect(page.getByText(/100%-known sequences ready/i)).toBeVisible();
 
-    // 2) Return to Guided Path (Unit 2 / 12 · 1 completed), advance mid-unit to Step 4, place 1 brick in the tray, and reload mid-exercise
+    // 2) Return to Guided Path (Unit 2 / 20 · 1 completed), advance mid-unit to Step 2, place 1 brick in the tray, and reload mid-exercise
     await page.locator("aside.helle-sidebar").getByRole("button", { name: "Guided Path" }).click();
-    await expect(page.locator("header.helle-toolbar")).toContainText(/Unit 2 \/ 12 · 1 completed/i);
-    await page.getByRole("button", { name: "4. Zero-Translation Practice" }).click();
-    await expect(page.getByText(/Zero-Translation Unit 2 Lab/i)).toBeVisible();
+    await expect(page.locator("header.helle-toolbar")).toContainText(/Unit 2 \/ 20 · 1 completed/i);
+    await page.getByRole("button", { name: "2. Assembly with Distractors" }).click();
+    await expect(
+      page.getByText(/Active Clause Assembly with Morphological Distractors/i),
+    ).toBeVisible();
 
-    const firstTray = page.locator(".helle-brick-tray").first();
-    const firstBrickPool = firstTray.locator("xpath=following-sibling::div[1]");
+    const firstTray = page.getByTestId("assembly-tray-uasm_02_a");
+    const firstBrickPool = page.getByTestId("assembly-bank-uasm_02_a");
     const firstScrambledBrick = firstBrickPool.locator("button").first();
     const chosenBrickText = (await firstScrambledBrick.textContent()) ?? "";
     await firstScrambledBrick.click();
@@ -362,8 +400,10 @@ test.describe("Helle Native German Concepts, Zero-Translation Guided Course, 20 
 
     await page.reload();
     await expect(page.getByTestId("guided-course-workspace")).toBeVisible();
-    await expect(page.getByText(/Zero-Translation Unit 2 Lab/i)).toBeVisible();
-    await expect(page.locator(".helle-brick-tray").first().locator("button")).toHaveCount(1);
-    await expect(page.locator(".helle-brick-tray").first()).toContainText(chosenBrickText.trim());
+    await expect(
+      page.getByText(/Active Clause Assembly with Morphological Distractors/i),
+    ).toBeVisible();
+    await expect(page.getByTestId("assembly-tray-uasm_02_a").locator("button")).toHaveCount(1);
+    await expect(page.getByTestId("assembly-tray-uasm_02_a")).toContainText(chosenBrickText.trim());
   });
 });

@@ -4,6 +4,18 @@ All notable changes to Helle are documented in this file.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-19
+
+### Added
+
+- 20-unit high-frequency spiral Guided Course (`STAGE_A1_1`, `STAGE_A1_2`, `STAGE_A2`, `STAGE_B1`) aligned directly with Goethe-Institut CEFR and Cornelsen _Grammatik aktiv A1-B1_ chapters (1 focus rule + 5 to 7 new bricks per unit, `>= 80%` spiral recycling of previous units, and 24 new everyday A1-B1 foundation lexeme entries).
+- 4-stage Active Retrieval Lesson Engine (`@helle/feature-course`):
+  - Stage 1 (`Rule, Sounds & Dialogue`): single rule anchor, clickable audio bricks, controlled `i+1` spiral mini-dialogue, and 2 active dialogue comprehension checks.
+  - Stage 2 (`Assembly with Distractors`): 60 conversational clause-assembly exercises with 2 to 3 morphological/word-order distractors, zero German prompt leaks, zero capitalization or trailing-punctuation spoilers, and live FSRS v5 + Dyslexia `ConfusionGraph` grading.
+  - Stage 3 (`Memory Recall`): 60 blank-slate written recall exercises without a word bank, graded via dyslexia-tolerant `evaluateWrittenGerman` (preserving FSRS grammar credit on benign adjacent letter transpositions).
+  - Stage 4 (`Mastery & FSRS Anchor`): live unit challenge breakdown (`8` active checks per unit) and real-time FSRS v5 stability readout.
+- Mechanical anti-spoiler Vitest suite (`packages/corpus/src/corpus.test.ts`) auditing all 120 active unit exercises and lossless `LEGACY_COURSE_UNIT_ID_MAP` migration for existing snapshots.
+
 ## [1.8.2] - 2026-12-18
 
 ### Changed
