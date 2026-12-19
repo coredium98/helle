@@ -641,13 +641,11 @@ export async function checkForHelleUpdate(options?: {
   currentVersion?: string;
   apiUrl?: string;
   signal?: AbortSignal;
-  fetchImpl?: typeof fetch;
 }): Promise<HelleUpdateReport> {
   const currentVersion = normalizeVersionTag(options?.currentVersion ?? HELLE_APP_VERSION);
   const apiUrl = options?.apiUrl ?? HELLE_LATEST_RELEASE_API_URL;
-  const fetchFn = options?.fetchImpl ?? (typeof fetch !== "undefined" ? fetch : undefined);
 
-  if (!fetchFn) {
+  if (typeof fetch === "undefined") {
     return {
       status: UPDATE_STATUS_CODES.ERROR,
       currentVersion,
@@ -662,7 +660,7 @@ export async function checkForHelleUpdate(options?: {
   options?.signal?.addEventListener("abort", onCallerAbort);
 
   try {
-    const response = await fetchFn(apiUrl, {
+    const response = await fetch(apiUrl, {
       method: "GET",
       headers: { Accept: "application/vnd.github+json" },
       signal: controller.signal,

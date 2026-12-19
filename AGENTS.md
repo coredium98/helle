@@ -24,3 +24,9 @@ This document defines the architectural, scientific, and code-quality invariants
 - Follow Apple's two-layer macOS 27 material rule: translucent Liquid Glass surfaces belong exclusively to navigation and control chrome (Sidebar and floating Toolbar capsules, max 3 toolbar groups, never mixing text-labeled and icon-only controls in the same capsule).
 - Never place Liquid Glass inside the content reading canvas. Content sits on Warm Matte Paper (`#FAF8F5` in Light, `#1E1E22` in Dark) to eliminate halation.
 - Never use italics anywhere in the UI or examples. Enforce a `>= 16px` floor on all German target words, explicit middle-dot morpheme segmentation (`nach·denken`), and shape-plus-position dual coding (never color alone).
+
+## 5. Zero Mocks: Real Execution Only
+
+- Mocks, stubs, spies, network route interceptors, and test-only fake drivers are strictly forbidden across all unit, integration, E2E, and Swift tests (`vi.mock`, `vi.fn`, `vi.spyOn`, `vi.stubGlobal`, `page.route`, `route.fulfill`, `fetchImpl`, `createMemoryDriver`, `msw`, `nock`).
+- Every test must exercise real engines and wire protocols: on-disk SQLite3 databases (`node:sqlite` and native `sqlite3`), real `localStorage` persistence across reloads, real TCP HTTP sockets (`node:http` and live endpoints), real zip/Anki `.apkg` byte archives, and real AppKit/WebKit objects.
+- `scripts/build/verify-hygiene.ts` enforces this rule mechanically on every pull request.

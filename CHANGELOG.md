@@ -4,6 +4,13 @@ All notable changes to Helle are documented in this file.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-18
+
+### Changed
+
+- Removed all mocks, network route interceptors, and fake in-memory drivers across the repository (`page.route`, `fetchImpl`, `createMemoryDriver`), executing every test against real on-disk SQLite3 (`node:sqlite` and native `sqlite3`), real `localStorage` persistence reloads, real TCP HTTP servers (`node:http`) plus live GitHub Releases, and real AppKit `NSMenu` instances.
+- Enforced the zero-mock invariant mechanically in `scripts/build/verify-hygiene.ts` and documented it in `AGENTS.md`.
+
 ## [1.3.0] - 2026-12-18
 
 ### Added
