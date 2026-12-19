@@ -29,7 +29,11 @@ import {
   type UpdateStatusCode,
 } from "@helle/i18n";
 import { resolveCategoryIconName, SfIcon, type SfIconName } from "./icons";
-import { isWindowChromeDragCandidate, shouldZoomWindowOnChromeDoubleClick } from "./window-chrome";
+import {
+  formatPlatformShortcut,
+  isWindowChromeDragCandidate,
+  shouldZoomWindowOnChromeDoubleClick,
+} from "./window-chrome";
 
 const STRAND_ICONS: Readonly<Record<StrandId, SfIconName>> = {
   STRAND_COURSE: "safari.compass",
@@ -148,6 +152,7 @@ export function HelleWindowShell({
   const [cornelsenOpen, setCornelsenOpen] = useState(true);
   const [draggingEdge, setDraggingEdge] = useState<"sidebar" | "inspector" | null>(null);
   const showMacTrafficSpacer = isNativeHost && hostPlatform === HOST_PLATFORM_CODES.MACOS;
+  const searchShortcutLabel = formatPlatformShortcut("K", hostPlatform);
   const showCefrToolbarFilter =
     activeStrand === STRAND_IDS.NOUNS ||
     activeStrand === STRAND_IDS.BERLIN ||
@@ -562,8 +567,12 @@ export function HelleWindowShell({
               <button
                 type="button"
                 className="helle-icon-btn"
-                title={translate(locale, "toolbar.search.placeholder")}
-                aria-label={translate(locale, "toolbar.search.aria")}
+                title={translate(locale, "toolbar.search.placeholder", {
+                  shortcut: searchShortcutLabel,
+                })}
+                aria-label={translate(locale, "toolbar.search.aria", {
+                  shortcut: searchShortcutLabel,
+                })}
                 onClick={onOpenSearch}
               >
                 <SfIcon name="magnifyingglass" />

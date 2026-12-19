@@ -5,6 +5,8 @@ const ROOT = path.resolve(import.meta.dirname, "../..");
 const PACKAGE_JSON_PATH = path.join(ROOT, "package.json");
 const I18N_CODES_PATH = path.join(ROOT, "packages", "i18n", "src", "codes.ts");
 const INFO_PLIST_PATH = path.join(ROOT, "apps", "desktop-macos", "Resources", "Info.plist");
+const TAURI_CONF_PATH = path.join(ROOT, "apps", "desktop-tauri", "tauri.conf.json");
+const CARGO_TOML_PATH = path.join(ROOT, "apps", "desktop-tauri", "Cargo.toml");
 
 type BumpKind = "major" | "minor" | "patch";
 
@@ -65,6 +67,22 @@ const updatedPlist = plistContent
   .replace(/(<key>CFBundleVersion<\/key>\s*<string>)[^<]+(<\/string>)/, `$1${nextBuildNumber}$2`);
 fs.writeFileSync(INFO_PLIST_PATH, updatedPlist, "utf8");
 
+// 4. Update apps/desktop-tauri/tauri.conf.json
+const tauriConf = JSON.parse(fs.readFileSync(TAURI_CONF_PATH, "utf8")) as {
+  version: string;
+  [k: string]: unknown;
+};
+tauriConf.version = nextVersion;
+fs.writeFileSync(TAURI_CONF_PATH, `${JSON.stringify(tauriConf, null, 2)}\n`, "utf8");
+
+// 5. Update apps/desktop-tauri/Cargo.toml [package] version
+const cargoContent = fs.readFileSync(CARGO_TOML_PATH, "utf8");
+const updatedCargo = cargoContent.replace(
+  /^(\[package\][\s\S]*?\nversion\s*=\s*")[^"]+(")/m,
+  `$1${nextVersion}$2`,
+);
+fs.writeFileSync(CARGO_TOML_PATH, updatedCargo, "utf8");
+
 console.log(
-  `Bumped Helle version: ${nextVersion} (macOS CFBundleVersion build ${nextBuildNumber}) across package.json, @helle/i18n, and Info.plist.`,
+  `Bumped Helle version: ${nextVersion} (macOS CFBundleVersion build ${nextBuildNumber}) across all 5 manifests (package.json, @helle/i18n, Info.plist, tauri.conf.json, Cargo.toml).`,
 );

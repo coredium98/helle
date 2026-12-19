@@ -12,11 +12,25 @@ const IGNORED_DIRS = new Set([
   "dist.noindex",
   ".build",
   ".swiftpm",
+  "target",
+  "gen",
   "playwright-report",
   "test-results",
 ]);
 
-const TEXT_EXTS = new Set([".ts", ".tsx", ".js", ".mjs", ".json", ".css", ".md", ".swift", ".yml"]);
+const TEXT_EXTS = new Set([
+  ".ts",
+  ".tsx",
+  ".js",
+  ".mjs",
+  ".json",
+  ".css",
+  ".md",
+  ".swift",
+  ".rs",
+  ".toml",
+  ".yml",
+]);
 
 const FOUNDATION_PACKAGES = new Set([
   "@helle/corpus",
@@ -45,6 +59,7 @@ const FORBIDDEN_MOCK_PATTERNS: ReadonlyArray<{ pattern: RegExp; label: string }>
   { pattern: /\bfetchImpl\b/, label: "Mock fetch injection hook (fetchImpl)" },
   { pattern: /\bcreateMemoryDriver\b/, label: "Fake in-memory persistence driver" },
   { pattern: /from\s+["'](msw|nock|sinon)["']/, label: "Mocking library import" },
+  { pattern: /\bmockall\b/, label: "Rust mockall crate" },
 ];
 
 const violations: string[] = [];
@@ -75,7 +90,7 @@ for (const file of files) {
   }
 
   const ext = path.extname(file);
-  if (!TEXT_EXTS.has(ext) || base === "pnpm-lock.yaml") continue;
+  if (!TEXT_EXTS.has(ext) || base === "pnpm-lock.yaml" || base === "Cargo.lock") continue;
   if (rel === "scripts/build/verify-hygiene.ts") continue;
 
   const content = fs.readFileSync(file, "utf8");
@@ -88,11 +103,15 @@ for (const file of files) {
     webShellLoc += lines.filter((l) => l.trim().length > 0).length;
   }
 
-  if (rel === path.join("apps", "desktop-macos", "Sources", "HelleApp", "HelleMain.swift")) {
-    const swiftLoc = lines.filter((l) => l.trim().length > 0).length;
-    if (swiftLoc >= MAX_THIN_SHELL_LOC) {
+  if (
+    rel === path.join("apps", "desktop-macos", "Sources", "HelleApp", "HelleMain.swift") ||
+    rel === path.join("apps", "desktop-tauri", "src", "main.rs") ||
+    rel === path.join("apps", "desktop-tauri", "src", "lib.rs")
+  ) {
+    const shellLoc = lines.filter((l) => l.trim().length > 0).length;
+    if (shellLoc >= MAX_THIN_SHELL_LOC) {
       violations.push(
-        `${rel}: thin host shell exceeds ${MAX_THIN_SHELL_LOC} non-empty lines (${swiftLoc})`,
+        `${rel}: thin host shell exceeds ${MAX_THIN_SHELL_LOC} non-empty lines (${shellLoc})`,
       );
     }
   }
@@ -106,7 +125,7 @@ for (const file of files) {
         `${rel}:${idx + 1}: inline style={{...}} detected; move styling to @helle/ui tokens.css classes`,
       );
     }
-    if (ext === ".ts" || ext === ".tsx" || ext === ".swift") {
+    if (ext === ".ts" || ext === ".tsx" || ext === ".swift" || ext === ".rs") {
       for (const rule of FORBIDDEN_MOCK_PATTERNS) {
         if (rule.pattern.test(line)) {
           violations.push(
@@ -147,7 +166,7 @@ if (webShellLoc >= MAX_THIN_SHELL_LOC) {
   );
 }
 
-// Verify single-source SemVer & Apple macOS monotonic CFBundleVersion lockstep
+// Verify single-source SemVer across all 5 manifests (package.json, i18n codes.ts, Info.plist, tauri.conf.json, Cargo.toml)
 const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")) as {
   version?: string;
 };
@@ -184,6 +203,23 @@ if (!semverMatch) {
       `apps/desktop-macos/Resources/Info.plist: CFBundleVersion ("${buildVerMatch?.[1] ?? "missing"}") must equal monotonic build ${expectedBuild} for v${pkgVersion}`,
     );
   }
+
+  const tauriConf = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "apps", "desktop-tauri", "tauri.conf.json"), "utf8"),
+  ) as { version?: string };
+  if (tauriConf.version !== pkgVersion) {
+    violations.push(
+      `apps/desktop-tauri/tauri.conf.json: version ("${tauriConf.version ?? "missing"}") does not match package.json ("${pkgVersion}")`,
+    );
+  }
+
+  const cargoToml = fs.readFileSync(path.join(ROOT, "apps", "desktop-tauri", "Cargo.toml"), "utf8");
+  const cargoMatch = /^\[package\][\s\S]*?\nversion\s*=\s*"([^"]+)"/m.exec(cargoToml);
+  if (!cargoMatch || cargoMatch[1] !== pkgVersion) {
+    violations.push(
+      `apps/desktop-tauri/Cargo.toml: version ("${cargoMatch?.[1] ?? "missing"}") does not match package.json ("${pkgVersion}")`,
+    );
+  }
 }
 
 if (violations.length > 0) {
@@ -195,5 +231,5 @@ if (violations.length > 0) {
 }
 
 console.log(
-  `Verified ${files.length} files: 0 dash violations, 0 inline styles, 0 mocks, 0 boundary leaks, thin host shells OK (web=${webShellLoc} LOC).`,
+  `Verified ${files.length} files: 0 dash violations, 0 inline styles, 0 mocks, 0 boundary leaks, 5-manifest SemVer OK, thin host shells OK (web=${webShellLoc} LOC).`,
 );

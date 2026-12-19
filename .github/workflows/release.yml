@@ -1,4 +1,4 @@
-name: Release (macOS)
+name: Release (macOS & Windows)
 
 on:
   push:
@@ -12,13 +12,46 @@ permissions:
   contents: write
 
 jobs:
+  prepare-release:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      should_build: ${{ steps.meta.outputs.should_build }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Resolve SemVer release tag and ensure GitHub Release exists
+        id: meta
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          TAG="v${VERSION}"
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+              echo "should_build=true" >> "${GITHUB_OUTPUT}"
+            else
+              echo "should_build=false" >> "${GITHUB_OUTPUT}"
+            fi
+          else
+            gh release create "${TAG}" \
+              --target "${GITHUB_SHA}" \
+              --title "Helle ${TAG}" \
+              --generate-notes
+            echo "should_build=true" >> "${GITHUB_OUTPUT}"
+          fi
+
   build-macos:
+    needs: prepare-release
+    if: ${{ needs.prepare-release.outputs.should_build == 'true' }}
     runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
@@ -29,51 +62,69 @@ jobs:
           node-version: "24"
           cache: "pnpm"
 
-      - name: Resolve SemVer release tag
-        id: meta
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          VERSION="$(node -p "require('./package.json').version")"
-          TAG="v${VERSION}"
-          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
-          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
-          if gh release view "${TAG}" >/dev/null 2>&1; then
-            echo "already_released=true" >> "${GITHUB_OUTPUT}"
-          else
-            echo "already_released=false" >> "${GITHUB_OUTPUT}"
-          fi
-
       - name: Install dependencies
-        if: ${{ steps.meta.outputs.already_released == 'false' || github.event_name == 'workflow_dispatch' }}
         run: pnpm install --frozen-lockfile
 
       - name: Build Helle.app bundle
-        if: ${{ steps.meta.outputs.already_released == 'false' || github.event_name == 'workflow_dispatch' }}
         run: ./scripts/build/bundle-app.sh dist.noindex
 
-      - name: Package zip archive
-        if: ${{ steps.meta.outputs.already_released == 'false' || github.event_name == 'workflow_dispatch' }}
+      - name: Package macOS zip archive
         run: |
           cd dist.noindex
-          ditto -c -k --sequesterRsrc --keepParent Helle.app "Helle-macOS-${{ steps.meta.outputs.tag }}.zip"
-          cp "Helle-macOS-${{ steps.meta.outputs.tag }}.zip" Helle-macOS.zip
+          ditto -c -k --sequesterRsrc --keepParent Helle.app "Helle-macOS-${{ needs.prepare-release.outputs.tag }}.zip"
+          cp "Helle-macOS-${{ needs.prepare-release.outputs.tag }}.zip" Helle-macOS.zip
 
-      - name: Upload macOS artifact
-        if: ${{ steps.meta.outputs.already_released == 'false' || github.event_name == 'workflow_dispatch' }}
+      - name: Upload macOS workflow artifact
         uses: actions/upload-artifact@v7
         with:
-          name: Helle-macOS-${{ steps.meta.outputs.tag }}
-          path: dist.noindex/Helle-macOS-${{ steps.meta.outputs.tag }}.zip
+          name: Helle-macOS-${{ needs.prepare-release.outputs.tag }}
+          path: dist.noindex/Helle-macOS-${{ needs.prepare-release.outputs.tag }}.zip
 
-      - name: Publish GitHub Release for in-app update notifications
-        if: ${{ steps.meta.outputs.already_released == 'false' }}
+      - name: Upload macOS bundle to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${{ steps.meta.outputs.tag }}" \
-            "dist.noindex/Helle-macOS-${{ steps.meta.outputs.tag }}.zip" \
+          gh release upload "${{ needs.prepare-release.outputs.tag }}" \
+            "dist.noindex/Helle-macOS-${{ needs.prepare-release.outputs.tag }}.zip" \
             "dist.noindex/Helle-macOS.zip" \
-            --target "${GITHUB_SHA}" \
-            --title "Helle ${{ steps.meta.outputs.tag }}" \
-            --generate-notes
+            --clobber
+
+  build-windows:
+    needs: prepare-release
+    if: ${{ needs.prepare-release.outputs.should_build == 'true' }}
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop-tauri
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build and attach Tauri 2 Windows 11 installers (.msi and .exe)
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/desktop-tauri
+          tagName: ${{ needs.prepare-release.outputs.tag }}
+          releaseName: "Helle ${{ needs.prepare-release.outputs.tag }}"
+          releaseBody: "Cross-platform macOS (native Swift 6) and Windows 11 (Tauri 2 Rust) release of Helle."
+          releaseDraft: false
+          prerelease: false
