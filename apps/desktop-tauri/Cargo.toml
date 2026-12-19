@@ -1,6 +1,6 @@
 [package]
 name = "helle-desktop"
-version = "1.8.1"
+version = "1.8.2"
 description = "Helle cross-platform local-first visual language learning desktop host (Tauri 2 Rust)"
 edition = "2021"
 license = "MIT"

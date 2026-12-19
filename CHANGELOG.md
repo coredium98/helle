@@ -4,6 +4,12 @@ All notable changes to Helle are documented in this file.
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-18
+
+### Changed
+
+- Upgraded remaining workspace dependencies from Dependabot PRs `#26` to `#28`: `drizzle-orm` `0.45.4`, `@types/node` `26.6.12`, `globals` `17.15.0`, and `@playwright/test` `1.66.1`.
+
 ## [1.8.1] - 2026-12-18
 
 ### Changed
