@@ -78,7 +78,7 @@ function pickPlatformReleaseUrl(
     const macAsset = assets.find(
       (a) =>
         a.browser_download_url.startsWith(APP_CFG.allowedExternalUrlPrefix) &&
-        /macOS.*\.zip$/i.test(a.name),
+        /macOS.*\.dmg$/i.test(a.name),
     );
     if (macAsset) return macAsset.browser_download_url;
   }

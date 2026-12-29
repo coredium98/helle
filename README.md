@@ -44,6 +44,12 @@ helle/
 
 See [docs/architecture.md](docs/architecture.md) and [docs/ipc-protocol.md](docs/ipc-protocol.md) for full architectural and wire-protocol specifications.
 
+## Download
+
+Each [release](https://github.com/coredium98/helle/releases/latest) has `Helle-macOS-arm64.dmg` for Macs with Apple silicon and `Helle-Windows-x64-setup.exe` (or `.msi`) for Windows, with their SHA-256 checksums. On a Mac, open the disk image and drag Helle to Applications.
+
+The files are not signed by Apple or Microsoft yet, so both systems show a warning the first time.
+
 ## Quick Start
 
 ```bash
@@ -60,8 +66,12 @@ cargo test --manifest-path apps/desktop-tauri/Cargo.toml
 # Launch development server
 corepack pnpm dev
 
-# Bundle native macOS application (dist.noindex/Helle.app)
+# Build Helle and install it in /Applications (replaces the installed copy)
+make install
+
+# Build only the app (dist.noindex/Helle.app), or the disk image to share it
 make app
+make dmg
 ```
 
 ## License

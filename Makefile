@@ -1,4 +1,4 @@
-.PHONY: dev build check test test-rust e2e lint format icons app clean
+.PHONY: dev build check test test-rust e2e lint format icons app dmg install clean
 
 dev:
 	corepack pnpm dev
@@ -36,6 +36,12 @@ icons:
 
 app:
 	./scripts/build/bundle-app.sh
+
+dmg:
+	./scripts/build/package-dmg.sh
+
+install:
+	./scripts/build/install-app.sh
 
 clean:
 	swift package clean

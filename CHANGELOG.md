@@ -4,6 +4,22 @@ All notable changes to Helle are documented in this file.
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-29
+
+### Added
+
+- Drag-and-drop macOS disk image (`Helle-macOS-arm64.dmg`) and SHA-256 checksums in each GitHub Release.
+- `make install` builds Helle, replaces the copy in `/Applications` after the running app has saved and quit, and removes the local duplicate. `make dmg` builds the disk image.
+
+### Changed
+
+- The macOS update alert downloads the disk image instead of the zip archive. The archive stays available for versions 1.9.0 and earlier.
+- A GitHub Release is published only once the macOS and Windows files are both built, under names that stay the same for every version.
+
+### Fixed
+
+- Windows installers, missing from every release since 1.8.0 because the Tauri build command ran in the wrong folder.
+
 ## [1.9.0] - 2026-12-19
 
 ### Added

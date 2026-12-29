@@ -2,7 +2,7 @@ import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { describe, expect, it } from "vitest";
 import { DERIVED_VERB_BY_ID } from "@helle/corpus";
-import { HELLE_RELEASES_URL, UPDATE_STATUS_CODES } from "@helle/i18n";
+import { HELLE_RELEASES_URL, HOST_PLATFORM_CODES, UPDATE_STATUS_CODES } from "@helle/i18n";
 import {
   checkForHelleUpdate,
   formatSyllableDisplay,
@@ -62,6 +62,31 @@ describe("@helle/platform offline i+1 scene composer, vowel length, syllable for
         );
         return;
       }
+      if (req.url === "/with-installers") {
+        const downloadUrl = "https://github.com/coredium98/helle/releases/download/v1.4.0";
+        const names = [
+          "Helle-macOS-arm64.dmg",
+          "Helle-macOS-arm64.zip",
+          "Helle-Windows-x64-setup.exe",
+          "Helle-Windows-x64.msi",
+          "SHA256SUMS-macos.txt",
+          "SHA256SUMS-windows.txt",
+        ];
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(
+          JSON.stringify({
+            tag_name: "v1.4.0",
+            html_url: "https://github.com/coredium98/helle/releases/tag/v1.4.0",
+            draft: false,
+            prerelease: false,
+            assets: names.map((name) => ({
+              name,
+              browser_download_url: `${downloadUrl}/${name}`,
+            })),
+          }),
+        );
+        return;
+      }
       if (req.url === "/untrusted-url") {
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(
@@ -104,6 +129,18 @@ describe("@helle/platform offline i+1 scene composer, vowel length, syllable for
 
       expect(untrusted.status).toBe(UPDATE_STATUS_CODES.AVAILABLE);
       expect(untrusted.releaseUrl).toBe(HELLE_RELEASES_URL);
+
+      const [macInstaller, windowsInstaller] = await Promise.all(
+        [HOST_PLATFORM_CODES.MACOS, HOST_PLATFORM_CODES.WINDOWS].map((platform) =>
+          checkForHelleUpdate({
+            currentVersion: "1.3.0",
+            apiUrl: `${baseUrl}/with-installers`,
+            platform,
+          }),
+        ),
+      );
+      expect(macInstaller?.releaseUrl).toMatch(/\/v1\.4\.0\/Helle-macOS-arm64\.dmg$/);
+      expect(windowsInstaller?.releaseUrl).toMatch(/\/v1\.4\.0\/Helle-Windows-x64-setup\.exe$/);
 
       expect(noReleaseYet.status).toBe(UPDATE_STATUS_CODES.UP_TO_DATE);
       expect(serverError.status).toBe(UPDATE_STATUS_CODES.ERROR);

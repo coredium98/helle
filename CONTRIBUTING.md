@@ -53,4 +53,4 @@ Always bump all 5 manifests in lockstep with:
 corepack pnpm version:bump <patch|minor|major>
 ```
 
-CI blocks any Pull Request that fails to increment the version above `main`, and merging into `main` automatically packages both `Helle.app` (macOS) and the Windows 11 Tauri 2 installers (`.msi` and `.exe`) onto the new GitHub Release so installed apps receive an in-app update alert.
+CI blocks any Pull Request that fails to increment the version above `main`, and merging into `main` builds the macOS disk image and the Windows 11 Tauri 2 installers (`.exe` and `.msi`), then publishes them together as a new GitHub Release so installed apps receive an in-app update alert. If either build fails, nothing is published. To test the installers before merging, start the `Release (macOS & Windows)` workflow by hand on your branch: it builds the files without publishing them.
