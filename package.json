@@ -1,6 +1,6 @@
 {
   "name": "helle",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "private": true,
   "description": "Apple-native macOS German learning environment grounded in SLA cognitive science and dyslexia ergonomics.",
   "packageManager": "pnpm@12.29.0",
@@ -24,6 +24,7 @@
     "@eslint/js": "^10.0.1",
     "@helle/eslint-config": "workspace:*",
     "@playwright/test": "^1.66.1",
+    "@tauri-apps/cli": "^2.13.1",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.17.0",
